@@ -7,6 +7,7 @@ máy cá nhân là như nhau.
 | Notebook              | Mục đích                                                                                   | Thời gian GPU (ước lượng) |
 | --------------------- | --------------------------------------------------------------------------------------------- | ------------------------------ |
 | `exp32_smoke.ipynb` | Chạy thử 3.2: đo giây/epoch (FP32 và AMP), test resume, ước lượng giờ cho 200 epoch | 10–20 phút                   |
+| `exp33_speech.ipynb` | 3.3 Speech Commands: 6 cấu hình của Bảng 4 ({LeNet, VGG-11} × {ERM, α=0.1, α=0.2}) × `SEEDS`, tự tải dữ liệu + cache spectrogram, tự resume, gom bảng + biểu đồ | ước lượng 2–4 giờ cho 3 seed trên T4 x2 (chưa đo) |
 
 ## Lần đầu: đưa code lên Kaggle
 
