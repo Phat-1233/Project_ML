@@ -1,0 +1,18 @@
+{
+  "best_err": 4.613297150610585,
+  "last_err": 4.658525554047943,
+  "median_last10_err": 5.269109000452282,
+  "epochs_run": 10,
+  "mean_epoch_time_s": 0.8843744277954102,
+  "last_test_err": 4.658525554047943,
+  "last_test_err_top5": 0.0,
+  "last_train_err": 3.753957485300774,
+  "last_train_err_top5": 0.0,
+  "dataset": "phishing_websites",
+  "preprocess": "raw",
+  "alpha": 1.0,
+  "seed": 3,
+  "epochs": 10,
+  "majority_err": 44.32383536861148,
+  "wall_time_s": 9.623902082443237
+}

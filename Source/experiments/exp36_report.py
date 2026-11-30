@@ -40,8 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from experiments.exp36_data import ALL_DATASETS, PAPER_TABLE4  # noqa: E402
 
 MAIN_ALPHA, MAIN_EPOCHS = 1.0, 10
-ERM_COLOR, MIX_COLOR = "#257de0", "#f47230"     # slot 1 và 2 của bảng màu phân loại
-INK, INK_2, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
+ERM_COLOR, MIX_COLOR = "tab:blue", "tab:orange"
 
 
 def collect(results_dir: str | Path) -> pd.DataFrame:
@@ -145,79 +144,54 @@ def to_markdown(t: pd.DataFrame) -> str:
 # Biểu đồ
 # --------------------------------------------------------------------------- #
 
-def _style(ax):
-    ax.grid(axis="x", color=GRID, linewidth=0.8)
-    ax.set_axisbelow(True)
-    for s in ("top", "right", "left"):
-        ax.spines[s].set_visible(False)
-    ax.spines["bottom"].set_color(INK_2)
-    ax.tick_params(colors=INK_2, length=0)
-    for lab in ax.get_yticklabels():
-        lab.set_color(INK)
-
-
 def plot_errors(t: pd.DataFrame, path: Path):
-    """Dot plot: mỗi dòng một bộ dữ liệu; chấm đặc = nhóm (± std), chấm rỗng = bài báo."""
+    """Mỗi chế độ tiền xử lý một ô: lỗi test của nhóm (chấm đặc, ± std) và bài báo (chấm rỗng)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+
     pres = list(dict.fromkeys(t.preprocess))
-    fig, axes = plt.subplots(1, len(pres), figsize=(5.2 * len(pres), 4.2), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(pres), figsize=(5.5 * len(pres), 4.5), sharey=True, squeeze=False)
     for ax, pre in zip(axes[0], pres):
         g = t[t.preprocess == pre].reset_index(drop=True)
         y = np.arange(len(g))[::-1]
         for off, mean, std, paper, color, lab in [
-            (0.14, "erm_mean", "erm_std", "paper_erm", ERM_COLOR, "ERM"),
-            (-0.14, "mix_mean", "mix_std", "paper_mix", MIX_COLOR, "mixup α=1")]:
-            ax.errorbar(g[mean], y + off, xerr=g[std], fmt="o", ms=7, color=color, ecolor=color,
-                        elinewidth=2, capsize=0, label=f"{lab} (nhóm, ± std)", zorder=3)
-            ax.scatter(g[paper], y + off, s=60, facecolors="none", edgecolors=color, linewidths=2,
-                       label=f"{lab} (bài báo)", zorder=4)
-        ax.scatter(g["majority"], y, marker="|", s=220, color=INK_2, linewidths=2,
-                   label="đoán lớp đông nhất", zorder=2)
+            (0.15, "erm_mean", "erm_std", "paper_erm", ERM_COLOR, "ERM"),
+            (-0.15, "mix_mean", "mix_std", "paper_mix", MIX_COLOR, "mixup α=1")]:
+            ax.errorbar(g[mean], y + off, xerr=g[std], fmt="o", color=color, capsize=3, label=f"{lab} (nhóm)")
+            ax.scatter(g[paper], y + off, facecolors="none", edgecolors=color, label=f"{lab} (bài báo)")
+        ax.scatter(g["majority"], y, marker="|", s=150, color="gray", label="đoán lớp đông nhất")
         ax.set_yticks(y, g.dataset)
-        ax.set_xlim(0, 100)
-        ax.set_xlabel("Lỗi phân loại trên test (%)", color=INK_2)
-        ax.set_title(f"Tiền xử lý: {pre}", color=INK, loc="left", fontsize=11)
-        _style(ax)
-    h, l = axes[0][0].get_legend_handles_labels()
-    order = [l.index(x) for x in sorted(l, key=lambda s: (0 if "nhóm" in s else 1 if "bài báo" in s else 2))]
-    h, l = [h[i] for i in order], [l[i] for i in order]
-    fig.legend(h, l, loc="lower center", ncol=5, frameon=False, fontsize=8.5, labelcolor=INK)
-    fig.suptitle("3.6 UCI: lỗi test của nhóm (10 seed) so với Bảng 4", x=0.01, ha="left",
-                 color=INK, fontsize=12)
-    fig.tight_layout(rect=(0, 0.08, 1, 0.95))
-    fig.savefig(path, dpi=180)
+        ax.set(title=f"Tiền xử lý: {pre}", xlabel="lỗi test (%)", xlim=(0, 100))
+        ax.grid(axis="x", alpha=0.3)
+    axes[0][0].legend(fontsize=7)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
     plt.close(fig)
 
 
 def plot_delta(t: pd.DataFrame, path: Path):
-    """Hiệu mixup - ERM theo cặp; trái số 0 = mixup tốt hơn."""
+    """Hiệu mixup - ERM theo cặp seed (± CI 95%); bên trái số 0 là mixup tốt hơn."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+
     pres = list(dict.fromkeys(t.preprocess))
-    fig, axes = plt.subplots(1, len(pres), figsize=(5.2 * len(pres), 4.2), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(pres), figsize=(5.5 * len(pres), 4.5), sharey=True, squeeze=False)
     lim = max(3.0, float(np.nanmax(np.abs(t[["ci_lo", "ci_hi", "paper_delta"]].to_numpy()))) * 1.1)
     for ax, pre in zip(axes[0], pres):
         g = t[t.preprocess == pre].reset_index(drop=True)
         y = np.arange(len(g))[::-1]
-        ax.axvline(0, color=INK_2, linewidth=1)
-        ax.errorbar(g.delta, y, xerr=[g.delta - g.ci_lo, g.ci_hi - g.delta], fmt="o", ms=7,
-                    color=ERM_COLOR, elinewidth=2, capsize=0, label="nhóm: trung bình [CI 95%]", zorder=3)
-        ax.scatter(g.paper_delta, y, marker="D", s=40, facecolors="none", edgecolors=INK,
-                   linewidths=1.5, label="bài báo", zorder=4)
+        ax.axvline(0, color="gray", lw=1)
+        ax.errorbar(g.delta, y, xerr=[g.delta - g.ci_lo, g.ci_hi - g.delta], fmt="o", color=ERM_COLOR,
+                    capsize=3, label="nhóm (CI 95%)")
+        ax.scatter(g.paper_delta, y, marker="D", facecolors="none", edgecolors="k", label="bài báo")
         ax.set_yticks(y, g.dataset)
-        ax.set_xlim(-lim, lim)
-        ax.set_xlabel("Δ lỗi = mixup − ERM (điểm %)   ← mixup tốt hơn", color=INK_2)
-        ax.set_title(f"Tiền xử lý: {pre}", color=INK, loc="left", fontsize=11)
-        _style(ax)
-    h, l = axes[0][0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=2, frameon=False, fontsize=9, labelcolor=INK)
-    fig.suptitle("mixup có giúp trên dữ liệu bảng? Hiệu theo cặp qua các seed", x=0.01, ha="left",
-                 color=INK, fontsize=12)
-    fig.tight_layout(rect=(0, 0.08, 1, 0.95))
-    fig.savefig(path, dpi=180)
+        ax.set(title=f"Tiền xử lý: {pre}", xlabel="Δ lỗi = mixup - ERM (%)", xlim=(-lim, lim))
+        ax.grid(axis="x", alpha=0.3)
+    axes[0][0].legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
     plt.close(fig)
 
 
@@ -296,54 +270,35 @@ def _facets(n: int):
     import matplotlib.pyplot as plt
     cols = 4
     rows = int(np.ceil(n / cols))
-    fig, axes = plt.subplots(rows, cols, figsize=(3.3 * cols, 2.7 * rows), squeeze=False)
+    fig, axes = plt.subplots(rows, cols, figsize=(3.5 * cols, 3 * rows), squeeze=False)
     for ax in axes.flat[n:]:
         ax.set_visible(False)
     return plt, fig, axes.flat
 
 
-def _style_facet(ax):
-    ax.grid(axis="y", color=GRID, linewidth=0.8)
-    ax.set_axisbelow(True)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    for s in ("left", "bottom"):
-        ax.spines[s].set_color(INK_2)
-    ax.tick_params(colors=INK_2, labelsize=8)
-
-
 def plot_alpha(at: pd.DataFrame, path: Path):
-    """Mỗi ô một bộ dữ liệu: lỗi test theo α (thang log), đường ngang nét đứt = ERM."""
+    """Mỗi bộ dữ liệu một ô: lỗi test theo α (thang log), nét đứt = ERM."""
     dss = list(dict.fromkeys(at.dataset))
     plt, fig, axes = _facets(len(dss))
     for ax, ds in zip(axes, dss):
         g = at[(at.dataset == ds) & (at.alpha > 0)].sort_values("alpha")
         erm = at[(at.dataset == ds) & (at.alpha <= 0)]
         if not erm.empty:
-            e = float(erm.err_mean.iloc[0])
-            ax.axhline(e, color=INK_2, linestyle="--", linewidth=1.2)
-            ax.annotate("ERM", (g.alpha.min(), e), textcoords="offset points", xytext=(0, 4),
-                        fontsize=8, color=INK_2)
-        ax.fill_between(g.alpha, g.err_mean - g.ci_half, g.err_mean + g.ci_half,
-                        color=MIX_COLOR, alpha=0.18, linewidth=0)
-        ax.plot(g.alpha, g.err_mean, color=MIX_COLOR, linewidth=2, marker="o", ms=5)
+            ax.axhline(float(erm.err_mean.iloc[0]), color="gray", ls="--", label="ERM")
+        ax.fill_between(g.alpha, g.err_mean - g.ci_half, g.err_mean + g.ci_half, color=MIX_COLOR, alpha=0.2)
+        ax.plot(g.alpha, g.err_mean, "o-", color=MIX_COLOR, label="mixup")
         ax.set_xscale("log")
-        ax.set_xticks(g.alpha, [f"{a:g}" for a in g.alpha], fontsize=7)
+        ax.set_xticks(g.alpha, [f"{a:g}" for a in g.alpha])
         ax.minorticks_off()
-        ax.set_title(ds, fontsize=10, color=INK, loc="left")
-        _style_facet(ax)
-    fig.supxlabel("α của Beta(α, α) (thang log)", color=INK_2, fontsize=10)
-    fig.supylabel("Lỗi test (%)", color=INK_2, fontsize=10)
-    n = int(at.n_seeds.min())
-    fig.suptitle(f"Độ nhạy theo α: mixup (cam, dải = CI 95%, {n} seed) so với ERM (nét đứt); "
-                 "dữ liệu đã chuẩn hóa, 10 epoch", x=0.01, ha="left", color=INK, fontsize=11)
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
-    fig.savefig(path, dpi=180)
+        ax.set(title=ds, xlabel="α", ylabel="lỗi test (%)")
+        ax.legend(fontsize=7)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
     plt.close(fig)
 
 
 def plot_epochs(curves: pd.DataFrame, path: Path):
-    """Mỗi ô một bộ dữ liệu: lỗi test theo epoch, ERM (xanh) vs mixup α=1 (cam)."""
+    """Mỗi bộ dữ liệu một ô: lỗi test theo epoch, ERM vs mixup α=1 (đường chấm = epoch 10)."""
     dss = list(dict.fromkeys(curves.dataset))
     plt, fig, axes = _facets(len(dss))
     for ax, ds in zip(axes, dss):
@@ -351,20 +306,12 @@ def plot_epochs(curves: pd.DataFrame, path: Path):
         for cond, color, lab in [(g.alpha <= 0, ERM_COLOR, "ERM"),
                                  (np.isclose(g.alpha, MAIN_ALPHA), MIX_COLOR, "mixup α=1")]:
             c = g[cond]
-            ax.plot(c.epoch, c.test_err, color=color, linewidth=2, label=lab)
-        ax.axvline(MAIN_EPOCHS, color=INK_2, linewidth=1, linestyle=":")
-        ax.set_title(ds, fontsize=10, color=INK, loc="left")
-        _style_facet(ax)
-    h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower right", frameon=False, fontsize=10, labelcolor=INK,
-               bbox_to_anchor=(0.97, 0.12))
-    fig.supxlabel("Epoch (đường chấm = 10 epoch của bài báo)", color=INK_2, fontsize=10)
-    fig.supylabel("Lỗi test (%)", color=INK_2, fontsize=10)
-    n = int(curves.n_seeds.min())
-    fig.suptitle(f"Huấn luyện lâu hơn 10 epoch: lỗi test theo epoch (trung bình {n} seed, dữ liệu đã chuẩn hóa)",
-                 x=0.01, ha="left", color=INK, fontsize=11)
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
-    fig.savefig(path, dpi=180)
+            ax.plot(c.epoch, c.test_err, color=color, label=lab)
+        ax.axvline(MAIN_EPOCHS, color="gray", ls=":")
+        ax.set(title=ds, xlabel="epoch", ylabel="lỗi test (%)")
+        ax.legend(fontsize=7)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
     plt.close(fig)
 
 

@@ -1,0 +1,18 @@
+{
+  "best_err": 17.000000000000004,
+  "last_err": 18.999999999999993,
+  "median_last10_err": 22.0,
+  "epochs_run": 10,
+  "mean_epoch_time_s": 0.04959981441497803,
+  "last_test_err": 18.999999999999993,
+  "last_test_err_top5": 0.0,
+  "last_train_err": 0.0,
+  "last_train_err_top5": 0.0,
+  "dataset": "arcene",
+  "preprocess": "standardized",
+  "alpha": 0.1,
+  "seed": 2,
+  "epochs": 10,
+  "majority_err": 44.0,
+  "wall_time_s": 0.770439863204956
+}

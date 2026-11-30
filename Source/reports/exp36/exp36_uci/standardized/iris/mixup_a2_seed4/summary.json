@@ -1,0 +1,18 @@
+{
+  "best_err": 3.3333333333333326,
+  "last_err": 3.3333333333333326,
+  "median_last10_err": 6.666666666666665,
+  "epochs_run": 10,
+  "mean_epoch_time_s": 0.013768458366394043,
+  "last_test_err": 3.3333333333333326,
+  "last_test_err_top5": 0.0,
+  "last_train_err": 9.166666666666668,
+  "last_train_err_top5": 0.0,
+  "dataset": "iris",
+  "preprocess": "standardized",
+  "alpha": 2.0,
+  "seed": 4,
+  "epochs": 10,
+  "majority_err": 66.66666666666666,
+  "wall_time_s": 0.191619873046875
+}

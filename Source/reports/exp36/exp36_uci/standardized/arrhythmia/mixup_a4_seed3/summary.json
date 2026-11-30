@@ -1,0 +1,18 @@
+{
+  "best_err": 32.96703296703297,
+  "last_err": 32.96703296703297,
+  "median_last10_err": 34.61538461538461,
+  "epochs_run": 10,
+  "mean_epoch_time_s": 0.04751408100128174,
+  "last_test_err": 32.96703296703297,
+  "last_test_err_top5": 5.494505494505497,
+  "last_train_err": 11.634349030470915,
+  "last_train_err_top5": 0.5540166204986097,
+  "dataset": "arrhythmia",
+  "preprocess": "standardized",
+  "alpha": 4.0,
+  "seed": 3,
+  "epochs": 10,
+  "majority_err": 46.15384615384615,
+  "wall_time_s": 0.5778322219848633
+}
