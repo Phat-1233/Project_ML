@@ -227,8 +227,13 @@ def method_name(alpha: float) -> str:
     return "erm" if alpha <= 0 else f"mixup_a{alpha:g}"
 
 
-def run_name(model: str, alpha: float, seed: int) -> str:
-    return f"exp33_speech/{model}_{method_name(alpha)}_seed{seed}"
+LR_PAPER = 3e-3
+
+
+def run_name(model: str, alpha: float, seed: int, lr: float = LR_PAPER, amp: bool = True) -> str:
+    """vd exp33_speech/lenet_mixup_a0.1_seed0; biến thể khác bài báo có hậu tố _lr0.001, _fp32."""
+    suffix = (f"_lr{lr:g}" if lr != LR_PAPER else "") + ("" if amp else "_fp32")
+    return f"exp33_speech/{model}_{method_name(alpha)}{suffix}_seed{seed}"
 
 
 def val_selected(history: list[dict]) -> dict:
@@ -241,7 +246,7 @@ def val_selected(history: list[dict]) -> dict:
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     add_common_args(p)
-    p.set_defaults(epochs=30, batch_size=100, lr=3e-3, wd=0.0, milestones=[10, 20], mix_warmup=5,
+    p.set_defaults(epochs=30, batch_size=100, lr=LR_PAPER, wd=0.0, milestones=[10, 20], mix_warmup=5,
                    workers=0, alpha=0.0)
     p.add_argument("--model", choices=sorted(MODELS))
     p.add_argument("--raw-dir", default=None, help="nơi tải/giải nén file wav (mặc định = --data-dir)")
@@ -263,7 +268,7 @@ def main(argv=None):
     opt = torch.optim.Adam(model.parameters(), lr=a.lr, weight_decay=a.wd)
     sched = step_schedule(opt, a.milestones, a.gamma, official_offset=a.official_lr_offset)
 
-    name = a.run_name or run_name(a.model, a.alpha, a.seed)
+    name = a.run_name or run_name(a.model, a.alpha, a.seed, a.lr, a.amp)
     log = RunLogger(a.out_dir, name, vars(a), a.wandb, a.wandb_project, resume=not a.no_resume)
     print(f"[exp33] {name} | device={device} | params={count_params(model):,} | "
           f"train={len(train.dataset)} val={len(evals['val'].dataset)} test={len(evals['test'].dataset)}",

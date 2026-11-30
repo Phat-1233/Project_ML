@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from experiments import exp33_report  # noqa: E402
 from experiments.exp33_speech import (  # noqa: E402
     HOP, MAX_LEN, N_FFT, N_FREQ, LeNet, VGG, build_speech, list_split, main, read_wav,
-    spectrogram, val_selected,
+    run_name, spectrogram, val_selected,
 )
 
 
@@ -122,31 +122,57 @@ def test_end_to_end_tiny_run_resume_and_report():
         main(common + ["--model", "lenet", "--alpha", "0.2", "--epochs", "1"])
         s = main(common + ["--model", "lenet", "--alpha", "0.2", "--epochs", "2"])   # resume từ epoch 1
         assert s["epochs_run"] == 2 and "test_at_best_val_err" in s
-        h = (Path(t) / "results/exp33_speech/lenet_mixup_a0.2_seed0/history.csv").read_text()
+        # chạy trên CPU (không --amp) -> hậu tố _fp32
+        h = (Path(t) / "results/exp33_speech/lenet_mixup_a0.2_fp32_seed0/history.csv").read_text()
         assert [line.split(",")[0] for line in h.strip().splitlines()[1:]] == ["0", "1"]
         main(common + ["--model", "lenet", "--alpha", "0", "--epochs", "2"])
+        main(common + ["--model", "lenet", "--alpha", "0", "--epochs", "1", "--lr", "1e-3"])
+        assert (Path(t) / "results/exp33_speech/lenet_erm_lr0.001_fp32_seed0/summary.json").exists()
         rows = exp33_report.main(["--results", f"{t}/results"])
-        assert [(r["model"], r["method"]) for r in rows] == [("LeNet", "ERM"), ("LeNet", "mixup (α=0.2)")]
+        assert [(r["setting"], r["method"]) for r in rows] == [
+            ("lr 0.003, FP32", "ERM"), ("lr 0.003, FP32", "mixup (α=0.2)"), ("lr 0.001, FP32", "ERM")]
         assert rows[0]["Val best"].endswith("(9.8)") and rows[1]["Test last"].endswith("(11.3)")
         assert (Path(t) / "results/exp33_curves.png").exists()
 
 
+def test_run_name_marks_variants():
+    assert run_name("lenet", 0.1, 0) == "exp33_speech/lenet_mixup_a0.1_seed0"     # = tên lần chạy đầu
+    assert run_name("lenet", 0, 2, 1e-3) == "exp33_speech/lenet_erm_lr0.001_seed2"
+    assert run_name("vgg11", 0.2, 1, amp=False) == "exp33_speech/vgg11_mixup_a0.2_fp32_seed1"
+
+
+def _fake_summary(root, name, model, alpha, seed, err, lr=3e-3, amp=True, done=True):
+    d = Path(root) / "exp33_speech" / name
+    d.mkdir(parents=True)
+    (d / "config.json").write_text(json.dumps(
+        {"config": {"model": model, "alpha": alpha, "seed": seed, "lr": lr, "amp": amp}}))
+    summ = {"val_best_err": err, "test_at_best_val_err": err, "last_val_err": err, "last_test_err": err,
+            "best_val_epoch": 20 + seed} if done else {"best_err": err}
+    (d / "summary.json").write_text(json.dumps(summ))
+    (d / "history.csv").write_text(f"epoch,val_err\n0,{err + 5}\n1,{err}\n")
+
+
 def test_report_groups_seeds_and_skips_unfinished():
     with tempfile.TemporaryDirectory() as t:
-        for seed, err in ((0, 4.0), (1, 6.0)):
-            d = Path(t) / "exp33_speech" / f"vgg11_mixup_a0.2_seed{seed}"
-            d.mkdir(parents=True)
-            (d / "config.json").write_text(json.dumps({"config": {"model": "vgg11", "alpha": 0.2, "seed": seed}}))
-            (d / "summary.json").write_text(json.dumps(
-                {"val_best_err": err, "test_at_best_val_err": err, "last_val_err": err, "last_test_err": err,
-                 "best_val_epoch": 20 + seed}))
-        d = Path(t) / "exp33_speech" / "vgg11_erm_seed0"                  # chưa xong: bỏ qua
-        d.mkdir(parents=True)
-        (d / "config.json").write_text(json.dumps({"config": {"model": "vgg11", "alpha": 0.0, "seed": 0}}))
-        (d / "summary.json").write_text(json.dumps({"best_err": 5.0}))
+        _fake_summary(t, "vgg11_mixup_a0.2_seed0", "vgg11", 0.2, 0, 4.0)
+        _fake_summary(t, "vgg11_mixup_a0.2_seed1", "vgg11", 0.2, 1, 6.0)
+        _fake_summary(t, "vgg11_erm_seed0", "vgg11", 0.0, 0, 5.0, done=False)   # chưa xong: bỏ qua
         [row] = exp33_report.main(["--results", t, "--no-plot"])
         assert row["n_seeds"] == 2 and row["Test @ best val"] == "5.00 ± 1.41 (3.4)"
-        assert row["best val epoch"] == "20, 21"
+        assert row["best val epoch"] == "20, 21" and row["setting"] == "lr 0.003, AMP"
+
+
+def test_report_counts_dead_seeds_and_separates_variants():
+    with tempfile.TemporaryDirectory() as t:
+        for seed, err in ((0, 96.2), (1, 95.9), (2, 10.4)):                     # 2 seed chết như Kaggle v1
+            _fake_summary(t, f"lenet_erm_seed{seed}", "lenet", 0.0, seed, err)
+        _fake_summary(t, "lenet_erm_fp32_seed0", "lenet", 0.0, 0, 11.0, amp=False)
+        rows = exp33_report.main(["--results", t])
+        assert [(r["setting"], r["n_seeds"], r["n_dead"]) for r in rows] == [
+            ("lr 0.003, AMP", 3, 2), ("lr 0.003, FP32", 1, 0)]
+        assert rows[0]["Test @ best val (seed sống)"] == "10.40 (10.3)"
+        assert rows[0]["Test @ best val"].startswith("67.50 ± ")
+        assert (Path(t) / "exp33_curves.png").exists()
 
 
 def test_paper_table_covers_6_configs():
