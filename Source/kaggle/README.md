@@ -7,6 +7,7 @@ máy cá nhân là như nhau.
 | Notebook              | Mục đích                                                                                   | Thời gian GPU (ước lượng) |
 | --------------------- | --------------------------------------------------------------------------------------------- | ------------------------------ |
 | `exp32_smoke.ipynb` | Chạy thử 3.2: đo giây/epoch (FP32 và AMP), test resume, ước lượng giờ cho 200 epoch | 10–20 phút                   |
+| `exp36_uci.ipynb` | 3.6 UCI: kiểm tra dữ liệu, Bảng 4 (7 bộ × raw/standardized × ERM/mixup × 10 seed), quét α, 100 epoch, báo cáo + biểu đồ | **CPU**, không cần GPU: 1–1,5 giờ |
 
 ## Lần đầu: đưa code lên Kaggle
 
