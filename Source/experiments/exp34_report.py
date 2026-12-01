@@ -83,20 +83,32 @@ def to_markdown(rows: list[dict]) -> str:
 
 
 def plot_curves(root: Path, runs: dict, out: Path):
-    """Mỗi mức nhiễu một ô: lỗi test theo epoch, mỗi lần chạy (cấu hình, seed) một đường."""
+    """Mỗi mức nhiễu một ô: lỗi test theo epoch, mỗi cấu hình một đường = trung bình qua seed
+    (dải mờ: ± std khi có >= 2 seed). Màu theo phương pháp (ERM/mixup, có/không dropout)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import numpy as np
 
+    colors = {(False, False): "tab:gray", (False, True): "tab:green",
+              (True, False): "tab:blue", (True, True): "tab:red"}   # (mixup, dropout)
     rates = sorted({k[0] for k in runs})
     fig, axes = plt.subplots(1, len(rates), figsize=(5 * len(rates), 4), squeeze=False)
     for ax, rate in zip(axes[0], rates):
+        curves: dict[tuple, list] = {}
         for s in sorted(root.glob(f"exp34_noise{round(rate * 100)}/*/history.csv")):
             cfg = json.loads((s.parent / "config.json").read_text())["config"]
             with open(s) as f:
-                h = list(csv.DictReader(f))
-            ax.plot([int(r["epoch"]) for r in h], [float(r["test_err"]) for r in h],
-                    label=f"{label(float(cfg['alpha']), float(cfg['dropout']))} s{cfg['seed']}")
+                curves.setdefault((float(cfg["alpha"]), float(cfg["dropout"])), []).append(
+                    [float(r["test_err"]) for r in csv.DictReader(f)])
+        for (alpha, p), hs in sorted(curves.items()):
+            n = min(map(len, hs))                       # lần chạy dở (ngắn hơn) chỉ tính tới epoch chung
+            y = np.array([h[:n] for h in hs])
+            m = y.mean(0)
+            sd = y.std(0, ddof=1) if len(hs) > 1 else np.zeros(n)
+            c = colors[(alpha > 0, p > 0)]
+            ax.plot(range(n), m, color=c, label=f"{label(alpha, p)} (n={len(hs)})")
+            ax.fill_between(range(n), m - sd, m + sd, color=c, alpha=0.2, linewidth=0)
         ax.set(title=f"{rate:.0%} nhãn nhiễu", xlabel="epoch", ylabel="lỗi test (%)")
         ax.legend(fontsize=7)
     fig.tight_layout()
