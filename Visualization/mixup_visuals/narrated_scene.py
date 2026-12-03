@@ -1,11 +1,12 @@
 """Narration, captions and frame-aligned timing shared by independent scenes."""
 
 from bisect import bisect_right
-import textwrap
+import re
 
-from manim import Scene, VGroup, config
+from manim import Scene, Text, VGroup, config
 
-from mixup_visuals.theme import label
+from mixup_visuals.captions import split_caption_cues
+from mixup_visuals.theme import FONT, FOREGROUND
 from mixup_visuals.voiceover import VoiceoverSettings, ensure_voiceover
 
 
@@ -19,7 +20,8 @@ class NarratedScene(Scene):
 
     def prepare_narration(self, scene_id: int):
         self.voiceover_settings = getattr(self, "voiceover_settings", None) or VoiceoverSettings.load()
-        self.voiceover_track = ensure_voiceover(scene_id, self.voiceover_settings)
+        self.voiceover_track = ensure_voiceover(scene_id, self.voiceover_settings,
+                                               allow_synthesis=False)
         self._narration_origin = self.time
         if self.voiceover_settings.enabled and self.voiceover_track.audio_path:
             self.add_sound(str(self.voiceover_track.audio_path))
@@ -74,36 +76,71 @@ class NarratedScene(Scene):
         )
 
     def _add_captions(self, cues):
-        """Display original narration text at the voice track's cue times."""
+        """Reveal one centered phrase word by word at acoustic speech onsets."""
         if not self.voiceover_settings.subtitles or not cues:
             return
+        has_audio = bool(getattr(getattr(self, "voiceover_track", None), "audio_path", None))
+        if has_audio and any(not cue.get("words") for cue in cues):
+            raise FileNotFoundError(
+                "Progressive subtitles need word_timing.json beside the existing audio. "
+                "Run: python Visualization/tools/prepare_captions.py (no audio is generated)."
+            )
+        # Measure actual glyph width before choosing breaks. The complete line
+        # is positioned once, so revealing another word never recenters it.
+        measured = {}
+
+        def caption_text(text):
+            if text not in measured:
+                measured[text] = Text(text, font=FONT, font_size=21, color=FOREGROUND,
+                                      disable_ligatures=True)
+            return measured[text]
+
+        phrases = split_caption_cues(cues, preview=not has_audio)
+        cues = []
+        for phrase in phrases:
+            if caption_text(phrase["text"]).width <= 12.7:
+                cues.append(phrase)
+            else:
+                cues.extend(split_caption_cues(
+                    [phrase], fits=lambda text: caption_text(text).width <= 12.7))
         captions = []
+        word_groups = []
         for cue in cues:
-            caption = label(textwrap.fill(cue["text"], width=102,
-                                          break_long_words=False), 21)
+            caption = caption_text(cue["text"]).copy()
             if caption.width > 12.7:
+                # Only a single indivisible token can reach this fallback.
                 caption.scale_to_fit_width(12.7)
-            if caption.height > 0.82:
-                caption.scale_to_fit_height(0.82)
             captions.append(caption.move_to([0, -3.43, 0]).set_z_index(20).set_opacity(0))
-        active = [-1]
+            word_groups.append([caption[match.start():match.end()]
+                                for match in re.finditer(r"\S+", cue["text"])])
+        active = [-1, -1]
+        starts = [cue["start"] for cue in cues]
+        word_starts = [[word["start"] for word in cue["words"]] for cue in cues]
         # Cairo snapshots the flattened mobject family at each play's start.
         # Removing a caption from this group inside an updater leaves its old
         # glyphs in that snapshot until the play ends. Keep the family stable
-        # and change visibility so only the active sentence is ever painted.
+        # and change visibility so only the active phrase is ever painted.
         holder = VGroup(*captions).set_z_index(20)
 
         def update_caption(group):
             elapsed = self.time - self._narration_origin
-            current = next((i for i, cue in enumerate(cues)
-                            if cue["start"] <= elapsed < cue["end"]), -1)
+            index = bisect_right(starts, elapsed) - 1
+            current = index if index >= 0 and elapsed < cues[index]["end"] else -1
             if current != active[0]:
                 if active[0] >= 0:
                     captions[active[0]].set_opacity(0)
-                if current >= 0:
-                    captions[current].set_opacity(1)
-                active[0] = current
+                active[:] = [current, -1]
+            if current >= 0:
+                count = bisect_right(word_starts[current], elapsed)
+                if count != active[1]:
+                    # Keep every glyph in Cairo's snapshot throughout a play;
+                    # change opacity only, including at phrase replacements.
+                    captions[current].set_opacity(0)
+                    for word in word_groups[current][:count]:
+                        word.set_opacity(1)
+                    active[1] = count
 
         holder.add_updater(update_caption)
+        update_caption(holder)
         self.add(holder)
 

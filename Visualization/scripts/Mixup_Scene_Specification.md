@@ -16,25 +16,29 @@
 - Khi có 10 lớp CIFAR-10, dùng thứ tự chuẩn: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck; có thể dùng nhãn rút gọn/biểu tượng với chú giải. Cat là phần tử chỉ số 3, Dog chỉ số 5 (đếm từ 0). Soft label là mục tiêu huấn luyện; biểu đồ prediction là đầu ra mô hình, phải ghi nhãn phân biệt.
 - Mỗi scene có 7 mục. **Narration** được trích từ script, chỉ tách thành đoạn như bản gốc; câu chuyển tiếp có sẵn được đặt cuối narration và không thêm lời đọc mới bắt buộc. **Animation sequence** dùng thời gian tương đối tính từ đầu scene, bao gồm cả giữ hình để đọc và chuyển cảnh. **Transition** mô tả nối hình, không cộng thêm thời lượng. Những thay đổi bố cục, màu, tọa độ, số lượng điểm, kiểu animation và các ví dụ trực quan là đề xuất sản xuất, không phải kết quả thực nghiệm mới.
 - Với biểu đồ mô phỏng, hiện chữ nhỏ “Illustration / Minh họa” trong vùng nội dung. Với biểu đồ lấy từ bài báo, ghi nguồn ngay khi biểu đồ xuất hiện, dùng số liệu có nguồn, không dùng đường minh họa như kết quả thực nghiệm. Không chèn trực tiếp hình của paper.
-- Các animation biến đổi nên dùng chuyển động liên tục khi có quan hệ toán học, còn đối tượng không liên quan thì làm mờ/xóa. Không cần tạo màn tiêu đề riêng trước Scene 01; tiêu đề cuối nằm trong Scene 13. Thu âm thử và căn nhịp chuyển động theo lời thực tế trước khi render chính thức.
+- Các animation biến đổi nên dùng chuyển động liên tục khi có quan hệ toán học, còn đối tượng không liên quan thì làm mờ/xóa. Không cần tạo màn tiêu đề riêng trước Scene 01; tiêu đề cuối nằm trong Scene 13. Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng.
 
 ### Voiceover Requirements (Bắt buộc)
 
-Các yêu cầu sau áp dụng cho tất cả các scene khi triển khai hoặc chỉnh sửa code Manim:
+Voiceover của tất cả các scene đã được tạo sẵn và lưu trong dự án. Các yêu cầu sau áp dụng cho tất cả các scene khi triển khai, chỉnh sửa hoặc render code Manim:
 
-- Sử dụng `edge-tts` để chuyển nội dung Narration của từng scene thành giọng đọc tiếng Việt.
-- Sử dụng giọng `vi-VN-HoaiMyNeural` mặc định.
-- Giữ nguyên nội dung Narration và câu chuyển tiếp, không tự ý thêm, bớt hoặc thay đổi lời thuyết minh.
-- Lưu riêng file âm thanh của từng scene trong thư mục `assets/voiceover/`.
-- Tái sử dụng file âm thanh đã tạo nếu nội dung Narration và cấu hình giọng đọc không thay đổi.
-- Tích hợp âm thanh trực tiếp vào video khi render Manim.
-- Đồng bộ từng animation với đoạn lời thuyết minh tương ứng, không chỉ phát âm thanh song song với animation.
-- Ưu tiên sự đồng bộ giữa hình ảnh và lời thuyết minh hơn Timing dự kiến. Ghi chú nếu cần điều chỉnh timeline.
-- Không tăng tốc giọng đọc quá mức để ép khớp thời lượng.
-- Tạo phụ đề tiếng Việt đồng bộ với lời thuyết minh.
-- Cho phép bật/tắt voiceover thông qua cấu hình, mặc định bật.
-- Đảm bảo mỗi scene khi render độc lập đều có đầy đủ lời thuyết minh tương ứng.
-- Sử dụng các thành phần xử lý voiceover dùng chung giữa các scene, tránh lặp code.
+- Sử dụng trực tiếp các file voiceover có sẵn tương ứng với từng scene.
+- Không sử dụng `edge-tts` để tạo lại voiceover. Không tạo thêm, ghi đè hoặc chỉnh sửa các file âm thanh hiện có, trừ khi người dùng yêu cầu rõ ràng.
+- Giữ nguyên toàn bộ nội dung, giọng đọc, tốc độ đọc và câu chuyển tiếp trong voiceover có sẵn.
+- Kiểm tra và xác định đúng file voiceover tương ứng với scene đang triển khai hoặc chỉnh sửa.
+- Tích hợp trực tiếp voiceover có sẵn vào video khi render Manim.
+- Sử dụng thời lượng và các mốc thời gian thực tế của voiceover làm cơ sở để xây dựng hoặc điều chỉnh animation.
+- Đồng bộ từng animation với đoạn lời thuyết minh tương ứng, không chỉ đơn thuần ghép âm thanh vào video.
+- Ưu tiên sự đồng bộ giữa hình ảnh và lời thuyết minh hơn Timing dự kiến trong đặc tả scene. Nếu cần, điều chỉnh `run_time`, `wait()` và thời điểm xuất hiện của các đối tượng trực quan.
+- Không tăng tốc, làm chậm hoặc cắt bỏ bất kỳ đoạn voiceover nào để ép khớp thời lượng animation.
+- Tái sử dụng phụ đề và dữ liệu timestamp có sẵn nếu có. Nếu chưa có, tạo phụ đề tiếng Việt đồng bộ với voiceover hiện tại mà không tạo lại âm thanh.
+- Đảm bảo video không kết thúc trước khi voiceover phát hoàn tất và không có đoạn lời thuyết minh bị cắt.
+- Duy trì cấu hình bật/tắt voiceover hiện có, mặc định bật.
+- Đảm bảo mỗi scene khi render độc lập đều có đầy đủ voiceover và phụ đề tương ứng.
+- Tái sử dụng các thành phần xử lý voiceover dùng chung đã có trong dự án, tránh triển khai lại hoặc lặp code.
+- Nếu không tìm thấy file voiceover tương ứng, báo rõ lỗi và đường dẫn cần kiểm tra. Không tự động tạo voiceover thay thế.
+
+**Nguyên tắc ưu tiên:** Voiceover có sẵn là nguồn cố định. Animation và timeline phải được điều chỉnh để phù hợp với voiceover, không làm ngược lại.
 
 Không được bỏ qua các yêu cầu này khi triển khai, cập nhật hoặc render lại bất kỳ scene nào, kể cả khi prompt không nhắc lại yêu cầu voiceover.
 
@@ -56,6 +60,8 @@ Không được bỏ qua các yêu cầu này khi triển khai, cập nhật ho�
 | 12 | 6.2. Liên hệ với Regularization | 08:10–08:35 | 25s |
 | 13 | 6.3. Kết luận | 08:35–09:05 | 30s |
 | | **Tổng cộng** | **00:00–09:05** | **545s** |
+
+Toàn bộ các mốc thời gian trong bảng Timeline tổng thể, Animation sequence và Timing của từng scene chỉ mang tính tham khảo. Khi triển khai hoặc chỉnh sửa scene, lấy thời lượng và timestamp của voiceover có sẵn làm cơ sở chính để điều chỉnh animation. Không bắt buộc phải giữ nguyên thời lượng dự kiến của từng scene.
 
 ---
 
@@ -110,7 +116,7 @@ Nhưng liệu việc đạt được sai số thấp trên tập huấn luyện 
 ### Timing
 
 - Timeline tuyệt đối: **00:00–00:35**; tổng **35s**. Các mốc tương đối trong bảng trên đã bao gồm xuất hiện, biến đổi, giữ hình và chuyển cảnh.
-- Khi thu âm, điều chỉnh ranh giới các beat để khớp đúng đoạn narration tương ứng; ưu tiên giữ hình qua câu cần đọc, không cộng thêm thời gian vào tổng nếu chưa cập nhật timeline.
+- Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng. Cập nhật timeline nếu thời lượng thực tế khác với thời lượng dự kiến.
 
 ### Transition
 
@@ -169,7 +175,7 @@ Vậy liệu chúng ta có thể cung cấp thêm thông tin cho mô hình về 
 ### Timing
 
 - Timeline tuyệt đối: **00:35–01:20**; tổng **45s**. Các mốc tương đối trong bảng trên đã bao gồm xuất hiện, biến đổi, giữ hình và chuyển cảnh.
-- Khi thu âm, điều chỉnh ranh giới các beat để khớp đúng đoạn narration tương ứng; ưu tiên giữ hình qua câu cần đọc, không cộng thêm thời gian vào tổng nếu chưa cập nhật timeline.
+- Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng. Cập nhật timeline nếu thời lượng thực tế khác với thời lượng dự kiến.
 
 ### Transition
 
@@ -225,7 +231,7 @@ Vậy thay vì thiết kế các phép biến đổi riêng cho từng loại d�
 ### Timing
 
 - Timeline tuyệt đối: **01:20–02:05**; tổng **45s**. Các mốc tương đối trong bảng trên đã bao gồm xuất hiện, biến đổi, giữ hình và chuyển cảnh.
-- Khi thu âm, điều chỉnh ranh giới các beat để khớp đúng đoạn narration tương ứng; ưu tiên giữ hình qua câu cần đọc, không cộng thêm thời gian vào tổng nếu chưa cập nhật timeline.
+- Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng. Cập nhật timeline nếu thời lượng thực tế khác với thời lượng dự kiến.
 
 ### Transition
 
@@ -283,7 +289,7 @@ Vậy cụ thể những dữ liệu này được tạo ra như thế nào?
 ### Timing
 
 - Timeline tuyệt đối: **02:05–02:50**; tổng **45s**. Các mốc tương đối trong bảng trên đã bao gồm xuất hiện, biến đổi, giữ hình và chuyển cảnh.
-- Khi thu âm, điều chỉnh ranh giới các beat để khớp đúng đoạn narration tương ứng; ưu tiên giữ hình qua câu cần đọc, không cộng thêm thời gian vào tổng nếu chưa cập nhật timeline.
+- Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng. Cập nhật timeline nếu thời lượng thực tế khác với thời lượng dự kiến.
 
 ### Transition
 
@@ -344,11 +350,11 @@ Kết quả là một hình ảnh tổng hợp chứa thông tin của cả hai 
 ### Timing
 
 - Timeline tuyệt đối: **02:50–03:35**; tổng **45s**. Các mốc tương đối trong bảng trên đã bao gồm xuất hiện, biến đổi, giữ hình và chuyển cảnh.
-- Khi thu âm, điều chỉnh ranh giới các beat để khớp đúng đoạn narration tương ứng; ưu tiên giữ hình qua câu cần đọc, không cộng thêm thời gian vào tổng nếu chưa cập nhật timeline.
+- Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng. Cập nhật timeline nếu thời lượng thực tế khác với thời lượng dự kiến.
 
 ### Transition
 
-Không có câu chuyển tiếp riêng trong script. Giữ $	ilde{x}$ và hai ảnh gốc, thu công thức đầu vào lên cao; Scene 06 mở bằng chính câu hỏi “chúng ta nên gán nhãn gì…?” của narration mục 3.2.
+Không có câu chuyển tiếp riêng trong script. Giữ $\tilde{x}$ và hai ảnh gốc, thu công thức đầu vào lên cao; Scene 06 mở bằng chính câu hỏi “chúng ta nên gán nhãn gì…?” của narration mục 3.2.
 
 ---
 
@@ -408,7 +414,7 @@ Nhưng tại sao chúng ta lại chọn lambda bằng 0.7? Liệu Mixup có luô
 ### Timing
 
 - Timeline tuyệt đối: **03:35–04:25**; tổng **50s**. Các mốc tương đối trong bảng trên đã bao gồm xuất hiện, biến đổi, giữ hình và chuyển cảnh.
-- Khi thu âm, điều chỉnh ranh giới các beat để khớp đúng đoạn narration tương ứng; ưu tiên giữ hình qua câu cần đọc, không cộng thêm thời gian vào tổng nếu chưa cập nhật timeline.
+- Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng. Cập nhật timeline nếu thời lượng thực tế khác với thời lượng dự kiến.
 
 ### Transition
 
@@ -468,7 +474,7 @@ Tới đây, có lẽ các bạn đã phần nào hiểu được cách Mixup t�
 ### Timing
 
 - Timeline tuyệt đối: **04:25–05:10**; tổng **45s**. Các mốc tương đối trong bảng trên đã bao gồm xuất hiện, biến đổi, giữ hình và chuyển cảnh.
-- Khi thu âm, điều chỉnh ranh giới các beat để khớp đúng đoạn narration tương ứng; ưu tiên giữ hình qua câu cần đọc, không cộng thêm thời gian vào tổng nếu chưa cập nhật timeline.
+- Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng. Cập nhật timeline nếu thời lượng thực tế khác với thời lượng dự kiến.
 
 ### Transition
 
@@ -532,7 +538,7 @@ Bằng cách đó, Mixup gián tiếp kiểm soát độ phức tạp của hàm
 ### Timing
 
 - Timeline tuyệt đối: **05:10–06:10**; tổng **60s**. Các mốc tương đối trong bảng trên đã bao gồm xuất hiện, biến đổi, giữ hình và chuyển cảnh.
-- Khi thu âm, điều chỉnh ranh giới các beat để khớp đúng đoạn narration tương ứng; ưu tiên giữ hình qua câu cần đọc, không cộng thêm thời gian vào tổng nếu chưa cập nhật timeline.
+- Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng. Cập nhật timeline nếu thời lượng thực tế khác với thời lượng dự kiến.
 
 ### Transition
 
@@ -588,7 +594,7 @@ Nói cách khác, Mixup không chỉ giúp mô hình học cách phân loại t�
 ### Timing
 
 - Timeline tuyệt đối: **06:10–06:55**; tổng **45s**. Các mốc tương đối trong bảng trên đã bao gồm xuất hiện, biến đổi, giữ hình và chuyển cảnh.
-- Khi thu âm, điều chỉnh ranh giới các beat để khớp đúng đoạn narration tương ứng; ưu tiên giữ hình qua câu cần đọc, không cộng thêm thời gian vào tổng nếu chưa cập nhật timeline.
+- Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng. Cập nhật timeline nếu thời lượng thực tế khác với thời lượng dự kiến.
 
 ### Transition
 
@@ -645,7 +651,7 @@ Những phân tích trên cho chúng ta trực giác về hiệu quả của Mix
 ### Timing
 
 - Timeline tuyệt đối: **06:55–07:30**; tổng **35s**. Các mốc tương đối trong bảng trên đã bao gồm xuất hiện, biến đổi, giữ hình và chuyển cảnh.
-- Khi thu âm, điều chỉnh ranh giới các beat để khớp đúng đoạn narration tương ứng; ưu tiên giữ hình qua câu cần đọc, không cộng thêm thời gian vào tổng nếu chưa cập nhật timeline.
+- Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng. Cập nhật timeline nếu thời lượng thực tế khác với thời lượng dự kiến.
 
 ### Transition
 
@@ -705,7 +711,7 @@ Xu hướng cải thiện tương tự cũng được quan sát trên CIFAR-100.
 ### Timing
 
 - Timeline tuyệt đối: **07:30–08:10**; tổng **40s**. Các mốc tương đối trong bảng trên đã bao gồm xuất hiện, biến đổi, giữ hình và chuyển cảnh.
-- Khi thu âm, điều chỉnh ranh giới các beat để khớp đúng đoạn narration tương ứng; ưu tiên giữ hình qua câu cần đọc, không cộng thêm thời gian vào tổng nếu chưa cập nhật timeline.
+- Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng. Cập nhật timeline nếu thời lượng thực tế khác với thời lượng dự kiến.
 
 ### Transition
 
@@ -754,7 +760,7 @@ Những kết quả này củng cố trực giác rằng Mixup có thể giúp m
 ### Timing
 
 - Timeline tuyệt đối: **08:10–08:35**; tổng **25s**. Các mốc tương đối trong bảng trên đã bao gồm xuất hiện, biến đổi, giữ hình và chuyển cảnh.
-- Khi thu âm, điều chỉnh ranh giới các beat để khớp đúng đoạn narration tương ứng; ưu tiên giữ hình qua câu cần đọc, không cộng thêm thời gian vào tổng nếu chưa cập nhật timeline.
+- Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng. Cập nhật timeline nếu thời lượng thực tế khác với thời lượng dự kiến.
 
 ### Transition
 
@@ -807,7 +813,7 @@ Và đôi khi, để một mô hình học tốt hơn, điều chúng ta cần t
 ### Timing
 
 - Timeline tuyệt đối: **08:35–09:05**; tổng **30s**. Các mốc tương đối trong bảng trên đã bao gồm xuất hiện, biến đổi, giữ hình và chuyển cảnh.
-- Khi thu âm, điều chỉnh ranh giới các beat để khớp đúng đoạn narration tương ứng; ưu tiên giữ hình qua câu cần đọc, không cộng thêm thời gian vào tổng nếu chưa cập nhật timeline.
+- Sử dụng voiceover có sẵn để xác định thời lượng thực tế và điều chỉnh ranh giới các animation beat sao cho đồng bộ với từng đoạn lời thuyết minh tương ứng. Cập nhật timeline nếu thời lượng thực tế khác với thời lượng dự kiến.
 
 ### Transition
 
@@ -821,8 +827,8 @@ Các ghi chú dưới đây tách riêng khỏi 13 scene. Những nhận định
 
 | ID | Vị trí | Điểm cần lưu ý | Đề xuất xử lý |
 |---|---|---|---|
-| N01 | Đầu file và các tiêu đề phần; Phần 5 | Thời lượng ở đầu file và một số tiêu đề phần còn trống. Tiêu đề Phần 5 ghi 05:45–07:25 (100s), nhưng bảng cuối ghi 05:10–07:30 (140s). | Dùng bảng phân bổ cuối file làm nguồn timeline duy nhất: 09:05. Nếu đồng ý, cập nhật các trường trống và mốc Phần 5 trong script. |
-| N02 | Toàn bộ; đặc biệt 2.2, 5.1–5.3, 6.3 | Timeline 9:05 nằm trong giới hạn 5–10 phút của đề. Tuy nhiên narration dài và một số scene có nhiều thao tác; chưa có voice track nên chưa thể bảo đảm đọc tự nhiên đúng từng beat. Scene 10 chỉ 35s cho cả test points, gap, L1/L2 và underfitting. Scene 13 chỉ còn khoảng 4s cho end card. | Thu voice thử trước, đo duration theo từng scene. Ưu tiên dùng animation đồng thời với lời đọc, tránh lặp/hold không cần thiết. Nếu phải kéo dài, cập nhật bảng và vẫn giữ dưới 10 phút; không tự cắt lời gốc. Nguồn đầy đủ có thể để trong mô tả video theo đề. |
+| N01 | Đầu file và các tiêu đề phần; Phần 5 | Thời lượng ở đầu file và một số tiêu đề phần còn trống. Tiêu đề Phần 5 ghi 05:45–07:25 (100s), nhưng bảng cuối ghi 05:10–07:30 (140s). | Sử dụng bảng phân bổ cuối file làm timeline tham khảo. Timeline thực tế được xác định dựa trên voiceover có sẵn. Nếu đồng ý, cập nhật các trường trống và mốc Phần 5 trong script. |
+| N02 | Toàn bộ; đặc biệt 2.2, 5.1–5.3, 6.3 | Timeline 9:05 nằm trong giới hạn 5–10 phút của đề. Tuy nhiên narration dài và một số scene có nhiều thao tác; Voiceover của tất cả các scene đã được tạo sẵn. Cần kiểm tra thời lượng thực tế và đồng bộ animation tương ứng. Scene 10 chỉ 35s cho cả test points, gap, L1/L2 và underfitting. Scene 13 chỉ còn khoảng 4s cho end card. | Sử dụng trực tiếp voiceover có sẵn, xác định duration và timestamp của từng đoạn lời thuyết minh để điều chỉnh animation. Ưu tiên dùng animation đồng thời với lời đọc, tránh lặp/hold không cần thiết. Nếu phải kéo dài, cập nhật bảng và vẫn giữ dưới 10 phút; không tự cắt lời gốc. Nguồn đầy đủ có thể để trong mô tả video theo đề. |
 | N03 | 1.1 | Expected Risk và Empirical Risk không bằng nhau nói chung; empirical risk là đại lượng xấp xỉ dựa trên dữ liệu huấn luyện. | Khi transform công thức, dùng mũi tên “Approximation” thay vì đặt dấu bằng giữa hai risk. |
 | N04 | 1.2 và 5.1 | Decision boundary (ranh giới) khác trường xác suất/hàm dự đoán. Một boundary uốn lượn không tự động có nghĩa mọi dự đoán dao động mạnh; ERM cũng không luôn gây overfitting. | Dựng trường xác suất, điểm dò và contour 0.5 trong Scene 02; ở Scene 08 trục đứng là xác suất, không gọi các đường là boundary. Ghi “Illustration”. |
 | N05 | 2.1 | Ví dụ xoay ảnh X-quang 180° phụ thuộc nhiệm vụ/nhãn và hướng ảnh; không nên dùng dấu X để kết luận mọi ảnh X-quang xoay đều sai. | Giữ nguyên narration “có thể không phù hợp”; thêm chú thích “orientation-sensitive task” ở ví dụ minh họa. |
@@ -840,7 +846,7 @@ Các ghi chú dưới đây tách riêng khỏi 13 scene. Những nhận định
 
 - [ ] Chốt đúng một cặp Cat/Dog và đúng thứ tự ký hiệu; lưu cùng mảng ảnh gốc để tất cả các scene dùng lại.
 - [ ] Chốt cách hiển thị ảnh X-quang minh họa, nguồn dataset, và phương án lấy số liệu Figure 2.
-- [ ] Thu/chuẩn bị narration, đo thời lượng từng đoạn và cập nhật các beat nếu cần; giữ phụ đề xuyên suốt.
+- [ ] Kiểm tra voiceover có sẵn của từng scene, xác định thời lượng và timestamp, đồng bộ animation và phụ đề. Không tạo lại voiceover.
 - [ ] Mỗi scene kết thúc với các đối tượng cần giữ sang scene sau, những đối tượng còn lại được xóa; nếu render các scene riêng, dựng lại đúng frame nối thay vì giả định Manim tự giữ state.
 - [ ] Kiểm tra mảng pixel và vector label cùng lambda; tất cả các bar prediction có tổng bằng 1, biểu đồ loss/gradient có đúng ý nghĩa.
 - [ ] Kiểm tra nguồn xuất hiện cùng hình/biểu đồ; Figure 2 không chứa số liệu tự tạo gắn nhãn thực nghiệm, Figure 3(a) khớp paper; video 5–10 phút.

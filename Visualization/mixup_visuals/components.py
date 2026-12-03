@@ -53,6 +53,15 @@ def class_point(kind: int, position, size: float = 0.065):
     return Triangle(fill_color=DOG, fill_opacity=1, stroke_width=0).scale(size * 1.2).move_to(position)
 
 
+def erm_handoff_points() -> VGroup:
+    """The identical class order and positions at the Scene 01 → 02 cut."""
+    return VGroup(*[
+        class_point(i % 2, [-1.8 + (i // 2) * 0.62 + (i % 2) * 2.7,
+                            0.15 + ((i // 2) % 2) * 0.65, 0], size=0.10)
+        for i in range(6)
+    ])
+
+
 def distribution(seed: int = 11, count: int = 64) -> VGroup:
     rng = np.random.default_rng(seed)
     points = VGroup()

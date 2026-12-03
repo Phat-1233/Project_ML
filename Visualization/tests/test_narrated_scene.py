@@ -1,6 +1,7 @@
 """Speech boundaries must drive visuals and subtitles in standalone renders."""
 
 from pathlib import Path
+import re
 import sys
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -10,7 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from manim import Rectangle, Scene, tempconfig
+from manim import Scene, tempconfig
 
 import mixup_visuals.narrated_scene as narrated
 from mixup_visuals.narrated_scene import NarratedScene
@@ -46,7 +47,7 @@ def test_independent_scene_attaches_its_own_audio(monkeypatch, enabled, has_audi
     scene.add_sound = Mock()
 
     assert scene.prepare_narration(1) is track
-    ensure.assert_called_once_with(1, settings)
+    ensure.assert_called_once_with(1, settings, allow_synthesis=False)
     assert scene.add_sound.call_count == expected_calls
     if expected_calls:
         scene.add_sound.assert_called_once_with(str(track.audio_path))
@@ -146,36 +147,56 @@ def test_invalid_speech_timeline_is_rejected(nominal, actual):
         bare_scene().configure_timeline(nominal, actual)
 
 
-def test_subtitles_follow_audio_onsets_gaps_and_scene_origin(monkeypatch):
+def test_subtitles_reveal_words_at_audio_onsets_without_moving_the_center(tmp_path):
     scene = bare_scene()
     scene.voiceover_settings = VoiceoverSettings()
     scene._narration_origin = 5
     scene.add = Mock()
-
-    def fake_label(text, size):
-        caption = Rectangle(width=1, height=0.3)
-        caption.original_text = text
-        return caption
-
-    monkeypatch.setattr(narrated, "label", fake_label)
+    scene.voiceover_track = SimpleNamespace(audio_path=Path("existing.wav"))
     cues = [
-        {"start": 0.2, "end": 1.0, "text": "Trong học máy."},
-        {"start": 2.0, "end": 3.0, "text": "Câu chuyển tiếp?"},
+        {"start": 0.2, "end": 1.0, "text": "Trong học máy.", "words": [
+            {"text": "Trong", "start": 0.2, "end": 0.4},
+            {"text": "học", "start": 0.5, "end": 0.7},
+            {"text": "máy.", "start": 0.8, "end": 1.0},
+        ]},
+        {"start": 2.0, "end": 3.0, "text": "Câu chuyển tiếp?", "words": [
+            {"text": "Câu", "start": 2.0, "end": 2.1},
+            {"text": "chuyển", "start": 2.2, "end": 2.5},
+            {"text": "tiếp?", "start": 2.7, "end": 3.0},
+        ]},
     ]
-    scene._add_captions(cues)
+    with tempconfig({"media_dir": str(tmp_path)}):
+        scene._add_captions(cues)
     holder = scene.add.call_args.args[0]
-    for absolute_time, expected_text in (
-        (5.0, None), (5.3, "Trong học máy."), (6.5, None),
-        (7.3, "Câu chuyển tiếp?"), (8.0, None),
+    positions = [[char.get_center().copy() for char in caption] for caption in holder]
+    for absolute_time, expected in (
+        (5.0, ""), (5.3, "Trong"), (5.6, "Trong học"), (5.9, "Trong học máy."),
+        (6.5, ""), (7.3, "Câu chuyển"), (7.8, "Câu chuyển tiếp?"), (8.0, ""),
+        (5.3, "Trong"),
     ):
         scene.renderer.time = absolute_time
         holder.update(0)
-        visible = [caption for caption in holder if caption.get_fill_opacity() > 0]
-        if expected_text is None:
-            assert not visible
-        else:
-            assert len(visible) == 1
-            assert visible[0].original_text == expected_text
+        visible = []
+        for caption, original_positions in zip(holder, positions):
+            words = [match.group() for match in re.finditer(r"\S+", caption.original_text)
+                     if any(char.get_fill_opacity() > 0
+                            for char in caption[match.start():match.end()])]
+            if words:
+                visible.append(" ".join(words))
+            assert caption.get_x() == pytest.approx(0)
+            assert caption.get_y() == pytest.approx(-3.43)
+            assert caption.width <= 12.7
+            for char, position in zip(caption, original_positions):
+                assert char.get_center() == pytest.approx(position)
+        assert visible == ([expected] if expected else [])
+
+
+def test_real_audio_with_missing_word_timestamps_has_an_actionable_error():
+    scene = bare_scene()
+    scene.voiceover_settings = VoiceoverSettings()
+    scene.voiceover_track = SimpleNamespace(audio_path=Path("existing.wav"))
+    with pytest.raises(FileNotFoundError, match="prepare_captions.py"):
+        scene._add_captions([{"start": 0, "end": 1, "text": "Câu đọc."}])
 
 
 def test_subtitles_can_be_disabled_independently():

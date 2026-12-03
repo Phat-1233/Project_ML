@@ -15,7 +15,7 @@ from manim import (
     TransformFromCopy, UP, VGroup, Write,
 )
 
-from mixup_visuals.components import class_point, distribution, image_card, neural_network
+from mixup_visuals.components import distribution, erm_handoff_points, image_card, neural_network
 from mixup_visuals.narrated_scene import NarratedScene
 from mixup_visuals.theme import ACCENT, BACKGROUND, CAT, DOG, ERM, MUTED, label
 
@@ -182,10 +182,6 @@ class Scene01ERM(NarratedScene):
                         self.risk_prefix, self.operator, self.loss, self.glossary,
                         self.dataset_label, self.minimize, self.sample_frame, self.sample_title, title)
         # Public handoff: stable class order and coordinates for Scene 02's match cut.
-        self.handoff_points = VGroup(*[
-            class_point(i % 2, [-1.8 + (i // 2) * 0.62 + (i % 2) * 2.7,
-                                0.15 + ((i // 2) % 2) * 0.65, 0], size=0.10)
-            for i in range(6)
-        ])
+        self.handoff_points = erm_handoff_points()
         self.play(FadeOut(theory), Transform(self.sample, self.handoff_points), run_time=1.5)
         self._hold_to(35)

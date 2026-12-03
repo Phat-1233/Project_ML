@@ -14,6 +14,8 @@ import uuid
 import wave
 
 from mixup_visuals.narration import SceneNarration, load_narrations
+from mixup_visuals.captions import split_caption_cues
+from mixup_visuals.word_alignment import load_word_cues
 
 ROOT = Path(__file__).resolve().parents[1]
 VOICE = "vi-VN-HoaiMyNeural"
@@ -166,7 +168,8 @@ def _decode_wav(source: Path, target: Path) -> float:
         return audio.getnframes() / audio.getframerate()
 
 
-def _read_cache(narration: SceneNarration, settings: VoiceoverSettings, directory: Path):
+def _read_cache(narration: SceneNarration, settings: VoiceoverSettings, directory: Path,
+                *, load_word_timing=True):
     try:
         manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
         if not isinstance(manifest, dict) or manifest["cache_key"] != cache_key(narration, settings):
@@ -189,6 +192,12 @@ def _read_cache(narration: SceneNarration, settings: VoiceoverSettings, director
         return None
     # An output/permission error must not turn valid unchanged speech into a
     # fresh network request. Sidecars can be recreated without synthesis.
+    # Word alignment is optional derived metadata. A damaged word sidecar must
+    # surface as a metadata error, never invalidate or regenerate valid audio.
+    if load_word_timing:
+        word_cues = load_word_cues(directory / "narration.wav", cues)
+        if word_cues is not None:
+            cues = split_caption_cues(word_cues)
     write_subtitles(cues, directory)
     return SceneVoiceover(directory / "narration.wav", duration, cues, paragraphs,
                           sentences, narration.expected_duration)
@@ -296,15 +305,23 @@ async def _synthesize(narration: SceneNarration, settings: VoiceoverSettings,
 
 
 def ensure_voiceover(scene_id: int, settings: VoiceoverSettings | None = None,
-                     *, paragraph_requests: bool = False) -> SceneVoiceover:
+                     *, paragraph_requests: bool = False,
+                     allow_synthesis: bool = True,
+                     load_word_timing: bool = True) -> SceneVoiceover:
     settings = settings or VoiceoverSettings.load()
     narration = load_narrations(settings.spec_path)[scene_id]
     directory = settings.cache_dir / f"scene{scene_id:02d}" / cache_key(narration, settings)
-    cached = _read_cache(narration, settings, directory)
+    cached = _read_cache(narration, settings, directory, load_word_timing=load_word_timing)
     if cached:
         return cached
     if not settings.enabled:
         return SceneVoiceover(None, narration.expected_duration, [], [], [], narration.expected_duration)
+    if not allow_synthesis:
+        raise FileNotFoundError(
+            f"Scene {scene_id:02d}: existing voiceover is missing or invalid. "
+            f"Check {directory / 'narration.wav'} and its manifest/boundaries. "
+            "Rendering does not create or replace voiceover."
+        )
     print(f"Scene {scene_id:02d}: creating {settings.voice} voiceover...", flush=True)
     return asyncio.run(_synthesize(narration, settings, directory,
                                    paragraph_requests=paragraph_requests))

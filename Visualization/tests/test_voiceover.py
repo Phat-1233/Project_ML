@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 from mixup_visuals.narration import SceneNarration, load_narrations, split_sentences
 from mixup_visuals import voiceover
+from mixup_visuals.word_alignment import save_word_cues
 
 
 SPEC = """## Scene 01 — Một
@@ -211,6 +212,33 @@ def test_subtitle_write_failure_does_not_regenerate_valid_unchanged_audio(settin
     assert len(local_tts["calls"]) == 1
 
 
+def test_word_metadata_reuses_audio_and_keeps_sentence_animation_times(settings, local_tts):
+    original = voiceover.ensure_voiceover(1, settings)
+    audio_before = original.audio_path.read_bytes()
+    word_cues = []
+    for cue in original.cues:
+        tokens = cue["text"].split()
+        step = (cue["end"] - cue["start"]) / len(tokens)
+        word_cues.append({**cue, "words": [
+            {"text": token, "start": cue["start"] + i * step,
+             "end": cue["start"] + (i + 1) * step}
+            for i, token in enumerate(tokens)
+        ]})
+    save_word_cues(original.audio_path, original.cues, word_cues, model_name="test")
+    updated = voiceover.ensure_voiceover(1, settings, allow_synthesis=False)
+    assert updated.sentences == original.sentences
+    assert updated.paragraphs == original.paragraphs
+    assert all(cue["words"] for cue in updated.cues)
+    assert original.audio_path.read_bytes() == audio_before
+    assert len(local_tts["calls"]) == 1
+    # Invalid optional timing must not cause a TTS call or audio replacement.
+    original.audio_path.with_name("word_timing.json").write_text("broken", encoding="utf-8")
+    with pytest.raises(ValueError, match="prepare_captions.py"):
+        voiceover.ensure_voiceover(1, settings)
+    assert original.audio_path.read_bytes() == audio_before
+    assert len(local_tts["calls"]) == 1
+
+
 @pytest.mark.parametrize("damaged", ["narration.wav", "boundaries.json", "manifest.json"])
 def test_corrupt_cache_is_regenerated_instead_of_reusing_invalid_audio(settings, local_tts, damaged):
     first = voiceover.ensure_voiceover(1, settings)
@@ -233,6 +261,24 @@ def test_disabled_voiceover_uses_valid_cached_timing_but_never_generates(setting
     assert uncached.audio_path is None
     assert uncached.duration == uncached.expected_duration == 2
     assert uncached.cues == uncached.paragraphs == uncached.sentences == []
+
+
+def test_rendering_missing_audio_reports_its_path_without_synthesis(settings, local_tts):
+    with pytest.raises(FileNotFoundError, match="scene02.*narration.wav"):
+        voiceover.ensure_voiceover(2, settings, allow_synthesis=False)
+    assert local_tts["calls"] == []
+    assert not settings.cache_dir.exists()
+
+
+def test_rendering_reuses_audio_and_rejects_corruption_without_replacing_it(settings, local_tts):
+    first = voiceover.ensure_voiceover(1, settings)
+    cached = voiceover.ensure_voiceover(1, settings, allow_synthesis=False)
+    assert cached.audio_path == first.audio_path
+    first.audio_path.write_bytes(b"damaged existing recording")
+    with pytest.raises(FileNotFoundError, match="existing voiceover is missing or invalid"):
+        voiceover.ensure_voiceover(1, settings, allow_synthesis=False)
+    assert first.audio_path.read_bytes() == b"damaged existing recording"
+    assert len(local_tts["calls"]) == 1
 
 
 @pytest.mark.parametrize("invalid_files", [[], None, "invalid"])

@@ -1,6 +1,7 @@
-"""Regress subtitle ghosts in Cairo's rendered frames, including cue gaps."""
+"""Verify progressive subtitles in encoded Cairo frames, including replacements."""
 
 from pathlib import Path
+import re
 import sys
 
 import av
@@ -9,51 +10,41 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from manim import BLUE, GREEN, RED, Rectangle, VectorizedPoint, VGroup, tempconfig
+from manim import tempconfig
 
-import mixup_visuals.narrated_scene as narrated
 from mixup_visuals.narrated_scene import NarratedScene
 from mixup_visuals.voiceover import VoiceoverSettings
 
 
-def test_caption_replacement_clears_previous_frame_across_plays_and_gaps(tmp_path, monkeypatch):
-    # Keep a non-rendering, centered anchor so _add_captions' move_to preserves
-    # distinct marker positions. A stale previous caption remains visible at
-    # its old position, even when the new caption draws on top of the holder.
-    marker_x = {"A": -2, "B": 2, "C": 0}
-    colors = {"A": RED, "B": GREEN, "C": BLUE}
-
-    def fake_label(text, size):
-        # Points have no painted area even if caption opacity changes to 1;
-        # a transparent Rectangle would become visible and mask older glyphs.
-        anchor = VGroup(VectorizedPoint([-3, -0.2, 0]),
-                        VectorizedPoint([3, 0.2, 0]))
-        marker = Rectangle(width=0.5, height=0.35, stroke_width=0,
-                           fill_opacity=1, fill_color=colors[text])
-        marker.move_to([marker_x[text], 0, 0])
-        return VGroup(anchor, marker)
-
-    monkeypatch.setattr(narrated, "label", fake_label)
-
+def test_caption_reveal_and_replacement_clear_previous_frames_and_gaps(tmp_path):
     class CaptionScene(NarratedScene):
         def construct(self):
             self.voiceover_settings = VoiceoverSettings(enabled=False)
             self._narration_origin = 0
             self._add_captions([
-                {"start": 0.1, "end": 0.7, "text": "A"},
-                {"start": 0.7, "end": 1.2, "text": "B"},
-                {"start": 1.4, "end": 1.9, "text": "C"},
+                {"start": 0.1, "end": 0.9, "text": "Trong học máy", "words": [
+                    {"text": "Trong", "start": 0.1, "end": 0.3},
+                    {"text": "học", "start": 0.4, "end": 0.6},
+                    {"text": "máy", "start": 0.7, "end": 0.9},
+                ]},
+                {"start": 0.9, "end": 1.4, "text": "Câu tiếp", "words": [
+                    {"text": "Câu", "start": 0.9, "end": 1.1},
+                    {"text": "tiếp", "start": 1.2, "end": 1.4},
+                ]},
+                {"start": 1.6, "end": 2.0, "text": "Kết thúc", "words": [
+                    {"text": "Kết", "start": 1.6, "end": 1.7},
+                    {"text": "thúc", "start": 1.8, "end": 2.0},
+                ]},
             ])
-            # A exists when the second play starts. Cairo must discard it when
-            # B arrives, including while one play crosses several boundaries.
-            self.wait(0.4, frozen_frame=False)
-            self.wait(1.2, frozen_frame=False)
-            self.wait(0.6, frozen_frame=False)
+            self.captions = self.mobjects[-1]
+            self.wait(0.3, frozen_frame=False)
+            self.wait(1.1, frozen_frame=False)
+            self.wait(0.8, frozen_frame=False)
 
     with tempconfig({
-        "renderer": "cairo", "pixel_width": 320, "pixel_height": 180,
+        "renderer": "cairo", "pixel_width": 640, "pixel_height": 360,
         "frame_width": 128 / 9, "frame_height": 8, "frame_rate": 10,
-        "media_dir": str(tmp_path), "output_file": "caption_replacement",
+        "media_dir": str(tmp_path), "output_file": "caption_reveal",
         "background_color": "#000000", "write_to_movie": True,
         "save_last_frame": False, "disable_caching": True,
         "verbosity": "ERROR", "progress_bar": "none",
@@ -67,15 +58,27 @@ def test_caption_replacement_clears_previous_frame_across_plays_and_gaps(tmp_pat
         for frame in movie.decode(video=0):
             frames[round(frame.time * 10)] = frame.to_ndarray(format="rgb24")
 
-    observed = []
-    # Samples lie inside marker interiors, away from encoding/raster edges.
-    y = round((4 + 3.43) / 8 * 180)
-    for frame_index, expected in [(5, "A"), (9, "B"), (13, None), (18, "C"), (20, None)]:
-        visible = []
-        for name, x in marker_x.items():
-            pixel_x = round((x + 64 / 9) / (128 / 9) * 320)
-            patch = frames[frame_index][y - 1:y + 2, pixel_x - 1:pixel_x + 2]
-            if float(np.mean(patch)) > 35:
-                visible.append(name)
-        observed.append((frame_index, visible))
-        assert visible == ([] if expected is None else [expected]), observed
+    def word_patch(frame, word):
+        left = max(0, int((word.get_left()[0] + 64 / 9) / (128 / 9) * 640) - 1)
+        right = min(640, int((word.get_right()[0] + 64 / 9) / (128 / 9) * 640) + 2)
+        top = max(0, int((4 - word.get_top()[1]) / 8 * 360) - 1)
+        bottom = min(360, int((4 - word.get_bottom()[1]) / 8 * 360) + 2)
+        return frame[top:bottom, left:right]
+
+    first = scene.captions[0]
+    words = [first[m.start():m.end()] for m in re.finditer(r"\S+", first.original_text)]
+    # Check actual painted pixels; the first word stays in place while later
+    # words remain dark until their acoustic onsets.
+    for frame_index, expected in [(2, [True, False, False]),
+                                   (5, [True, True, False]), (8, [True, True, True])]:
+        assert [np.max(word_patch(frames[frame_index], word)) > 100
+                for word in words] == expected
+    # Full subtitle bands are black during the cue gap and after the final cue.
+    for frame_index in (15, 21):
+        assert np.max(frames[frame_index][325:345]) < 25
+    # The first phrase is wider than the second. Check the exclusive left edge
+    # so newly painted letters at overlapping positions cannot mask a ghost.
+    old_left = int((first.get_left()[0] + 64 / 9) / (128 / 9) * 640)
+    new_left = int((scene.captions[1].get_left()[0] + 64 / 9) / (128 / 9) * 640)
+    assert new_left > old_left + 3
+    assert np.max(frames[10][325:345, old_left:new_left - 2]) < 25

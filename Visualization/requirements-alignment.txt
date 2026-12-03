@@ -1,0 +1,2 @@
+# Optional: only needed when preparing word timestamps from existing audio.
+openai-whisper==20250625
