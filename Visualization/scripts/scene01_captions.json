@@ -1,0 +1,11 @@
+[
+  {"start": 0, "end": 5, "text": "Trong học máy, mục tiêu của chúng ta là xây dựng một mô hình có khả năng dự đoán tốt trên những dữ liệu chưa từng được quan sát."},
+  {"start": 5, "end": 10, "text": "Đây chính là khả năng tổng quát hóa, hay Generalization."},
+  {"start": 10, "end": 16, "text": "Về mặt lý thuyết, chúng ta muốn tìm một mô hình có sai số kỳ vọng nhỏ nhất trên phân phối dữ liệu thực tế."},
+  {"start": 16, "end": 19, "text": "Tuy nhiên, phân phối này thường không được biết trước."},
+  {"start": 19, "end": 22, "text": "Những gì chúng ta có chỉ là một tập hữu hạn các mẫu huấn luyện."},
+  {"start": 22, "end": 26, "text": "Vì vậy, thay vì tối thiểu hóa sai số kỳ vọng trên toàn bộ phân phối,"},
+  {"start": 26, "end": 30, "text": "chúng ta tối thiểu hóa giá trị hàm mất mát trung bình trên tập huấn luyện."},
+  {"start": 30, "end": 32, "text": "Nguyên lý này được gọi là Empirical Risk Minimization, viết tắt là ERM."},
+  {"start": 32, "end": 35, "text": "Nhưng liệu việc đạt được sai số thấp trên tập huấn luyện có đảm bảo khả năng tổng quát hóa của mô hình hay không?"}
+]

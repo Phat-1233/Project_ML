@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "subtitles": true,
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+0%",
+  "cache_dir": "assets/voiceover",
+  "spec_path": "scripts/Mixup_Scene_Specification.md",
+  "significant_delta_seconds": 3.0,
+  "significant_delta_ratio": 0.1
+}
