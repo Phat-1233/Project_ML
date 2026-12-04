@@ -52,12 +52,10 @@ class Scene02ERMLimits(NarratedScene):
             VGroup(class_point(1, [0, 0, 0], 0.075), label("B / Dog", 19, DOG))
             .arrange(RIGHT, buff=0.14).move_to([4.7, 2.34, 0]),
         )
-        self.illustration = label("Illustration / Minh họa", 14, MUTED)
-        self.illustration.move_to([5.4, -2.83, 0])
         self.boundary_key = label("Decision boundary: p(A | x) = 0.5", 16, MUTED)
         self.boundary_key.move_to([0, -2.83, 0])
         self.seed_points = erm_handoff_points()
-        self.add(header, self.illustration, self.seed_points)
+        self.add(header, self.seed_points)
         self.play(FadeIn(self.headline), FadeIn(self.legend), run_time=0.6)
 
     def _finite_samples(self):

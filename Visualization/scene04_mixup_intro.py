@@ -56,12 +56,10 @@ class Scene04MixupIntro(NarratedScene):
         self.paper = label("Zhang et al., ICLR 2018", 17, MUTED).move_to([0, 2.22, 0])
         source = label("CIFAR-10 · Krizhevsky, 2009", 14, MUTED)
         source.move_to([0, -2.72, 0])
-        illustration = label("Illustration / Minh họa", 14, MUTED)
-        illustration.move_to([5.4, -2.83, 0])
         self.handoff = mixup_handoff()
         self.diagram = MixupDiagram()
         self.full_center = self.diagram.group.get_center().copy()
-        self.add(header, self.headline, source, illustration, self.handoff)
+        self.add(header, self.headline, source, self.handoff)
 
     def _introduce_mixup(self):
         operators = VGroup(self.handoff[1], self.handoff[3], self.handoff[4])

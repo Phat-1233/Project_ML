@@ -54,11 +54,9 @@ class Scene03Augmentation(NarratedScene):
         self.headline = label("Data Augmentation", 34).move_to([0, 2.94, 0])
         self.source = label("CIFAR-10 · Krizhevsky, 2009", 14, MUTED)
         self.source.move_to([0, -2.72, 0])
-        illustration = label("Illustration / Minh họa", 14, MUTED)
-        illustration.move_to([5.4, -2.83, 0])
         # Reconstruct the unchanged canonical Cat from the Scene 02 final frame.
         self.opening_cat = image_card("cat").scale(1.3).move_to([0, -0.15, 0])
-        self.add(header, self.source, illustration, self.opening_cat)
+        self.add(header, self.source, self.opening_cat)
 
     def _introduce_augmentation(self):
         self.row = AugmentationRow()
