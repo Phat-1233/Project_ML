@@ -1,0 +1,61 @@
+{
+  "config": {
+    "datasets": [
+      "abalone",
+      "arcene",
+      "arrhythmia",
+      "htru2",
+      "iris",
+      "phishing_websites",
+      "website_phishing"
+    ],
+    "preprocess": "raw",
+    "alphas": [
+      0.0,
+      1.0
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "epochs": 10,
+    "batch_size": 16,
+    "lr": 0.001,
+    "hidden": 128,
+    "depth": 2,
+    "data_dir": "/kaggle/working/data",
+    "out_dir": "/kaggle/working/results",
+    "no_download": false,
+    "device": "cpu",
+    "deterministic": false,
+    "overwrite": false,
+    "verbose": false,
+    "wandb": false,
+    "wandb_project": "mixup-repro",
+    "dataset": "iris",
+    "alpha": 1.0,
+    "seed": 6,
+    "n_train": 120,
+    "n_test": 30,
+    "num_features": 4,
+    "num_classes": 3,
+    "official_split": false,
+    "params": 17539
+  },
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "cuda_available": false,
+    "torchvision": "0.26.0+cpu"
+  }
+}

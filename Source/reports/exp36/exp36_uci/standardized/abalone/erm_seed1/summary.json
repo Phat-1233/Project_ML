@@ -1,0 +1,18 @@
+{
+  "best_err": 71.42857142857143,
+  "last_err": 71.42857142857143,
+  "median_last10_err": 72.86914765906363,
+  "epochs_run": 10,
+  "mean_epoch_time_s": 0.30635714530944824,
+  "last_test_err": 71.42857142857143,
+  "last_test_err_top5": 18.12725090036015,
+  "last_train_err": 70.39473684210526,
+  "last_train_err_top5": 13.905502392344493,
+  "dataset": "abalone",
+  "preprocess": "standardized",
+  "alpha": 0.0,
+  "seed": 1,
+  "epochs": 10,
+  "majority_err": 83.43337334933973,
+  "wall_time_s": 3.4116477966308594
+}
