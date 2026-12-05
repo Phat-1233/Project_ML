@@ -9,6 +9,7 @@ máy cá nhân là như nhau.
 | `exp32_smoke.ipynb` | Chạy thử 3.2: đo giây/epoch (FP32 và AMP), test resume, ước lượng giờ cho 200 epoch | 10–20 phút                   |
 | `exp32_full.ipynb` | Quản lý toàn bộ 3.2: chọn nhóm chạy, resume, kiểm tra tiến độ và tổng hợp kết quả | Tùy model và số run; chia nhiều phiên |
 | `exp33_speech.ipynb` | 3.3 Speech Commands: 6 cấu hình của Bảng 4 ({LeNet, VGG-11} × {ERM, α=0.1, α=0.2}) × `SEEDS`, tự tải dữ liệu + cache spectrogram, tự resume, gom bảng + biểu đồ | ước lượng 2–4 giờ cho 3 seed trên T4 x2 (chưa đo) |
+| `exp34_noisy.ipynb` | 3.4 nhãn nhiễu: 4 cấu hình tốt nhất của Bảng 2 cho một mức nhiễu (`NOISE`) mỗi phiên, tự resume, gom bảng + biểu đồ so với bài báo | ~6–8 giờ mỗi mức nhiễu (4 × 200 epoch) |
 
 ## Lần đầu: đưa code lên Kaggle
 
