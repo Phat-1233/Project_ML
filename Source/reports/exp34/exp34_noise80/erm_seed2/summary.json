@@ -1,0 +1,20 @@
+{
+  "best_err": 34.230000000000004,
+  "last_err": 73.13000000000001,
+  "median_last10_err": 72.96000000000001,
+  "epochs_run": 200,
+  "mean_epoch_time_s": 21.961899025440218,
+  "last_test_err": 73.13000000000001,
+  "last_test_err_top5": 28.23,
+  "train_real_loss": 12.677039692382813,
+  "train_real_err": 71.89,
+  "train_real_err_top5": 29.644000000000005,
+  "train_corrupted_loss": 0.01676661015180408,
+  "train_corrupted_err": 0.5480754792532183,
+  "train_corrupted_err_top5": 0.0,
+  "train_clean_loss": 0.011572453549313156,
+  "train_clean_err": 0.39832702648874285,
+  "train_clean_err_top5": 0.0,
+  "noise_frac_selected": 0.79916,
+  "noise_frac_wrong": 0.71884
+}

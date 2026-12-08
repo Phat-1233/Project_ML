@@ -1,7 +1,7 @@
 """Tấn công đối kháng cho mục 3.5 (FGSM và I-FGSM), dùng được cho mọi bộ phân loại.
 
-Bài báo dùng FGSM (Goodfellow et al., 2015) và I-FGSM (Kurakin et al., 2017) với
-ε = 4 (trên thang pixel 0-255) và I-FGSM 10 bước, mỗi bước 1 pixel. Vì input đã
+Bài báo dùng FGSM và I-FGSM với ε = 4 (trên thang pixel 0-255); I-FGSM chạy
+10 bước với bước bằng nhau, tức mỗi bước ε/10 = 0.4/255. Vì input đã
 chuẩn hóa (x - mean)/std, ta tấn công trong không gian pixel [0,1] rồi chuẩn hóa
 lại bên trong `forward` để ε có đúng nghĩa như bài báo.
 """

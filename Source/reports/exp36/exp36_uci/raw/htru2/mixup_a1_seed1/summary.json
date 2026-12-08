@@ -1,0 +1,18 @@
+{
+  "best_err": 2.7094972067039147,
+  "last_err": 2.7932960893854775,
+  "median_last10_err": 2.8491620111731897,
+  "epochs_run": 10,
+  "mean_epoch_time_s": 1.5858772993087769,
+  "last_test_err": 2.7932960893854775,
+  "last_test_err_top5": 0.0,
+  "last_train_err": 2.3676491130046107,
+  "last_train_err_top5": 0.0,
+  "dataset": "htru2",
+  "preprocess": "raw",
+  "alpha": 1.0,
+  "seed": 1,
+  "epochs": 10,
+  "majority_err": 9.162011173184357,
+  "wall_time_s": 17.040315628051758
+}
