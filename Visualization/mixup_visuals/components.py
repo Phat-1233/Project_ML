@@ -8,7 +8,7 @@ from manim import (
     RESAMPLING_ALGORITHMS, RoundedRectangle, Triangle, VGroup,
 )
 
-from mixup_visuals.theme import CAT, DOG, MUTED, PANEL, label
+from mixup_visuals.theme import CAT, DOG, GRID_COLOR, MUTED, PANEL, label
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets/cifar10"
 
@@ -39,15 +39,15 @@ def neural_network() -> tuple[VGroup, VGroup, VGroup]:
         for x, n in [(-0.8, 3), (0, 4), (0.8, 2)]
     ])
     edges = VGroup(*[
-        Line(a.get_center(), b.get_center(), stroke_color=MUTED,
-             stroke_width=1, stroke_opacity=0.35)
+        Line(a.get_center(), b.get_center(), stroke_color=GRID_COLOR,
+             stroke_width=1, stroke_opacity=1)
         for left, right in zip(layers, layers[1:]) for a in left for b in right
     ])
     return VGroup(edges, layers), layers, edges
 
 
 def class_point(kind: int, position, size: float = 0.065):
-    """Cat = blue circle, Dog = orange triangle, including without color."""
+    """Cat = mint circle, Dog = lavender triangle, distinguishable by shape too."""
     if kind == 0:
         return Dot(position, radius=size, color=CAT)
     return Triangle(fill_color=DOG, fill_opacity=1, stroke_width=0).scale(size * 1.2).move_to(position)

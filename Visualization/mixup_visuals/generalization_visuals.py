@@ -10,11 +10,11 @@ from mixup_visuals.generalization_models import (
     TEST_CLASSES, TEST_POINTS, TRAINING_CLASSES, TRAINING_POINTS,
     boundary_x, error_mask, error_rate, generalization_gap,
 )
-from mixup_visuals.regularization import MIXUP
-from mixup_visuals.theme import ACCENT, CAT, DOG, ERM, FOREGROUND, MUTED, PANEL, label
+from mixup_visuals.theme import (
+    ACCENT, CAT, DOG, ERM, ERROR_COLOR, FOREGROUND, GRID_COLOR, MIXUP, MUTED, PANEL, label,
+)
 
 
-ERROR_COLOR = "#F08A91"
 ERROR_OFFSET = np.array([0.14, -0.13, 0])
 ERROR_OFFSET.setflags(write=False)
 METHOD_COLORS = {"erm": ERM, "mixup": MIXUP, "underfit": ACCENT}
@@ -67,11 +67,11 @@ class ToyDecisionPanel:
         self.axes = Axes(
             x_range=(-3, 3, 1), y_range=(-2, 2, 1),
             x_length=width, y_length=height, tips=False,
-            axis_config={"include_ticks": False, "stroke_color": MUTED,
-                         "stroke_width": 1, "stroke_opacity": 0.28},
+            axis_config={"include_ticks": False, "stroke_color": GRID_COLOR,
+                         "stroke_width": 1, "stroke_opacity": 1},
         ).move_to([center_x, 0, 0]).set_z_index(1)
-        frame = Rectangle(width=width, height=height, stroke_color=MUTED,
-                          stroke_opacity=0.35, stroke_width=1,
+        frame = Rectangle(width=width, height=height, stroke_color=GRID_COLOR,
+                          stroke_opacity=1, stroke_width=1,
                           fill_color=PANEL, fill_opacity=0.65)
         frame.move_to([center_x, 0, 0]).set_z_index(0)
         axis_labels = VGroup(
@@ -123,17 +123,17 @@ class GeneralizationErrorChart:
     gap is calculated from ``generalization_models`` instead of a second table.
     """
 
-    def __init__(self):
+    def __init__(self, *, height: float = 2.75):
         self.axes = Axes(
             x_range=(0, 12, 1), y_range=(0, 30, 10),
-            x_length=12, y_length=2.75, tips=False,
-            axis_config={"include_ticks": False, "stroke_color": MUTED, "stroke_width": 1.2},
+            x_length=12, y_length=height, tips=False,
+            axis_config={"include_ticks": False, "stroke_color": GRID_COLOR, "stroke_width": 1.2},
         )
         self.axes.shift(np.array([-6, -1.35, 0]) - self.axes.c2p(0, 0))
         self.axes.set_z_index(1)
         grid = VGroup(*[
-            Line(self.axes.c2p(0, value), self.axes.c2p(12, value), color=MUTED,
-                 stroke_width=0.7, stroke_opacity=0.2)
+            Line(self.axes.c2p(0, value), self.axes.c2p(12, value), color=GRID_COLOR,
+                 stroke_width=0.7, stroke_opacity=0.7)
             for value in (10, 20, 30)
         ])
         ticks = VGroup(*[

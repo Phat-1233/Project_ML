@@ -1,12 +1,17 @@
-"""Shared inputs and illustrative probability sequences for Scene 09.
+"""Recorded CIFAR-10 predictions and shared input visuals for Scene 08.
 
-The sequences are specified examples, not outputs of trained models. Both
-panels always display the same pixel interpolation, driven by one Cat weight.
+Only the exported JSON supplies probabilities. Linear interpolation between
+recorded samples is for display, never additional inference or smoothing.
 """
 
+from dataclasses import dataclass
+import hashlib
+import json
+from pathlib import Path
 from types import MappingProxyType
 
 import numpy as np
+from PIL import Image
 from manim import (
     Axes, Circle, DecimalNumber, Dot, Group, ImageMobject, Line, Rectangle,
     RESAMPLING_ALGORITHMS, RIGHT, RoundedRectangle, Text, VGroup,
@@ -14,58 +19,153 @@ from manim import (
 
 from mixup_visuals.components import image_card
 from mixup_visuals.interpolation import mixup_pixels
-from mixup_visuals.label_interpolation import CIFAR10_CLASSES
-from mixup_visuals.theme import ACCENT, CAT, DOG, FOREGROUND, MUTED, PANEL, label
+from mixup_visuals.label_interpolation import CAT_INDEX, CIFAR10_CLASSES, DOG_INDEX
+from mixup_visuals.theme import (
+    CAT, CLASS_C_COLOR, DOG, ERROR_COLOR, FOREGROUND, GRID_COLOR, MUTED, PANEL, label,
+)
 
 
 METHODS = ("erm", "mixup")
-KEY_WEIGHTS = np.array([0, 0.25, 0.5, 0.75, 1], dtype=float)
-KEY_WEIGHTS.setflags(write=False)
+DEFAULT_PREDICTIONS_DIR = Path(__file__).resolve().parents[1] / "assets/scene09_predictions"
+PROBABILITY_ATOL = 1e-6  # Original float32 softmax sums differ by up to 1.41e-7.
 CLASS_NAMES = CIFAR10_CLASSES
 CLASS_SHORT_NAMES = ("Air", "Auto", "Bird", "Cat", "Deer", "Dog", "Frog", "Horse", "Ship", "Truck")
-FROG_INDEX = CLASS_NAMES.index("frog")
-FROG_COLOR = "#B8A2EE"
-CLASS_COLORS = tuple(CAT if i == 3 else DOG if i == 5 else FROG_COLOR if i == FROG_INDEX else MUTED
+CLASS_COLORS = tuple(CAT if i == CAT_INDEX else DOG if i == DOG_INDEX else MUTED
                      for i in range(10))
 
 
-def _keyframes(cat_dog_frog):
-    values = np.zeros((len(KEY_WEIGHTS), len(CLASS_NAMES)))
-    values[:, [3, 5, 6]] = cat_dog_frog
-    values.setflags(write=False)
-    return values
+def _validate_probabilities(values):
+    if (values.shape[-1:] != (10,) or not np.all(np.isfinite(values))
+            or np.any((values < 0) | (values > 1))
+            or not np.allclose(values.sum(axis=-1), 1, atol=PROBABILITY_ATOL, rtol=0)):
+        raise ValueError("Expected ten finite probabilities summing to one (float32 tolerance)")
 
 
-# Rows ascend in lambda; columns keep the canonical CIFAR-10 class order.
-PROBABILITY_KEYFRAMES = MappingProxyType({
-    "erm": _keyframes([
-        [0.02, 0.97, 0.01], [0.05, 0.93, 0.02], [0.15, 0.20, 0.65],
-        [0.85, 0.10, 0.05], [0.95, 0.04, 0.01],
-    ]),
-    "mixup": _keyframes([
-        [0.02, 0.97, 0.01], [0.24, 0.74, 0.02], [0.48, 0.50, 0.02],
-        [0.73, 0.25, 0.02], [0.95, 0.04, 0.01],
-    ]),
-})
+@dataclass(frozen=True)
+class PredictionData:
+    weights: np.ndarray
+    probabilities_by_method: object
+    cat_pixels: np.ndarray
+    dog_pixels: np.ndarray
+    manifest: dict
+
+    def probabilities(self, method: str, weight):
+        if method not in METHODS:
+            raise ValueError(f"Unknown prediction method: {method!r}")
+        weight = np.asarray(weight, dtype=float)
+        if not np.all(np.isfinite(weight)) or np.any((weight < 0) | (weight > 1)):
+            raise ValueError("Cat weight must be finite and between 0 and 1")
+        interval = np.clip(np.searchsorted(self.weights, weight, side="right") - 1,
+                           0, len(self.weights) - 2)
+        progress = ((weight - self.weights[interval]) /
+                    (self.weights[interval + 1] - self.weights[interval]))[..., None]
+        values = self.probabilities_by_method[method]
+        return (1 - progress) * values[interval] + progress * values[interval + 1]
+
+    def is_measured(self, weight):
+        weight = np.asarray(weight, dtype=float)
+        return np.any(np.isclose(weight[..., None], self.weights, atol=1e-10, rtol=0), axis=-1)
+
+    def metrics(self, method):
+        values = self.probabilities_by_method[method]
+        winners = values.argmax(axis=1)
+        misses = ~np.isin(winners, [CAT_INDEX, DOG_INDEX])
+        steps = np.abs(np.diff(values, axis=0)).sum(axis=1)
+        peak = int(steps.argmax())
+        intervals = []
+        for index in np.flatnonzero(misses):
+            winner = int(winners[index])
+            if (intervals and index > 0 and misses[index - 1]
+                    and int(winners[index - 1]) == winner):
+                intervals[-1]["lambda_end"] = float(self.weights[index])
+            else:
+                intervals.append({"lambda_start": float(self.weights[index]),
+                                  "lambda_end": float(self.weights[index]),
+                                  "class_id": winner, "class_name": CLASS_NAMES[winner]})
+        return {"prediction_miss_rate": float(misses.mean()),
+                "prediction_total_variation_l1": float(steps.sum()),
+                "max_step_l1": float(steps[peak]),
+                "max_step_lambda_interval": self.weights[peak:peak + 2].tolist(),
+                "argmax_change_count": int(np.count_nonzero(np.diff(winners))),
+                "unrelated_argmax_intervals": intervals}
+
+    @property
+    def replay_weights(self):
+        lower, upper = self.metrics("erm")["max_step_lambda_interval"]
+        return upper, lower
+
+    @property
+    def source_details(self):
+        checkpoints = self.manifest["checkpoints"]
+        erm, mixup = (checkpoints[kind] for kind in METHODS)
+        architecture = {"preact_resnet18": "PreAct ResNet-18"}.get(
+            erm["architecture"], erm["architecture"])
+        return (f"{architecture} · α: ERM {erm['alpha']:g} / Mixup {mixup['alpha']:g}"
+                f" · {erm['selection']}, epoch {erm['selected_epoch_1_based']}")
 
 
-def illustrative_probabilities(method: str, weight):
-    """Continuously interpolate the specified predictions, never soft targets.
+def load_predictions(directory=DEFAULT_PREDICTIONS_DIR):
+    """Fail on absent/invalid exports; no model, checkpoint or fake fallback.
 
-    A scalar Cat weight gives ten probabilities; an array gives an additional
-    final class dimension. Linear interpolation preserves every keyframe and
-    the probability simplex. ERM's steeper middle intervals already illustrate
-    larger output changes for the same small input change.
+    Seed/epoch are recorded provenance from the manifest, not re-established by
+    loading weights. Pixel and probability hashes bind these local assets to it.
     """
-    if method not in METHODS:
-        raise ValueError(f"Unknown illustrative method: {method!r}")
-    weight = np.asarray(weight, dtype=float)
-    if not np.all(np.isfinite(weight)) or np.any((weight < 0) | (weight > 1)):
-        raise ValueError("Cat weight must be finite and between 0 and 1")
-    interval = np.clip(np.searchsorted(KEY_WEIGHTS, weight, side="right") - 1, 0, 3)
-    progress = ((weight - KEY_WEIGHTS[interval]) / 0.25)[..., None]
-    values = PROBABILITY_KEYFRAMES[method]
-    return (1 - progress) * values[interval] + progress * values[interval + 1]
+    directory = Path(directory)
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    prediction_path = directory / "predictions.json"
+    recorded = json.loads(prediction_path.read_text(encoding="utf-8"))
+    if (recorded["dataset"] != "cifar10" or recorded["class_order"] != list(CLASS_NAMES)
+            or recorded["lambda_convention"] != "lambda*Cat + (1-lambda)*Dog"
+            or manifest["class_order"] != [{"id": i, "name": name}
+                                           for i, name in enumerate(CLASS_NAMES)]):
+        raise ValueError("Prediction dataset, lambda convention or CIFAR-10 class ordering mismatch")
+    samples = recorded["samples"]
+    weights = np.array([sample["lambda"] for sample in samples], dtype=float)
+    if weights.shape != (101,) or not np.array_equal(weights, np.arange(101) / 100):
+        raise ValueError("Expected 101 ascending recorded lambdas, 0 through 1 in steps of 0.01")
+    checkpoints = manifest["checkpoints"]
+    erm, mixup = (checkpoints[kind] for kind in METHODS)
+    for field in ("architecture", "seed", "training_epochs", "selection", "selected_epoch_1_based"):
+        if erm[field] != mixup[field]:
+            raise ValueError(f"Inconsistent model provenance: {field}")
+    configs = [{k: v for k, v in checkpoint["config"].items() if k not in ("alpha", "run_name")}
+               for checkpoint in (erm, mixup)]
+    if configs[0] != configs[1]:
+        raise ValueError("ERM and Mixup training configurations differ beyond alpha/run name")
+    probabilities = {}
+    for method in METHODS:
+        values = np.array([sample[method]["probabilities"] for sample in samples], dtype=float)
+        if values.shape != (len(weights), 10):
+            raise ValueError("Prediction arrays must have shape (101, 10)")
+        _validate_probabilities(values)
+        for sample, row in zip(samples, values):
+            winner = int(row.argmax())
+            if (sample[method]["predicted_class_id"] != winner
+                    or sample[method]["predicted_class_name"] != CLASS_NAMES[winner]):
+                raise ValueError("Recorded predicted class does not match probability argmax")
+        digest = hashlib.sha256(values.astype(np.float32).tobytes()).hexdigest()
+        if digest != manifest["verification"]["probability_sha256"][method]:
+            raise ValueError(f"Probability hash mismatch: {method}")
+        values.setflags(write=False)
+        probabilities[method] = values
+    if hashlib.sha256(prediction_path.read_bytes()).hexdigest() != manifest["artifacts_sha256"]["predictions.json"]:
+        raise ValueError("predictions.json artifact hash mismatch")
+    pixels = {}
+    for name in ("cat", "dog"):
+        info = manifest["images"][name]
+        path = directory / info["exported_file"]
+        with Image.open(path) as source:
+            if source.mode != "RGB" or source.size != (32, 32):
+                raise ValueError("Inference source images must be original 32x32 RGB")
+            array = np.array(source)
+        if (hashlib.sha256(array.tobytes()).hexdigest() != info["pixel_sha256"]
+                or hashlib.sha256(path.read_bytes()).hexdigest()
+                != manifest["artifacts_sha256"][info["exported_file"]]):
+            raise ValueError(f"Source image hash mismatch: {name}")
+        array.setflags(write=False)
+        pixels[name] = array
+    weights.setflags(write=False)
+    return PredictionData(weights, MappingProxyType(probabilities), pixels["cat"], pixels["dog"], manifest)
 
 
 class PredictionChart(VGroup):
@@ -75,32 +175,37 @@ class PredictionChart(VGroup):
     axes, so changing probabilities also works after scaling or moving a chart.
     """
 
-    def __init__(self, center_x: float = 0):
+    def __init__(self, center_x: float = 0, probabilities=None):
         super().__init__()
         self.axes = Axes(
             x_range=(0, 10, 1), y_range=(0, 1, 0.5),
-            x_length=5.65, y_length=2.1, tips=False,
-            axis_config={"include_ticks": False, "stroke_color": MUTED,
+            x_length=5.2, y_length=1.9, tips=False,
+            axis_config={"include_ticks": False, "stroke_color": GRID_COLOR,
                          "stroke_width": 1.2},
         )
-        self.axes.shift(np.array([center_x - 2.825, -1.85, 0]) - self.axes.c2p(0, 0))
+        self.axes.shift(np.array([center_x - 2.6, -1.7, 0]) - self.axes.c2p(0, 0))
         self.axes.set_z_index(2)
         grid = VGroup(*[
-            Line(self.axes.c2p(0, p), self.axes.c2p(10, p), color=MUTED,
-                 stroke_width=0.7, stroke_opacity=0.22)
+            Line(self.axes.c2p(0, p), self.axes.c2p(10, p), color=GRID_COLOR,
+                 stroke_width=0.7, stroke_opacity=0.7)
             for p in (0.5, 1)
         ]).set_z_index(0)
         ticks = VGroup(*[
-            label(f"{p:g}", 14, MUTED).move_to(self.axes.c2p(0, p) + [-0.18, 0, 0])
+            label(f"{p:g}", 13, MUTED).move_to(self.axes.c2p(0, p) + [-0.18, 0, 0])
             for p in (0, 0.5, 1)
         ])
         self.class_labels = VGroup(*[
-            label(name, 13, CLASS_COLORS[index])
+            label(name, 12, CLASS_COLORS[index])
             .move_to(self.axes.c2p(index + 0.5, 0) + [0, -0.24, 0])
             for index, name in enumerate(CLASS_SHORT_NAMES)
         ])
-        self.prediction_label = label("Model prediction (illustrative)", 17, MUTED)
-        self.prediction_label.move_to([center_x, -2.65, 0])
+        self.measured_label = label("Trained model · measured sample", 15, MUTED)
+        self.interpolated_label = label("Display interpolation · not measured", 15, MUTED)
+        for text in (self.measured_label, self.interpolated_label):
+            text.move_to([center_x, -2.55, 0])
+        self.prediction_label = VGroup(self.measured_label, self.interpolated_label)
+        self._measured = None
+        self.set_measured(True)
         self.base = VGroup(grid, self.axes, ticks, self.class_labels, self.prediction_label)
         self.bars = VGroup(*[
             Rectangle(width=0.38, height=1, stroke_width=0,
@@ -110,23 +215,33 @@ class PredictionChart(VGroup):
         # Cairo snapshots glyph families at a play's start. Keep every possible
         # label in that family, switching visibility instead of replacing Text.
         self.argmax_labels = {
-            index: label(f"argmax: {name.title()}", 18, CLASS_COLORS[index])
+            index: label(f"argmax: {name.title()}", 16,
+                         CLASS_COLORS[index] if index in (CAT_INDEX, DOG_INDEX) else CLASS_C_COLOR)
             .move_to([center_x, 0.53, 0]).set_opacity(0)
             for index, name in enumerate(CLASS_NAMES)
         }
         self.argmax_label = VGroup(*self.argmax_labels.values())
-        self.argmax_marker = Circle(radius=0.075, color=FOREGROUND, stroke_width=1.6)
+        self.argmax_marker = Circle(radius=0.065, color=FOREGROUND, stroke_width=1.4)
         self.argmax_marker.set_z_index(5)
+        self.unrelated_label = label("Unrelated Class", 17, ERROR_COLOR)
+        self.unrelated_label.move_to([center_x, 0.78, 0]).set_opacity(0)
         self._argmax = None
-        self.add(self.base, self.bars, self.argmax_label, self.argmax_marker)
-        self.set_probabilities(illustrative_probabilities("erm", 1))
+        self.add(self.base, self.bars, self.argmax_label, self.argmax_marker, self.unrelated_label)
+        self.set_probabilities(load_predictions().probabilities("erm", 1)
+                               if probabilities is None else probabilities)
+
+    def set_measured(self, measured):
+        if measured != self._measured:
+            self.measured_label.set_opacity(1 if measured else 0)
+            self.interpolated_label.set_opacity(0 if measured else 1)
+            self._measured = measured
+        return self
 
     def set_probabilities(self, values):
         values = np.asarray(values, dtype=float)
-        if (values.shape != (10,) or not np.all(np.isfinite(values))
-                or np.any((values < 0) | (values > 1))
-                or not np.isclose(values.sum(), 1, atol=1e-10, rtol=0)):
+        if values.shape != (10,):
             raise ValueError("A prediction chart needs ten probabilities summing to one")
+        _validate_probabilities(values)
         self.probabilities = values.copy()
         self.probabilities.setflags(write=False)
         for index, (bar, probability) in enumerate(zip(self.bars, values)):
@@ -138,12 +253,19 @@ class PredictionChart(VGroup):
                 self.axes.c2p(index + 0.16, probability), self.axes.c2p(index + 0.16, 0),
             ])
         winner = int(np.argmax(values))
+        unrelated = winner not in (CAT_INDEX, DOG_INDEX)
+        self.unrelated_label.set_opacity(1 if unrelated else 0)
+        for index, bar in enumerate(self.bars):
+            bar.set_fill(CLASS_C_COLOR if unrelated and index == winner else CLASS_COLORS[index])
         if winner != self._argmax:
             if self._argmax is not None:
                 self.argmax_labels[self._argmax].set_opacity(0)
             self.argmax_labels[winner].set_opacity(1)
             self._argmax = winner
         self.argmax_marker.move_to(self.axes.c2p(winner + 0.5, values[winner]))
+        self.argmax_marker.set_color(
+            ERROR_COLOR if unrelated else FOREGROUND,
+        )
         return self
 
 
@@ -179,33 +301,33 @@ class PairedPredictionInputs(Group):
             card[1].set_z_index(2)
             card[2].set_z_index(3)
         self.sources = Group(self.source_cat, self.source_dog)
-        self.track = Line([-2.1, 2.65, 0], [2.1, 2.65, 0], color=MUTED, stroke_width=2)
-        self.knob = Dot(radius=0.075, color=ACCENT).set_z_index(5)
+        self.track = Line([-2.1, 2.65, 0], [2.1, 2.65, 0], color=GRID_COLOR, stroke_width=2)
+        self.knob = Dot(radius=0.075, color=CAT).set_z_index(5)
         self.knob.add_updater(lambda marker: marker.move_to(
             self.track.point_from_proportion(1 - self.weight.get_value())))
         self.knob.update(0)
         self.value = DecimalNumber(weight.get_value(), num_decimal_places=2,
-                                   mob_class=Text, font_size=23, color=ACCENT)
-        prefix = label("λ =", 22, ACCENT)
+                                   mob_class=Text, font_size=20, color=CAT)
+        prefix = label("λ =", 19, CAT)
         self.value_readout = VGroup(prefix, self.value).arrange(RIGHT, buff=0.12)
-        self.value_readout.move_to([0, 3.04, 0])
+        self.value_readout.move_to([0, 2.94, 0])
         self.value.add_updater(lambda number: number.set_value(self.weight.get_value()))
         self.control = VGroup(self.track, self.knob, self.value_readout)
-        self.input_note = label("Same input x(λ)", 18, MUTED).move_to([0, 2.1, 0])
+        self.input_note = label("Same input x(λ)", 16, MUTED).move_to([0, 2.3, 0])
         self._cached_weight = None
         self._cached_pixels = None
         self.frames = VGroup()
         self.images = Group()
         self.outputs = Group()
         pixels = self._current_pixels()
-        for x in (-4.25, 2.65):
-            frame = RoundedRectangle(width=1.02, height=1.02, corner_radius=0.08,
+        for x in (-4.4, 2.5):
+            frame = RoundedRectangle(width=0.9, height=0.9, corner_radius=0.08,
                                      stroke_color=MUTED, stroke_width=1.2,
                                      fill_color=PANEL, fill_opacity=1)
             frame.move_to([x, 1.25, 0]).set_z_index(1)
             image = ImageMobject(pixels.copy())
             image.set_resampling_algorithm(RESAMPLING_ALGORITHMS["nearest"])
-            image.height = 0.9
+            image.height = 0.78
             image.move_to(frame).set_z_index(2)
             image.add_updater(self._update_image)
             self.frames.add(frame)

@@ -5,6 +5,7 @@ substitutions, or manual subtitle copy is maintained here.
 """
 
 from dataclasses import dataclass
+import math
 from pathlib import Path
 import re
 
@@ -15,6 +16,11 @@ class SceneNarration:
     title: str
     paragraphs: tuple[str, ...]
     expected_duration: float
+    leading_silence_seconds: float = 0.0
+
+    def __post_init__(self):
+        if not math.isfinite(self.leading_silence_seconds) or self.leading_silence_seconds < 0:
+            raise ValueError("Audio lead-in must be finite and nonnegative")
 
     @property
     def text(self) -> str:
@@ -23,6 +29,7 @@ class SceneNarration:
 
 _SCENE_HEADING = re.compile(r"^## Scene (\d+)\s*[—–-]\s*(.+)$", re.MULTILINE)
 _DURATION = re.compile(r"\*\*Thời lượng:\*\*\s*(\d+(?:\.\d+)?)\s*giây")
+_AUDIO_LEAD_IN = re.compile(r"^\*\*Audio lead-in:\*\*\s*(.+)$", re.MULTILINE)
 _NARRATION = re.compile(r"^### Narration\s*$", re.MULTILINE)
 _NEXT_SECTION = re.compile(r"^#{1,3}\s+", re.MULTILINE)
 _TRANSITION_LABEL = "*Câu chuyển tiếp nguyên văn:*"
@@ -56,7 +63,7 @@ def load_narrations(spec_path: Path) -> dict[int, SceneNarration]:
         body = section[narration_start:narration_end].strip()
         # Remove only the exact editorial label, never the following words.
         body = "\n".join(line for line in body.splitlines()
-                         if line.strip() != _TRANSITION_LABEL)
+                         if line.strip() not in {_TRANSITION_LABEL, "*Transition:*"})
         paragraphs = tuple(part.strip() for part in re.split(r"\n\s*\n", body)
                            if part.strip())
         if not paragraphs:
@@ -64,8 +71,15 @@ def load_narrations(spec_path: Path) -> dict[int, SceneNarration]:
         expected_duration = float(duration.group(1))
         if expected_duration <= 0:
             raise ValueError(f"Scene {scene_id:02d} needs a positive duration")
+        lead_in = _AUDIO_LEAD_IN.search(section[:narration_heading.start()])
+        lead_seconds = 0.0
+        if lead_in:
+            value = re.fullmatch(r"(\d+(?:\.\d+)?)s", lead_in.group(1).strip())
+            if value is None:
+                raise ValueError(f"Scene {scene_id:02d}: Audio lead-in must be nonnegative seconds, e.g. 2s")
+            lead_seconds = float(value.group(1))
         result[scene_id] = SceneNarration(
-            scene_id, heading.group(2).strip(), paragraphs, expected_duration,
+            scene_id, heading.group(2).strip(), paragraphs, expected_duration, lead_seconds,
         )
     return result
 

@@ -80,10 +80,11 @@ def load_word_cues(audio_path, cues):
         raise ValueError(f"Invalid {path}: {exc}. Run tools/prepare_captions.py --force") from exc
 
 
-def save_word_cues(audio_path, cues, word_cues, *, model_name):
+def save_word_cues(audio_path, cues, word_cues, *, model_name, language="en-US",
+                   source="whisper-cross-attention-dtw"):
     """Commit only JSON metadata; the audio is opened for reading only."""
-    payload = {"version": ALIGNMENT_VERSION, "source": "whisper-cross-attention-dtw",
-               "model": model_name, "language": "vi", "audio_sha256": _digest(audio_path),
+    payload = {"version": ALIGNMENT_VERSION, "source": source,
+               "model": model_name, "language": language, "audio_sha256": _digest(audio_path),
                "sentences_sha256": _text_key(cues), "sentences": word_cues}
     path = Path(audio_path).with_name(WORD_TIMING_FILE)
     temporary = path.with_suffix(".json.tmp")
@@ -105,7 +106,7 @@ def read_audio(audio_path):
     return np.concatenate(samples).astype(np.float32)
 
 
-def align_word_cues(audio_path, cues, model):
+def align_word_cues(audio_path, cues, model, *, language="en"):
     """Force-align each known sentence inside its existing speech boundaries.
 
     Whisper supplies acoustic attention and dynamic time warping, not a new
@@ -117,7 +118,7 @@ def align_word_cues(audio_path, cues, model):
 
     audio = read_audio(audio_path)
     tokenizer = get_tokenizer(model.is_multilingual, num_languages=model.num_languages,
-                              language="vi", task="transcribe")
+                              language=language, task="transcribe")
     result = []
     for cue in cues:
         left, right = round(cue["start"] * 16000), round(cue["end"] * 16000)

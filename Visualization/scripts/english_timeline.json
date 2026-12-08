@@ -1,0 +1,127 @@
+{
+  "target_total_seconds": 584.2,
+  "policy": "Implemented scenes 00-13 play in order, ending with Scene13 Conclusion. Preserve unrelated audio and scene durations.",
+  "scenes": {
+    "0": {
+      "target_seconds": 28,
+      "video_seconds": 28,
+      "audio_sync_status": "measured append-only transition at unchanged +10%; visual/listening review pending user render",
+      "start_seconds": 0,
+      "end_seconds": 28,
+      "leading_silence_seconds": 1,
+      "audio_seconds": 27.768,
+      "speech_seconds": 26.768,
+      "original_audio_seconds": 19.984,
+      "appended_audio_seconds": 6.768,
+      "addition_start_seconds": 21,
+      "append_gap_seconds": 1.016,
+      "final_hold_seconds": 0.232,
+      "preserved_prefix_seconds": 21
+    },
+    "1": {
+      "target_seconds": 35,
+      "video_seconds": 31,
+      "start_seconds": 28,
+      "end_seconds": 59
+    },
+    "2": {
+      "target_seconds": 45,
+      "video_seconds": 39,
+      "start_seconds": 59,
+      "end_seconds": 98
+    },
+    "3": {
+      "target_seconds": 45,
+      "video_seconds": 44,
+      "start_seconds": 98,
+      "end_seconds": 142
+    },
+    "4": {
+      "target_seconds": 45,
+      "video_seconds": 48,
+      "start_seconds": 142,
+      "end_seconds": 190
+    },
+    "5": {
+      "target_seconds": 45,
+      "video_seconds": 46,
+      "start_seconds": 190,
+      "end_seconds": 236
+    },
+    "6": {
+      "target_seconds": 69,
+      "video_seconds": 69,
+      "preserved_prefix_seconds": 55,
+      "audio_sync_status": "measured appended English audio; visual review pending user render",
+      "original_audio_seconds": 54.216,
+      "appended_audio_seconds": 12.528,
+      "audio_seconds": 67.528,
+      "handoff_start_seconds": 67.528,
+      "start_seconds": 236,
+      "end_seconds": 305
+    },
+    "7": {
+      "target_seconds": 60,
+      "video_seconds": 58,
+      "start_seconds": 305,
+      "end_seconds": 363
+    },
+    "8": {
+      "target_seconds": 45,
+      "video_seconds": 45,
+      "start_seconds": 363,
+      "end_seconds": 408
+    },
+    "9": {
+      "target_seconds": 35,
+      "video_seconds": 39,
+      "start_seconds": 408,
+      "end_seconds": 447
+    },
+    "10": {
+      "target_seconds": 49,
+      "video_seconds": 49,
+      "start_seconds": 447,
+      "end_seconds": 496,
+      "audio_seconds": 47.328,
+      "handoff_start_seconds": 47.328,
+      "handoff_animation_seconds": 0.55,
+      "final_hold_seconds": 1.122,
+      "audio_sync_status": "measured final English voiceover; per-phrase anchors verified; no render or listening review"
+    },
+    "11": {
+      "target_seconds": 24.2,
+      "video_seconds": 24.2,
+      "start_seconds": 496,
+      "end_seconds": 520.2,
+      "audio_seconds": 23.472,
+      "handoff_start_seconds": 23.6,
+      "handoff_animation_seconds": 0.6,
+      "final_hold_seconds": 0,
+      "audio_sync_status": "dual-chart narration; measured WAV and genuine WordBoundary alignment; user review pending",
+      "pre_handoff_hold_seconds": 0.128
+    },
+    "12": {
+      "target_seconds": 32,
+      "video_seconds": 32,
+      "audio_seconds": 30.12,
+      "handoff_start_seconds": 30.12,
+      "handoff_animation_seconds": 0.6,
+      "final_hold_seconds": 1.279999999999999,
+      "audio_sync_status": "measured final English WAV and WordBoundary alignment; pending user render/listening",
+      "start_seconds": 520.2,
+      "end_seconds": 552.2
+    },
+    "13": {
+      "target_seconds": 30,
+      "video_seconds": 32,
+      "start_seconds": 552.2,
+      "end_seconds": 584.2
+    }
+  },
+  "common_rate": "+10%",
+  "allocation_reason": "Scene11 shows both Figure 2 charts simultaneously in 24.2s; the accepted 23.472s common-rate narration ends before the 23.6s handoff. All other scene durations/audio are preserved; downstream absolute offsets follow Scene11.",
+  "validation": "Audio and metadata checks plus animation state/clock tests only. No scene, still frame or full video rendered.",
+  "status": "audio_timed_pending_user_render",
+  "reserved_scenes": {}
+}

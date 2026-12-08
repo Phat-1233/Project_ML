@@ -1,15 +1,23 @@
 """Reusable augmentation illustrations; scene timing lives in scene03_augmentation."""
 
+from math import hypot
+from pathlib import Path
+
 from manim import (
-    Arc, Arrow, Circle, DEGREES, DOWN, DoubleArrow, Group, Line, PI, Polygon,
-    RIGHT, RoundedRectangle, UP, UpdateFromAlphaFunc, VGroup, VMobject,
+    Arc, Arrow, Circle, DEGREES, DOWN, DoubleArrow, Group, LEFT, Line, PI, Polygon,
+    ImageMobject, Rectangle, RESAMPLING_ALGORITHMS, RIGHT, RoundedRectangle, UP,
+    UpdateFromAlphaFunc, VGroup, VMobject,
 )
 
 from mixup_visuals.components import image_card
-from mixup_visuals.theme import ACCENT, FOREGROUND, MUTED, PANEL, label
+from mixup_visuals.theme import ACCENT, ERROR_COLOR, FOREGROUND, HIGHLIGHT_COLOR, MUTED, PANEL, label
 
-SUCCESS = "#83D4AA"
-CAUTION = "#EF8D91"
+SUCCESS = FOREGROUND
+CAUTION = ERROR_COLOR
+XRAY_COLOR = "#C4A1F2"
+XRAY_IMAGE_PATH = Path(__file__).resolve().parents[1] / "assets/xray/00022899_000.png"
+# NIH's Effusion annotation for this exact image, in top-left (x, y, w, h) pixels.
+XRAY_BOUNDING_BOX = (716.2582, 481.1175, 222.1376, 316.4106)
 
 
 def flip_image(image):
@@ -41,19 +49,23 @@ def flip_image(image):
 class AugmentationRow:
     """One canonical Cat and three independent, consistently labelled copies."""
 
-    def __init__(self, *, transformed=False):
-        positions = (-4.7, -1.5, 1.45, 4.4)
+    def __init__(self, *, transformed=False, card_scale=1.55, text_scale=0.9):
+        positions = (-4.5, -1.5, 1.5, 4.5)
         self.cards = Group(*[
-            image_card("cat").scale(1.8).move_to([x, 0.25, 0])
-            for x in positions
+            image_card("cat").scale(card_scale) for _ in positions
         ])
+        for card, x in zip(self.cards, positions):
+            # Leave room inside the fixed frame throughout the 15-degree turn.
+            card[1].scale(0.90)
+            card[2].scale(text_scale).next_to(card[0], DOWN, buff=0.14)
+            card.shift([x - card[0].get_x(), 0.15 - card[0].get_y(), 0])
         self.original = self.cards[0]
         self.variants = Group(*self.cards[1:])
         self.operations = VGroup(*[
-            label(text, 21, MUTED).move_to([x, -1.50, 0])
-            for x, text in zip(positions, ("Original", "Horizontal flip", "Rotate 15°", "Scale 85%"))
+            label(text, 21 * text_scale, MUTED).next_to(card[2], DOWN, buff=0.24)
+            for card, text in zip(self.cards, ("Original", "Horizontal flip", "Rotate 15°", "Scale 85%"))
         ])
-        bus_y = 2.0
+        bus_y = 1.8
         self.links = VGroup(
             Line(self.original[0].get_top() + UP * 0.08, [positions[0], bus_y, 0],
                  color=MUTED, stroke_width=1.5),
@@ -97,31 +109,51 @@ def schematic_xray():
     return VGroup(lungs, spine, ribs, marker)
 
 
-def xray_card():
-    frame = RoundedRectangle(width=1.89, height=1.908, corner_radius=0.18,
-                             stroke_color=MUTED, stroke_width=1.5,
+def xray_card(image_path=None, *, text_scale=1.0):
+    """The requested NIH radiograph and its annotation share every transform."""
+    frame = RoundedRectangle(width=1.89, height=1.89, corner_radius=0.18,
+                             stroke_color=XRAY_COLOR, stroke_width=1.5,
                              fill_color=PANEL, fill_opacity=1)
-    artwork = schematic_xray()
-    caption = label("X-ray", 25, MUTED).next_to(frame, DOWN, buff=0.16)
-    return VGroup(frame, artwork, caption)
+    artwork = ImageMobject(str(image_path or XRAY_IMAGE_PATH))
+    artwork.set_resampling_algorithm(RESAMPLING_ALGORITHMS["bilinear"])
+    artwork.scale((frame.width - 0.24) / hypot(artwork.width, artwork.height))
+    artwork.move_to(frame)
+    pixel_height, pixel_width = artwork.get_pixel_array().shape[:2]
+    x, y, width, height = XRAY_BOUNDING_BOX
+    highlight = Rectangle(
+        width=width / pixel_width * artwork.width,
+        height=height / pixel_height * artwork.height,
+        stroke_color=HIGHLIGHT_COLOR, stroke_width=2, fill_opacity=0,
+    ).set_z_index(1)
+    highlight.move_to(
+        artwork.get_corner(UP + LEFT)
+        + RIGHT * ((x + width / 2) / pixel_width * artwork.width)
+        + DOWN * ((y + height / 2) / pixel_height * artwork.height)
+    )
+    # Index 1 remains the rotating artwork: the raster and outline move together.
+    annotated_artwork = Group(artwork, highlight)
+    caption = label("X-ray", 25 * text_scale, XRAY_COLOR).next_to(frame, DOWN, buff=0.16)
+    return Group(frame, annotated_artwork, caption)
 
 
-def rotation_indicator(frame):
-    center = frame.get_center() + RIGHT * 1.5
+def rotation_indicator(frame, *, side=RIGHT, buff=0.12, text_scale=1.0):
+    center = frame.get_edge_center(side) + side * (0.43 + buff)
     arrow = Arc(radius=0.43, start_angle=PI / 2, angle=-PI,
-                arc_center=center, color=ACCENT, stroke_width=2).add_tip(tip_length=0.12)
-    return VGroup(arrow, label("180°", 19, ACCENT).move_to(center + DOWN * 0.78))
+                arc_center=center, color=HIGHLIGHT_COLOR, stroke_width=2).add_tip(tip_length=0.12)
+    return VGroup(arrow, label("180°", 19 * text_scale, HIGHLIGHT_COLOR)
+                  .move_to(center + DOWN * 0.78))
 
 
-def outcome_mark(*, accepted):
+def outcome_mark(*, accepted, color=None):
     """Geometric marks avoid dependence on check/cross font glyphs."""
+    color = color or (SUCCESS if accepted else CAUTION)
     if accepted:
-        return VMobject(color=SUCCESS, stroke_width=4).set_points_as_corners([
+        return VMobject(color=color, stroke_width=4).set_points_as_corners([
             [-0.14, 0, 0], [-0.02, -0.12, 0], [0.23, 0.18, 0],
         ])
     return VGroup(
-        Line([-0.14, -0.14, 0], [0.14, 0.14, 0], color=CAUTION, stroke_width=4),
-        Line([-0.14, 0.14, 0], [0.14, -0.14, 0], color=CAUTION, stroke_width=4),
+        Line([-0.14, -0.14, 0], [0.14, 0.14, 0], color=color, stroke_width=4),
+        Line([-0.14, 0.14, 0], [0.14, -0.14, 0], color=color, stroke_width=4),
     )
 
 
@@ -151,7 +183,7 @@ def transform_choices():
                                  color=MUTED, stroke_width=1.5, tip_length=0.1)
         elif name == "Rotate":
             symbol = Arc(radius=0.23, start_angle=PI / 2, angle=-1.6 * PI,
-                         color=MUTED, stroke_width=1.5).add_tip(tip_length=0.1)
+                         color=HIGHLIGHT_COLOR, stroke_width=1.5).add_tip(tip_length=0.1)
         else:
             symbol = VGroup(*[
                 RoundedRectangle(width=size, height=size, corner_radius=0.03,
@@ -171,5 +203,5 @@ def mixup_handoff():
         label("+", 46, MUTED).move_to([-1.8, 0.45, 0]),
         image_card("dog").scale(1.8).move_to([0.2, 0.25, 0]),
         label("=", 46, MUTED).move_to([2.2, 0.45, 0]),
-        label("?", 64, ACCENT).move_to([4.25, 0.45, 0]),
-    )
+        label("?", 64, FOREGROUND).move_to([4.25, 0.45, 0]),
+    ).set_y(-0.25)

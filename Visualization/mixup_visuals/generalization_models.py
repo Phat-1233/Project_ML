@@ -13,7 +13,7 @@ from mixup_visuals.erm_models import (
 
 MODEL_KINDS = ("erm", "mixup", "underfit")
 
-# A / Cat = 0 (blue circle); B / Dog = 1 (orange triangle).
+# A / Cat = 0 (mint circle); B / Dog = 1 (lavender triangle).
 # Two A samples expose ERM's oscillations. One A outlier lies on the B side
 # of both boundaries, keeping the simpler model's toy test error nonzero.
 TEST_POINTS = np.array([

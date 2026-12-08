@@ -1,34 +1,47 @@
-"""Scene 02 / 1.2 — Limits of ERM, synchronized to the existing voiceover."""
+"""Scene 02 / 1.2 — Limits of ERM, synchronized to final English speech."""
 
 from manim import (
-    Create, FadeIn, FadeOut, Group, Indicate, LaggedStart, LEFT, Line,
-    ReplacementTransform, RIGHT, Transform, TransformFromCopy, UP, ValueTracker,
+    BOLD, Create, DOWN, Ellipse, FadeIn, FadeOut, Group, Indicate, LaggedStart, LEFT, Line, NORMAL,
+    ReplacementTransform, RIGHT, Succession, Text, Transform, TransformFromCopy, UP, ValueTracker,
     VGroup, VMobject, Write, linear,
 )
 
-from mixup_visuals.components import class_point, erm_handoff_points, image_card
+from mixup_visuals.components import class_point, erm_handoff_points
 from mixup_visuals.decision_plot import DecisionPanel, probability_legend
 from mixup_visuals.erm_models import OSCILLATING_MODEL, SMOOTH_MODEL
+from mixup_visuals.english_sync import configure_english_timeline, hold_phrase
 from mixup_visuals.narrated_scene import NarratedScene
-from mixup_visuals.theme import ACCENT, BACKGROUND, CAT, DOG, MUTED, label
+from mixup_visuals.theme import (
+    ACCENT, BACKGROUND, CAT, DOG, ERM, FONT, FOREGROUND, GRID_COLOR, MUTED, TEXT,
+)
 
 
 class Scene02ERMLimits(NarratedScene):
     """Identical training predictions leave the unobserved region unconstrained."""
 
     NOMINAL_TIMES = (0, 7, 15, 22, 27, 32, 40, 45)
+    TEXT_SCALE = 0.82
+    CAPTION_FONT_SIZE = 18
+    PANEL_WIDTH = 4.95
+    PANEL_HEIGHT = 2.95
+    PANEL_Y = -0.30
+
+    def _label(self, text, size=24, color=FOREGROUND, *, bold=False):
+        return Text(text, font=FONT, font_size=size * self.TEXT_SCALE, color=color,
+                    weight=BOLD if bold else NORMAL)
+
+    def _panel(self, model, x, title):
+        return DecisionPanel(model, [x, self.PANEL_Y, 0], title,
+                             width=self.PANEL_WIDTH, height=self.PANEL_HEIGHT,
+                             text_scale=self.TEXT_SCALE)
 
     def construct(self):
         narration = self.prepare_narration(2)
-        if narration.audio_path:
-            if len(narration.paragraphs) != 7:
-                raise ValueError("Scene 02 needs seven paragraph timestamps in its existing voiceover")
-            actual_times = (0, *[p["start"] for p in narration.paragraphs[1:]],
-                            narration.duration)
-        else:
-            # An explicitly silent preview can use the nominal storyboard.
-            actual_times = self.NOMINAL_TIMES
-        self.configure_timeline(self.NOMINAL_TIMES, actual_times)
+        configure_english_timeline(self, self.NOMINAL_TIMES, (
+            "A high-capacity neural network", "Consider these two models",
+            "But between those points", "One changes its predictions smoothly",
+            "That's because ERM", ("Low training error", 2),
+        ))
         self.camera.background_color = BACKGROUND
         self._add_captions(narration.cues)
         self._add_chrome()
@@ -41,45 +54,45 @@ class Scene02ERMLimits(NarratedScene):
         self._transition()
 
     def _add_chrome(self):
-        header = label("02 / 1.2   LIMITATIONS OF ERM", 20, MUTED)
+        header = self._label("1.2   LIMITATIONS OF ERM", 20)
         header.to_corner(UP + LEFT, buff=0.45)
-        self.headline = label("Finite samples. Limited supervision.", 30)
+        self.headline = self._label("Finite samples. Limited supervision.", 30)
         self.headline.move_to([0, 2.94, 0])
         self.legend = Group(
-            probability_legend(),
-            VGroup(class_point(0, [0, 0, 0], 0.075), label("A / Cat", 19, CAT))
+            probability_legend(text_scale=self.TEXT_SCALE).shift(DOWN * 0.10),
+            VGroup(class_point(0, [0, 0, 0], 0.075), self._label("A / Cat", 19, CAT))
             .arrange(RIGHT, buff=0.14).move_to([-4.7, 2.34, 0]),
-            VGroup(class_point(1, [0, 0, 0], 0.075), label("B / Dog", 19, DOG))
+            VGroup(class_point(1, [0, 0, 0], 0.075), self._label("B / Dog", 19, DOG))
             .arrange(RIGHT, buff=0.14).move_to([4.7, 2.34, 0]),
         )
-        self.boundary_key = label("Decision boundary: p(A | x) = 0.5", 16, MUTED)
-        self.boundary_key.move_to([0, -2.83, 0])
+        self.boundary_key = self._label("Decision boundary: p(A | x) = 0.5", 16, MUTED)
+        self.boundary_key.next_to(self.legend[0][0], DOWN, buff=0.16)
         self.seed_points = erm_handoff_points()
         self.add(header, self.seed_points)
         self.play(FadeIn(self.headline), FadeIn(self.legend), run_time=0.6)
 
     def _finite_samples(self):
-        self.opening = DecisionPanel(SMOOTH_MODEL, [0, -0.15, 0], "Finite training set")
+        self.opening = self._panel(SMOOTH_MODEL, 0, "Finite training set")
         self.play(FadeIn(self.opening.base), Write(self.opening.title),
                   ReplacementTransform(self.seed_points, self.opening.points), run_time=1.7)
         self.supervision = self.opening.sample_rings()
-        self.sample_note = label("ERM evaluates the labelled samples", 23, ACCENT)
-        self.sample_note.move_to([0, -2.25, 0])
+        self.sample_note = self._label("ERM evaluates the labelled samples", 23, ERM)
+        self.sample_note.next_to(self.opening.frame, DOWN, buff=0.30)
         self.play(LaggedStart(*[Create(ring) for ring in self.supervision], lag_ratio=0.06),
                   FadeIn(self.sample_note), run_time=1.5)
         self._hold_to(7)
 
     def _compare_models(self):
-        self.left = DecisionPanel(SMOOTH_MODEL, [-3.45, -0.15, 0], "Model 1")
-        self.right = DecisionPanel(OSCILLATING_MODEL, [3.45, -0.15, 0], "Model 2")
+        self.left = self._panel(SMOOTH_MODEL, -3.25, "Model 1")
+        self.right = self._panel(OSCILLATING_MODEL, 3.25, "Model 2")
         self.panels = (self.left, self.right)
-        self.divider = Line([0, 1.92, 0], [0, -2.68, 0], color=MUTED,
+        self.divider = Line([0, 1.30, 0], [0, -2.25, 0], color=GRID_COLOR,
                             stroke_width=1, stroke_opacity=0.25)
         self.play(FadeOut(self.supervision), FadeOut(self.sample_note),
                   ReplacementTransform(self.opening.base, self.left.base),
                   ReplacementTransform(self.opening.points, self.left.points),
                   ReplacementTransform(self.opening.title, self.left.title),
-                  Transform(self.headline, label("Same training set. Different models.", 30)
+                  Transform(self.headline, self._label("Same training set. Different models.", 30)
                             .move_to(self.headline)), run_time=1.6)
         self.play(FadeIn(self.right.base), Write(self.right.title),
                   TransformFromCopy(self.left.points, self.right.points),
@@ -92,18 +105,20 @@ class Scene02ERMLimits(NarratedScene):
 
     def _verify_training_points(self):
         self.statuses = VGroup(*[
-            label("Training points classified correctly", 20).move_to([p.frame.get_x(), -2.17, 0])
+            self._label("Training points classified correctly", 20)
+            .next_to(p.frame, DOWN, buff=0.20)
             for p in self.panels
         ])
-        self.play(FadeIn(self.statuses), run_time=0.6)
-        rings = VGroup(*[p.sample_rings() for p in self.panels])
+        self.play(FadeIn(self.statuses), run_time=0.4)
+        self.verification_rings = VGroup(*[p.sample_rings() for p in self.panels])
+        hold_phrase(self, "Both make correct predictions", 16)
         self.play(*[
             LaggedStart(*[Indicate(point, color=ACCENT, scale_factor=1.35)
                           for point in panel.points], lag_ratio=0.12)
             for panel in self.panels
         ], run_time=2.0)
         # Check marks are geometric paths so rendering does not depend on a glyph.
-        checks = VGroup(*[
+        self.verification_checks = VGroup(*[
             VMobject(color=ACCENT, stroke_width=2.5).set_points_as_corners([
                 point.get_center() + [0.08, 0.14, 0],
                 point.get_center() + [0.13, 0.09, 0],
@@ -111,9 +126,10 @@ class Scene02ERMLimits(NarratedScene):
             ]).set_z_index(8)
             for panel in self.panels for point in panel.points
         ])
-        self.play(*[Create(group) for group in rings],
-                  LaggedStart(*[Create(check) for check in checks], lag_ratio=0.03), run_time=1.6)
-        self.play(FadeOut(rings), FadeOut(checks), run_time=0.5)
+        self.play(*[Create(group) for group in self.verification_rings],
+                  LaggedStart(*[Create(check) for check in self.verification_checks], lag_ratio=0.03),
+                  run_time=1.6)
+        # Keep the confirmation visible through the complete spoken sentence.
         self._hold_to(22)
 
     def _unobserved_region(self):
@@ -122,8 +138,9 @@ class Scene02ERMLimits(NarratedScene):
         self.progress = ValueTracker(0)
         self.probes = VGroup(*[p.probe(self.progress) for p in self.panels])
         self.readouts = VGroup(*[p.probability_readout(self.progress) for p in self.panels])
-        self.play(Transform(self.headline, label("No training samples here", 30, ACCENT)
-                            .move_to(self.headline)), FadeIn(self.gaps), run_time=0.9)
+        self.play(Transform(self.headline, self._label("No training samples here", 30, bold=True)
+                            .move_to(self.headline)), FadeIn(self.gaps),
+                  FadeOut(self.verification_rings), FadeOut(self.verification_checks), run_time=0.9)
         self.play(*[Create(path) for path in self.paths], run_time=1.1)
         self.play(FadeIn(self.probes), FadeIn(self.readouts), run_time=0.7)
         self._hold_to(27)
@@ -133,20 +150,20 @@ class Scene02ERMLimits(NarratedScene):
         self._hold_to(32)
 
     def _explain_limitation(self):
-        self.play(Transform(self.headline, label("Unconstrained between samples", 30, ACCENT)
+        self.play(Transform(self.headline, self._label("Unconstrained between samples", 30, bold=True)
                             .move_to(self.headline)),
                   self.left.points.animate.set_opacity(0.35),
                   self.right.points.animate.set_opacity(0.35), run_time=0.8)
         self.play(Indicate(self.gaps, color=ACCENT, scale_factor=1.015), run_time=0.8)
         self.probes.clear_updaters(recursive=True)
         self.readouts.clear_updaters(recursive=True)
-        self.takeaway = label("Low training error ≠ guaranteed generalization", 27, ACCENT)
-        self.takeaway.move_to([0, -2.50, 0])
-        self.play(FadeOut(self.readouts), Write(self.takeaway), run_time=1.0)
+        self.takeaway = self._label("Low training error ≠ guaranteed generalization", 27, bold=True)
+        self.takeaway.next_to(self.statuses, DOWN, buff=0.36)
+        self.play(Succession(FadeOut(self.readouts), Write(self.takeaway)), run_time=1.0)
         self._hold_to(40)
 
     def _transition(self):
-        # The existing question remains on screen as captions throughout the hold.
+        # Merge the matching sample sets before asking about the empty middle.
         self.play(FadeOut(self.boundaries), FadeOut(self.probes),
                   FadeOut(self.paths), run_time=0.8)
         self.play(FadeOut(self.fields), FadeOut(self.gaps), FadeOut(self.statuses),
@@ -154,14 +171,20 @@ class Scene02ERMLimits(NarratedScene):
                   FadeOut(self.divider), FadeOut(self.takeaway),
                   FadeOut(self.left.base), FadeOut(self.right.base),
                   FadeOut(self.left.title), FadeOut(self.right.title),
-                  Transform(self.headline, label("More information between samples?", 30)
+                  self.left.points.animate.set_opacity(1),
+                  self.right.points.animate.set_opacity(1),
+                  Transform(self.headline, self._label("More information between samples?", 30)
                             .move_to(self.headline)), run_time=1.0)
-        points = VGroup(self.left.points, self.right.points)
-        handoff = erm_handoff_points()
-        self.play(ReplacementTransform(points, handoff), run_time=0.8)
-        self.handoff_card = image_card("cat").scale(1.3).move_to([0, -0.15, 0])
-        self.handoff_source = label("CIFAR-10 · Krizhevsky, 2009", 14, MUTED)
-        self.handoff_source.move_to([0, -2.72, 0])
-        self.play(FadeOut(handoff), FadeIn(self.handoff_card),
-                  FadeIn(self.handoff_source), run_time=0.6)
+        self.play(self.left.points.animate.shift(RIGHT * -self.left.frame.get_x()),
+                  self.right.points.animate.shift(LEFT * self.right.frame.get_x()), run_time=0.8)
+        # Both panels show the same samples; keep one copy after they coincide.
+        self.remove(self.right.points)
+        self.merged_points = self.left.points
+        self.question_region = Ellipse(
+            width=self.PANEL_WIDTH * 0.34, height=self.PANEL_HEIGHT * 0.82,
+            color=TEXT, stroke_width=2, fill_opacity=0,
+        ).move_to([0, self.PANEL_Y, 0]).set_z_index(7)
+        self.question_mark = self._label("?", 38, TEXT, bold=True)
+        self.question_mark.move_to(self.question_region).set_z_index(8)
+        self.play(Succession(Create(self.question_region), Write(self.question_mark)), run_time=0.6)
         self._hold_to(45)

@@ -3,7 +3,7 @@
 import numpy as np
 from manim import DecimalNumber, Dot, Line, Rectangle, ValueTracker, VGroup
 
-from mixup_visuals.theme import ACCENT, CAT, DOG, MUTED, PANEL, label
+from mixup_visuals.theme import CAT, DOG, FOREGROUND, GRID_COLOR, MUTED, PANEL, label
 
 
 CIFAR10_CLASSES = (
@@ -59,7 +59,8 @@ class LabelVector(VGroup):
             color = _class_color(index)
             self.cells.add(Rectangle(
                 width=cell_width, height=self._cell_height,
-                stroke_color=color, stroke_width=1.2,
+                stroke_color=color if index in (CAT_INDEX, DOG_INDEX) else GRID_COLOR,
+                stroke_width=1.2,
                 fill_color=PANEL, fill_opacity=1,
             ).move_to([x, 0, 0]))
             self.numbers.add(label(f"{value:g}", font_size, color if value else MUTED)
@@ -92,18 +93,18 @@ class SoftLabelChart(VGroup):
     def __init__(self, weight: ValueTracker, *, width=5.4, height=2.25):
         super().__init__()
         self.weight = weight
-        self.baseline = Line([0, 0, 0], [width, 0, 0], color=MUTED, stroke_width=1.4)
-        self.y_axis = Line([0, 0, 0], [0, height, 0], color=MUTED, stroke_width=1.4)
+        self.baseline = Line([0, 0, 0], [width, 0, 0], color=GRID_COLOR, stroke_width=1.4)
+        self.y_axis = Line([0, 0, 0], [0, height, 0], color=GRID_COLOR, stroke_width=1.4)
         ticks, tick_labels, grid = (VGroup() for _ in range(3))
         for value in (0, 0.5, 1):
             y = height * value
-            ticks.add(Line([-0.06, y, 0], [0.02, y, 0], color=MUTED, stroke_width=1))
+            ticks.add(Line([-0.06, y, 0], [0.02, y, 0], color=GRID_COLOR, stroke_width=1))
             tick_labels.add(label(f"{value:g}", 13, MUTED).move_to([-0.23, y, 0]))
             if value:
-                grid.add(Line([0, y, 0], [width, y, 0], color=MUTED,
-                              stroke_width=0.7, stroke_opacity=0.22))
+                grid.add(Line([0, y, 0], [width, y, 0], color=GRID_COLOR,
+                              stroke_width=0.7, stroke_opacity=0.7))
         self.axes = VGroup(grid, self.baseline, self.y_axis, ticks, tick_labels)
-        self.title = label("Soft label (target)", 24, ACCENT).move_to([width / 2, height + 0.57, 0])
+        self.title = label("Soft label (target)", 24, FOREGROUND).move_to([width / 2, height + 0.57, 0])
         self.class_labels, self.bars, self.numbers = (VGroup() for _ in range(3))
         cell_width = width / len(CIFAR10_CLASSES)
         for index in range(len(CIFAR10_CLASSES)):
@@ -147,11 +148,11 @@ class LambdaSlider(VGroup):
     def __init__(self, weight: ValueTracker, *, width=4.0):
         super().__init__()
         self.weight = weight
-        self.track = Line([-width / 2, 0, 0], [width / 2, 0, 0], color=MUTED, stroke_width=3)
-        self.knob = Dot(radius=0.095, color=ACCENT)
-        self.value_label = DecimalNumber(0, num_decimal_places=2, font_size=25, color=ACCENT)
+        self.track = Line([-width / 2, 0, 0], [width / 2, 0, 0], color=GRID_COLOR, stroke_width=3)
+        self.knob = Dot(radius=0.095, color=CAT)
+        self.value_label = DecimalNumber(0, num_decimal_places=2, font_size=25, color=CAT)
         self.value_label.move_to([0.32, 0.52, 0])
-        self.value_prefix = label("λ =", 24, ACCENT).move_to([-0.42, 0.52, 0])
+        self.value_prefix = label("λ =", 24, CAT).move_to([-0.42, 0.52, 0])
         endpoints = VGroup(
             label("0 · Dog", 16, DOG).move_to([-width / 2, -0.35, 0]),
             label("1 · Cat", 16, CAT).move_to([width / 2, -0.35, 0]),

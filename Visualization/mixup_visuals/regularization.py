@@ -11,14 +11,28 @@ from manim import (
 )
 
 from mixup_visuals.components import class_point
-from mixup_visuals.theme import CAT, DOG, FOREGROUND, MUTED, PANEL, label
+from mixup_visuals.theme import (
+    CAT, DOG, ERM, ERROR_COLOR, FOREGROUND, GRID_COLOR, MIXUP, MUTED, PANEL, label,
+)
 
 
-MIXUP = "#79D5AC"
-S_CURVE = "#B8A2EE"
-OSCILLATING = "#E8D69C"
+S_CURVE = "#EDAA67"
+OSCILLATING = "#C4F284"
 TARGET_WEIGHTS = (0.25, 0.5, 0.75)
 CURVE_COLORS = {"linear": MIXUP, "s_curve": S_CURVE, "oscillating": OSCILLATING}
+
+
+def regularization_handoff():
+    """The same two observed samples at the Scene 06 → 07 cut."""
+    points = VGroup(
+        class_point(0, [-2.4, 0.25, 0], size=0.11),
+        class_point(1, [2.4, 0.25, 0], size=0.11),
+    )
+    names = VGroup(
+        label("A · Cat", 22, CAT).move_to([-2.4, -0.35, 0]),
+        label("B · Dog", 22, DOG).move_to([2.4, -0.35, 0]),
+    )
+    return points, names
 
 
 def _probabilities(values, name):
@@ -76,7 +90,7 @@ class RegularizationPlot:
         self.axes = Axes(
             x_range=(0, 1, 0.25), y_range=(0, 1, 0.25),
             x_length=6.8, y_length=2.75, tips=False,
-            axis_config={"stroke_color": MUTED, "stroke_width": 1.3,
+            axis_config={"stroke_color": GRID_COLOR, "stroke_width": 1.3,
                          "include_ticks": True, "tick_size": 0.045},
         )
         self.axes.shift(np.array([-5.25, -1.65, 0]) - self.axes.c2p(0, 0))
@@ -87,7 +101,7 @@ class RegularizationPlot:
         ).move_to(self.axes.c2p(0.5, 0.5)).set_z_index(0)
         self.grid = VGroup(*[
             Line(self.axes.c2p(0, value), self.axes.c2p(1, value),
-                 color=MUTED, stroke_width=0.7, stroke_opacity=0.2)
+                 color=GRID_COLOR, stroke_width=0.7, stroke_opacity=0.7)
             for value in (0.25, 0.5, 0.75, 1)
         ]).set_z_index(1)
         self.tick_labels = VGroup(
@@ -101,7 +115,7 @@ class RegularizationPlot:
         self.axis_titles = VGroup(
             label("p(A | x(λ))", 18, FOREGROUND)
             .rotate(np.pi / 2).move_to([-6.1, -0.275, 0]),
-            label("λ", 22, FOREGROUND).move_to([1.92, -1.65, 0]),
+            label("λ", 22, CAT).move_to([1.92, -1.65, 0]),
         ).set_z_index(3)
         self.illustration = label("Illustration / Minh họa", 14, MUTED)
         self.illustration.move_to([-1.85, -2.34, 0]).set_z_index(3)
@@ -120,8 +134,8 @@ class RegularizationPlot:
         ]).set_z_index(8)
         self.guides = VGroup(*[
             DashedLine(self.axes.c2p(weight, 0), self.axes.c2p(weight, weight),
-                       color=MUTED, stroke_width=1.1, dash_length=0.065,
-                       stroke_opacity=0.55)
+                       color=GRID_COLOR, stroke_width=1.1, dash_length=0.065,
+                       stroke_opacity=1)
             for weight in TARGET_WEIGHTS
         ]).set_z_index(3)
 
@@ -137,7 +151,7 @@ class RegularizationPlot:
         values = prediction(kind, TARGET_WEIGHTS)
         return VGroup(*[
             Line(self.axes.c2p(weight, value), self.axes.c2p(weight, weight),
-                 color=CURVE_COLORS[kind], stroke_width=3.0)
+                 color=ERROR_COLOR, stroke_width=3.0)
             for weight, value in zip(TARGET_WEIGHTS, values)
             if not np.isclose(weight, value, atol=1e-12, rtol=0)
         ]).set_z_index(6)
@@ -156,7 +170,7 @@ class InterpolationStrip:
 
     def __init__(self):
         self.line = Line([-5.25, 2.05, 0], [1.55, 2.05, 0],
-                         color=MUTED, stroke_width=2.2).set_z_index(2)
+                         color=GRID_COLOR, stroke_width=2.2).set_z_index(2)
         self.endpoints = VGroup(
             class_point(1, self.line.get_start(), size=0.14),
             class_point(0, self.line.get_end(), size=0.12),
@@ -165,7 +179,8 @@ class InterpolationStrip:
             label("B / Dog", 19, DOG).move_to([-5.25, 2.43, 0]),
             label("A / Cat", 19, CAT).move_to([1.55, 2.43, 0]),
         )
-        self.formula = label("x(λ) = λ xᵢ + (1 − λ) xⱼ", 21, FOREGROUND)
+        self.formula = label("x(λ) = λ xᵢ + (1 − λ) xⱼ", 21, FOREGROUND,
+                             t2c={"[2:3]": CAT, "λ xᵢ": CAT, "(1 − λ) xⱼ": DOG})
         self.formula.move_to([-1.85, 2.88, 0])
         self.base = VGroup(self.line, self.endpoints, self.endpoint_labels, self.formula)
         self.markers, self.cards, self.samples = (VGroup() for _ in range(3))

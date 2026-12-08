@@ -1,3 +1,52 @@
-# Local verification environment; datasets and results are ignored in Source/.
+# Môi trường và cache Python
 .venv/
+__pycache__/
+*.pyc
 .pytest_cache/
+.ipynb_checkpoints/
+
+# File tạm và output Manim
+/.tmp_*/
+/media/
+/Visualization/media/
+
+# Cache giọng đọc và mô hình nhận diện
+/Visualization/assets/voiceover_en/
+/Visualization/assets/whisper/
+
+# Dataset, kết quả huấn luyện và checkpoint
+/Source/data/
+/Source/results/
+/Source/wandb/
+/Source/**/*.pt
+/Source/**/*.pth
+/Source/**/*.zip
+
+# Báo cáo và test chỉ phục vụ chỉnh sửa cục bộ
+/Visualization/reports/
+/Visualization/tests/
+
+# Chỉ phân phối công cụ ghép video không tiếng
+/Visualization/tools/*
+!/Visualization/tools/combine_video.py
+/Visualization/mixup_visuals/voiceover_append.py
+
+# Danh mục đồng bộ dùng cho test; Scene 00 cần storyboard riêng để render không tiếng
+/Visualization/scripts/english_sync_*.json
+!/Visualization/scripts/english_sync_00.json
+
+# Notebook tạo dữ liệu; video dùng các asset đã xuất sẵn
+/Source/kaggle/Scene09_Predictions.ipynb
+
+# Asset lịch sử và bản preview không được scene hiện hành sử dụng
+/Visualization/assets/cifar100/manifest.*.json
+/Visualization/assets/cifar100/pair11_midpoint.npy
+/Visualization/assets/cifar100/pair11_midpoint.png
+/Visualization/assets/cifar100/train_hamster_16209.png
+/Visualization/assets/cifar100/train_pickup_truck_38718.png
+/Visualization/assets/scene09_predictions/preview.png
+/Visualization/assets/scene09_predictions/predictions.csv
+/Visualization/assets/scene09_predictions/summary.json
+/Visualization/assets/xray/BBox_List_2017.csv
+/Visualization/assets/xray/chest_xray.png
+/Visualization/assets/xray/manifest.*.json

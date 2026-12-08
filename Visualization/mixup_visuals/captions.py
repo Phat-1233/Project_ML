@@ -20,6 +20,12 @@ _UNITS = (
     "ràng buộc", "ngoài ra", "nói cách khác", "nói một cách khác",
     "Empirical Risk Minimization", "Expected Risk", "Data Augmentation",
     "Input Interpolation", "Label Interpolation", "one-hot", "soft label",
+    "Empirical Risk", "neural network", "neural networks", "training set",
+    "training samples", "training examples", "training points", "training error",
+    "test error", "data augmentation", "Beta distribution", "mixing ratio",
+    "mixing coefficient", "mixing strength", "loss gradient norms", "soft labels",
+    "expected loss", "data distribution", "pixel values", "RGB color channel",
+    "PreAct ResNet-18", "one minus lambda", "zero to one",
 )
 _UNIT_PATTERN = re.compile(
     r"(?<!\w)(?:" + "|".join(re.escape(unit) for unit in _UNITS) + r")(?!\w)",
@@ -27,13 +33,18 @@ _UNIT_PATTERN = re.compile(
 )
 _CLAUSE_START = re.compile(
     r"(?:nhưng|tuy nhiên|vì vậy|thay vì|chúng ta|mà|để|khi|nếu|hay|"
-    r"trên những|trên tập|trên toàn bộ|chỉ là|bằng cách|mô hình|ngoài|đồng thời|do đó|điều này)\b",
+    r"trên những|trên tập|trên toàn bộ|chỉ là|bằng cách|mô hình|ngoài|đồng thời|do đó|điều này|"
+    r"but|while|where|when|if|because|instead|rather than|so|however|in contrast|"
+    r"as a result|in other words|with|without|by|and that's)\b",
     re.IGNORECASE,
 )
 _DEPENDENT = frozenset((
     "của", "và", "hoặc", "là", "một", "các", "những", "trên", "với",
     "để", "từ", "theo", "bằng", "được", "có", "sự", "về", "cho", "trong",
     "chỉ", "chưa", "đang", "sẽ", "rất", "cũng",
+    "a", "an", "the", "and", "or", "of", "to", "in", "at", "for", "from",
+    "with", "than", "by", "that", "these", "those", "its", "their", "our",
+    "can", "may", "will", "does", "not", "is", "are", "was", "were",
 ))
 
 

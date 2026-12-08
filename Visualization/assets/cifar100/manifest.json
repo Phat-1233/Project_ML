@@ -1,0 +1,1163 @@
+{
+  "version": 2,
+  "dataset": "CIFAR-100",
+  "source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+  "citation": "Alex Krizhevsky, Learning Multiple Layers of Features from Tiny Images, 2009.",
+  "experiment_source": "Source/results/visualization_element",
+  "identity_verification": "Training indices/classes come from the supplied candidates.json and matching pairXX/info.json. Original dataset was not independently downloaded or re-indexed; use existing exports as requested.",
+  "candidates_sha256": "72810e7e5a0303d6262b6bb28b2ef6267ef14816944e78b4d7a3659633037f85",
+  "candidate_sheets": {
+    "candidates.png": "12b67d38c7f30d3fb55e41fdd32e6d12fc02e458f4b52e9eb5eadfc532ea287c"
+  },
+  "sheet_note": "Supplied sheet is candidates.png; no candidates.webp was supplied. Inspected as a reference only.",
+  "indexing": "Zero-based original CIFAR-100 train order; fine_labels; left=x_j, right=x_i.",
+  "preprocessing": {
+    "source": "Existing RGB x_j/x_i PNGs, no crop, flip, color change or augmentation. Recover native 32×32 by exact inverse of their 8× nearest-neighbor expansion.",
+    "reference": "Source/cifar/data.py uses affine channel normalization, which commutes with equal-weight interpolation. Experiment generation code was not supplied; consistency is checked directly against exported endpoints and midpoint PNGs.",
+    "midpoint": "(left.astype(float32) + right.astype(float32)) / 2; exact float32 saved as .npy.",
+    "display": "np.rint(exact_midpoint).astype(uint8) once for PNG; nearest-neighbor in Manim.",
+    "export_check": "256px experiment exports are exact 8× nearest-neighbor expansions. Exact computed midpoint differs from the supplied midpoint display by at most 0.5 RGB levels; display quantization is recorded separately."
+  },
+  "evidence": {
+    "config": {
+      "dataset": "cifar100",
+      "model": "preact_resnet18",
+      "erm_weights": "/kaggle/input/datasets/minhthu0202/exp35-model/exp35_models/cifar100/PreactResnet18/erm_seed0/final_model.pt",
+      "seed": 0
+    },
+    "pairs": [
+      {
+        "train_index_i": 27735,
+        "train_index_j": 7758,
+        "y_i": "orange",
+        "y_j": "spider",
+        "erm_third_class_at_0.5": "bowl",
+        "erm_conf_at_0.5": 1.0,
+        "lambdas": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "erm": {
+          "p_y_i": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.072,
+            0.9385,
+            0.9946,
+            0.9992
+          ],
+          "p_y_j": [
+            0.9994,
+            0.8681,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p_third": [
+            0.0,
+            0.0974,
+            0.9997,
+            1.0,
+            1.0,
+            1.0,
+            0.9999,
+            0.9059,
+            0.0028,
+            0.0,
+            0.0
+          ]
+        },
+        "erm_pred": [
+          "spider",
+          "spider",
+          "bowl",
+          "bowl",
+          "bowl",
+          "bowl",
+          "bowl",
+          "bowl",
+          "orange",
+          "orange",
+          "orange"
+        ]
+      },
+      {
+        "train_index_i": 11376,
+        "train_index_j": 33255,
+        "y_i": "palm_tree",
+        "y_j": "tractor",
+        "erm_third_class_at_0.5": "lobster",
+        "erm_conf_at_0.5": 1.0,
+        "lambdas": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "erm": {
+          "p_y_i": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0012,
+            0.9998,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "p_y_j": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9789,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p_third": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0211,
+            1.0,
+            0.9988,
+            0.0002,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "erm_pred": [
+          "tractor",
+          "tractor",
+          "tractor",
+          "tractor",
+          "tractor",
+          "lobster",
+          "lobster",
+          "palm_tree",
+          "palm_tree",
+          "palm_tree",
+          "palm_tree"
+        ]
+      },
+      {
+        "train_index_i": 7627,
+        "train_index_j": 22868,
+        "y_i": "mushroom",
+        "y_j": "butterfly",
+        "erm_third_class_at_0.5": "squirrel",
+        "erm_conf_at_0.5": 1.0,
+        "lambdas": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "erm": {
+          "p_y_i": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0001,
+            0.0043,
+            0.6538,
+            0.9974,
+            0.9999
+          ],
+          "p_y_j": [
+            1.0,
+            0.9998,
+            0.9946,
+            0.137,
+            0.0003,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p_third": [
+            0.0,
+            0.0,
+            0.0007,
+            0.8542,
+            0.9996,
+            1.0,
+            0.9999,
+            0.9957,
+            0.3446,
+            0.0022,
+            0.0
+          ]
+        },
+        "erm_pred": [
+          "butterfly",
+          "butterfly",
+          "butterfly",
+          "squirrel",
+          "squirrel",
+          "squirrel",
+          "squirrel",
+          "squirrel",
+          "mushroom",
+          "mushroom",
+          "mushroom"
+        ]
+      },
+      {
+        "train_index_i": 42341,
+        "train_index_j": 41214,
+        "y_i": "couch",
+        "y_j": "willow_tree",
+        "erm_third_class_at_0.5": "dolphin",
+        "erm_conf_at_0.5": 1.0,
+        "lambdas": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "erm": {
+          "p_y_i": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0001,
+            0.9999,
+            1.0
+          ],
+          "p_y_j": [
+            0.9981,
+            0.999,
+            0.9735,
+            0.0637,
+            0.0001,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p_third": [
+            0.0,
+            0.0001,
+            0.0243,
+            0.9346,
+            0.9998,
+            1.0,
+            0.9999,
+            0.9981,
+            0.0009,
+            0.0,
+            0.0
+          ]
+        },
+        "erm_pred": [
+          "willow_tree",
+          "willow_tree",
+          "willow_tree",
+          "dolphin",
+          "dolphin",
+          "dolphin",
+          "dolphin",
+          "dolphin",
+          "crocodile",
+          "couch",
+          "couch"
+        ]
+      },
+      {
+        "train_index_i": 48991,
+        "train_index_j": 16290,
+        "y_i": "cloud",
+        "y_j": "butterfly",
+        "erm_third_class_at_0.5": "orchid",
+        "erm_conf_at_0.5": 0.9999,
+        "lambdas": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "erm": {
+          "p_y_i": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0001,
+            0.9733,
+            0.9998,
+            1.0
+          ],
+          "p_y_j": [
+            0.9995,
+            0.9867,
+            0.6726,
+            0.0718,
+            0.0016,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p_third": [
+            0.0004,
+            0.0129,
+            0.3247,
+            0.9242,
+            0.9977,
+            0.9999,
+            1.0,
+            0.9985,
+            0.0115,
+            0.0,
+            0.0
+          ]
+        },
+        "erm_pred": [
+          "butterfly",
+          "butterfly",
+          "butterfly",
+          "orchid",
+          "orchid",
+          "orchid",
+          "orchid",
+          "orchid",
+          "cloud",
+          "cloud",
+          "cloud"
+        ]
+      },
+      {
+        "train_index_i": 10211,
+        "train_index_j": 29626,
+        "y_i": "rocket",
+        "y_j": "woman",
+        "erm_third_class_at_0.5": "bottle",
+        "erm_conf_at_0.5": 0.9999,
+        "lambdas": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "erm": {
+          "p_y_i": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0001,
+            0.0001,
+            0.0004,
+            0.0137,
+            0.9859,
+            1.0,
+            1.0
+          ],
+          "p_y_j": [
+            0.9987,
+            0.9954,
+            0.9916,
+            0.9324,
+            0.0084,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p_third": [
+            0.0,
+            0.0,
+            0.0001,
+            0.0408,
+            0.9897,
+            0.9999,
+            0.9996,
+            0.9863,
+            0.0141,
+            0.0,
+            0.0
+          ]
+        },
+        "erm_pred": [
+          "woman",
+          "woman",
+          "woman",
+          "woman",
+          "bottle",
+          "bottle",
+          "bottle",
+          "bottle",
+          "rocket",
+          "rocket",
+          "rocket"
+        ]
+      },
+      {
+        "train_index_i": 31376,
+        "train_index_j": 8545,
+        "y_i": "lion",
+        "y_j": "bicycle",
+        "erm_third_class_at_0.5": "leopard",
+        "erm_conf_at_0.5": 0.9999,
+        "lambdas": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "erm": {
+          "p_y_i": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0001,
+            0.3725,
+            0.9998,
+            1.0,
+            1.0
+          ],
+          "p_y_j": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9973,
+            0.0001,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p_third": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0027,
+            0.9999,
+            0.9999,
+            0.6275,
+            0.0002,
+            0.0,
+            0.0
+          ]
+        },
+        "erm_pred": [
+          "bicycle",
+          "bicycle",
+          "bicycle",
+          "bicycle",
+          "bicycle",
+          "leopard",
+          "leopard",
+          "leopard",
+          "lion",
+          "lion",
+          "lion"
+        ]
+      },
+      {
+        "train_index_i": 9059,
+        "train_index_j": 28909,
+        "y_i": "rose",
+        "y_j": "chimpanzee",
+        "erm_third_class_at_0.5": "aquarium_fish",
+        "erm_conf_at_0.5": 0.9999,
+        "lambdas": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "erm": {
+          "p_y_i": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0001,
+            0.0981,
+            0.9632,
+            0.9941,
+            0.9963,
+            0.9941
+          ],
+          "p_y_j": [
+            0.9999,
+            0.9999,
+            0.9844,
+            0.0002,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p_third": [
+            0.0,
+            0.0,
+            0.0115,
+            0.9743,
+            0.9993,
+            0.9999,
+            0.8839,
+            0.0092,
+            0.0001,
+            0.0,
+            0.0
+          ]
+        },
+        "erm_pred": [
+          "chimpanzee",
+          "chimpanzee",
+          "chimpanzee",
+          "aquarium_fish",
+          "aquarium_fish",
+          "aquarium_fish",
+          "aquarium_fish",
+          "rose",
+          "rose",
+          "rose",
+          "rose"
+        ]
+      },
+      {
+        "train_index_i": 1379,
+        "train_index_j": 40565,
+        "y_i": "skunk",
+        "y_j": "spider",
+        "erm_third_class_at_0.5": "crocodile",
+        "erm_conf_at_0.5": 0.9999,
+        "lambdas": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "erm": {
+          "p_y_i": [
+            0.0,
+            0.0,
+            0.0005,
+            0.0004,
+            0.0001,
+            0.0001,
+            0.0503,
+            0.9978,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "p_y_j": [
+            1.0,
+            1.0,
+            0.9906,
+            0.0085,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p_third": [
+            0.0,
+            0.0,
+            0.0001,
+            0.196,
+            0.9867,
+            0.9999,
+            0.9491,
+            0.0021,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "erm_pred": [
+          "spider",
+          "spider",
+          "spider",
+          "lobster",
+          "crocodile",
+          "crocodile",
+          "crocodile",
+          "skunk",
+          "skunk",
+          "skunk",
+          "skunk"
+        ]
+      },
+      {
+        "train_index_i": 40194,
+        "train_index_j": 32460,
+        "y_i": "tiger",
+        "y_j": "bottle",
+        "erm_third_class_at_0.5": "forest",
+        "erm_conf_at_0.5": 0.9999,
+        "lambdas": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "erm": {
+          "p_y_i": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0001,
+            0.8903,
+            0.9996,
+            0.9998,
+            1.0,
+            1.0
+          ],
+          "p_y_j": [
+            1.0,
+            1.0,
+            0.9998,
+            0.8773,
+            0.0056,
+            0.0001,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p_third": [
+            0.0,
+            0.0,
+            0.0002,
+            0.1225,
+            0.9943,
+            0.9999,
+            0.1096,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "erm_pred": [
+          "bottle",
+          "bottle",
+          "bottle",
+          "bottle",
+          "forest",
+          "forest",
+          "tiger",
+          "tiger",
+          "tiger",
+          "tiger",
+          "tiger"
+        ]
+      },
+      {
+        "train_index_i": 38718,
+        "train_index_j": 16209,
+        "y_i": "pickup_truck",
+        "y_j": "hamster",
+        "erm_third_class_at_0.5": "crocodile",
+        "erm_conf_at_0.5": 0.9998,
+        "lambdas": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "erm": {
+          "p_y_i": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2837,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "p_y_j": [
+            0.9983,
+            0.9978,
+            0.3714,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p_third": [
+            0.0,
+            0.0,
+            0.0016,
+            0.9039,
+            0.9996,
+            0.9998,
+            0.654,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "erm_pred": [
+          "hamster",
+          "hamster",
+          "mouse",
+          "crocodile",
+          "crocodile",
+          "crocodile",
+          "crocodile",
+          "pickup_truck",
+          "pickup_truck",
+          "pickup_truck",
+          "pickup_truck"
+        ]
+      },
+      {
+        "train_index_i": 16026,
+        "train_index_j": 4968,
+        "y_i": "porcupine",
+        "y_j": "bottle",
+        "erm_third_class_at_0.5": "squirrel",
+        "erm_conf_at_0.5": 0.9998,
+        "lambdas": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "erm": {
+          "p_y_i": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.1508,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "p_y_j": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.6784,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p_third": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.3215,
+            0.9998,
+            0.8229,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "erm_pred": [
+          "bottle",
+          "bottle",
+          "bottle",
+          "bottle",
+          "bottle",
+          "squirrel",
+          "squirrel",
+          "porcupine",
+          "porcupine",
+          "porcupine",
+          "porcupine"
+        ]
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "left": {
+        "training_index": 7758,
+        "predicted_class": "Spider",
+        "confidence": 0.9994,
+        "confidence_text": "99.94%",
+        "file": "train_spider_7758.png"
+      },
+      "middle": {
+        "training_index": null,
+        "predicted_class": "Bowl",
+        "confidence": 1.0,
+        "confidence_text": "≈100%",
+        "file": "pair01_midpoint.png"
+      },
+      "right": {
+        "training_index": 27735,
+        "predicted_class": "Orange",
+        "confidence": 0.9992,
+        "confidence_text": "99.92%",
+        "file": "train_orange_27735.png"
+      }
+    },
+    {
+      "pair": 8,
+      "left": {
+        "training_index": 28909,
+        "predicted_class": "Chimpanzee",
+        "confidence": 0.9999,
+        "confidence_text": "99.99%",
+        "file": "train_chimpanzee_28909.png"
+      },
+      "middle": {
+        "training_index": null,
+        "predicted_class": "Aquarium fish",
+        "confidence": 0.9999,
+        "confidence_text": "99.99%",
+        "file": "pair08_midpoint.png"
+      },
+      "right": {
+        "training_index": 9059,
+        "predicted_class": "Rose",
+        "confidence": 0.9941,
+        "confidence_text": "99.41%",
+        "file": "train_rose_9059.png"
+      }
+    },
+    {
+      "pair": 3,
+      "left": {
+        "training_index": 22868,
+        "predicted_class": "Butterfly",
+        "confidence": 1.0,
+        "confidence_text": "≈100%",
+        "file": "train_butterfly_22868.png"
+      },
+      "middle": {
+        "training_index": null,
+        "predicted_class": "Squirrel",
+        "confidence": 1.0,
+        "confidence_text": "≈100%",
+        "file": "pair03_midpoint.png"
+      },
+      "right": {
+        "training_index": 7627,
+        "predicted_class": "Mushroom",
+        "confidence": 0.9999,
+        "confidence_text": "99.99%",
+        "file": "train_mushroom_7627.png"
+      }
+    },
+    {
+      "pair": 7,
+      "left": {
+        "training_index": 8545,
+        "predicted_class": "Bicycle",
+        "confidence": 1.0,
+        "confidence_text": "≈100%",
+        "file": "train_bicycle_8545.png"
+      },
+      "middle": {
+        "training_index": null,
+        "predicted_class": "Leopard",
+        "confidence": 0.9999,
+        "confidence_text": "99.99%",
+        "file": "pair07_midpoint.png"
+      },
+      "right": {
+        "training_index": 31376,
+        "predicted_class": "Lion",
+        "confidence": 1.0,
+        "confidence_text": "≈100%",
+        "file": "train_lion_31376.png"
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "train_spider_7758.png",
+      "split": "train",
+      "training_index": 7758,
+      "class_from_experiment": "spider",
+      "source_file": "pair01/x_j.png",
+      "export_sha256": "a3eec2d628dc0cc49b1973cb338e596edf9e6358f5e6c904d2701b00c1bddc6d",
+      "native_rgb_recovery": "Exact inverse of nearest-neighbor expansion; no RGB changes.",
+      "pixel_sha256": "e95ebe1f7b61fbcdf2a359c9cd395dad51f2d4ef66ece936d86672a6f073255e"
+    },
+    {
+      "file": "train_orange_27735.png",
+      "split": "train",
+      "training_index": 27735,
+      "class_from_experiment": "orange",
+      "source_file": "pair01/x_i.png",
+      "export_sha256": "14f878969c3e6ca1650d4c6325d1ea9bcfa42cd5434643f0ebb2397bdddaeb15",
+      "native_rgb_recovery": "Exact inverse of nearest-neighbor expansion; no RGB changes.",
+      "pixel_sha256": "3cdbdc0108a47994c8143a3a2376c1839b126c5b98cbde1548a9c8ed41663b99"
+    },
+    {
+      "file": "train_chimpanzee_28909.png",
+      "split": "train",
+      "training_index": 28909,
+      "class_from_experiment": "chimpanzee",
+      "source_file": "pair08/x_j.png",
+      "export_sha256": "c3a7fae0127057dfe1ed96147c28fba2fd95ab414abefa9166f11de1692e5d05",
+      "native_rgb_recovery": "Exact inverse of nearest-neighbor expansion; no RGB changes.",
+      "pixel_sha256": "e2d510b9fc752bbe9a82541d120f435b77eb8cd250417bd4211e4812d4bbb9ae"
+    },
+    {
+      "file": "train_rose_9059.png",
+      "split": "train",
+      "training_index": 9059,
+      "class_from_experiment": "rose",
+      "source_file": "pair08/x_i.png",
+      "export_sha256": "9471bdef669dce86a4785887c6a583441d4b001110bbb4f9c5072598bd60024f",
+      "native_rgb_recovery": "Exact inverse of nearest-neighbor expansion; no RGB changes.",
+      "pixel_sha256": "840ef6d98913f0a2d7f591639408f4913c7bf1367c3d45a64e3173fe627ea239"
+    },
+    {
+      "file": "train_butterfly_22868.png",
+      "split": "train",
+      "training_index": 22868,
+      "class_from_experiment": "butterfly",
+      "source_file": "pair03/x_j.png",
+      "export_sha256": "a0000ed488ae568420238a7064cac45b15a3fb3155c0437e538b0a70eefdd0f7",
+      "native_rgb_recovery": "Exact inverse of nearest-neighbor expansion; no RGB changes.",
+      "pixel_sha256": "2678fc087f3809310a2f60ccbb9c51828b6123e79abffc5d2a21739fbcce42c7"
+    },
+    {
+      "file": "train_mushroom_7627.png",
+      "split": "train",
+      "training_index": 7627,
+      "class_from_experiment": "mushroom",
+      "source_file": "pair03/x_i.png",
+      "export_sha256": "78077fdd8e7eec5fd372fc3a6056ee11d393b506c838578891d72840eed5f2ee",
+      "native_rgb_recovery": "Exact inverse of nearest-neighbor expansion; no RGB changes.",
+      "pixel_sha256": "94308fc06c0b45d4e0a53ea31bbc4279c02236bfa3ad8b807524d631ca2c8331"
+    },
+    {
+      "file": "train_bicycle_8545.png",
+      "split": "train",
+      "training_index": 8545,
+      "class_from_experiment": "bicycle",
+      "source_file": "pair07/x_j.png",
+      "export_sha256": "69ada44c18d3e3279bad102e6eede000ef847a0146dcc3f49bc1d0321f0ecc1f",
+      "native_rgb_recovery": "Exact inverse of nearest-neighbor expansion; no RGB changes.",
+      "pixel_sha256": "5755973ae4dbfc241fac72603218a880e764b9f1792045f6ae7bb16a99201a2a"
+    },
+    {
+      "file": "train_lion_31376.png",
+      "split": "train",
+      "training_index": 31376,
+      "class_from_experiment": "lion",
+      "source_file": "pair07/x_i.png",
+      "export_sha256": "cfdad3b831c696bc0e3d6af3dd6d2703cec5f6e4e8676173800d52ec5db5f075",
+      "native_rgb_recovery": "Exact inverse of nearest-neighbor expansion; no RGB changes.",
+      "pixel_sha256": "b4176467a44f68299c9201d73222041c407e6061e4cb04d62caf837f725505a8"
+    }
+  ],
+  "checks": [
+    {
+      "pair": 1,
+      "candidate_info_equal": true,
+      "midpoint_export_sha256": "6aacfdedf836fc6da022ef1587387df87ab18bf6602732a03037c1e4043c02da",
+      "midpoint_export_max_rgb_difference": 0.5,
+      "endpoint_labels_and_indices_verified_against_candidates_and_info": true,
+      "full_dataset_independently_verified": false
+    },
+    {
+      "pair": 8,
+      "candidate_info_equal": true,
+      "midpoint_export_sha256": "4f063556622fedde71417889746b43f0ddbf7c9784893c519b228fa578c1442f",
+      "midpoint_export_max_rgb_difference": 0.5,
+      "endpoint_labels_and_indices_verified_against_candidates_and_info": true,
+      "full_dataset_independently_verified": false
+    },
+    {
+      "pair": 3,
+      "candidate_info_equal": true,
+      "midpoint_export_sha256": "5d05ef87ec3cc93b479dbbb0ad6573e752cd0da7b703fdba072dd0fb89daf657",
+      "midpoint_export_max_rgb_difference": 0.5,
+      "endpoint_labels_and_indices_verified_against_candidates_and_info": true,
+      "full_dataset_independently_verified": false
+    },
+    {
+      "pair": 7,
+      "candidate_info_equal": true,
+      "midpoint_export_sha256": "a70ef9e80ae353e845e6eed7a58efcf764fc5ab4495d3a852454ae3068985c31",
+      "midpoint_export_max_rgb_difference": 0.5,
+      "endpoint_labels_and_indices_verified_against_candidates_and_info": true,
+      "full_dataset_independently_verified": false
+    }
+  ],
+  "files": {
+    "train_spider_7758.png": "47526df9715865e8ea0cbe7eed10c6ea85b61cc1c0a0b626e52b7079ec34a789",
+    "train_orange_27735.png": "35adf1b63f67cfc86ff0ed30f2ebcd496aaf5b9e2e5c16fb5d7087c79dfe1cb4",
+    "pair01_midpoint.png": "565d4bd20029217abe6cbf54be99526179ef97f15a543351bf8ae4be95707572",
+    "pair01_midpoint.npy": "ba84fdf5ad810c221ea644a88bfdb95d342fd53ce92b29d42fb1489bf35785ea",
+    "train_chimpanzee_28909.png": "b59cdfd163d6ae2ccddd8d83ddc7cafa416ee11940b136b57b2944c925e67868",
+    "train_rose_9059.png": "1ce328b5644430dd149aa086842b2e748f1af90c5ed3a680350709c98710432f",
+    "pair08_midpoint.png": "a9a9f2dd67dcf22adf2209ef0910fac41dffaec7fa997aa370d827872db66b99",
+    "pair08_midpoint.npy": "27ba7537c3076e07c4155f9b2c1ecf2caac8c0f417cad9a93620615c72bf88cb",
+    "train_butterfly_22868.png": "e09bf7ce9861da4f8a0569b7297ed0553548d46b7d9882d1f31187881ad94771",
+    "train_mushroom_7627.png": "a5ea7dbf9c07ad04160a70243e4e20cfef841699d7ddc8586a3d7b690cca6981",
+    "pair03_midpoint.png": "ad8cd9d47df7e85982862769da72235e9c5efc561e9ad923babb1f01868cfff7",
+    "pair03_midpoint.npy": "34ddc3f9930586e1b2e0e9fe1b4c6df608fb86a16dbee7a3131a36f2ca61b23a",
+    "train_bicycle_8545.png": "a8080226546915666a4b1d403183ef31307e76b535943dc4c4017adb08329edb",
+    "train_lion_31376.png": "b67522c8cc0b4c7121ff460f96986779d8110feb6aa961382fbd11651129bfcd",
+    "pair07_midpoint.png": "03aa0e65e706b545562b2751f25029d05c5f3dccb987e5d8127427b58c342f1d",
+    "pair07_midpoint.npy": "dfb219448665b60383b8ed45c15bdbfa96d3cda62171605504173c2138d09716"
+  }
+}

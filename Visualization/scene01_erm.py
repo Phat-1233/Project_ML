@@ -1,13 +1,11 @@
-"""Scene 01 / 1.1 — Empirical Risk Minimization, timed to Vietnamese speech.
+"""Scene 01 / 1.1 — Empirical Risk Minimization, timed to English speech.
 
 Render through render.py, or use Manim's CLI from this directory.
-The six methods follow the six beats in Mixup_Scene_Specification.md.
+The six methods preserve the original visual beats and transition layout.
 """
 
-import json
 from pathlib import Path
 
-import numpy as np
 from manim import (
     Arrow, Circle, Create, DOWN, Ellipse, FadeIn, FadeOut,
     Group, Indicate, LaggedStart, LEFT, MathTex,
@@ -15,9 +13,12 @@ from manim import (
     TransformFromCopy, UP, VGroup, Write,
 )
 
-from mixup_visuals.components import distribution, erm_handoff_points, image_card, neural_network
+from mixup_visuals.components import distribution, image_card, neural_network
+from mixup_visuals.english_sync import configure_english_timeline, hold_phrase
 from mixup_visuals.narrated_scene import NarratedScene
-from mixup_visuals.theme import ACCENT, BACKGROUND, CAT, DOG, ERM, MUTED, label
+from mixup_visuals.theme import (
+    ACCENT, BACKGROUND, CAT, DOG, ERM, FOREGROUND, MUTED, PANEL, label,
+)
 
 ROOT = Path(__file__).resolve().parent
 
@@ -27,52 +28,25 @@ class Scene01ERM(NarratedScene):
 
     def construct(self):
         narration = self.prepare_narration(1)
-        nominal_times = [0, 5, 10, 16, 22, 30, 32, 35]
-        if len(narration.paragraphs) == 6 and len(narration.sentences) >= 2:
-            # Reveal unseen data at its spoken phrase within the first sentence;
-            # every later visual beat follows its corresponding paragraph.
-            actual_times = [
-                0, narration.sentences[1]["start"],
-                *[paragraph["start"] for paragraph in narration.paragraphs[1:]],
-                narration.duration,
-            ]
-            cues = narration.cues
-            words = [word for cue in cues for word in cue.get("words", [])]
-            tokens = [word["text"].casefold().strip(".,!?;:") for word in words]
-            unseen_phrase = "dữ liệu chưa từng được quan sát".split()
-            for index in range(len(tokens) - len(unseen_phrase) + 1):
-                if tokens[index:index + len(unseen_phrase)] == unseen_phrase:
-                    actual_times[1] = words[index]["start"]
-                    break
-        else:
-            # A silent, uncached layout preview can still use the storyboard.
-            actual_times = nominal_times
-            cues = json.loads((ROOT / "scripts/scene01_captions.json").read_text(encoding="utf-8"))
-        self.configure_timeline(nominal_times, actual_times)
-        self._speech_words = [word for cue in cues for word in cue.get("words", [])]
+        nominal_times = [0, 5, 10, 16, 22, 30, 32]
+        configure_english_timeline(self, nominal_times, (
+            "unseen data", "Ideally", "But this distribution", "So instead", "This principle",
+        ))
         self.camera.background_color = BACKGROUND
         self._add_chrome()
-        self._add_captions(cues)
+        self._add_captions(narration.cues)
         self._training_problem()
         self._generalization()
         self._expected_risk()
         self._finite_sample()
         self._empirical_risk()
-        self._erm_and_transition()
+        self._finish_erm()
 
     def _hold_for_phrase(self, phrase, fallback):
-        """Use the existing word alignment, including inside paragraph beats."""
-        tokens = [word["text"].casefold().strip(".,!?;:") for word in self._speech_words]
-        target = phrase.casefold().split()
-        for index in range(len(tokens) - len(target) + 1):
-            if tokens[index:index + len(target)] == target:
-                onset = self._speech_words[index]["start"]
-                fallback = float(np.interp(onset, self._actual_times, self._nominal_times))
-                break
-        self._hold_to(fallback)
+        hold_phrase(self, phrase, fallback)
 
     def _add_chrome(self):
-        self.header = label("01 / 1.1   EMPIRICAL RISK MINIMIZATION", 20, MUTED)
+        self.header = label("1.1   EMPIRICAL RISK MINIMIZATION", 20)
         self.header.to_corner(UP + LEFT, buff=0.45)
         self.source = label("Images: CIFAR-10 · Krizhevsky, 2009 · cs.toronto.edu/~kriz/cifar.html", 13, MUTED)
         self.source.move_to([0, -2.72, 0])
@@ -147,22 +121,22 @@ class Scene01ERM(NarratedScene):
                         self.layer_labels, self.output_arrow, self.unseen, self.unseen_arrow,
                         self.prediction_cards,
                         self.prediction_labels, self.generalization_title)
-        self.play(opening.animate.scale(0.92), run_time=0.4)
-        self.play(FadeOut(opening), FadeOut(self.source), run_time=0.6)
+        self.play(opening.animate.scale(0.92), run_time=0.2)
+        self.play(FadeOut(opening), FadeOut(self.source), run_time=0.3)
         self.cloud = distribution()
         self.envelope = Ellipse(width=5.05, height=3.15, color=MUTED, stroke_opacity=0.5,
-                                fill_color="#263449", fill_opacity=0.38).move_to([-3.6, 0.65, 0])
-        self.population_label = MathTex(r"P(X,Y)", font_size=32)
+                                fill_color=PANEL, fill_opacity=0.38).move_to([-3.6, 0.65, 0])
+        self.population_label = MathTex(r"P(X,Y)", font_size=32, color=FOREGROUND)
         self.unknown = label("Unknown distribution", 21, MUTED)
         population_heading = VGroup(self.population_label, self.unknown).arrange(RIGHT, buff=0.4)
         population_heading.next_to(self.envelope, UP, buff=0.18)
         self.population = VGroup(self.envelope, self.cloud, self.population_label, self.unknown)
         self.population.move_to([-3.55, 0.15, 0])
 
-        # TeX lays out the complete expression; substrings are animation handles.
+        # Keep one complete expression; the loss handle aligns the next formula.
         self.risk_formula = MathTex(
             r"R(f)=", r"\mathbb{E}_{(X,Y)\sim P}", r"[\ell(f(X),Y)]",
-            font_size=35,
+            font_size=35, color=FOREGROUND,
         )
         self.risk_prefix, self.operator, self.loss = self.risk_formula
         self.risk_title = label("Expected Risk", 31)
@@ -170,11 +144,13 @@ class Scene01ERM(NarratedScene):
         self.risk_block = VGroup(self.risk_title, self.risk_formula, self.glossary)
         self.risk_block.arrange(DOWN, buff=0.50).move_to([3.25, 0.15, 0])
         self.play(Create(self.envelope), FadeIn(self.cloud), Write(self.population_label),
-                  FadeIn(self.unknown), run_time=1.2)
+                  FadeIn(self.unknown), run_time=0.7)
         self.play(Write(self.risk_title), Write(self.risk_formula),
-                  FadeIn(self.glossary), run_time=1.2)
-        self.play(Indicate(self.operator, color=ACCENT, scale_factor=1.04), run_time=0.7)
-        self.play(Indicate(self.loss, color=ACCENT, scale_factor=1.04), run_time=0.7)
+                  FadeIn(self.glossary), run_time=0.5)
+        self._hold_for_phrase("expected loss", 13.1)
+        self.play(Indicate(self.risk_formula, color=ACCENT, scale_factor=1.04), run_time=0.45)
+        self._hold_for_phrase("true data distribution", 14.7)
+        self.play(Indicate(self.risk_formula, color=ACCENT, scale_factor=1.04), run_time=0.45)
         self._hold_to(16)
 
     def _finite_sample(self):
@@ -190,7 +166,7 @@ class Scene01ERM(NarratedScene):
         self.sample.arrange(RIGHT, buff=0.53).move_to([-3.55, -1.65, 0])
         self.sample_frame = SurroundingRectangle(self.sample, buff=0.22, color=ERM, corner_radius=0.1)
         self.sample_title = label("Training Set", 23, ERM).next_to(self.sample_frame, UP, buff=0.14)
-        self.dataset_label = MathTex(r"D=\{(x_i,y_i)\}_{i=1}^{n}", font_size=29)
+        self.dataset_label = MathTex(r"D=\{(x_i,y_i)\}_{i=1}^{n}", font_size=29, color=FOREGROUND)
         self.dataset_label.next_to(self.sample_frame, DOWN, buff=0.16)
         self.training_set = VGroup(self.sample_title, self.sample_frame, self.sample, self.dataset_label)
         self.sampling_arrow = Arrow(
@@ -203,7 +179,7 @@ class Scene01ERM(NarratedScene):
             [-3.55, 0.15, 0]
         )
         self.play(Transform(self.population, population_target), run_time=0.7)
-        self._hold_for_phrase("Những gì chúng ta có", 18.4)
+        self._hold_for_phrase("All we have", 18.4)
         chosen = VGroup(*[self.cloud[i] for i in self.selected_indices])
         rings = VGroup(*[Circle(radius=0.15, color=ACCENT, stroke_width=1.5).move_to(p)
                          for p in chosen])
@@ -216,11 +192,11 @@ class Scene01ERM(NarratedScene):
         self._hold_to(22)
 
     def _empirical_risk(self):
-        self._hold_for_phrase("thay vì tối thiểu hóa", 22.8)
-        self.play(Indicate(self.operator, color=ACCENT, scale_factor=1.04), run_time=1.3)
+        self._hold_for_phrase("instead of minimizing", 22.8)
+        self.play(Indicate(self.risk_formula, color=ACCENT, scale_factor=1.04), run_time=0.6)
         empirical_formula = MathTex(
             r"R_{\mathrm{emp}}(f)=", r"\frac{1}{n}", r"\sum_{i=1}^{n}",
-            r"\ell(f(x_i),y_i)", font_size=35,
+            r"\ell(f(x_i),y_i)", font_size=35, color=FOREGROUND,
         ).move_to(self.risk_formula)
         # Start from the shared loss baseline before centering the taller block.
         empirical_formula.shift(UP * (self.loss.get_y() - empirical_formula[3].get_y()))
@@ -233,39 +209,40 @@ class Scene01ERM(NarratedScene):
         self.minimize.next_to(empirical_glossary, DOWN, buff=0.28)
         empirical_block = VGroup(empirical_title, empirical_formula, empirical_glossary, self.minimize)
         empirical_block.move_to([3.25, 0.15, 0])
-        self._hold_for_phrase("chúng ta tối thiểu hóa giá trị", 26)
+        self._hold_for_phrase("we minimize the average loss", 26)
         # This is a change of objective based on observed data, never an equality
         # between expected and empirical risk. Only one large equation is shown.
         # Replace the complete expression in place. Sequential fades keep the
         # changing glyphs readable instead of overlaying two dense equations.
         self.play(Succession(FadeOut(self.risk_formula), FadeIn(empirical_formula)),
                   Succession(FadeOut(self.risk_title), FadeIn(empirical_title)),
-                  Succession(FadeOut(self.glossary), FadeIn(empirical_glossary)), run_time=1.1)
+                  Succession(FadeOut(self.glossary), FadeIn(empirical_glossary)), run_time=0.55)
         self.risk_formula = empirical_formula
         self.risk_title, self.glossary = empirical_title, empirical_glossary
         self.risk_block = empirical_block
         self.risk_prefix, self.loss = empirical_formula[0], empirical_formula[3]
         self.operator = VGroup(empirical_formula[1], empirical_formula[2])
-        self.play(Indicate(self.operator, color=ACCENT, scale_factor=1.04), run_time=0.9)
-        self._hold_for_phrase("trên tập huấn luyện", 28.4)
+        self.play(Indicate(self.risk_formula, color=ACCENT, scale_factor=1.04), run_time=0.4)
+        self._hold_for_phrase("on the training set", 28.4)
         self.play(Indicate(self.training_set, color=ACCENT, scale_factor=1.025),
-                  Indicate(self.loss, color=ACCENT, scale_factor=1.04), run_time=0.7)
-        self.play(Write(self.minimize), run_time=0.5)
+                  Indicate(self.risk_formula, color=ACCENT, scale_factor=1.04), run_time=0.4)
+        self.play(Write(self.minimize), run_time=0.3)
         self._hold_to(30)
 
-    def _erm_and_transition(self):
+    def _finish_erm(self):
         title = label("Empirical Risk Minimization (ERM)", 30, ERM).move_to([0, 2.65, 0])
-        self.play(FadeOut(self.population_label), FadeOut(self.unknown), run_time=0.4)
+        self.erm_title = title
+        content = VGroup(self.envelope, self.cloud, self.training_set,
+                         self.sampling_arrow, self.sampling_label, self.risk_block)
+        # Center the visible body between the fixed ERM title and subtitle line.
+        # Exclude the population headings, which disappear before the title.
+        content_center_y = (title.get_y() - 3.43) / 2
+        self.play(FadeOut(self.population_label), FadeOut(self.unknown),
+                  content.animate.set_y(content_center_y), run_time=0.4)
         self._hold_for_phrase("Empirical Risk Minimization", 30.45)
         self.play(Write(title), run_time=0.45)
         self.play(Indicate(title, color=ACCENT, scale_factor=1.035), run_time=0.35)
         self._hold_for_phrase("ERM", 31.25)
-        self.play(Indicate(title[-4:-1], color=ACCENT, scale_factor=1.08), run_time=0.35)
+        self.play(title[-4:-1].animate.set_color(ACCENT), run_time=0.35)
+        # End on the ERM highlight after its spoken explanation.
         self._hold_to(32)
-        theory = VGroup(self.envelope, self.cloud, self.risk_title,
-                        self.risk_formula, self.glossary, self.dataset_label, self.minimize,
-                        self.sample_frame, self.sample_title, self.sampling_arrow, self.sampling_label, title)
-        # Public handoff: stable class order and coordinates for Scene 02's match cut.
-        self.handoff_points = erm_handoff_points()
-        self.play(FadeOut(theory), Transform(self.sample, self.handoff_points), run_time=1.5)
-        self._hold_to(35)

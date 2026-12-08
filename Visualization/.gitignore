@@ -1,5 +1,5 @@
 media/
 __pycache__/
 *.pyc
-assets/voiceover/
+assets/voiceover_en/
 assets/whisper/

@@ -1,0 +1,441 @@
+{
+  "schema_version": "1.0",
+  "created_utc": "2026-12-08T00:30:57.197333+00:00",
+  "pair_role": "current_video_pair",
+  "automatic_pair_replacement": false,
+  "runtime_depends_on_visualization": false,
+  "scene_number_note": "User calls this Scene 09; current local EN specification labels prediction behavior Scene 08.",
+  "source_root": "/kaggle/input/datasets/hoangnhiii/mixupsource/Source",
+  "source_sha256": {
+    "cifar/__init__.py": "f04590494e7c83b7f29594521777187745a3bf3a1d784a6696bf231e36cd5d07",
+    "cifar/models.py": "6c79c4e11ae3ff3a3427bdd42f14714b423e967180474be8e559fe8a110fdb5d",
+    "cifar/data.py": "65ba1a465d12bb66052cbbea91e332855ca62be662648bd8c33f3a0f151d0cf9",
+    "experiments/exp32_cifar.py": "27e911ddef247062faa2be4e9f1a687723de399c662864c5de1358994db4a28f",
+    "experiments/exp32_report.py": "a2a8b2a38f4be5fd997fb487e189f306107de033f5fcb075281a561000665db6",
+    "core/trainer.py": "69d3d0f41526874aaaa34288320c1d20361a9e61727f0d7adddd8cf289703659",
+    "core/utils.py": "b649361cb1f8a0dbba05471b1ceb7d88327591b4271863bdb9276ae80c451741"
+  },
+  "checkpoints": {
+    "erm": {
+      "method": "erm",
+      "requested_path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/erm_seed0/final_model.pt",
+      "resolved_path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/erm_seed0/final_model.pt",
+      "checkpoint_sha256": "7ef2ac445e1dad2da9e9b9d4fafa3cc04fc3b89e657aa65fc294f1d361b1e8ad",
+      "selection": "final",
+      "selection_rule": "weights after completed epoch 200",
+      "training_epochs": 200,
+      "selected_epoch_1_based": 200,
+      "seed": 0,
+      "alpha": 0.0,
+      "architecture": "preact_resnet18",
+      "num_parameters": 11171274,
+      "state_dict_key_count": 107,
+      "strict_load": true,
+      "all_loaded_tensors_equal": true,
+      "selected_test_error_percent": 5.569999999999997,
+      "run_dir": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/erm_seed0",
+      "config": {
+        "seed": 0,
+        "epochs": 200,
+        "batch_size": 128,
+        "lr": 0.1,
+        "momentum": 0.9,
+        "wd": 0.0001,
+        "milestones": [
+          100,
+          150
+        ],
+        "gamma": 0.1,
+        "official_lr_offset": false,
+        "workers": 4,
+        "data_dir": "/kaggle/working/data",
+        "out_dir": "/kaggle/working/results",
+        "run_name": "exp32_cifar10/preact_resnet18/erm_seed0",
+        "device": "cuda",
+        "amp": false,
+        "deterministic": false,
+        "no_resume": false,
+        "wandb": false,
+        "wandb_project": "mixup-repro",
+        "limit_batches": 0,
+        "alpha": 0.0,
+        "pairing": "random",
+        "label_mode": "mix",
+        "smoothing": 0.0,
+        "per_sample_lambda": false,
+        "mix_warmup": 0,
+        "input_noise": 0.0,
+        "latent_module": null,
+        "dataset": "cifar10",
+        "model": "preact_resnet18",
+        "no_augment": false,
+        "no_download": false,
+        "test_batch_size": 100,
+        "paper_protocol": true,
+        "protocol_deviations": [],
+        "paper_url": "https://arxiv.org/html/1710.09412v2#S3.SS2",
+        "num_classes": 10,
+        "num_parameters": 11171274
+      },
+      "training_environment": {
+        "python": "3.13.16",
+        "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "cuda_available": true,
+        "torchvision": "0.26.0+cu130",
+        "cuda": "13.0",
+        "cudnn": 92700,
+        "gpu": [
+          "Tesla T4",
+          "Tesla T4"
+        ]
+      },
+      "config_sha256": "4c02cb572760a4acf4df1edc7c81428d0a02135031ffa616cc49873d6bd66a9f",
+      "history": {
+        "path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/erm_seed0/history.csv",
+        "sha256": "01bcdc629f372ed373ba5b64d47051e93ccaf39b633a27a1e732ca79a9fbacb3"
+      },
+      "summary_sha256": "1ce8a7bc7ecce1ad6536f5edac090d022805e534c4fca6d6bba6d0bb9acb5828"
+    },
+    "mixup": {
+      "method": "mixup",
+      "requested_path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/mixup_a1_seed0/final_model.pt",
+      "resolved_path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/mixup_a1_seed0/final_model.pt",
+      "checkpoint_sha256": "131a7b413b2073c6c2239b8fbe4b4eb23feb2053d1583af6ccd04122b3a92935",
+      "selection": "final",
+      "selection_rule": "weights after completed epoch 200",
+      "training_epochs": 200,
+      "selected_epoch_1_based": 200,
+      "seed": 0,
+      "alpha": 1.0,
+      "architecture": "preact_resnet18",
+      "num_parameters": 11171274,
+      "state_dict_key_count": 107,
+      "strict_load": true,
+      "all_loaded_tensors_equal": true,
+      "selected_test_error_percent": 4.149999999999999,
+      "run_dir": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/mixup_a1_seed0",
+      "config": {
+        "seed": 0,
+        "epochs": 200,
+        "batch_size": 128,
+        "lr": 0.1,
+        "momentum": 0.9,
+        "wd": 0.0001,
+        "milestones": [
+          100,
+          150
+        ],
+        "gamma": 0.1,
+        "official_lr_offset": false,
+        "workers": 4,
+        "data_dir": "/kaggle/working/data",
+        "out_dir": "/kaggle/working/results",
+        "run_name": "exp32_cifar10/preact_resnet18/mixup_a1_seed0",
+        "device": "cuda",
+        "amp": false,
+        "deterministic": false,
+        "no_resume": false,
+        "wandb": false,
+        "wandb_project": "mixup-repro",
+        "limit_batches": 0,
+        "alpha": 1.0,
+        "pairing": "random",
+        "label_mode": "mix",
+        "smoothing": 0.0,
+        "per_sample_lambda": false,
+        "mix_warmup": 0,
+        "input_noise": 0.0,
+        "latent_module": null,
+        "dataset": "cifar10",
+        "model": "preact_resnet18",
+        "no_augment": false,
+        "no_download": false,
+        "test_batch_size": 100,
+        "paper_protocol": true,
+        "protocol_deviations": [],
+        "paper_url": "https://arxiv.org/html/1710.09412v2#S3.SS2",
+        "num_classes": 10,
+        "num_parameters": 11171274
+      },
+      "training_environment": {
+        "python": "3.13.16",
+        "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "cuda_available": true,
+        "torchvision": "0.26.0+cu130",
+        "cuda": "13.0",
+        "cudnn": 92700,
+        "gpu": [
+          "Tesla T4",
+          "Tesla T4"
+        ]
+      },
+      "config_sha256": "8268463d0eed4e3367c835a1186d86df43cf0fb008d3c3bccb99aad5439f6e66",
+      "history": {
+        "path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/mixup_a1_seed0/history.csv",
+        "sha256": "77975ab7afbdd9bb3c1d790c0d9f5b6479d41f76eb5ed895ef0e162a9f994d9c"
+      },
+      "summary_sha256": "ce02b9fc79c4c87c574ec8a9b527272f888a6e97aeca9572415ac80492f30ebf"
+    }
+  },
+  "class_order": [
+    {
+      "id": 0,
+      "name": "airplane"
+    },
+    {
+      "id": 1,
+      "name": "automobile"
+    },
+    {
+      "id": 2,
+      "name": "bird"
+    },
+    {
+      "id": 3,
+      "name": "cat"
+    },
+    {
+      "id": 4,
+      "name": "deer"
+    },
+    {
+      "id": 5,
+      "name": "dog"
+    },
+    {
+      "id": 6,
+      "name": "frog"
+    },
+    {
+      "id": 7,
+      "name": "horse"
+    },
+    {
+      "id": 8,
+      "name": "ship"
+    },
+    {
+      "id": 9,
+      "name": "truck"
+    }
+  ],
+  "preprocessing": {
+    "source": "cifar.data.transforms(augment=False, normalize=True), evaluation branch",
+    "input_format": "original RGB uint8 HWC 32x32 -> ToTensor float32 CHW /255",
+    "mixing": "lambda*cat_tensor + (1-lambda)*dog_tensor before Normalize; no uint8 requantization",
+    "mean": [
+      0.4914,
+      0.4822,
+      0.4465
+    ],
+    "std": [
+      0.2023,
+      0.1994,
+      0.201
+    ],
+    "random_augmentation": false,
+    "resize": false,
+    "lambda_grid": {
+      "start": 0,
+      "stop": 1,
+      "step": 0.01,
+      "count": 101
+    }
+  },
+  "images": {
+    "cat": {
+      "class_id": 3,
+      "split": "train",
+      "index": 9,
+      "batch": "data_batch_1",
+      "video_asset": "train_cat_0.png",
+      "pixel_sha256": "e3124e2ceeca867b52ad29e3305ce39c0d7c3acb98c87c3c6833e0fdf6730fb2",
+      "loaded_from": "torchvision.datasets.CIFAR10",
+      "dataset_root": "/kaggle/working/scene09_cifar",
+      "canonical_pixel_match_verified": true,
+      "exported_file": "images/cat.png"
+    },
+    "dog": {
+      "class_id": 5,
+      "split": "train",
+      "index": 27,
+      "batch": "data_batch_1",
+      "video_asset": "train_dog_0.png",
+      "pixel_sha256": "d920bc307dde0dcd3b8df0b3bf667dd0d08fa44ee827f8caf616722a65e06d25",
+      "loaded_from": "torchvision.datasets.CIFAR10",
+      "dataset_root": "/kaggle/working/scene09_cifar",
+      "canonical_pixel_match_verified": true,
+      "exported_file": "images/dog.png"
+    }
+  },
+  "image_dataset_source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+  "image_citation": "Alex Krizhevsky, Learning Multiple Layers of Features from Tiny Images, 2009.",
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "pillow": "13.0.0",
+    "matplotlib": "3.10.0",
+    "device": "cuda",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "hardware": "Tesla T4",
+    "cpu_threads": 2,
+    "inference_batch_size": 64,
+    "deterministic_algorithms": true,
+    "tf32": false,
+    "dtype": "float32"
+  },
+  "verification": {
+    "shape": [
+      101,
+      10
+    ],
+    "all_probabilities_valid": true,
+    "same_input_verified_by_hooks": true,
+    "repeat_bitwise_equal": true,
+    "repeat_max_abs_difference": {
+      "erm": 0.0,
+      "mixup": 0.0
+    },
+    "normalized_input_sha256": "0876e8143671bf946f5603c13b985ef001134b12eb9eb0ae43eae2fc3448e5ba",
+    "batch_input_sha256": [
+      "410d18cbb82fd7c319d2ee2857c872c868be314bde73e5a2c1f42fbe031ab92c",
+      "cf86a01662b9506e5b84d08ac83910534115cb04003aa9dce657ea5ec8a39cba"
+    ],
+    "sample_input_sha256": [
+      "139988122f773ca8ddc317517032ff243536d720bbbfde3e8d1851a75c3a7bfc",
+      "4ae474ddfb32b4d793fa75f1281c8ab5964c83b2bb284106b800984134480e7d",
+      "d3df53536f1da9ae72f72cf164ffc233d3e7befb7062fae7c5b284ba65f9a6a0",
+      "82b503602f9b4891f797ca3dadae0e359629ebd4eea7e873eaf00192f400b39b",
+      "9b32dd5c6de83b3416eb2878c3a770f8fed67c2d5f627da0770c8b02ab9a3c98",
+      "0871993d7efdeea34f79b156e6f5beecfb993b5378fc1261709b8eea25a0872a",
+      "3bbab9cc88679f8c92e843013c3b7d4629f4811bdc011307ba2a7054fe961f1a",
+      "41c10ae436ff2516d37deed02620853fd0ca215f52451f851f489a5fabcffd63",
+      "58a43655dbb8689d1cf6f036ffe4ee5ac9491b4b5b185ec1b942eddb964d8e52",
+      "d77bb118e7b2dde38e68fe7387e977ff306a0aed449fa6738f4b74712a8330ee",
+      "094795767c045da31871025f14300daa8334a8e963852ea28db4d4ae81089cc0",
+      "8b90317ff660b05cae6d70b1ce86c0e83f8a95ebcd546762ba5c51e46a7cb5d9",
+      "4c26a7230b20a823d8e106eac339c062f973d384b7f609f7f60819f39f467e50",
+      "985be067c1881661f4a0867aaaf5796326d0ff2297b45084205c11cbb191fe1c",
+      "c6e44af0cf93ede0b9b6259b1ceeafc5fffcc37fa979fc77f3a97f0e59b1aea6",
+      "a4c09496fd2451eb3b7e9e1ae7f07d62cce3ac5e7c4c668e4fec4fbf6448e174",
+      "2ddd2b447203e78850cc4fcd45704e09f98036c8813de6c0a782a8128a3c5fc8",
+      "3db5876fc8adc3199362944160cff7cff234c01dcbe5216a48d39194430796d2",
+      "2cd5ad685d192f7ef30bf66d0495b11f87e839b948eb76781f6122d5e71a1197",
+      "ad5c2b9aff1bc7c094367d06c87a491e85fafd95ea211f030b548fcfdd7c1e88",
+      "017cd6db849163cac11310e723c0da416b8446bf360b2b7a44c1615c2e1715d8",
+      "bab7e5367e2bcce1052d58055284204020143b91b8ebd8c003e328b53d6ed21d",
+      "6196d5308680329b1b1607baeac8381433c3fd6cd5a12db2adba7320f59f0423",
+      "7d300673256dc9a249be5f22d79dc6f9d42f54b60e459a70aa3c7bb3e5c7040f",
+      "babc8b64e24758e85f9abe17554d27f6812f190af4884c97801d96a642c347d3",
+      "0297eee5595c7e12088a8449ff6dbdd0361afef5d9c5470378e8aa8c874667cd",
+      "94d518fd4ad2b43da88fe27acf6f2ee161cde92eba8f6771647257b8e4f689d6",
+      "4f8cb2bd2859b7ad6f014b82ab4156304f387f6c671190185f867c436ce15c6b",
+      "f0df2217fe04bdedc3c201a785a1da03b6db27015f3432fae76519e97d862fdb",
+      "c2b14fd90cc5e28f76452ff5e33438bba5c1af1a01fc3e131d103bed45e155ed",
+      "89eaf1ca0fbadc62851feb895bc5b42e025cecfad6d340e1c8c6dfefc95bc8f6",
+      "860f2306e62a79989eb4c855eef9ed9304415abfc0aa2f255ac86c75430a39a4",
+      "6851bc56fcd1cfff73decf31877045e2c1035f240395f0955383240a52c7c1f3",
+      "4e2d636e2ad6f740f6a67766372339491158a7f323ad3169435c9b35bbb5b6c5",
+      "89eea01d74f00859f8a94ee7df5504451264de9620cfd7df3e46f6a2ad8d86a6",
+      "5c03402d73b02cd2836dedeaad7ea44abca43199868e07fbae2d060d04aaea11",
+      "8b9105970f7cbd0ffba445fab46cb24668e2fbf40a86b668649a952c23f8fb04",
+      "6d96e8ac58a87ecc6ae8e7156a8d0cc01c7408711d94ee9d4da848dd8bb76679",
+      "4f7b49c6de61d8d61a4422046e2d10f85b366f01600750dd4a2c2d6d0f1a2ad7",
+      "c2536ef506fd344c6bb52ceb79fb06efd37fe93d075a9d0b1563817dc7b134c1",
+      "484ed06ec3f30696dff6703ee92b18932cc041fdfdfee914ed77ebe08fb2fc5a",
+      "f50947d3b1a407ffc4cdbc156304e8c2160eae7fd32081dcc72f3a15065ad2a1",
+      "2ac4e88721713f20a61a233d3f078f40dd17b65945fd12a44b1a433cc46a3e71",
+      "e7b58a9aeec7f2529826de9da6e1af51b989ab0caca294046eb31e7ad4a096f8",
+      "2e255e8acbe2c5bcc3d048dcb19e872abaa4dda12b9f52c7889335c3f0f594d4",
+      "de7502151abb8c860d8b2232a68bdd0b581973aebb1a567f645377aec6c0c190",
+      "bf296ab2675b58ade4c9e2a70c00ac15d05d0315bf0eda0432412e0be1879f98",
+      "8f3f010c294b5eab4aa75bb00c38e3f34c938c17d340b5b2bd31e9a42c641f92",
+      "fd18b0a2ef4d8dd736f1c9534a9866d04a6c7ca4f347bed1ac19747bee58e8ca",
+      "d1150cf2d63171a8c4d978ed83251b1655295fe1a8e2a78a8899123ff1c9fec1",
+      "addb5f4c898ddef478bec02009dc61e36ce770117cb142002d94c9266e4a38fc",
+      "e9811b465b02d38bc6ccdf383254f2f6496bd6e4065477b633e5ec2d3c99da12",
+      "2def69feaf57228f4e079b6db964657f0af5d8edda7c2ac37c30b36ebc7aa369",
+      "9eee359648a652e28e41b94cf5306152d0868c9a7ed4740440356b2f11318d78",
+      "41793fdda1e2458aced47ecff8c37f72862b7a93e67a9896a471820cec60c1ef",
+      "5337ff12dcaf60b6d66b520151f9649ce6028ec020e6bcc49d8cd4614f50c3d6",
+      "86f831f89093060c4ff68596174cc61070b291a172cc519f60d040970e3c00df",
+      "f4ea869e52625e7fa3b3881c4f00939485a7971ca6ccc48de05e59d089e9c9bc",
+      "5aaf9a366492891ee411cddb618c1e861eb0b71183af107f4ac050e7169c72e2",
+      "cfad33b60f2626bb9d27b3ed4c9f93b860f0c7397ddc23ed149dc5befdcf05a1",
+      "94ae928e78764f4cf7ffa5a441099eb80b49a580d12c3e6136381cc10372952e",
+      "9fa41cfb790ef73288ecee2dd2f872bb17efc76eac27fa9377eba94b0407527a",
+      "351a9c3e3e38c06b9156812acb8c9e249a0137ae41e0e263acafaa6fbba4c1aa",
+      "d741445e52c62df6b7fa4209b6a52984cae782352f5071eacbd121c25f05e194",
+      "69bb3adbe2968c050c961bb90c31bf1c2f2c1cb51d36d0698863043293416320",
+      "2ad0a2883a8455bdb7d10b737f9b48cd2a928fd1e040f4bc274381779be8aa3b",
+      "ca99e29cc8469e37d550a4395d16d53320c8da4c68b4eed0362c8f2bdacd656d",
+      "31d81048f7f80adf5e0a9da08d6d1d7df64b5df4ee0e7ad01d9ac1f2e55cac41",
+      "d5dc4f8acee0c8ad64292371477bb26a1bde8af48180a2c9f290be85562175bc",
+      "e6ef07c2cd0a3e5f6af1a01b90479d89797928ea03e47bcfe7c6bfdd65657fe8",
+      "187607d44340486e70d4c1315c17bd5cd47106ace3b71becedbb45b5b0b51da9",
+      "a0919c06520000f4dd5b81be8ea47b1357fcfa5f32ab4469d1a93fe7f334611d",
+      "a8d9f5a218ab457450a0979080b8b5c1883524b516c396473ab4ddf5506185cc",
+      "86e43d4633ff4ff3c2f4599af7aa875bc8630342aed2e7b6d7c608bda624f80e",
+      "e5c5a6fa7677557ab44190c9753de9b25dba824bb92fb31b3375e2842947cd3c",
+      "ac1f34b90f5cb607892822091eca0e79a256d5f7266a3aec2c171848aefee0af",
+      "f6f3c79ece4724a1f65604be45a61347a49836299319ebee355e30491b9997a9",
+      "7ceefc40214aa79fece792ff95eac1a7df482ae528b4cb47da61c7f98cc6340b",
+      "769c2a15ec711c0c48300e2585a3414cd56167dbab41dd68f1b62ebc141c74c7",
+      "7085a622960fb70db893201d6636d0708ac14f195bf52e62ba6346e7fbe2ea0f",
+      "51b2aff7fd0a1ad235c707fbab5ecbfdf69b19c6b5da5cf432af2310518ffe2f",
+      "f298f519511088fc88839a91121d3b7c8dcb0bfa3d8d76d23a9358c51700ccc9",
+      "f29e406798c37096bae41e3e0fba8b67ddd941c2ce45983989af410a2bb1f593",
+      "4a440870255cd04cea163a99c048a7c7082ab5da900fc6cba47e8d26d51944fd",
+      "a69bd438775fe42fe369815cc8b4016fb5919b0a1d4367eb09496b76296b19ec",
+      "dccf9128a29317588f8e64dc3b2d5629b411ebda73be8608b27d454654a3d0b2",
+      "965584d1141e633d6afdf0915263f8b051fdebbfdd6b23661e50f4cdc00a3ebd",
+      "c95d9c74cb0f8a7a7323fc0f114790ea8363af87fac25f291333cad05f5ba438",
+      "0d3035ce8d16b87406eb5357e3ea9e2b218e42e1feefa81770c19b87c91127b3",
+      "9903405338d8c24959151b5df445adc4211f07d3e178e59e2b720242ef41fbfb",
+      "8cfbdae5e919f4514408fb88465d438650edef31484d268fb354f40360f8407f",
+      "338837acd468d359ad09792102d79a2fe843d9c247a72d4f817322a009c75853",
+      "f53c9fb0690b08652877aed9876e21d1c907f4366c58ec8dab8c77db07c5a961",
+      "6168b9dc21f38472f595d0f2b20ddc1b0e18355feaab8a42e1f5c02f805ce37f",
+      "cf5b0454141ddb4026ccfee7e4bd6ff6fbb8a302da233d39175b0d1a72cac7af",
+      "2d7d88706b5f6439fd0d8e000eb1ea11c91ad4dedfc78ff0f73d717af3987926",
+      "e6e66ab15b5c61440074dbabaaba0a1c0126e0f6abd40cef6c1b9b758b2ed67b",
+      "e6c2b6a81b85b4f5c42414ae84610aa10ab2777133cb93da9e413e1750e05a7f",
+      "2ccd31f4d5952e2d673a2d4676fc4d1ec3331fdf5b188b97a4022ff2da7d906d",
+      "477455adc4fd0e93daca975c8ba2dfaa6cbc5c5daf79d92294a95ad0a26a39b6",
+      "30aa7b87b0245c7d531ced4699c1c5496599f0ff8e1ff4d3e3b4749e695aafc5"
+    ],
+    "probability_sha256": {
+      "erm": "98894f18937df7c248934ed7da5fb945bbbf06dd22ceeb46e4a557c45340bf11",
+      "mixup": "8ff18cb8185db391f69e8bbc251fb48a38a71a9dc534fe57338f8642bfc6ca76"
+    }
+  },
+  "reproducibility_scope": "bitwise replay checked in this runtime; no cross-platform bitwise guarantee",
+  "archive_inputs": [],
+  "suitability_criteria": {
+    "all_four_endpoint_predictions_correct": true,
+    "minimum_erm_miss_points": 5,
+    "minimum_erm_minus_mixup_miss_rate": 0.05,
+    "maximum_mixup_to_erm_ptv_ratio": 0.9
+  },
+  "artifacts_sha256": {
+    "images/cat.png": "a8c5084f6370e76270170a43930ef5bac64918a7226a35760d93b9db983a9d5b",
+    "images/dog.png": "82dbfe04952d746c82b191a61454dc767ac340ff788e86f4351518dda93bdc01",
+    "predictions.csv": "ec112f448a87657c667aa5e8b3e988a7e138564fe21f52cca738f43b567a4717",
+    "predictions.json": "9f41556104f1e2a3414b913d24e97fd89c572548d84021e5ec63d46142ca7de3",
+    "preview.png": "231a404b92fb47ddc0258fe48aa190c61cbf8bddfdcf178b17d9eae7ada8e516",
+    "summary.json": "ca0c8be732cefdffdf84e45b4795db098e48a6af9c783e0f2bcf37d9f1a2b87a"
+  },
+  "metadata_limit": "Seed/epoch of raw state_dict depend on authentic adjacent run logs from the same snapshot.",
+  "survey": {
+    "enabled": false,
+    "canonical_pair_replaced": false
+  },
+  "original_checkpoint_files_unchanged_verified": true
+}

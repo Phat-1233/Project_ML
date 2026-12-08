@@ -2,11 +2,11 @@
 
 import numpy as np
 from manim import (
-    Group, ImageMobject, Line, Rectangle, RESAMPLING_ALGORITHMS, VGroup,
+    Group, ImageMobject, Line, MathTex, Rectangle, RESAMPLING_ALGORITHMS, Text, VGroup,
 )
 
 from mixup_visuals.interpolation import mixup_pixels
-from mixup_visuals.theme import ACCENT, CAT, DOG, FOREGROUND, MUTED, label
+from mixup_visuals.theme import ACCENT, CAT, DOG, FONT, FOREGROUND, GRID_COLOR, MUTED, label
 
 
 class PixelInterpolation:
@@ -18,7 +18,7 @@ class PixelInterpolation:
     Source arrays are copied and made read-only, so no animation edits them.
     """
 
-    CHANNEL_COLORS = ("#F08A91", "#8ED5A6", "#93BDF7")
+    CHANNEL_COLORS = ("#FF6467", "#75D975", "#629BFF")
     CROP_SIZE = 5
 
     def __init__(self, cat_pixels, dog_pixels, cat_weight=0.7, pixel=(16, 16)):
@@ -48,8 +48,8 @@ class PixelInterpolation:
                             column_start, column_start + self.CROP_SIZE)
 
         self.zooms = Group(
-            self._zoom(self.cat_pixels, "Cat", CAT, -4.8),
-            self._zoom(self.dog_pixels, "Dog", DOG, 4.8),
+            self._zoom(self.cat_pixels, "x_i", CAT, -4.8),
+            self._zoom(self.dog_pixels, "x_j", DOG, 4.8),
         )
         self.rows = VGroup(*[
             self._channel_row(channel, index, color)
@@ -69,9 +69,17 @@ class PixelInterpolation:
 
     def _channel_row(self, channel, index, color):
         value = f"{self.exact_rgb[index]:.3f}".rstrip("0").rstrip(".")
-        text = (f"{channel}:  {self.cat_weight:g} × {self.cat_rgb[index]}"
-                f" + {1 - self.cat_weight:.6g} × {self.dog_rgb[index]} = {value}")
-        row = label(text, 22, color)
+        prefix = f"{channel}:  "
+        cat_term = f"{self.cat_weight:g} × {self.cat_rgb[index]}"
+        dog_term = f"{1 - self.cat_weight:.6g} × {self.dog_rgb[index]}"
+        dog_start = len(prefix) + len(cat_term) + len(" + ")
+        text = f"{prefix}{cat_term} + {dog_term} = {value}"
+        # Index ranges keep source terms distinct even when their RGB values match.
+        row = Text(text, font=FONT, font_size=22, color=FOREGROUND, t2c={
+            "[0:1]": color,
+            f"[{len(prefix)}:{len(prefix) + len(cat_term)}]": CAT,
+            f"[{dog_start}:{dog_start + len(dog_term)}]": DOG,
+        })
         if row.width > 6.3:
             row.scale_to_fit_width(6.3)
         return row.move_to([0, -0.5 - 0.55 * index, 0])
@@ -86,12 +94,12 @@ class PixelInterpolation:
         grid = VGroup(*[
             Line([x - 0.55 + offset * 0.22, -1.4, 0],
                  [x - 0.55 + offset * 0.22, -0.3, 0],
-                 stroke_color=FOREGROUND, stroke_width=0.5, stroke_opacity=0.35)
+                 stroke_color=GRID_COLOR, stroke_width=0.5, stroke_opacity=0.7)
             for offset in range(1, self.CROP_SIZE)
         ], *[
             Line([x - 0.55, -1.4 + offset * 0.22, 0],
                  [x + 0.55, -1.4 + offset * 0.22, 0],
-                 stroke_color=FOREGROUND, stroke_width=0.5, stroke_opacity=0.35)
+                 stroke_color=GRID_COLOR, stroke_width=0.5, stroke_opacity=0.7)
             for offset in range(1, self.CROP_SIZE)
         ])
         selected = Rectangle(width=0.22, height=0.22, stroke_color=ACCENT,
@@ -99,7 +107,7 @@ class PixelInterpolation:
             x - 0.55 + (self.pixel[1] - column_start + 0.5) * 0.22,
             -0.3 - (self.pixel[0] - row_start + 0.5) * 0.22, 0,
         ])
-        title = label(name, 22, color).move_to([x, 0.025, 0])
+        title = MathTex(name, font_size=30, color=color).move_to([x, 0.025, 0])
         coordinate = label(f"(r, c) = {self.pixel}", 16, MUTED).move_to([x, -1.65, 0])
         rgb = label(str(tuple(int(value) for value in pixels[self.pixel])),
                     18, color).move_to([x, -2.0, 0])
