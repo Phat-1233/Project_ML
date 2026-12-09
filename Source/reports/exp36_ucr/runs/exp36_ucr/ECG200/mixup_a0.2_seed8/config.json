@@ -1,0 +1,56 @@
+{
+  "config": {
+    "seed": 8,
+    "epochs": 10,
+    "batch_size": 16,
+    "lr": 0.001,
+    "momentum": 0.9,
+    "wd": 0.0,
+    "milestones": [],
+    "gamma": 0.1,
+    "official_lr_offset": false,
+    "workers": 0,
+    "data_dir": "/kaggle/working/data",
+    "out_dir": "/kaggle/working/results",
+    "run_name": null,
+    "device": "cpu",
+    "amp": false,
+    "deterministic": false,
+    "no_resume": true,
+    "wandb": false,
+    "wandb_project": "mixup-repro",
+    "limit_batches": 0,
+    "alpha": 0.2,
+    "pairing": "random",
+    "label_mode": "mix",
+    "smoothing": 0.0,
+    "per_sample_lambda": false,
+    "mix_warmup": 0,
+    "input_noise": 0.0,
+    "latent_module": null,
+    "dataset": "ECG200",
+    "ucr_dir": null,
+    "hidden": 128,
+    "eval_batch_size": 1024,
+    "data_source": "kaggle_input: /kaggle/input/datasets/nguynlthanhan/ucr-ecg-forda/ECG200",
+    "data_files": [
+      "/kaggle/input/datasets/nguynlthanhan/ucr-ecg-forda/ECG200/ECG200_TRAIN.txt",
+      "/kaggle/input/datasets/nguynlthanhan/ucr-ecg-forda/ECG200/ECG200_TEST.txt"
+    ],
+    "classes": [
+      "-1",
+      "1"
+    ],
+    "n_train": 100,
+    "n_test": 100,
+    "length": 96
+  },
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "cuda_available": false,
+    "torchvision": "0.26.0+cpu"
+  }
+}

@@ -1,0 +1,4 @@
+dataset,train,test,độ dài,số lớp,nhãn gốc,phân bố lớp train,nguồn
+ECG200,100,100,96,2,"['-1', '1']","[31, 69]",kaggle_input: /kaggle/input/datasets/nguynlthanhan/ucr-ecg-forda/ECG200
+ECG5000,500,4500,140,5,"['1', '2', '3', '4', '5']","[292, 177, 10, 19, 2]",kaggle_input: /kaggle/input/datasets/nguynlthanhan/ucr-ecg-forda/ECG5000
+FordA,3601,1320,500,2,"['-1', '1']","[1846, 1755]",kaggle_input: /kaggle/input/datasets/nguynlthanhan/ucr-ecg-forda/FordA

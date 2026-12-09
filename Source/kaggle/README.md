@@ -11,6 +11,8 @@ máy cá nhân là như nhau.
 | `exp33_speech.ipynb` | 3.3 Speech Commands: 6 cấu hình của Bảng 4 ({LeNet, VGG-11} × {ERM, α=0.1, α=0.2}) × `SEEDS`, tự tải dữ liệu + cache spectrogram, tự resume, gom bảng + biểu đồ | ước lượng 2–4 giờ cho 3 seed trên T4 x2 (chưa đo) |
 | `exp34_noisy.ipynb` | 3.4 nhãn nhiễu: 4 cấu hình tốt nhất của Bảng 2 cho một mức nhiễu (`NOISE`) mỗi phiên, tự resume, gom bảng + biểu đồ so với bài báo | ~6–8 giờ mỗi mức nhiễu (4 × 200 epoch) |
 | `exp36_uci.ipynb` | 3.6 UCI: kiểm tra dữ liệu, Bảng 4 (7 bộ × raw/standardized × ERM/mixup × 10 seed), quét α, 100 epoch, báo cáo + biểu đồ | **CPU**, không cần GPU: 1–1,5 giờ |
+| `exp36_ucr.ipynb` | 3.6 mở rộng (điểm thưởng): ERM vs mixup trên chuỗi thời gian UCR (ECG200, ECG5000, FordA), α ∈ {0.1, 0.2, 0.4, 1, 2} x 10 seed, 10 epoch | CPU, 10-15 phút |
+| `exp36_ucr_e100.ipynb` | 3.6 mở rộng (UCR): 100 epoch, ERM vs mixup α=1 x 3 seed | CPU, 10-20 phút |
 | `exp38_ablation.ipynb` | 3.8 ablation: chạy thử rồi chạy các biến thể của Bảng 5, gom bảng + biểu đồ so với bài báo | ~ số lần chạy × thời gian 1 lần |
 
 ## Lần đầu: đưa code lên Kaggle
@@ -105,3 +107,17 @@ khi có thể.
   `best_err` là lựa chọn báo cáo mặc định của repo; mục 3.2 không nói rõ quy tắc chọn checkpoint.
 - `results_logs.zip` là bản log nhẹ để tải về và chia sẻ, không chứa `.pt`.
   Để resume ở phiên sau, dùng thư mục `results` được lưu trong Output, không dùng bản zip log.
+
+## 3.6 mở rộng: chuỗi thời gian UCR (`exp36_ucr.ipynb`, `exp36_ucr_e100.ipynb`)
+
+- Giao thức giữ như 3.6: MLP 2x128 ReLU, Adam mặc định, batch 16; split train/test gốc của UCR; mỗi chuỗi = 1 vector.
+- Dữ liệu phải upload tay vì timeseriesclassification.com chặn tải bằng code (HTTP 403), aeon/Zenodo bị timeout.
+  Tải `ECG200.zip`, `ECG5000.zip`, `FordA.zip` bằng trình duyệt từ
+  `https://www.timeseriesclassification.com/aeon-toolkit/<tên>.zip` → Kaggle **Upload** thành dataset → **Add Input**.
+  Nguồn thực tế được ghi trong `config.json` của mỗi lần chạy (`data_source`).
+- Code: `experiments/exp36_ucr.py` (1 lần chạy), `experiments/ucr_data.py` (đọc .ts/.tsv/.txt, kiểm tra kích thước
+  so với DataSummary của UCR), `experiments/exp36_ucr_report.py` (bảng + kiểm định nhanh),
+  `experiments/exp36_ucr_pack.py` (xuất thư mục giống `reports/exp36`), test `tests/test_ucr_data.py`.
+- Kết quả 10 epoch ở `results/exp36_ucr/`, 100 epoch ở `results/exp36_ucr_e100/`; chạy lại notebook sẽ bỏ qua lần chạy đã xong.
+- Kết quả đã nộp: `reports/exp36_ucr/`. Dựng lại từ log có sẵn:
+  `python experiments/exp36_ucr_pack.py --out-dir reports/exp36_ucr/runs --dest reports/exp36_ucr`

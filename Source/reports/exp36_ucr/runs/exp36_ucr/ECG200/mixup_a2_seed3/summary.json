@@ -1,0 +1,11 @@
+{
+  "best_err": 14.000000000000002,
+  "last_err": 15.000000000000002,
+  "median_last10_err": 19.499999999999993,
+  "epochs_run": 10,
+  "mean_epoch_time_s": 0.014119768142700195,
+  "last_test_err": 15.000000000000002,
+  "last_test_err_top5": 0.0,
+  "last_train_err": 8.999999999999996,
+  "last_train_err_top5": 0.0
+}
