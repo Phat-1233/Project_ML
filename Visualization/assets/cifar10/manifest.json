@@ -1,0 +1,95 @@
+{
+  "dataset": "CIFAR-10",
+  "source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+  "citation": "Alex Krizhevsky, Learning Multiple Layers of Features from Tiny Images, 2009.",
+  "canonical_pair": {
+    "x_i": "train_cat_0.png",
+    "x_j": "train_dog_0.png",
+    "cat_train_index": 21739,
+    "dog_train_index": 28144,
+    "lambda_convention": "lambda*Cat + (1-lambda)*Dog",
+    "selection_source": "scene08_between/candidate01_cat21739_dog28144",
+    "selection_manifest_sha256": "0147b1de5f4e48862c5900a374f1fc06b2300dfe47c8fcf1f0d0e4215d6d7262",
+    "derivations": "canonical_pair.json"
+  },
+  "note": "Unseen cards are from test_batch; predictions in the scene are illustrative, not measured.",
+  "images": [
+    {
+      "file": "train_cat_0.png",
+      "batch": "data_batch_3",
+      "index": 21739,
+      "class_id": 3,
+      "class": "cat",
+      "split": "train",
+      "pixel_sha256": "57e57cca7b142955d4c13894184b833c662f949611a473080fdcb4bf805f4386",
+      "batch_index": 1739,
+      "file_sha256": "2040e79ccda1d36988a3a7bb93c1c6bf25f7421d3536acf8e216d0b91cda538c"
+    },
+    {
+      "file": "train_cat_1.png",
+      "batch": "data_batch_1",
+      "index": 17,
+      "class_id": 3,
+      "class": "cat",
+      "split": "train",
+      "pixel_sha256": "7d4e66c787c5b7936d4eceefe1099de1b005c59edc09b753a5617faee86d7332"
+    },
+    {
+      "file": "train_cat_2.png",
+      "batch": "data_batch_1",
+      "index": 21,
+      "class_id": 3,
+      "class": "cat",
+      "split": "train",
+      "pixel_sha256": "2ae697eebae0c7d692aeaea28d60924df762e8de8c8e742bd202e0d8a6c817d9"
+    },
+    {
+      "file": "train_dog_0.png",
+      "batch": "data_batch_3",
+      "index": 28144,
+      "class_id": 5,
+      "class": "dog",
+      "split": "train",
+      "pixel_sha256": "1ebec95d50f9d76d86743c872f165f9f40d3fef689464493fc7e88cac967063c",
+      "batch_index": 8144,
+      "file_sha256": "21ea152585f1419183995799bee2e070e8d1180898f1096ef3a6bfd14bed10f1"
+    },
+    {
+      "file": "train_dog_1.png",
+      "batch": "data_batch_1",
+      "index": 40,
+      "class_id": 5,
+      "class": "dog",
+      "split": "train",
+      "pixel_sha256": "b7997851711985ebe3ae931e0540a05fa73730617837e5a9ed9b513879dbbf0d"
+    },
+    {
+      "file": "train_dog_2.png",
+      "batch": "data_batch_1",
+      "index": 51,
+      "class_id": 5,
+      "class": "dog",
+      "split": "train",
+      "pixel_sha256": "805529cf088b9160e46eb47a05d12cff61a3da5b2b4c3ae484b71a7c5528cb6d"
+    },
+    {
+      "file": "unseen_cat_0.png",
+      "batch": "test_batch",
+      "index": 0,
+      "class_id": 3,
+      "class": "cat",
+      "split": "unseen",
+      "pixel_sha256": "af12e1241a1e7a0c9ba326825279bef5fe961ceb5f95212a99f9b1f22711f913"
+    },
+    {
+      "file": "unseen_dog_0.png",
+      "batch": "test_batch",
+      "index": 12,
+      "class_id": 5,
+      "class": "dog",
+      "split": "unseen",
+      "pixel_sha256": "3dc597d07305887d229fe237847e86d84d38829dd481024383886b5091da35e9"
+    }
+  ],
+  "index_convention": "index is zero-based within the complete split; batch_index is zero-based within the named batch. For data_batch_1 and test_batch the two indices are equal."
+}

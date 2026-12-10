@@ -1,0 +1,3 @@
+manim==0.19.2
+# Manim's Cairo image compositor uses an API removed in newer Pillow releases.
+Pillow>=11.1,<12

@@ -1,0 +1,67 @@
+{
+  "display_credit": "X-ray: NIH Clinical Center — ChestX-ray14 (00022899_000.png), Wang et al., CVPR 2017.",
+  "asset_file": "00022899_000.png",
+  "original_filename": "00022899_000.png",
+  "dataset": "NIH ChestX-ray14 (ChestX-ray8 release expanded to fourteen labels)",
+  "institution": "NIH Clinical Center, National Institutes of Health, Bethesda, Maryland, USA",
+  "official_dataset_url": "https://nihcc.app.box.com/v/ChestXray-NIHCC",
+  "download_url": "https://huggingface.co/datasets/iraqigold/nih-chest-xray-14-flat/resolve/main/images_010/images/00022899_000.png",
+  "mirror_repository_url": "https://huggingface.co/datasets/iraqigold/nih-chest-xray-14-flat",
+  "download_source": "Third-party mirror of the NIH dataset; the file was not downloaded directly from NIH.",
+  "retrieved_date": "2026-12-06",
+  "terms": {
+    "primary_terms_url": "https://docs.cloud.google.com/healthcare-api/docs/resources/public-datasets/nih-chest",
+    "summary": "The NIH dataset documentation states that there are no restrictions on image use and requires acknowledging the NIH Clinical Center, linking to the official NIH dataset, and citing Wang et al. (CVPR 2017).",
+    "license_identifier": null,
+    "license_note": "Reuse terms are recorded from the dataset host documentation; no additional SPDX or Creative Commons license is asserted."
+  },
+  "attribution": "Chest X-ray provided by the NIH Clinical Center, National Institutes of Health, Bethesda, Maryland, USA. NIH ChestX-ray14 sample 00022899_000.png. https://nihcc.app.box.com/v/ChestXray-NIHCC",
+  "citation": {
+    "authors": "Xiaosong Wang, Yifan Peng, Le Lu, Zhiyong Lu, Mohammadhadi Bagheri, Ronald M. Summers",
+    "title": "ChestX-Ray8: Hospital-Scale Chest X-Ray Database and Benchmarks on Weakly-Supervised Classification and Localization of Common Thorax Diseases",
+    "venue": "2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "pages": "3462–3471",
+    "year": 2017,
+    "doi": "10.1109/CVPR.2017.369",
+    "publication_url": "https://openaccess.thecvf.com/content_cvpr_2017/html/Wang_ChestX-ray8_Hospital-Scale_Chest_CVPR_2017_paper.html"
+  },
+  "image": {
+    "format": "PNG",
+    "width": 1024,
+    "height": 1024,
+    "mode": "L",
+    "size_bytes": 410383,
+    "sha256": "79df343b08b52e1ba9e22f5f6d9d754b369ea059bd2f56303ffa0a1e84884dda",
+    "downloaded_source_sha256": "79df343b08b52e1ba9e22f5f6d9d754b369ea059bd2f56303ffa0a1e84884dda",
+    "pixel_changes": "None. Saved the downloaded PNG without cropping, resizing, recoloring, or re-encoding."
+  },
+  "annotation": {
+    "finding_label": "Effusion",
+    "source_url": "https://huggingface.co/datasets/alkzar90/NIH-Chest-X-ray-dataset/blob/main/data/BBox_List_2017.csv",
+    "download_url": "https://huggingface.co/datasets/alkzar90/NIH-Chest-X-ray-dataset/resolve/main/data/BBox_List_2017.csv",
+    "local_file": "BBox_List_2017.csv",
+    "local_file_sha256": "0bbfea9d4c4e9771481b3023b1bc9f0df9dea924453b12986beb29b0c4d0c95b",
+    "coordinate_system": "Pixels on the unchanged 1024 by 1024 PNG; origin at top left, x increases rightward, y increases downward; width and height describe the bounding box.",
+    "bbox_pixels": {
+      "x": 716.2582,
+      "y": 481.1175,
+      "width": 222.1376,
+      "height": 316.4106
+    },
+    "bbox_pixels_original_precision": {
+      "x": "716.258201058201",
+      "y": "481.11746031746",
+      "width": "222.137566137566",
+      "height": "316.410582010582"
+    },
+    "original_csv_row": "00022899_000.png,Effusion,716.258201058201,481.11746031746,222.137566137566,316.410582010582",
+    "description": "Effusion is the label supplied with this bounding box in the NIH dataset annotation; no additional diagnosis is inferred."
+  },
+  "previous_asset": {
+    "asset_file": "chest_xray.png",
+    "original_filename": "00000017_001.png",
+    "manifest_file": "manifest.00000017_001.json",
+    "status": "Retained unchanged for provenance; not the active Scene03 asset."
+  },
+  "usage": "Educational illustration of image augmentation. The dataset is de-identified; no patient identity or diagnostic conclusion is asserted by this asset metadata."
+}

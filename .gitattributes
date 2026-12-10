@@ -1,0 +1,11 @@
+# Keep source text consistent across Windows, macOS and Linux.
+* text=auto eol=lf
+
+# Preserve the exact bytes verified by runtime asset manifests.
+Visualization/assets/results/figure2_paper/figure2_curves.csv -text !eol
+Visualization/assets/scene08_predictions/predictions.json -text !eol
+
+# Binary files should not use text diffs or line-ending conversion.
+*.png binary !eol
+*.npy binary !eol
+*.pdf binary !eol

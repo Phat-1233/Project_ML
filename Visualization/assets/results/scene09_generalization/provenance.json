@@ -1,0 +1,462 @@
+{
+  "schema_version": "1.0",
+  "created_utc": "2026-12-09T19:40:43.500065+00:00",
+  "implementation_origin": {
+    "reference_notebook": "Source/kaggle/exp32_full.ipynb",
+    "files_sha256": {
+      "Source/kaggle/exp32_full.ipynb": "64b0fe9b72475428067ed9dba4ba5d9b26b24b4a44333bfe2be3d2dbb0786f32",
+      "Source/cifar/models.py": "96f841c805ac3dc181add1b36e08f2f2a0ab59c72394e47994681a5bf220a423",
+      "Source/cifar/data.py": "65ba1a465d12bb66052cbbea91e332855ca62be662648bd8c33f3a0f151d0cf9",
+      "Source/core/trainer.py": "69d3d0f41526874aaaa34288320c1d20361a9e61727f0d7adddd8cf289703659",
+      "Source/core/utils.py": "b649361cb1f8a0dbba05471b1ceb7d88327591b4271863bdb9276ae80c451741",
+      "Source/core/mixup.py": "5b8c540a0effd4ca495d67e63c5511271ac51b07ccbbb5cfec95e7a461106976",
+      "Source/experiments/exp32_cifar.py": "27e911ddef247062faa2be4e9f1a687723de399c662864c5de1358994db4a28f",
+      "Visualization/assets/scene08_predictions/manifest.json": "7b623c066515822a6169b045ef65eb7ce8aac4f26657a8db2a457c21e4abe119"
+    },
+    "embedded_model_definitions": [
+      "conv3x3",
+      "PreActBlock",
+      "Flatten",
+      "PreActResNet",
+      "preact_resnet18"
+    ],
+    "embedded_model_sha256": "9d207de73eb35c001d10da3a078ad7a8fb655b814ebec9fe30c203fe8150792c",
+    "checkpoint_identity_source": "Visualization/assets/scene08_predictions/manifest.json",
+    "runtime_requires_repository": false
+  },
+  "checkpoints": {
+    "erm": {
+      "dataset": "cifar10",
+      "architecture": "preact_resnet18",
+      "alpha": 0.0,
+      "seed": 0,
+      "epoch": 200,
+      "checkpoint_type": "final",
+      "checkpoint_sha256": "7ef2ac445e1dad2da9e9b9d4fafa3cc04fc3b89e657aa65fc294f1d361b1e8ad",
+      "recorded_path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/erm_seed0/final_model.pt",
+      "sidecar_sha256": {
+        "config.json": "4c02cb572760a4acf4df1edc7c81428d0a02135031ffa616cc49873d6bd66a9f",
+        "history.csv": "01bcdc629f372ed373ba5b64d47051e93ccaf39b633a27a1e732ca79a9fbacb3",
+        "summary.json": "1ce8a7bc7ecce1ad6536f5edac090d022805e534c4fca6d6bba6d0bb9acb5828"
+      },
+      "checkpoint_path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/erm_seed0/final_model.pt",
+      "identity_verified_by": "exact SHA-256 recorded with dataset/architecture/alpha/seed/epoch in Scene 08",
+      "sidecars": {
+        "config.json": {
+          "path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/erm_seed0/config.json",
+          "present": true,
+          "sha256": "4c02cb572760a4acf4df1edc7c81428d0a02135031ffa616cc49873d6bd66a9f",
+          "matches_scene08_reference_bytes": true
+        },
+        "history.csv": {
+          "path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/erm_seed0/history.csv",
+          "present": true,
+          "sha256": "01bcdc629f372ed373ba5b64d47051e93ccaf39b633a27a1e732ca79a9fbacb3",
+          "matches_scene08_reference_bytes": true
+        },
+        "summary.json": {
+          "path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/erm_seed0/summary.json",
+          "present": true,
+          "sha256": "1ce8a7bc7ecce1ad6536f5edac090d022805e534c4fca6d6bba6d0bb9acb5828",
+          "matches_scene08_reference_bytes": true
+        }
+      },
+      "metadata_notes": [],
+      "config": {
+        "seed": 0,
+        "epochs": 200,
+        "batch_size": 128,
+        "lr": 0.1,
+        "momentum": 0.9,
+        "wd": 0.0001,
+        "milestones": [
+          100,
+          150
+        ],
+        "gamma": 0.1,
+        "official_lr_offset": false,
+        "workers": 4,
+        "data_dir": "/kaggle/working/data",
+        "out_dir": "/kaggle/working/results",
+        "run_name": "exp32_cifar10/preact_resnet18/erm_seed0",
+        "device": "cuda",
+        "amp": false,
+        "deterministic": false,
+        "no_resume": false,
+        "wandb": false,
+        "wandb_project": "mixup-repro",
+        "limit_batches": 0,
+        "alpha": 0.0,
+        "pairing": "random",
+        "label_mode": "mix",
+        "smoothing": 0.0,
+        "per_sample_lambda": false,
+        "mix_warmup": 0,
+        "input_noise": 0.0,
+        "latent_module": null,
+        "dataset": "cifar10",
+        "model": "preact_resnet18",
+        "no_augment": false,
+        "no_download": false,
+        "test_batch_size": 100,
+        "paper_protocol": true,
+        "protocol_deviations": [],
+        "paper_url": "https://arxiv.org/html/1710.09412v2#S3.SS2",
+        "num_classes": 10,
+        "num_parameters": 11171274
+      },
+      "training_environment": {
+        "python": "3.13.16",
+        "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "cuda_available": true,
+        "torchvision": "0.26.0+cu130",
+        "cuda": "13.0",
+        "cudnn": 92700,
+        "gpu": [
+          "Tesla T4",
+          "Tesla T4"
+        ]
+      },
+      "history_reference": {
+        "csv_epoch": 199,
+        "training_epoch_1_based": 200,
+        "test_err_percent": 5.569999999999997,
+        "unit": "percent",
+        "unit_evidence": "Source/core/trainer.py: 100.0 * (1 - hits1 / n)",
+        "train_mixed_acc_used": false
+      },
+      "summary_reference": {
+        "epochs_run": 200,
+        "unit": "percent",
+        "last_err": 5.569999999999997,
+        "last_test_err": 5.569999999999997
+      },
+      "strict_state_dict_load": true,
+      "all_loaded_tensors_equal": true,
+      "num_parameters": 11171274,
+      "state_dict_key_count": 107,
+      "state_sha256_before_and_after": "ac35e43920c937dc6756642cae629150526df2745aea9f19d8924aab2eae2d04",
+      "model_state_unchanged_verified": true,
+      "checkpoint_file_unchanged_verified": true,
+      "inference_seconds": {
+        "train": 20.06773280099992,
+        "test": 2.5943070609998813
+      },
+      "verification": {
+        "unit": "percent; differences in percentage points",
+        "tolerance_pp": 1e-09,
+        "history": {
+          "status": "match",
+          "recorded_test_err_percent": 5.569999999999997,
+          "measured_test_err_percent": 5.569999999999993,
+          "signed_difference_pp": -3.552713678800501e-15,
+          "absolute_difference_pp": 3.552713678800501e-15,
+          "equivalent_test_prediction_difference": -3.552713678800501e-13
+        },
+        "summary": {
+          "last_err": {
+            "status": "match",
+            "recorded_test_err_percent": 5.569999999999997,
+            "measured_test_err_percent": 5.569999999999993,
+            "signed_difference_pp": -3.552713678800501e-15,
+            "absolute_difference_pp": 3.552713678800501e-15,
+            "equivalent_test_prediction_difference": -3.552713678800501e-13
+          },
+          "last_test_err": {
+            "status": "match",
+            "recorded_test_err_percent": 5.569999999999997,
+            "measured_test_err_percent": 5.569999999999993,
+            "signed_difference_pp": -3.552713678800501e-15,
+            "absolute_difference_pp": 3.552713678800501e-15,
+            "equivalent_test_prediction_difference": -3.552713678800501e-13
+          }
+        }
+      }
+    },
+    "mixup": {
+      "dataset": "cifar10",
+      "architecture": "preact_resnet18",
+      "alpha": 1.0,
+      "seed": 0,
+      "epoch": 200,
+      "checkpoint_type": "final",
+      "checkpoint_sha256": "131a7b413b2073c6c2239b8fbe4b4eb23feb2053d1583af6ccd04122b3a92935",
+      "recorded_path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/mixup_a1_seed0/final_model.pt",
+      "sidecar_sha256": {
+        "config.json": "8268463d0eed4e3367c835a1186d86df43cf0fb008d3c3bccb99aad5439f6e66",
+        "history.csv": "77975ab7afbdd9bb3c1d790c0d9f5b6479d41f76eb5ed895ef0e162a9f994d9c",
+        "summary.json": "ce02b9fc79c4c87c574ec8a9b527272f888a6e97aeca9572415ac80492f30ebf"
+      },
+      "checkpoint_path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/mixup_a1_seed0/final_model.pt",
+      "identity_verified_by": "exact SHA-256 recorded with dataset/architecture/alpha/seed/epoch in Scene 08",
+      "sidecars": {
+        "config.json": {
+          "path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/mixup_a1_seed0/config.json",
+          "present": true,
+          "sha256": "8268463d0eed4e3367c835a1186d86df43cf0fb008d3c3bccb99aad5439f6e66",
+          "matches_scene08_reference_bytes": true
+        },
+        "history.csv": {
+          "path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/mixup_a1_seed0/history.csv",
+          "present": true,
+          "sha256": "77975ab7afbdd9bb3c1d790c0d9f5b6479d41f76eb5ed895ef0e162a9f994d9c",
+          "matches_scene08_reference_bytes": true
+        },
+        "summary.json": {
+          "path": "/kaggle/input/notebooks/hoangnhiii/merge-results/results/exp32_cifar10/preact_resnet18/mixup_a1_seed0/summary.json",
+          "present": true,
+          "sha256": "ce02b9fc79c4c87c574ec8a9b527272f888a6e97aeca9572415ac80492f30ebf",
+          "matches_scene08_reference_bytes": true
+        }
+      },
+      "metadata_notes": [],
+      "config": {
+        "seed": 0,
+        "epochs": 200,
+        "batch_size": 128,
+        "lr": 0.1,
+        "momentum": 0.9,
+        "wd": 0.0001,
+        "milestones": [
+          100,
+          150
+        ],
+        "gamma": 0.1,
+        "official_lr_offset": false,
+        "workers": 4,
+        "data_dir": "/kaggle/working/data",
+        "out_dir": "/kaggle/working/results",
+        "run_name": "exp32_cifar10/preact_resnet18/mixup_a1_seed0",
+        "device": "cuda",
+        "amp": false,
+        "deterministic": false,
+        "no_resume": false,
+        "wandb": false,
+        "wandb_project": "mixup-repro",
+        "limit_batches": 0,
+        "alpha": 1.0,
+        "pairing": "random",
+        "label_mode": "mix",
+        "smoothing": 0.0,
+        "per_sample_lambda": false,
+        "mix_warmup": 0,
+        "input_noise": 0.0,
+        "latent_module": null,
+        "dataset": "cifar10",
+        "model": "preact_resnet18",
+        "no_augment": false,
+        "no_download": false,
+        "test_batch_size": 100,
+        "paper_protocol": true,
+        "protocol_deviations": [],
+        "paper_url": "https://arxiv.org/html/1710.09412v2#S3.SS2",
+        "num_classes": 10,
+        "num_parameters": 11171274
+      },
+      "training_environment": {
+        "python": "3.13.16",
+        "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "cuda_available": true,
+        "torchvision": "0.26.0+cu130",
+        "cuda": "13.0",
+        "cudnn": 92700,
+        "gpu": [
+          "Tesla T4",
+          "Tesla T4"
+        ]
+      },
+      "history_reference": {
+        "csv_epoch": 199,
+        "training_epoch_1_based": 200,
+        "test_err_percent": 4.149999999999999,
+        "unit": "percent",
+        "unit_evidence": "Source/core/trainer.py: 100.0 * (1 - hits1 / n)",
+        "train_mixed_acc_used": false
+      },
+      "summary_reference": {
+        "epochs_run": 200,
+        "unit": "percent",
+        "last_err": 4.149999999999999,
+        "last_test_err": 4.149999999999999
+      },
+      "strict_state_dict_load": true,
+      "all_loaded_tensors_equal": true,
+      "num_parameters": 11171274,
+      "state_dict_key_count": 107,
+      "state_sha256_before_and_after": "76f820d71115f4a8dc3554373d72c89f5b9fd99a06dc5b9484a80000186ea77e",
+      "model_state_unchanged_verified": true,
+      "checkpoint_file_unchanged_verified": true,
+      "inference_seconds": {
+        "train": 12.679890326999839,
+        "test": 2.560145010000042
+      },
+      "verification": {
+        "unit": "percent; differences in percentage points",
+        "tolerance_pp": 1e-09,
+        "history": {
+          "status": "match",
+          "recorded_test_err_percent": 4.149999999999999,
+          "measured_test_err_percent": 4.150000000000006,
+          "signed_difference_pp": 7.105427357601002e-15,
+          "absolute_difference_pp": 7.105427357601002e-15,
+          "equivalent_test_prediction_difference": 7.105427357601002e-13
+        },
+        "summary": {
+          "last_err": {
+            "status": "match",
+            "recorded_test_err_percent": 4.149999999999999,
+            "measured_test_err_percent": 4.150000000000006,
+            "signed_difference_pp": 7.105427357601002e-15,
+            "absolute_difference_pp": 7.105427357601002e-15,
+            "equivalent_test_prediction_difference": 7.105427357601002e-13
+          },
+          "last_test_err": {
+            "status": "match",
+            "recorded_test_err_percent": 4.149999999999999,
+            "measured_test_err_percent": 4.150000000000006,
+            "signed_difference_pp": 7.105427357601002e-15,
+            "absolute_difference_pp": 7.105427357601002e-15,
+            "equivalent_test_prediction_difference": 7.105427357601002e-13
+          }
+        }
+      }
+    }
+  },
+  "dataset": {
+    "name": "cifar10",
+    "loader": "torchvision.datasets.CIFAR10",
+    "root": "/kaggle/working/data",
+    "samples": {
+      "train": 50000,
+      "test": 10000
+    },
+    "labels": "original CIFAR-10 class labels",
+    "class_order": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ],
+    "integrity": "torchvision CIFAR10 integrity checks (original batch MD5 and metadata)",
+    "batch_files_sha256": {
+      "batches.meta": "f962466ef690d46b226450fb9aadc74ba4bc64a76aa526b5827fe4bc5c7125cb",
+      "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+      "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+      "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+      "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+      "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+      "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+    }
+  },
+  "preprocessing": {
+    "source": "Source/cifar/data.py deterministic evaluation transform",
+    "operations": [
+      "ToTensor: RGB uint8 HWC 32x32 -> float32 CHW /255",
+      "Normalize"
+    ],
+    "normalization_mean": [
+      0.4914,
+      0.4822,
+      0.4465
+    ],
+    "normalization_std": [
+      0.2023,
+      0.1994,
+      0.201
+    ],
+    "same_for_train_and_test": true,
+    "original_labels": true,
+    "random_augmentation": false,
+    "mixup": false,
+    "resize": false,
+    "shuffle": false,
+    "drop_last": false
+  },
+  "metrics": {
+    "accuracy": "100 * total_correct_predictions / total_samples; Top-1",
+    "error": "100 - accuracy",
+    "generalization_gap": "test_err - train_err",
+    "accuracy_and_error_unit": "percent",
+    "generalization_gap_unit": "percentage points",
+    "aggregation": "sum correct and samples across all batches; not mean batch accuracy",
+    "epoch": "1-based completed training epoch; output 200 corresponds to original CSV epoch 199",
+    "selection": "final_model.pt only; no best checkpoint or best test error"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "pytorch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "matplotlib": "3.10.0",
+    "device": "cuda",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "hardware": "Tesla T4",
+    "dtype": "float32",
+    "amp": false,
+    "tf32": false,
+    "deterministic_algorithms": true,
+    "batch_size": 100,
+    "num_workers": 2
+  },
+  "results": [
+    {
+      "dataset": "cifar10",
+      "architecture": "preact_resnet18",
+      "method": "erm",
+      "alpha": 0.0,
+      "seed": 0,
+      "epoch": 200,
+      "checkpoint_type": "final",
+      "train_samples": 50000,
+      "test_samples": 10000,
+      "train_correct": 50000,
+      "test_correct": 9443,
+      "train_acc": 100.0,
+      "train_err": 0.0,
+      "test_acc": 94.43,
+      "test_err": 5.569999999999993,
+      "generalization_gap": 5.569999999999993
+    },
+    {
+      "dataset": "cifar10",
+      "architecture": "preact_resnet18",
+      "method": "mixup",
+      "alpha": 1.0,
+      "seed": 0,
+      "epoch": 200,
+      "checkpoint_type": "final",
+      "train_samples": 50000,
+      "test_samples": 10000,
+      "train_correct": 49988,
+      "test_correct": 9585,
+      "train_acc": 99.976,
+      "train_err": 0.02400000000000091,
+      "test_acc": 95.85,
+      "test_err": 4.150000000000006,
+      "generalization_gap": 4.126000000000005
+    }
+  ],
+  "limitations": [
+    "One seed (0) only; not an average of three runs and no uncertainty estimate.",
+    "A smaller gap alone does not establish better generalization; inspect both train and test errors.",
+    "This comparison does not establish that Mixup always outperforms ERM.",
+    "Deterministic settings do not guarantee bitwise agreement across hardware/library versions."
+  ],
+  "artifact_sha256": {
+    "generalization_gap.csv": "bd77315d15e45ebdabc8747495e2987f96638a5f231c37a6b4f92436be6d37ff",
+    "generalization_gap.json": "ef2e2f135f6ca5b90d5c613853df7719f834c2bae56ea9db508f61e4e6d45dab",
+    "generalization_gap.png": "8880de4624dfe38dbf5b4ec2471f404eb8df9495a554abd5a71bd3351984a494"
+  }
+}

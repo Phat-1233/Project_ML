@@ -1,0 +1,105 @@
+{
+  "audio_sha256": "3688327b67ba3412b9f01566b4c48769a2f3b12b0b3cdf3377a9d8f13405f926",
+  "cache_key": "2ee4955ed17dba01db8dd026b7977afa580cd27f79b41ea0c12aaf680c7478bd",
+  "narration_sha256": "59f23816f8851e8c6d7ad91d4d6c126282dc77ea8b1bdf532eeb1ed8fc61c9be",
+  "pipeline_version": 2,
+  "triggers": [
+    {
+      "scene": 0,
+      "english": "These eight images",
+      "occurrence": 1,
+      "start": 1.090916,
+      "end": 1.874999,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "correctly classifies",
+      "occurrence": 1,
+      "start": 4.090916,
+      "end": 5.409082,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "nearly one hundred percent confidence",
+      "occurrence": 1,
+      "start": 6.306833,
+      "end": 8.25,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "But what happens",
+      "occurrence": 1,
+      "start": 8.625,
+      "end": 9.170458,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "blend each pair of images together",
+      "occurrence": 1,
+      "start": 9.386375,
+      "end": 11.306791,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "Surprisingly",
+      "occurrence": 1,
+      "start": 11.681833,
+      "end": 12.443208,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "neither of the original images",
+      "occurrence": 1,
+      "start": 14.897708,
+      "end": 16.534083,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "almost absolute confidence",
+      "occurrence": 1,
+      "start": 16.943166,
+      "end": 18.602291,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "Why does this happen",
+      "occurrence": 1,
+      "start": 18.965916,
+      "end": 19.636375,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "To understand this behavior",
+      "occurrence": 1,
+      "start": 21.090916,
+      "end": 22.261375,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "let's first look at what we want a machine learning model to achieve",
+      "occurrence": 1,
+      "start": 22.511375,
+      "end": 25.272749,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "and how we train it to achieve that goal",
+      "occurrence": 1,
+      "start": 25.681833,
+      "end": 27.431791,
+      "source": "final_english_word_alignment"
+    }
+  ],
+  "leading_silence_seconds": 1.0
+}

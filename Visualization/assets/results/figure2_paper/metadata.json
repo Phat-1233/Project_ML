@@ -1,0 +1,257 @@
+{
+  "source_type": "approximate_digitization_of_published_pdf_vector_graphics",
+  "source_pdf": "D:\\Project_ML\\Paper\\1710.09412v2.pdf",
+  "source_pdf_sha256": "33158772c078e59973658bb3a5a0de7a72c1564df9e77d0c0f6ca178e0bbf4ce",
+  "paper": "Zhang et al., mixup: Beyond Empirical Risk Minimization, ICLR 2018",
+  "page_number": 4,
+  "figure": "2(a), 2(b)",
+  "pymupdf_version": "2.2",
+  "extraction": "page.get_drawings(): connected line segments; method labels from same-color legend swatches",
+  "coordinate_system": "PDF page coordinates, origin top-left; y increases downward",
+  "calibration": "Independent affine axes fitted to all 5 x ticks and all 6 y ticks per panel",
+  "raw_data": false,
+  "team_reproduction": false,
+  "checkpoint_inference": false,
+  "smoothing": false,
+  "symmetry_enforced": false,
+  "points_added_or_removed": false,
+  "uncertainty": "Approximate values from published vector coordinates, not original author raw measurements; extra digits describe geometry, not measurement precision.",
+  "gradient_protocol_limit": "Figure 2 does not fully specify loss targets/input coordinates; no independent redefinition or claim of recovered evaluation protocol.",
+  "panels": {
+    "miss_rate_pct": {
+      "axes_rectangle_pdf": [
+        151.0875244140625,
+        86.89813995361328,
+        270.5006408691406,
+        164.45245361328125
+      ],
+      "x_axis": {
+        "slope": 0.009211719889499726,
+        "intercept": -1.4417759312107374,
+        "ticks": [
+          [
+            156.51539611816406,
+            0.0
+          ],
+          [
+            183.65472412109375,
+            0.25
+          ],
+          [
+            210.7940673828125,
+            0.5
+          ],
+          [
+            237.93341064453125,
+            0.75
+          ],
+          [
+            265.07275390625,
+            1.0
+          ]
+        ],
+        "max_tick_residual_pdf_points": 6.103516312805368e-06
+      },
+      "y_axis": {
+        "slope": -0.6447094731840779,
+        "intercept": 106.02405356171845,
+        "ticks": [
+          [
+            164.45245361328125,
+            0.0
+          ],
+          [
+            148.94158935546875,
+            10.0
+          ],
+          [
+            133.43072509765625,
+            20.0
+          ],
+          [
+            117.91986083984375,
+            30.0
+          ],
+          [
+            102.40900421142578,
+            40.0
+          ],
+          [
+            86.89813995361328,
+            50.0
+          ]
+        ],
+        "max_tick_residual_pdf_points": 3.4150622809647757e-06
+      },
+      "x_domain": [
+        0,
+        1
+      ],
+      "y_domain": [
+        0,
+        50
+      ],
+      "curves": {
+        "erm": {
+          "drawing_index": 14,
+          "segments": 20,
+          "points": 21,
+          "original_color_rgb": [
+            0.12156862765550613,
+            0.46666666865348816,
+            0.7058823704719543
+          ],
+          "legend_drawing_index": 21,
+          "legend_text": "ERM",
+          "legend_label_bbox_pdf": [
+            244.212646484375,
+            92.98329162597656,
+            259.54901123046875,
+            100.09004211425781
+          ],
+          "min_value": 1.19600100953231,
+          "max_value": 16.515996435944515
+        },
+        "mixup": {
+          "drawing_index": 15,
+          "segments": 20,
+          "points": 21,
+          "original_color_rgb": [
+            1.0,
+            0.49803921580314636,
+            0.054901961237192154
+          ],
+          "legend_drawing_index": 22,
+          "legend_text": "mixup",
+          "legend_label_bbox_pdf": [
+            244.212646484375,
+            102.92391967773438,
+            264.06890869140625,
+            110.03067016601562
+          ],
+          "min_value": 0.6739944974539611,
+          "max_value": 6.039998720939579
+        }
+      }
+    },
+    "grad_norm": {
+      "axes_rectangle_pdf": [
+        359.31768798828125,
+        88.70885467529297,
+        476.4943542480469,
+        164.8106689453125
+      ],
+      "x_axis": {
+        "slope": 0.009387535502634431,
+        "intercept": -3.423107695956914,
+        "ticks": [
+          [
+            364.6439208984375,
+            0.0
+          ],
+          [
+            391.27496337890625,
+            0.25
+          ],
+          [
+            417.9060363769531,
+            0.5
+          ],
+          [
+            444.5370788574219,
+            0.75
+          ],
+          [
+            471.16815185546875,
+            1.0
+          ]
+        ],
+        "max_tick_residual_pdf_points": 9.155274540262326e-06
+      },
+      "y_axis": {
+        "slope": -0.006570145503562247,
+        "intercept": 1.08283007073621,
+        "ticks": [
+          [
+            164.8106689453125,
+            0.0
+          ],
+          [
+            149.59030151367188,
+            0.1
+          ],
+          [
+            134.3699493408203,
+            0.2
+          ],
+          [
+            119.14957427978516,
+            0.3
+          ],
+          [
+            103.92921447753906,
+            0.4
+          ],
+          [
+            88.70885467529297,
+            0.5
+          ]
+        ],
+        "max_tick_residual_pdf_points": 7.266089824042865e-06
+      },
+      "x_domain": [
+        0,
+        1
+      ],
+      "y_domain": [
+        0,
+        0.5
+      ],
+      "curves": {
+        "erm": {
+          "drawing_index": 36,
+          "segments": 20,
+          "points": 21,
+          "original_color_rgb": [
+            0.12156862765550613,
+            0.46666666865348816,
+            0.7058823704719543
+          ],
+          "legend_drawing_index": 43,
+          "legend_text": "ERM",
+          "legend_label_bbox_pdf": [
+            450.6986999511719,
+            94.6800308227539,
+            465.74786376953125,
+            101.65367889404297
+          ],
+          "min_value": 0.0038561060147908055,
+          "max_value": 0.1767529095652135
+        },
+        "mixup": {
+          "drawing_index": 37,
+          "segments": 20,
+          "points": 21,
+          "original_color_rgb": [
+            1.0,
+            0.49803921580314636,
+            0.054901961237192154
+          ],
+          "legend_drawing_index": 44,
+          "legend_text": "mixup",
+          "legend_label_bbox_pdf": [
+            450.6986999511719,
+            104.43447875976562,
+            470.18310546875,
+            111.40813446044922
+          ],
+          "min_value": 0.009496109154125021,
+          "max_value": 0.03828671211827461
+        }
+      }
+    }
+  },
+  "total_points": 84,
+  "csv_sha256": "3ce5d55cc8619446cb93379736702f79ad11a84cc6a0c88dc1479096bf44fb3e",
+  "extractor_sha256": "cc0811bf66563fb4f6a6027a8d6be586d66b61a47759609c855e6bbee05dfd3e"
+}
