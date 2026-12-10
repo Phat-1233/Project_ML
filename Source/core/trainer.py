@@ -33,12 +33,24 @@ class MixupConfig:
     smoothing: float = 0.0           # label smoothing ε (ablation)
     per_sample: bool = False         # mỗi mẫu một λ (mở rộng, không có trong bài báo)
     warmup_epochs: int = 0           # số epoch đầu train ERM (speech dùng 5)
+    ramp_epochs: int = 0             # cải tiến I1: sau warm-up, α tăng tuyến tính tới alpha trong
+                                     # ramp_epochs epoch (0 = α cố định ngay sau warm-up)
     input_noise_std: float = 0.0     # ablation: cộng nhiễu Gaussian vào input
     latent_module: Optional[str] = None  # tên module để trộn biểu diễn ẩn, vd "layer3"
 
     @property
     def enabled(self) -> bool:
         return self.alpha > 0
+
+    def alpha_at(self, epoch: int) -> float:
+        """α dùng ở epoch (đếm từ 0). 0 trong warm-up; trong pha tăng dần, epoch thứ k
+        (k = 1..ramp_epochs) dùng α·k/ramp_epochs; sau đó dùng α đầy đủ."""
+        if not self.enabled or epoch < self.warmup_epochs:
+            return 0.0
+        if self.ramp_epochs > 0:
+            k = epoch - self.warmup_epochs + 1
+            return self.alpha * min(1.0, k / self.ramp_epochs)
+        return self.alpha
 
 
 @dataclass
@@ -111,7 +123,8 @@ class Trainer:
 
     def train_one_epoch(self, epoch: int) -> dict:
         self.model.train()
-        use_mix = self.mix.enabled and epoch >= self.mix.warmup_epochs
+        alpha = self.mix.alpha_at(epoch)
+        use_mix = alpha > 0
         tot_loss, tot_hit, n = 0.0, 0.0, 0
         t0 = time.time()
         for bi, (x, y) in enumerate(self.train_loader):
@@ -125,12 +138,12 @@ class Trainer:
                 index = self.pair_index_fn(x, y) if self.pair_index_fn else None
                 if self.latent is not None:
                     # Trộn biểu diễn ẩn: input giữ nguyên, hook trộn bên trong mạng
-                    mb = mixup_batch(x, y, self.mix.alpha, self.rng, self.mix.pairing,
+                    mb = mixup_batch(x, y, alpha, self.rng, self.mix.pairing,
                                      self.mix.per_sample, index)
                     self.latent.arm(mb.index, mb.lam)
                     mb = MixedBatch(x, mb.y_a, mb.y_b, mb.lam, mb.index)
                 else:
-                    mb = mixup_batch(x, y, self.mix.alpha, self.rng, self.mix.pairing,
+                    mb = mixup_batch(x, y, alpha, self.rng, self.mix.pairing,
                                      self.mix.per_sample, index)
             else:
                 mb = MixedBatch(x, y, y, torch.tensor(1.0, device=self.device),
@@ -156,6 +169,7 @@ class Trainer:
             tot_hit += mixed_accuracy(logits.detach(), mb)
             n += bs
         return {
+            "mix_alpha": alpha,
             "train_loss": tot_loss / n,
             "train_mixed_acc": 100.0 * tot_hit / n,
             "lr": self.opt.param_groups[0]["lr"],

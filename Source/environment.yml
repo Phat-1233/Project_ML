@@ -1,10 +1,3 @@
-# Tạo môi trường:   conda env create -f environment.yml
-# Kích hoạt:         conda activate mixup
-#
-# torch được cài qua pip vì kênh "pytorch" của conda đã ngừng phát hành từ bản 2.6.
-# Máy có GPU NVIDIA: sau khi tạo môi trường, cài lại torch bản CUDA theo lệnh trên
-# https://pytorch.org/get-started/locally/ , ví dụ:
-#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
 name: mixup
 channels:
   - conda-forge

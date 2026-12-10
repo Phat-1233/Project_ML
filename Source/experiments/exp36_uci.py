@@ -15,8 +15,12 @@ Ví dụ (chạy từ thư mục Source):
     # Điểm thưởng: quét α và số epoch (cùng script, chỉ đổi cờ)
     python experiments/exp36_uci.py --alphas 0 0.1 0.2 0.4 1 2 4 8 --preprocess standardized
     python experiments/exp36_uci.py --epochs 50 --alphas 0 1
+    # Cải tiến I1 (mục 7.3 báo cáo): ERM ở 30% epoch đầu, rồi α tăng tuyến tính tới α đích
+    # trong 40% epoch tiếp theo, giữ nguyên tới hết. So với ERM và α cố định cùng seed.
+    python experiments/exp36_uci.py --preprocess standardized --alphas 0 1 --schedules fixed ramp
 
 Kết quả: results/exp36_uci/<preprocess>/<dataset>/<method>_seed<s>[_ep<E>]/
+    (<method> = erm | mixup_a<α> | mixup_a<α>_ramp)
     config.json, history.csv (lỗi train/test từng epoch), summary.json
 
 Lựa chọn cài đặt (cần ghi trong báo cáo):
@@ -62,17 +66,26 @@ def make_mlp(num_features: int, num_classes: int, hidden: int = 128, depth: int 
     return nn.Sequential(*layers)
 
 
-def method_name(alpha: float) -> str:
-    return "erm" if alpha <= 0 else f"mixup_a{alpha:g}"
+def method_name(alpha: float, schedule: str = "fixed") -> str:
+    if alpha <= 0:
+        return "erm"
+    return f"mixup_a{alpha:g}" + ("" if schedule == "fixed" else f"_{schedule}")
 
 
-def run_name(dataset: str, preprocess: str, alpha: float, seed: int, epochs: int) -> str:
+def run_name(dataset: str, preprocess: str, alpha: float, seed: int, epochs: int,
+             schedule: str = "fixed") -> str:
     ep = "" if epochs == PAPER_EPOCHS else f"_ep{epochs}"
-    return f"exp36_uci/{preprocess}/{dataset}/{method_name(alpha)}_seed{seed}{ep}"
+    return f"exp36_uci/{preprocess}/{dataset}/{method_name(alpha, schedule)}_seed{seed}{ep}"
 
 
-def run_one(dataset: str, preprocess: str, alpha: float, seed: int, a: argparse.Namespace) -> dict:
-    name = run_name(dataset, preprocess, alpha, seed, a.epochs)
+def ramp_epochs(epochs: int, warmup_frac: float, ramp_frac: float) -> tuple[int, int]:
+    """(số epoch ERM, số epoch tăng α) cho lịch I1; ví dụ 10 epoch, 0.3/0.4 -> (3, 4)."""
+    return int(round(warmup_frac * epochs)), max(1, int(round(ramp_frac * epochs)))
+
+
+def run_one(dataset: str, preprocess: str, alpha: float, seed: int, a: argparse.Namespace,
+            schedule: str = "fixed") -> dict:
+    name = run_name(dataset, preprocess, alpha, seed, a.epochs, schedule)
     out = Path(a.out_dir) / name
     if (out / "summary.json").exists() and not a.overwrite:
         return json.loads((out / "summary.json").read_text())
@@ -95,14 +108,19 @@ def run_one(dataset: str, preprocess: str, alpha: float, seed: int, a: argparse.
     model = make_mlp(d.num_features, d.num_classes, a.hidden, a.depth)
     opt = torch.optim.Adam(model.parameters(), lr=a.lr)
 
+    mix = MixupConfig(alpha=alpha)
+    if schedule == "ramp" and alpha > 0:
+        mix.warmup_epochs, mix.ramp_epochs = ramp_epochs(a.epochs, a.warmup_frac, a.ramp_frac)
     config = {**vars(a), "dataset": dataset, "preprocess": preprocess, "alpha": alpha, "seed": seed,
+              "schedule": schedule, "mix_warmup_epochs": mix.warmup_epochs,
+              "mix_ramp_epochs": mix.ramp_epochs,
               "n_train": len(train_ds), "n_test": len(test_ds), "num_features": d.num_features,
               "num_classes": d.num_classes, "official_split": d.official_split,
               "params": count_params(model)}
     log = RunLogger(a.out_dir, name, config, a.wandb, a.wandb_project, resume=False)
 
     # 4) Huấn luyện bằng Trainer chung của nhóm. α = 0 -> ERM; α > 0 -> mixup với λ ~ Beta(α, α).
-    tr = Trainer(model, opt, None, train_loader, evals, d.num_classes, MixupConfig(alpha=alpha),
+    tr = Trainer(model, opt, None, train_loader, evals, d.num_classes, mix,
                  log, rng, device, a.epochs)
     t0 = time.time()
     # Trainer in một dòng mỗi epoch; với hàng trăm lần chạy thì quá dài nên ẩn đi
@@ -112,6 +130,7 @@ def run_one(dataset: str, preprocess: str, alpha: float, seed: int, a: argparse.
         summary = tr.fit(resume=False, save_best=False)
     summary.update(
         dataset=dataset, preprocess=preprocess, alpha=alpha, seed=seed, epochs=a.epochs,
+        schedule=schedule, mix_warmup_epochs=mix.warmup_epochs, mix_ramp_epochs=mix.ramp_epochs,
         majority_err=d.majority_error(), last_train_err=tr.state.history[-1]["train_err"],
         wall_time_s=time.time() - t0,
     )
@@ -128,6 +147,11 @@ def main(argv=None):
                    choices=["raw", "standardized"])
     p.add_argument("--alphas", type=float, nargs="*", default=[0.0, 1.0], help="0 = ERM")
     p.add_argument("--seeds", type=int, nargs="*", default=list(range(10)))
+    p.add_argument("--schedules", nargs="*", default=["fixed"], choices=["fixed", "ramp"],
+                   help="lịch α cho mixup (ERM luôn chạy một lần): fixed = α cố định từ đầu "
+                        "(bài báo); ramp = cải tiến I1")
+    p.add_argument("--warmup-frac", type=float, default=0.3, help="ramp: tỉ lệ epoch đầu train ERM")
+    p.add_argument("--ramp-frac", type=float, default=0.4, help="ramp: tỉ lệ epoch để α tăng từ 0 lên α đích")
     g = p.add_argument_group("thiết lập của bài báo (không đổi khi tái lập Bảng 4)")
     g.add_argument("--epochs", type=int, default=PAPER_EPOCHS)
     g.add_argument("--batch-size", type=int, default=16)
@@ -146,15 +170,15 @@ def main(argv=None):
     o.add_argument("--wandb-project", default="mixup-repro")
     a = p.parse_args(argv)
 
-    jobs = [(ds, pre, al, s) for pre in a.preprocess for ds in a.datasets
-            for al in a.alphas for s in a.seeds]
+    jobs = [(ds, pre, al, s, sc) for pre in a.preprocess for ds in a.datasets
+            for al in a.alphas for sc in (["fixed"] if al <= 0 else a.schedules) for s in a.seeds]
     print(f"[exp36] {len(jobs)} lần chạy", flush=True)
     results, t0 = [], time.time()
-    for i, (ds, pre, al, s) in enumerate(jobs, 1):
-        r = run_one(ds, pre, al, s, a)
+    for i, (ds, pre, al, s, sc) in enumerate(jobs, 1):
+        r = run_one(ds, pre, al, s, a, sc)
         results.append(r)
         paper = PAPER_TABLE4[ds][0 if al <= 0 else 1]
-        print(f"[{i}/{len(jobs)}] {pre:12s} {ds:18s} {method_name(al):10s} seed={s} "
+        print(f"[{i}/{len(jobs)}] {pre:12s} {ds:18s} {method_name(al, sc):15s} seed={s} "
               f"test_err={r['last_err']:6.2f}%  train_err={r.get('last_train_err', float('nan')):6.2f}%  "
               f"(bài báo {paper}%)  {time.time() - t0:.0f}s", flush=True)
     return results

@@ -49,6 +49,8 @@ def collect(results_dir: str | Path) -> pd.DataFrame:
     results_dir = Path(results_dir)
     for f in sorted(results_dir.glob("exp36_uci/*/*/*/summary.json")):
         s = json.loads(f.read_text())
+        if s.get("schedule", "fixed") != "fixed":   # lịch α tăng dần (I1): exp36_improve_report.py
+            continue
         rows.append({k: s.get(k) for k in ("dataset", "preprocess", "alpha", "seed", "epochs",
                                            "last_err", "last_train_err", "best_err",
                                            "majority_err", "wall_time_s")}
