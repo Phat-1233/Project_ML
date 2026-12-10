@@ -7,15 +7,39 @@ from manim import (DOWN, Group, ImageMobject, RESAMPLING_ALGORITHMS,
                    RoundedRectangle, Text, VGroup, VMobject)
 
 from mixup_visuals.introduction_data import ASSETS
-from mixup_visuals.theme import BACKGROUND, FONT, FOREGROUND, GRID_COLOR, MUTED, label
+from mixup_visuals.theme import ACCENT, BACKGROUND, FONT, FOREGROUND, GRID_COLOR, MUTED, label
 
 # The common theme has pre-existing overrides. Scope the specified warning
 # color to this new scene so existing scenes keep their approved visuals.
 INTRO_CORRECT = "#75D88B"
 INTRO_WARNING = "#F08080"
 LABEL_FONT_SIZE, CONFIDENCE_FONT_SIZE = 16, 14
-CONTENT_TOP, CONTENT_BOTTOM = 2.90, -2.46
-QUESTION_Y, SOURCE_Y, CAPTION_Y = -2.83, -3.18, -3.66
+# Lower the entire scene together, including captions, without changing spacing.
+SCENE_Y_OFFSET = -.15
+CONTENT_TOP, CONTENT_BOTTOM = 2.90 + SCENE_Y_OFFSET, -2.46 + SCENE_Y_OFFSET
+QUESTION_Y, SOURCE_Y, CAPTION_Y = (y + SCENE_Y_OFFSET for y in (-2.83, -3.18, -3.66))
+
+
+def intro_erm_handoff(*, highlight_model: bool = True) -> Text:
+    """Identical question geometry at the independent Scene 00/01 boundary.
+
+    The word handles alias disjoint glyphs of one Text, preserving its original
+    kerning and spacing instead of rebuilding the question from separate words.
+    """
+    heading = label("Predictions on Training Samples", 30)
+    heading_bottom = 3.45 + SCENE_Y_OFFSET - heading.height / 2
+    message = Text(
+        "What do we want a model to learn?", font=FONT, font_size=30,
+        weight="BOLD", color=FOREGROUND,
+    ).move_to([0, (heading_bottom + CAPTION_Y + .25) / 2, 0])
+    # Manim Text.text and its glyph sequence both omit whitespace here.
+    start = message.text.index("model")
+    stop = start + len("model")
+    message.model_word = message[start:stop]
+    message.other_words = VGroup(*message[:start], *message[stop:])
+    if highlight_model:
+        message.model_word.set_color(ACCENT)
+    return message
 
 
 class PredictionCard(Group):
@@ -90,16 +114,13 @@ class IntroductionLayout:
         self.source = label(
             "CIFAR-100 · PreAct ResNet-18 · Our experimental results", 14, MUTED,
         ).move_to([0, SOURCE_Y, 0])
-        self.headline = label("Predictions on Training Samples", 30).move_to([0, 3.45, 0])
+        self.headline = label("Predictions on Training Samples", 30).move_to([0, 3.45 + SCENE_Y_OFFSET, 0])
         self.expanded_headline = label("Predictions Between Training Samples", 30).move_to(self.headline)
         self.question = Text("Why does this happen?", font=FONT, font_size=26,
                              weight="BOLD", color=FOREGROUND).move_to([0, QUESTION_Y, 0])
         # Center in the available body between the headline and subtitle band.
         # This text is visual only; narration/alignment never reads this label.
-        self.transition_message = Text(
-            "What do we want a model to learn?", font=FONT, font_size=30,
-            weight="BOLD", color=FOREGROUND,
-        ).move_to([0, (self.headline.get_bottom()[1] + CAPTION_Y + .25) / 2, 0])
+        self.transition_message = intro_erm_handoff(highlight_model=False)
 
     def expansion_animations(self):
         return [card.animate.shift([sign * (self.expanded_x - self.compact_x), 0, 0])

@@ -1,7 +1,6 @@
 """Scene 11 / 5.2 — simultaneous Figure 2 charts with direct midpoint evidence."""
-from manim import FadeIn, FadeOut, Indicate, LEFT, Transform, UP
+from manim import FadeIn, Indicate, LEFT, Transform, UP, config
 
-from mixup_visuals.components import image_card
 from mixup_visuals.evidence_visuals import method_legend
 from mixup_visuals.figure2_paper import (
     EVIDENCE_MIXUP, MIDPOINT, PaperEvidencePanel,
@@ -39,16 +38,16 @@ def evidence_legend(y):
 class Scene11Evidence(NarratedScene):
     CAPTION_FONT_SIZE = 17
     CAPTION_Y = -3.53
-    HANDOFF_START = 23.6
+    FINAL_HOLD_SECONDS = 0.5
     INACTIVE_CURVE_OPACITY = 0.55
 
     # IDs, not seconds. Speech anchors resolve against the final recording;
-    # the final two boundaries reserve the existing 0.6-second handoff.
-    NOMINAL_TIMES = tuple(range(12))
+    # the last boundary ends a frozen hold after the complete recording.
+    NOMINAL_TIMES = tuple(range(11))
     # Offline previews mirror this recording; voiced scenes always resolve
     # their anchors from its signed word alignment instead of these constants.
     SILENT_TIMES = (0, 0.079541, 6.022708, 8.659083, 10.943166, 14.284083,
-                    16.795458, 18.852291, 20.738625, 23.472, 23.6, 24.2)
+                    16.795458, 18.852291, 20.738625, 23.472, 24.0)
     BEAT_EFFECTS = (
         "Reveal both fixed side-by-side Figure 2 charts, CIFAR-10, legend and source together",
         "Focus miss rate, dim only the right curves and reveal the fixed lambda 0.50 probe",
@@ -57,7 +56,7 @@ class Scene11Evidence(NarratedScene):
         "Focus gradient norm, retain left results and reveal its same-lambda comparison",
         "Reveal the relative gradient-norm reduction and emphasize its Mixup marker",
         "Restore both curves while keeping both quantitative comparisons visible",
-        "Show the stability takeaway and retain both graphs until the handoff",
+        "Show the stability takeaway and retain both graphs through the final hold",
     )
 
     def construct(self):
@@ -65,17 +64,15 @@ class Scene11Evidence(NarratedScene):
         self.BEATS = evidence_beats(self.series)
         narration = self.prepare_narration(11)
         if narration.audio_path:
-            if narration.duration >= self.HANDOFF_START:
-                raise ValueError("Scene11 narration must finish before its 23.6s handoff")
             actual = (0, *(self.phrase_time(phrase) for phrase in self.BEATS),
-                      narration.duration, self.HANDOFF_START, self.video_duration)
+                      narration.duration, self.video_duration)
         else:
             actual = self.SILENT_TIMES
         self.configure_timeline(self.NOMINAL_TIMES, actual)
         self.camera.background_color = BACKGROUND
         self._add_captions(narration.cues)
 
-        # Reconstruct Scene 10's actual outgoing frame before the entry effect.
+        # Open with this scene's own header and legend after the direct cut.
         self.header = label("5.2   BEHAVIOR BETWEEN TRAINING SAMPLES", 20)
         self.header.to_corner(UP + LEFT, buff=0.45)
         self.legend = method_legend(y=2.75)
@@ -84,7 +81,7 @@ class Scene11Evidence(NarratedScene):
         self._compare_miss_rate()
         self._compare_gradient()
         self._summarize()
-        self._handoff()
+        self._hold_final_frame()
 
     def _introduce_experiment(self):
         self.miss = PaperEvidencePanel("miss_rate_pct", -3.35, self.series,
@@ -151,18 +148,9 @@ class Scene11Evidence(NarratedScene):
         self.takeaway.move_to([0, -2.85, 0])
         self.play_speech(FadeIn(self.takeaway), run_time=0.4)
 
-    def _handoff(self):
-        self._hold_to(9)  # Keep both charts through the final spoken word.
-        self._hold_to(10)  # Keep the conclusion until the 23.6-second handoff.
-        self.cat, self.dog = image_card("cat"), image_card("dog")
-        for card, x in ((self.cat, -4.05), (self.dog, 4.05)):
-            card[2].scale(14 / 17)
-            card.shift([x-card[0].get_x(), 0.7-card[0].get_y(), 0])
-        self.play_speech(
-            FadeOut(self.miss.all), FadeOut(self.gradient.all),
-            FadeOut(self.legend), FadeOut(self.source), FadeOut(self.takeaway),
-            FadeOut(self.header), FadeOut(self.headline),
-            FadeOut(self.definition), FadeOut(self.sensitivity),
-            FadeIn(self.cat), FadeIn(self.dog), run_time=0.6,
-        )
-        self._hold_to(11)
+    def _hold_final_frame(self):
+        self._hold_to(9)  # Preserve both charts through the complete WAV.
+        frames = (round((self._narration_origin + self.video_duration) * config.frame_rate)
+                  - round(self.time * config.frame_rate))
+        # Keep charts, results, source and takeaway intact until Scene12.
+        self.wait(frames / config.frame_rate + 1e-8, frozen_frame=True)

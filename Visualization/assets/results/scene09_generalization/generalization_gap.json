@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "units": {
+    "accuracy_and_error": "percent",
+    "generalization_gap": "percentage points"
+  },
+  "results": [
+    {
+      "dataset": "cifar10",
+      "architecture": "preact_resnet18",
+      "method": "erm",
+      "alpha": 0.0,
+      "seed": 0,
+      "epoch": 200,
+      "checkpoint_type": "final",
+      "train_samples": 50000,
+      "test_samples": 10000,
+      "train_correct": 50000,
+      "test_correct": 9443,
+      "train_acc": 100.0,
+      "train_err": 0.0,
+      "test_acc": 94.43,
+      "test_err": 5.569999999999993,
+      "generalization_gap": 5.569999999999993
+    },
+    {
+      "dataset": "cifar10",
+      "architecture": "preact_resnet18",
+      "method": "mixup",
+      "alpha": 1.0,
+      "seed": 0,
+      "epoch": 200,
+      "checkpoint_type": "final",
+      "train_samples": 50000,
+      "test_samples": 10000,
+      "train_correct": 49988,
+      "test_correct": 9585,
+      "train_acc": 99.976,
+      "train_err": 0.02400000000000091,
+      "test_acc": 95.85,
+      "test_err": 4.150000000000006,
+      "generalization_gap": 4.126000000000005
+    }
+  ],
+  "limitations": [
+    "One seed (0) only; not an average of three runs and no uncertainty estimate.",
+    "A smaller gap alone does not establish better generalization; inspect both train and test errors.",
+    "This comparison does not establish that Mixup always outperforms ERM.",
+    "Deterministic settings do not guarantee bitwise agreement across hardware/library versions."
+  ]
+}

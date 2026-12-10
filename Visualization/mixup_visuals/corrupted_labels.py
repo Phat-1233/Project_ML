@@ -6,10 +6,14 @@ import hashlib
 from pathlib import Path
 import re
 
-from manim import Group, LEFT, Rectangle, RoundedRectangle, VGroup
+from manim import (
+    BOLD, DOWN, Group, LEFT, Line, Rectangle, RoundedRectangle, Text, ValueTracker, VGroup,
+)
 
 from mixup_visuals.components import image_card
-from mixup_visuals.theme import ERM, ERROR_COLOR, GRID_COLOR, HIGHLIGHT_COLOR, MIXUP, MUTED, label
+from mixup_visuals.theme import (
+    ERM, ERROR_COLOR, FONT, GRID_COLOR, HIGHLIGHT_COLOR, MIXUP, MUTED, label,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT_CSV = ROOT.parent / "Source/results/exp 3.4/3.4/exp34_report.csv"
@@ -202,3 +206,106 @@ class MemorizationComparison:
         self.all = VGroup(self.base, self.training_base, self.test_base,
                           *(metric.result for metric in (*self.training.values(), *self.test.values())),
                           *self.interpretations.values(), self.takeaway, self.source)
+
+
+class CountedTestError:
+    """One shared-scale bar and a stable glyph family for the animated percent.
+
+    Prebuild the ten possible digits at each fixed position. Changing only
+    opacity keeps the decimal/percent anchored and Cairo's family snapshot
+    intact throughout a count-up, including the 9.99 -> 10.00 transition.
+    """
+
+    TRACK_WIDTH = 4.4
+    BAR_HEIGHT = 0.17
+
+    def __init__(self, method, mean, center_x, color):
+        self.mean = mean
+        self.tracker = ValueTracker(0)
+        self.method_name = label(method, 22, color).move_to([center_x, 0.91, 0])
+        template = Text("00.00%", font=FONT, font_size=40, weight=BOLD,
+                        disable_ligatures=True).move_to([center_x, 0.2, 0])
+        self.digit_slots = []
+        for index in (0, 1, 3, 4):
+            slot = VGroup(*(Text(str(digit), font=FONT, font_size=40, weight=BOLD,
+                                color=color).move_to(template[index]).align_to(template[index], DOWN)
+                            for digit in range(10)))
+            self.digit_slots.append(slot)
+        self.value = VGroup(*self.digit_slots, template[2].set_color(color),
+                            template[5].set_color(color))
+        self.track = Rectangle(width=self.TRACK_WIDTH, height=self.BAR_HEIGHT,
+                               fill_color=GRID_COLOR, fill_opacity=0.65, stroke_width=0)
+        self.track.move_to([center_x, -0.55, 0])
+        self.zero = self.track.get_left().copy()
+        self.bar = Rectangle(width=self.TRACK_WIDTH, height=self.BAR_HEIGHT,
+                             fill_color=color, fill_opacity=1, stroke_width=0)
+        self.ticks = VGroup(label("0%", 11, MUTED), label("100%", 11, MUTED))
+        self.ticks[0].move_to([self.zero[0], -0.86, 0], aligned_edge=LEFT)
+        self.ticks[1].move_to([self.zero[0] + self.TRACK_WIDTH, -0.86, 0], aligned_edge=-LEFT)
+        self.value.add_updater(lambda _: self._update_digits())
+        self.bar.add_updater(lambda _: self._update_bar())
+        self.value.update(0)
+        self.bar.update(0)
+        self.all = VGroup(self.method_name, self.value, self.track, self.bar, self.ticks)
+
+    def _update_digits(self):
+        display = f"{self.tracker.get_value():05.2f}".replace(".", "")
+        for index, (slot, digit) in enumerate(zip(self.digit_slots, display, strict=True)):
+            slot.set_opacity(0)
+            if index != 0 or digit != "0":
+                slot[int(digit)].set_opacity(1)
+
+    def _update_bar(self):
+        x, y, _ = self.zero
+        width = self.TRACK_WIDTH * self.tracker.get_value() / 100
+        half = self.BAR_HEIGHT / 2
+        self.bar.set_points_as_corners([
+            [x, y - half, 0], [x + width, y - half, 0],
+            [x + width, y + half, 0], [x, y + half, 0], [x, y - half, 0],
+        ])
+
+    def finish(self):
+        """Freeze the exact endpoint before the static reading hold/handoff."""
+        self.tracker.set_value(self.mean)
+        self.value.update(0).clear_updaters()
+        self.bar.update(0).clear_updaters()
+
+
+class MemorizationResultHighlight:
+    """A closing result card, using only the already reported final-test means."""
+
+    TITLE_Y = 2.53
+    TITLE_SIZE = 32
+
+    def __init__(self, results):
+        erm, mixup = results["ERM"].test.mean, results["Mixup"].test.mean
+        if not 0 <= mixup <= erm or erm == 0:
+            raise ValueError("The highlighted relative test-error reduction requires 0 <= Mixup <= ERM, ERM > 0")
+        self.relative_reduction = (erm - mixup) / erm * 100
+        self.section = label("MEMORIZATION OF CORRUPTED LABELS", 14, MUTED).move_to([0, 3.29, 0])
+        self.title = Text(TAKEAWAY, font=FONT, font_size=self.TITLE_SIZE, weight=BOLD,
+                          t2c={"≠": MIXUP}, disable_ligatures=True).move_to([0, self.TITLE_Y, 0])
+        self.memorization = self.title[:len("Memorization")]
+        symbol_index = TAKEAWAY.index("≠")
+        self.not_equal = self.title[symbol_index:symbol_index + 1]
+        self.generalization = self.title[TAKEAWAY.index("Generalization"):]
+        self.divider = Line([-5.9, 1.98, 0], [5.9, 1.98, 0],
+                            stroke_color=MUTED, stroke_opacity=0.3, stroke_width=1)
+        self.panel = RoundedRectangle(width=11.8, height=4.65, corner_radius=0.14,
+                                      stroke_color=GRID_COLOR, stroke_width=1)
+        self.panel.move_to([0, -0.48, 0])
+        self.metric_title = label("Final Test Error", 22).move_to([0, 1.5, 0])
+        self.columns = {
+            method: CountedTestError(method, results[method].test.mean, x, color)
+            for method, x, color in (("ERM", -3.0, ERM), ("Mixup", 3.0, MIXUP))
+        }
+        self.reduction = Text(f"−{self.relative_reduction:.1f}%", font=FONT, font_size=52,
+                              weight=BOLD, color=MIXUP).move_to([0, -1.58, 0])
+        self.explanation = label("Relative reduction in test error", 17).move_to([0, -2.2, 0])
+        self.context = label(
+            f"CIFAR-10 · 80% label corruption · {results['Mixup'].seeds} seeds · α = {results['Mixup'].alpha}",
+            14, MUTED).move_to([0, -2.64, 0])
+        self.source = label(SOURCE_TEXT, 11, MUTED).move_to([0, -3.02, 0])
+        self.base = VGroup(self.section, self.divider, self.panel, self.metric_title, self.source)
+        self.all = VGroup(self.base, self.title, *(column.all for column in self.columns.values()),
+                          self.reduction, self.explanation, self.context)

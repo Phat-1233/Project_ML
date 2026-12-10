@@ -5,7 +5,7 @@
 **Nguồn nội dung chính:** Các mục `Narration` tiếng Anh trong `Mixup_Scene_Specification_EN.md`; giữ nguyên toàn bộ nội dung và câu chuyển tiếp hiện có.
 
 **Nguồn đối chiếu:** `mixup.pdf` (Zhang et al., ICLR 2018, §2–3, Figure 2, Figure 3(a), Discussion); `ML - Course Project.pdf`, mục 1.3, trang 5–6.  
-**Thời lượng hiện hành:** Theo `english_timeline.json`, gồm 14 scene liên tục từ 00 đến 13, tổng 584.2s (09:44.2). Conclusion là Scene 13, scene cuối cùng.  
+**Thời lượng hiện hành:** Theo `english_timeline.json`, gồm 14 scene từ 00 đến 13 và 5 Chapter Journey visual-only, tổng **602.267s (10:02.267)**. Scene 06 giữ frame cuối 0.5s trước khi chuyển chương, bỏ chuyển cảnh biến ảnh thành điểm A/B; năm chapter vẫn dài tổng cộng **18s** và narration của mọi scene giữ nguyên.
 **Phạm vi:** Đặc tả bằng lời cho người viết Manim; không phải storyboard hình ảnh, không phải mã Manim, không thay thế script gốc.
 
 ### Quy ước triển khai chung (đề xuất, không thay đổi nội dung script)
@@ -13,8 +13,9 @@
 - Khung ngang 16:9, 1920×1080, nền tối trung tính, chữ sáng; ưu tiên hình ảnh và công thức, tránh hiện nguyên đoạn thuyết minh. Chỉ chừa dải gọn phía dưới đủ cho phụ đề, tận dụng phần không gian còn lại và căn giữa nội dung chính theo chiều dọc; tránh để nguồn hoặc nhãn đồ thị đè lên phụ đề. Tiêu đề/nhãn ngắn dùng tiếng Anh theo script, narration và phụ đề tiếng Anh.
 - **Global Mathematical Typesetting:** Mỗi công thức toán học hoàn chỉnh phải là một cụm liền mạch, ưu tiên một `MathTex` với khoảng cách toán học tự nhiên của LaTeX. Không ghép nhiều `MathTex` bằng `arrange` với `buff` lớn, không kéo giãn các toán tử/toán hạng để lấp đầy màn hình và không chèn `\quad` hoặc `\qquad` khi không cần thiết. Khi cần highlight hoặc `TransformMatchingTex` từng thành phần, tách chúng thành substring hoặc truy cập submobject trong cùng `MathTex` khi phù hợp. Căn giữa tiêu đề, công thức và chú thích ký hiệu thành một nhóm; đặt chú thích sát ngay dưới công thức. Chuyển từ Expected Risk sang Empirical Risk bằng thay thế trực tiếp công thức ở vị trí ổn định, giữ tính liền mạch và không trình bày hai đại lượng như một đẳng thức.
 - Dùng xuyên suốt mint pastel `#86E3CE` cho Cat/lớp A/$x_i$/$y_i$/$\lambda$, lavender/tím pastel `#C4A1F2` cho Dog/lớp B/$x_j$/$y_j$/$(1-\lambda)$; phân biệt thêm bằng ký hiệu hoặc chữ để không phụ thuộc riêng vào màu. Phương pháp ERM dùng xám `#A0A0AB`, Mixup dùng cyan `#36C7F4` theo `theme.py` hiện hành (kể cả Scene 10); không dùng màu phương pháp thay cho màu lớp. Nền và panel/card `#121417`, chữ và công thức chính `#F1F3F5`, chữ phụ `#9298A3`, lưới/trục `#30343C`. Highlight và Class C không liên quan như Frog dùng vàng `#F3CD79`; Error, dự đoán sai, loss và cảnh báo dùng `#F08080`. Dùng màu lớp có chọn lọc, không lạm dụng glow.
-- Chọn cố định một mẫu Cat $x_i$ và một mẫu Dog $x_j$ từ CIFAR-10 để tái sử dụng. $y_i$ là one-hot Cat, $y_j$ là one-hot Dog. Tỷ lệ $\lambda$ luôn thuộc về Cat; $1-\lambda$ thuộc về Dog. Không đảo thứ tự giữa scene. Với hai lớp trừu tượng, dùng A = Cat, B = Dog nếu cần liên kết trực quan.
+- Cặp mẫu chính dùng chung xuyên suốt video là Cat train[21739] ($x_i$)–Dog train[28144] ($x_j$) của CIFAR-10, đúng cặp đang dùng trong Scene 08 từ `scene08_between/candidate01_cat21739_dog28144`, đi cùng bộ inference Kaggle có provenance. Asset runtime dùng chung là `assets/cifar10/train_cat_0.png` và `assets/cifar10/train_dog_0.png`; training index đếm từ 0. Chỉ thay cặp mẫu chính; giữ các ảnh training `_1`, `_2`, ảnh unseen và các cặp khảo sát khác. Scene 00 tiếp tục dùng riêng CIFAR-100. $y_i$ là one-hot Cat, $y_j$ là one-hot Dog. Tỷ lệ $\lambda$ luôn thuộc về Cat; $1-\lambda$ thuộc về Dog. Không đảo thứ tự giữa scene. Với hai lớp trừu tượng, dùng A = Cat, B = Dog nếu cần liên kết trực quan.
 - Ảnh tổng hợp phải được tính từ các mảng pixel có cùng kích thước và cùng thang đo, không chỉ đặt hai ảnh chồng lên nhau tùy ý. Giữ hai ảnh gốc bất biến; chỉ thay ảnh kết quả. Các biểu đồ, neural network và không gian đặc trưng được tự dựng; Scene 03 dùng ảnh X-quang thật từ NIH ChestX-ray14 có ghi nguồn, cùng các mẫu CIFAR-10.
+- Đồng bộ cặp chính và tái tạo asset phát sinh bằng `.venv/Scripts/python.exe Visualization/scripts/sync_canonical_pair.py`; chạy lại với `--check` để đối chiếu pixel, training indices, manifest và checksum mà không render video. Ảnh nội suy dùng phép tính trên RGB float, chỉ `np.rint` ở bước xuất RGB uint8; không thay xác suất inference đã ghi nhận, narration, voiceover, subtitle, timeline, layout, màu sắc, công thức hoặc animation.
 - Khi có 10 lớp CIFAR-10, dùng thứ tự chuẩn: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck; có thể dùng nhãn rút gọn/biểu tượng với chú giải. Cat là phần tử chỉ số 3, Dog chỉ số 5 (đếm từ 0). Soft label là mục tiêu huấn luyện; biểu đồ prediction là đầu ra mô hình, phải ghi nhãn phân biệt.
 - Mỗi scene có 7 mục. Scene 06 giữ toàn bộ lời đọc cũ và thêm đúng hai đoạn tiếng Anh sau hai câu hỏi kết thúc. **Narration** được trích từ script, chỉ tách thành đoạn như bản gốc; câu chuyển tiếp có sẵn được đặt cuối narration và không thêm lời đọc mới bắt buộc. Riêng Scene 01 kết thúc sau lời giải thích ERM, bỏ câu hỏi chuyển tiếp theo yêu cầu người dùng. **Animation sequence** dùng thời gian tương đối tính từ đầu scene, bao gồm cả giữ hình để đọc và chuyển cảnh. **Transition** mô tả nối hình, không cộng thêm thời lượng. Những thay đổi bố cục, màu, tọa độ, số lượng điểm, kiểu animation và các ví dụ trực quan là đề xuất sản xuất, không phải kết quả thực nghiệm mới.
 - Không chèn nhãn “Illustration / Minh họa” vào vùng nội dung theo Global Design Requirements. Với biểu đồ lấy từ bài báo, ghi nguồn ngay khi biểu đồ xuất hiện, dùng số liệu có nguồn, không dùng đường minh họa như kết quả thực nghiệm. Không chèn trực tiếp hình của paper.
@@ -26,36 +27,50 @@
 - Dùng `edge-tts`, voice `en-US-AndrewMultilingualNeural`, language `en-US`, pitch `+0Hz`, volume `+0%` và **một rate chung +10% hiện hành**, đã được chọn sau khảo sát thực tế; không khảo sát lại hoặc đặt rate riêng cho Scene 00. Cấu hình dùng chung duy nhất nằm trong `Visualization/voiceover.json`; kết quả khảo sát nằm trong `assets/voiceover_en/rate_survey.json`.
 - Lưu audio tiếng Anh, word alignment, timestamp, SRT/VTT và manifest trong `assets/voiceover_en/`. Đây là bộ tài nguyên lời đọc duy nhất của luồng sản xuất hiện tại.
 - Cache phân biệt ngôn ngữ, narration, văn bản TTS, voice, rate, pitch, volume và phiên bản pipeline. Alignment và subtitle phải gắn bằng checksum với đúng audio cuối cùng và nội dung nguồn.
-- Lấy **timeline video** trong `scripts/english_timeline.json` làm chuẩn: các scene đã triển khai là 00–13, với Conclusion ở cuối. Giữ nguyên mọi phân bổ hiện hành, kể cả Scene 06 69s, Scene 11 24.2s và Conclusion 32s. Scene 00 tiếp tục ở đầu video tại 00:00. Không cắt lời, thay rate riêng hoặc thay tốc độ audio hậu kỳ.
+- Lấy **timeline video** trong `scripts/english_timeline.json` làm chuẩn: các scene đã triển khai là 00–13, với Conclusion ở cuối. Scene 02 tăng từ 39s lên 43s để thêm câu hỏi chuyển tiếp theo yêu cầu; Scene 06 kết thúc ở 68.066667s với audio 67.528s và giữ frame cuối 0.5s; Scene 11 giữ 24.2s. Outro Scene 13 kết thúc ở 32.2s khi thanh tiến trình đầy sau đuôi WAV 31.128s, không giữ thêm frame cuối. Scene 00 tiếp tục ở đầu video tại 00:00. Không cắt lời, thay rate riêng hoặc thay tốc độ audio hậu kỳ.
 - Đồng bộ từng hiệu ứng bằng timestamp từ/cụm từ trong audio tiếng Anh cuối cùng, chọn đúng lần xuất hiện. Trigger thiếu phải báo lỗi; không fallback timestamp của audio khác hoặc giãn toàn scene theo một hệ số chung.
 - Tối ưu animation liên quan chạy đồng thời, `run_time` và `wait()` hợp lý; chừa đủ thời gian quan sát công thức/biểu đồ. Không kéo dài animation chỉ để chờ lời đọc. Báo rõ nếu các ràng buộc không thể đồng thời thỏa mãn.
 - Phụ đề tiếng Anh dùng đúng narration gốc, ngắt cụm theo ý nghĩa, giữ phong cách hiện từng từ trên một dòng; không che nguồn hoặc nội dung chính.
 - Render chỉ dùng cache hợp lệ, không gọi TTS hoặc mạng. Thiếu hoặc sai audio/alignment/subtitle phải báo lỗi với đường dẫn và lệnh chuẩn bị. Conclusion dùng cache `scene13`; đổi số scene chỉ cập nhật tên đường dẫn và metadata nhận diện, giữ nguyên audio, alignment và phụ đề đã có, không tạo TTS mới.
 - Giữ tùy chọn bật/tắt voiceover và phụ đề, mặc định bật. Mỗi scene render độc lập có track và phụ đề riêng.
 - Bảo toàn visual, layout, màu, font, công thức, ký hiệu, dữ liệu, nguồn, ảnh, hiệu ứng đã duyệt và frame nối scene. Timeline và timestamp của audio tiếng Anh hiện tại là nguồn chuẩn; không kéo video theo audio hoặc áp dụng mốc cắt ngoài timeline.
-- Không render bất kỳ scene, frame still hoặc toàn bộ video trong cập nhật này; người dùng sẽ tự render để kiểm tra. Không tuyên bố đã nghe hoặc đã kiểm tra trực quan khi chưa thực hiện.
+- Trong cập nhật Chapter Journey, chỉ render preview riêng và PNG của năm chapter; không render lại nội dung scene hoặc toàn bộ video. Không tuyên bố đã nghe hoặc đã kiểm tra trực quan khi chưa thực hiện.
 
 ### Timeline tổng thể
 
 | Scene | Nội dung | Mốc video hiện hành | Thời lượng video |
 |---|---|---|---:|
-| 00 | Introduction | 00:00–00:28 | 28s |
-| 01 | 1.1. Empirical Risk Minimization | 00:28–00:59 | 31s |
-| 02 | 1.2. Hạn chế của ERM | 00:59–01:38 | 39s |
-| 03 | 2.1. Từ Data Augmentation đến Mixup | 01:38–02:22 | 44s |
-| 04 | 2.2. Giới thiệu Mixup | 02:22–03:10 | 48s |
-| 05 | 3.1. Nội suy dữ liệu đầu vào – Input Interpolation | 03:10–03:56 | 46s |
-| 06 | 3.2. Nội suy nhãn – Label Interpolation; Random Sampling và Controlling Mixup Strength | 03:56–05:05 | 69s |
-| 07 | 4.1. Cơ chế regularization của Mixup | 05:05–06:03 | 58s |
-| 08 | 4.2. Ảnh hưởng của Mixup đến hành vi dự đoán | 06:03–06:48 | 45s |
-| 09 | 4.3. Từ Regularization đến Generalization | 06:48–07:27 | 39s |
-| 10 | 5.1. CIFAR-10 and CIFAR-100 Classification | 07:27–08:16 | 49s |
-| 11 | 5.2. Prediction Miss Rate and Gradient Norm | 08:16–08:40.2 | 24.2s |
-| 12 | 5.2. Memorization of Corrupted Labels | 08:40.2–09:12.2 | 32s |
-| 13 | 5.5. Kết luận | 09:12.2–09:44.2 | 32s |
-| | **Tổng cộng (14 scene đã triển khai)** | **00:00–09:44.2** | **584.2s (09:44.2)** |
+| Chapter 01 | Problem — The Problem with ERM | 00:00–00:03.6 | 3.6s |
+| 00 | Introduction | 00:03.6–00:31.6 | 28s |
+| 01 | 1.1. Empirical Risk Minimization | 00:31.6–01:02.6 | 31s |
+| 02 | 1.2. Hạn chế của ERM | 01:02.6–01:45.6 | 43s |
+| Chapter 02 | Idea — The Mixup Idea | 01:45.6–01:49.2 | 3.6s |
+| 03 | 2.1. Từ Data Augmentation đến Mixup | 01:49.2–02:33.2 | 44s |
+| 04 | 2.2. Giới thiệu Mixup | 02:33.2–03:21.2 | 48s |
+| Chapter 03 | Math — The Mathematics of Mixup | 03:21.2–03:24.8 | 3.6s |
+| 05 | 3.1. Nội suy dữ liệu đầu vào – Input Interpolation | 03:24.8–04:10.8 | 46s |
+| 06 | 3.2. Nội suy nhãn – Label Interpolation; Random Sampling và Controlling Mixup Strength | 04:10.8–05:18.867 | 68.067s |
+| Chapter 04 | Mechanism — Why Mixup Works | 05:18.867–05:22.467 | 3.6s |
+| 07 | 4.1. Cơ chế regularization của Mixup | 05:22.467–06:20.467 | 58s |
+| 08 | 4.2. Ảnh hưởng của Mixup đến hành vi dự đoán | 06:20.467–07:05.467 | 45s |
+| 09 | 4.3. Từ Regularization đến Generalization | 07:05.467–07:43.8 | 38.333s |
+| Chapter 05 | Results — Experimental Evidence | 07:43.8–07:47.4 | 3.6s |
+| 10 | 5.1. CIFAR-10 and CIFAR-100 Classification | 07:47.4–08:35.4 | 48s |
+| 11 | 5.2. Prediction Miss Rate and Gradient Norm | 08:35.4–08:59.4 | 24s |
+| 12 | 5.2. Memorization of Corrupted Labels | 08:59.4–09:30.067 | 30.667s |
+| 13 | 5.5. Kết luận | 09:30.067–10:02.267 | 32.2s |
+|  | **Tổng cộng (14 scene và 5 chapter)** | **00:00–10:02.267** | **602.267s (10:02.267)** |
 
 Bảng trên lấy phân bổ trong `scripts/english_timeline.json`; Conclusion là Scene 13 và kết thúc video. Trường “Thời lượng” giữ mốc script để đối chiếu hoặc phân bổ mới đã đo, còn “Video phân bổ” là thời lượng chạy. Hiệu ứng dùng word alignment tiếng Anh cuối cùng. Đổi số Conclusion không thay đổi tổng thời lượng video.
+
+### Chapter Journey — visual-only navigation
+
+- Chapter 01 đứng trước Scene 00; không chèn giữa Scene 00 và 01. Chapter 02 đứng sau câu hỏi kết thúc ERM ở Scene 02 và trước phần augmentation dẫn vào ý tưởng Mixup. Chapter 03 đứng sau handoff đã hoàn tất của Scene 04, trước input/label interpolation. Chapter 04 đứng sau khi Scene 06 đọc xong phần alpha và giữ frame cuối 0.5s, trước regularization; bỏ handoff biến ảnh thành điểm A/B ở cuối Scene 06. Chapter 05 đứng sau câu hỏi thực nghiệm đã hoàn tất của Scene 09, trước Scene 10. Giữ nguyên narration và thứ tự các đoạn.
+- Dùng chung `ChapterJourney`, metadata `chapters.py`, một cubic Bézier hình S và năm checkpoint cố định. Robot dựng bằng Manim với mặt tối, mắt cyan, antenna và thân nhỏ; giữ thẳng đứng phía trên đường cong. Một `ValueTracker` cập nhật vị trí robot và `pointwise_become_partial` của đường cyan trong cùng lượt updater.
+- Mỗi chapter dài 3.6s; chapter 02–05 khởi tạo đúng trạng thái kết thúc của chapter trước, di chuyển 1.15s, cập nhật chapter/text/progress trong 0.45s, giữ đọc rồi fade 0.3s. Chapter 01 giới thiệu toàn bộ đường nét đứt, checkpoints và robot tại Problem. Năm đoạn progress bar biểu thị chapter đã đến, không biểu thị hoàn thành nội dung thực nghiệm.
+- Chỉ các chapter dùng grid mờ. Outro Scene 13 không lưới, các nhóm chữ xuất hiện theo cụm lời thuyết minh. Font Arial, palette nền/chữ/Mixup cyan lấy từ theme hiện hành. Không có audio, TTS, sound effects hay captions trong chapter.
+- Chèn các clip riêng trong thứ tự ghép; cộng đúng 3.6s im lặng/chapter vào audio đầu ra, cộng offset của các clip đã ghép vào phụ đề toàn video. Mọi WAV, word alignment, SRT/VTT cục bộ và thời lượng scene được giữ nguyên.
+- Preview riêng và frame hoàn chỉnh: `reports/chapter_journey/`. Tệp yêu cầu chỉ chứa mô tả chữ, chưa có ảnh mockup để đối chiếu trực tiếp; thiết kế dựng theo thông số văn bản. Không render lại toàn bộ video trong cập nhật này.
 
 ---
 
@@ -91,7 +106,7 @@ To understand this behavior, let's first look at what we want a machine learning
 - Headline lần lượt “Predictions on Training Samples” và “Predictions Between Training Samples”. Câu hỏi cuối “Why does this happen?” đậm màu chữ chính, nằm trên dòng nguồn. Không có màn hình câu hỏi riêng.
 - Theo yêu cầu chỉnh sửa Scene 00: predicted class, confidence và checkmark của tám ảnh gốc dùng xanh lá #75D88B; class/confidence/viền ảnh giữa dùng đỏ #F08080. Nền/card #121417, chữ headline/câu hỏi #F1F3F5, nguồn #9298A3, viền phụ #30343C. Giữ font Arial, giảm cỡ predicted class từ 20 xuống 16 và confidence từ 18 xuống 14; confidence nhỏ hơn nhãn một chút. Chỉ áp dụng các màu này cho Scene 00, không đổi theme hoặc các scene cũ.
 - Hiện nguồn nhỏ ngay cùng tám ảnh: “CIFAR-100 · PreAct ResNet-18 · Our experimental results”, ở dải riêng phía trên phụ đề; giữ đến khi toàn bộ ảnh tương ứng biến mất, rồi fade out cùng lúc thông điệp chuyển tiếp xuất hiện.
-- Sau câu hỏi và khoảng nghỉ, hiện duy nhất visual text “What do we want a model to learn?” bằng Arial 30 in đậm, màu chữ chính #F1F3F5, căn giữa theo chiều ngang và chiều dọc trong vùng nội dung giữa headline và subtitle. Đây không phải narration, không đưa vào TTS hoặc subtitle; không thêm icon, công thức, sơ đồ hoặc thuật ngữ mới.
+- Sau câu hỏi và khoảng nghỉ, hiện duy nhất visual text “What do we want a model to learn?” bằng Arial 30 in đậm, màu chữ chính #F1F3F5, căn giữa theo chiều ngang và chiều dọc trong vùng nội dung giữa headline và subtitle. Đúng cụm “and how we train it to achieve that goal”, chỉ từ “model” chuyển nhẹ sang màu highlight `ACCENT` hiện hành trong 0.4s; giữ toàn bộ câu hỏi đến hết Scene 00. Đây không phải narration, không đưa vào TTS hoặc subtitle; chưa hiện neural network ở Scene 00.
 - Không hiển thị ERM trong headline, lambda/alpha, công thức, soft label, one-hot, cơ chế Mixup, model Mixup, miss-rate chart, probability chart, decision boundary, neural network diagram, giải thích nguyên nhân hoặc nhãn “Illustration / Minh họa”.
 
 ### Layout
@@ -118,21 +133,21 @@ Headline, nguồn và tám ảnh xuất hiện từ đầu video; soundtrack có
 | Khoảng nghỉ sau câu hỏi | Giữ nguyên hình để người xem suy nghĩ; đoạn WAV bổ sung bắt đầu tại 21s, từ đầu tiên ở 21.090916s. |
 | “To understand this behavior” (21.090916–22.261375s) | Bắt đầu FadeOut mười hai card, toàn bộ predicted class/confidence/checkmark, headline và câu hỏi. Giữ nguồn trong suốt lúc các ảnh còn hiện. |
 | “let's first look at what we want a machine learning model to achieve” (22.511375–25.272749s) | Hoàn tất fade out ảnh tại onset; FadeIn thông điệp trung tâm “What do we want a model to learn?” và FadeOut dòng nguồn trong 0.45s. Không chồng thông điệp lên ảnh. |
-| “and how we train it to achieve that goal” (25.681833–27.431791s) | Giữ thông điệp, đủ thời gian đọc và chuẩn bị sang Scene 01. |
-| Kết thúc Scene 00 (28s) | Giữ thông điệp đến frame cuối rồi clean cut sang nguyên frame mở đầu hiện có của Scene 01. |
+| “and how we train it to achieve that goal” (25.681833–27.431791s) | Trong 0.4s từ onset, chỉ đổi màu từ “model” sang highlight vàng của theme; giữ các từ khác màu chữ chính, vị trí câu hỏi và toàn bộ nền. |
+| Kết thúc Scene 00 (28s) | Giữ nguyên câu hỏi với từ “model” màu vàng. Frame đầu Scene 01 dùng cùng helper `intro_erm_handoff()` để khớp chính xác, không có frame đen hoặc header mới xuất hiện ngay tại cut. |
 
 ### Timing
 
 - Giữ nguyên WAV cũ **19.984s**, gồm **1s** im lặng đầu và **18.984s** phần ghi âm còn lại, cùng mọi sample PCM và timestamp cũ. Giữ keyframe cuối qua câu hỏi và khoảng nghỉ; nối thêm **1.016s** PCM im lặng để WAV bổ sung bắt đầu ở **21s**. Đoạn bổ sung thực đo **6.768s** (ước lượng 7–9s không dùng làm timing), không đổi tốc độ. WAV hoàn chỉnh **27.768s**, phân bổ chính thức **28s** (00:00–00:28), gồm **0.232s** giữ thông điệp sau audio.
 - Chỉ tạo TTS cho đúng đoạn narration bổ sung bằng pipeline chung: edge-tts, en-US-AndrewMultilingualNeural, en-US, rate +10% từ `voiceover.json`, pitch +0Hz, volume +0%. Không đổi cấu hình, khảo sát lại rate, tạo lại lời đọc cũ hoặc thay tốc độ audio hậu kỳ.
 - Dùng `tools/append_voiceover.py --scene 0 --paragraphs 1 --start 21`, tương tự Scene 06. Giữ nguyên cache cũ, lưu riêng đoạn bổ sung tại `assets/voiceover_en/scene00_additions/<cache_key>/` và bản hoàn chỉnh tại `scene00/<cache_key>/`. PCM mono 24kHz, 16 bit: giữ nguyên **479616** frame cũ, nối **24384** frame im lặng, rồi **162432** frame mới. Offset WordBoundary mới chính xác **210000000** tick (21s); alignment cũ và subtitle cũ giữ nguyên. Cập nhật checksum WAV, word alignment, SRT/VTT, manifest, metadata lead-in và sync inventory theo audio hoàn chỉnh. Không thêm lại lead-in 1s vào đoạn bổ sung.
-- Mọi animation mới dùng timestamp cụm từ thực tế trong WAV hoàn chỉnh; fade out ảnh từ 21.090916 đến 22.511375s, fade in thông điệp từ 22.511375s trong 0.45s, giữ qua cụm cuối ở 25.681833s đến hết scene. Trigger thiếu phải báo lỗi, không fallback hoặc giãn toàn scene. Điểm nối giữ đủ đuôi âm cũ; khoảng cách giữa word cuối câu hỏi và word đầu đoạn mới là **1.454541s**.
+- Mọi animation mới dùng timestamp cụm từ thực tế trong WAV hoàn chỉnh; fade out ảnh từ 21.090916 đến 22.511375s, fade in thông điệp từ 22.511375s trong 0.45s; tại 25.681833s highlight riêng “model” trong 0.4s, giữ đến hết 28s. Mốc thực thi được lượng tử theo frame gần nhất, không thay audio hoặc cộng thời lượng. Trigger thiếu phải báo lỗi, không fallback hoặc giãn toàn scene. Điểm nối giữ đủ đuôi âm cũ; khoảng cách giữa word cuối câu hỏi và word đầu đoạn mới là **1.454541s**.
 - Phụ đề tiếng Anh đúng nguyên Narration, giữ font, màu, vị trí và cách hiện từng từ trên một dòng. Dùng word alignment WAV cuối, bảo toàn nội dung và timing tương đối của mọi cue cũ; visual text chuyển tiếp không có trong subtitle. Voiceover/subtitle mặc định bật, có thể tắt độc lập. Render chỉ đọc cache hợp lệ, không TTS/mạng.
 - Scene 00 tăng **7s**, từ **21s** lên **28s**; dịch mọi mốc tuyệt đối phía sau đúng **7s**, giữ nguyên tổng **517s** và thời lượng riêng Scene 01–12. Tổng **545s (09:05)** là mốc sau lần mở rộng Scene 00; cập nhật Scene 10 sau đó thêm 4s, đưa timeline hiện hành lên **549s (09:09)**, dưới 10 phút. Không render scene, still, preview hoặc toàn video trong cập nhật này.
 
 ### Transition
 
-Giữ keyframe 2 và câu hỏi “Why does this happen?” qua khoảng nghỉ ngắn, sau đó đọc nguyên văn “To understand this behavior, let's first look at what we want a machine learning model to achieve, and how we train it to achieve that goal.” Fade out cụm ảnh, kết quả, headline và câu hỏi; nguồn chỉ biến mất khi ảnh đã biến mất. Kết thúc Scene 00 với visual text “What do we want a model to learn?” ở giữa vùng nội dung. Clean cut trực tiếp trên cùng nền #121417 sang nguyên frame mở đầu, layout, animation và narration Scene 01 về mục tiêu dự đoán trên dữ liệu chưa thấy và Generalization. Transition nằm trọn trong 28s của Scene 00; không tạo scene trung gian, title screen, logo hoặc khoảng lặng ngoài timeline, không chuyển ảnh CIFAR-100 thành CIFAR-10.
+Giữ keyframe 2, câu hỏi “Why does this happen?” và toàn bộ Introduction trước thông điệp chuyển tiếp như hiện tại. Fade out cụm ảnh/kết quả/headline/câu hỏi theo đúng các trigger cũ; nguồn chỉ biến mất khi ảnh đã biến mất. Kết thúc Scene 00 với visual text “What do we want a model to learn?” ở vị trí hiện hành và riêng “model” màu vàng. Scene 01 khởi tạo đúng cùng text, glyph, font, màu, vị trí và nền bằng shared helper; chưa có header hoặc Training Set ở frame đầu. Sau cut liền hình, các từ khác fade out, “model” về giữa và được trực quan hóa thành neural network hiện có qua fade chữ, vẽ connections và grow các lớp node. Network được giữ nguyên đối tượng, thu nhỏ và di chuyển đồng thời về vị trí cũ; cùng lúc hiện header, Training Set CIFAR-10, nhãn model và mũi tên. Không morph ký tự méo thành node, không đổi ảnh CIFAR-100 thành CIFAR-10, không thêm cảnh trung gian hoặc thời lượng. Giữ nguyên narration/audio/subtitle/alignment: Scene 00 vẫn 28s, Scene 01 vẫn 31s.
 
 ---
 
@@ -161,12 +176,13 @@ This principle is called Empirical Risk Minimization, or ERM.
 ### Visual elements
 
 - Một nhóm 6 thẻ ảnh huấn luyện (3 Cat, 3 Dog, số lượng minh họa), mỗi thẻ có nhãn; một sơ đồ neural network gồm input, hidden, output; 2 thẻ ảnh chưa thấy có khung nét đứt và nhãn dự đoán.
+- Neural Network Reveal nối từ câu hỏi cuối Scene 00: cùng Arial 30 đậm và riêng “model” màu vàng. Làm mờ các từ khác, đưa “model” vào giữa; chữ fade nhẹ khi connections được vẽ và các lớp node grow. Chỉ gọi thiết kế `neural_network()` hiện có một lần; cùng chín node và hai mươi connections được scale/move về đúng layout cũ, không xóa rồi tạo lại network. Header, Training Set, nhãn lớp/model và input arrow xuất hiện trong lúc di chuyển, dùng easing `smooth`.
 - Vùng elip mờ chứa nhiều điểm màu đại diện cho phân phối thật $P(X,Y)$ (không phải scatter dữ liệu thật); chú thích “Unknown distribution”. Một tập con được chọn bằng vòng sáng, giữ màu lớp gốc; các điểm còn lại mờ đi. Bản sao các điểm được chọn nằm trong khung “Training Set”, với công thức đầy đủ $D=\{(x_i,y_i)\}_{i=1}^{n}$ ngay bên dưới. Có thể thêm mũi tên nhỏ đi từ phân phối xuống tập mẫu, kèm nhãn “Sampling”.
 - Hai công thức xuất hiện kế tiếp: $R(f)=\mathbb{E}_{(X,Y)\sim P}[\ell(f(X),Y)]$ và $R_{\mathrm{emp}}(f)=\frac{1}{n}\sum_{i=1}^{n}\ell(f(x_i),y_i)$. Mỗi công thức dùng một `MathTex` thống nhất với khoảng cách LaTeX tự nhiên; mỗi lần nhấn mạnh, toàn bộ công thức nháy vàng đồng thời. Chú thích “f: model”, “ℓ: loss” ngay dưới công thức; khi hiện Empirical Risk, thêm “n: number of training samples”. Từ khóa “Generalization”, “Expected Risk”, “Empirical Risk”, “Empirical Risk Minimization (ERM)”; không có chữ “Approximation” hay mũi tên ngang giữa hai risk.
 
 ### Layout
 
-- Mở đầu: thẻ Training Set bên trái (lưới 2×3), network ở giữa, thẻ dự đoán bên phải. Tiêu đề nhỏ ở trên; không đặt nhãn ảnh lên mặt ảnh.
+- Mở đầu khớp nguyên câu hỏi cuối Scene 00; vùng phụ đề vẫn tách riêng. Sau reveal trong 2.4s đầu, khôi phục đúng layout cũ: thẻ Training Set bên trái (lưới 2×3), network, input arrow và nhãn lớp/model. Header nhỏ fade in cùng lúc network di chuyển, không có ngay tại cut. Các thẻ unseen/prediction xuất hiện theo beat cũ; không đặt nhãn ảnh lên mặt ảnh.
 - Khi chuyển sang lý thuyết, giữ bố cục hai cột: phân phối dữ liệu và Training Set ở trái, nhóm risk ở phải. Căn giữa hai nhóm theo chiều dọc trong vùng nội dung chính, tận dụng khoảng trống phía dưới dải phụ đề đã thu gọn; không hiển thị “Illustration / Minh họa”.
 - Khi hiện “Empirical Risk Minimization (ERM)” ở cuối scene, giữ nguyên vị trí dòng này; căn giữa toàn bộ nội dung hai cột còn lại theo chiều dọc trong khoảng giữa tiêu đề và phụ đề. Di chuyển các nhóm cùng nhau để giữ nguyên tương quan giữa phân phối, mũi tên Sampling, Training Set và nhóm risk.
 - Nhãn “Training Set”, khung điểm mẫu và công thức $D=\{(x_i,y_i)\}_{i=1}^{n}$ là một nhóm thống nhất; công thức $D$ nằm ngay dưới khung bên trái, không ở cột công thức risk. Tăng nhẹ khoảng cách giữa elip phân phối và nhóm Training Set để phân biệt hai vùng, đồng thời đủ chỗ cho mũi tên Sampling nhỏ nếu dùng.
@@ -177,10 +193,10 @@ This principle is called Empirical Risk Minimization, or ERM.
 
 | Thời gian | Hình ảnh và chuyển động theo narration |
 |---|---|
-| 0–5s | Fade in lưới ảnh có nhãn, viết “Training Set”. Vẽ network từng lớp và mũi tên từ lưới đến network để giới thiệu bài toán. |
+| 0–5s | Frame đầu khớp câu hỏi cuối Scene 00. Đến hết “machine learning” (0.829541s), fade các từ khác và đưa “model” vào giữa. Từ đó đến hết “our goal” (1.738625s), fade chữ và vẽ/grow chính network hiện có ở giữa với kích thước 1.35 lần layout đích. Đến onset “models” (2.409083s), scale/move network đồng thời về đúng layout mở đầu cũ, kèm FadeIn Training Set/header/source/nhãn và Create input arrow. Sau đó giữ nguyên hai animation làm mờ/thu gọn training và định vị model cũ; unseen data vẫn xuất hiện đúng trigger của nó. |
 | 5–10s | Làm mờ nhóm huấn luyện; đưa hai ảnh chưa thấy đến input, highlight đường truyền rồi hiện dự đoán đúng mang tính minh họa. Hiện “Generalization” ở trên output. |
 | 10–16s | Thu nhỏ rồi fade out sơ đồ. Vẽ đám điểm trong elip phân phối thật; viết $P(X,Y)$ và nhóm Expected Risk ở phải với công thức liền mạch, chú thích ngay dưới. Toàn bộ công thức Expected Risk nháy vàng đồng thời tại các mốc nhấn mạnh theo lời giới thiệu lý thuyết. |
-| 16–22s | Khi đọc “Tuy nhiên, phân phối này thường không được biết trước”, làm nổi bật chú thích “Unknown distribution”. Đúng câu “Những gì chúng ta có chỉ là một tập hữu hạn các mẫu huấn luyện”, chọn một số điểm bằng vòng sáng, làm mờ phần còn lại và sao chép điểm được chọn xuống khung Training Set; hiện công thức $D=\{(x_i,y_i)\}_{i=1}^{n}$ ngay bên dưới. Bỏ vòng sáng sau khi chọn, giữ màu lớp gốc của cả điểm nguồn và điểm mẫu. |
+| 16–22s | Thu gọn vùng phân phối để chừa chỗ cho tập mẫu, rồi cho chú thích “Unknown distribution” nháy vàng đúng cụm “usually unknown”, từ onset của “usually” đến hết “unknown” theo word timing tiếng Anh. Đúng câu “Những gì chúng ta có chỉ là một tập hữu hạn các mẫu huấn luyện”, chọn một số điểm bằng vòng sáng, làm mờ phần còn lại và sao chép điểm được chọn xuống khung Training Set; hiện công thức $D=\{(x_i,y_i)\}_{i=1}^{n}$ ngay bên dưới. Bỏ vòng sáng sau khi chọn, giữ màu lớp gốc của cả điểm nguồn và điểm mẫu. |
 | 22–30s | Khi đọc “thay vì tối thiểu hóa sai số kỳ vọng trên toàn bộ phân phối”, toàn bộ công thức Expected Risk nháy vàng đồng thời. Đến “chúng ta tối thiểu hóa giá trị hàm mất mát trung bình”, chuyển trực tiếp công thức và tiêu đề sang Empirical Risk, rồi cho toàn bộ công thức Empirical Risk nháy vàng đồng thời; giữ công thức thành cụm thống nhất ở vị trí ổn định. Khi đọc “trên tập huấn luyện”, highlight nhóm Training Set đồng thời với toàn bộ công thức Empirical Risk, rồi trả màu lớp về gốc. Không hiện “Approximation”, mũi tên ngang hoặc đẳng thức giữa hai risk. |
 | 30–35s (dự kiến) | Khi giới thiệu tên Empirical Risk Minimization (ERM), hiện và làm nổi bật từ khóa này tại vị trí giữ nguyên; căn giữa toàn bộ nội dung hai cột còn lại theo chiều dọc trong khoảng giữa tiêu đề và phụ đề. Giữ chữ ERM màu vàng và toàn bộ bố cục lý thuyết đến hết scene; không fade out hoặc chuyển các điểm sang bố cục nối Scene 02. Kết thúc theo phân bổ video trong `english_timeline.json`. |
 
@@ -188,18 +204,19 @@ This principle is called Empirical Risk Minimization, or ERM.
 
 - Timeline video phân bổ: **00:28–00:59**; tổng **31s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
 - Scene 01 dùng nguyên vẹn Narration tiếng Anh ở trên và timestamp của chính audio đó.
+- Reveal dùng ba biên word alignment thật: hết “machine learning” **0.829541s**, hết “our goal” **1.738625s**, bắt đầu “models” **2.409083s**; tại 30 fps tương ứng **0.833333s**, **1.733333s**, **2.400000s**. Chuyển động nằm trong thời gian giới thiệu ban đầu, không cộng vào timeline. Unseen data giữ onset **4.272708s**, “Ideally” **8.102291s** và mọi beat Expected Risk/Empirical Risk/ERM sau đó giữ nguyên. Khi tắt audio, reveal đọc đúng các mốc đã đo từ `assets/animation_timing.json`, không đọc cache voiceover. Khi có audio, vẫn dùng word alignment của recording đang chạy. Không ước lượng timestamp mới hoặc thay audio.
 - Mốc storyboard chỉ tổ chức beat; điểm kết thúc phải bằng phân bổ video tiếng Anh của Scene 01.
 - Giữ phân bổ video trong `scripts/english_timeline.json`; đồng bộ từng beat và hiệu ứng bằng timestamp từ/cụm từ trong audio tiếng Anh cuối cùng, giữ nguyên thời lượng các scene không liên quan; Scene 10 và phần mở rộng Scene 06 theo audio đã đo, không cắt hay đổi tốc độ lời đọc.
 
 ### Transition
 
-Kết thúc ngay sau phần giải thích ERM, giữ chữ viết tắt ERM màu vàng và nguyên bố cục hai cột đến hết frame cuối. Không đọc câu hỏi chuyển tiếp, không fade out nội dung và không tạo nhóm điểm handoff ở cuối Scene 01. Scene 02 khởi tạo cụm điểm của riêng nó khi bắt đầu.
+Điểm vào nối liền Scene 00 bằng câu hỏi chung có từ “model” màu vàng, rồi Neural Network Reveal hoàn tất trước onset “models” ở 2.409083s; không tạo lại network sau khi reposition. Điểm ra giữ như cũ: kết thúc ngay sau phần giải thích ERM, giữ chữ viết tắt ERM màu vàng và nguyên bố cục hai cột đến hết frame cuối. Không đọc câu hỏi chuyển tiếp, không fade out nội dung và không tạo nhóm điểm handoff ở cuối Scene 01. Scene 02 khởi tạo cụm điểm của riêng nó khi bắt đầu.
 
 ---
 
 ## Scene 02 — 1.2. Hạn chế của ERM
 
-**Mốc video:** 00:59–01:38 · **Thời lượng:** 45 giây (mốc script); **Video phân bổ:** 39s
+**Mốc video:** 00:59–01:42 · **Thời lượng:** 45 giây (mốc script); **Video phân bổ:** 43s
 
 ### Objective
 
@@ -218,6 +235,8 @@ But between those points, their behavior can be very different.
 One changes its predictions smoothly, while the other may fluctuate sharply.
 
 That's because ERM does not directly constrain the model where there are no training samples. Low training error, therefore, does not guarantee good generalization to unseen data.
+
+So how can we help the model generalize beyond the training samples?
 
 ### Visual elements
 
@@ -240,17 +259,17 @@ That's because ERM does not directly constrain the model where there are no trai
 | 7–15s | Sao chép bộ điểm sang hai khung nhỏ hơn. Vẽ ranh giới đơn giản bên trái và ranh giới uốn lượn bên phải, rồi fill vùng xác suất tương ứng; hiện chú thích decision boundary ngay dưới thanh màu chung. |
 | 15–22s | Pulse lần lượt các điểm có nhãn; hiện dấu tích và vòng kiểm tra tại các điểm minh họa, cả hai bên đều dự đoán đúng. Giữ dấu tích và vòng đến hết câu “Cả hai đều đưa ra dự đoán chính xác tại những điểm huấn luyện”. Không đưa ra test accuracy. |
 | 22–32s | Khi narration chuyển sang đoạn về vùng chưa có mẫu, fade các dấu tích và vòng kiểm tra. Hiện “No training samples here” bằng chữ đậm, giữ màu gốc; vẽ cùng một quỹ đạo nét đứt qua vùng không có điểm trên hai đồ thị. Di chuyển hai điểm dò đồng bộ; màu/nhãn xác suất bên trái đổi dần, bên phải đổi nhiều lần. |
-| 32–40s | Giảm độ sáng các điểm ở xa, highlight vùng giữa; hiện “Unconstrained between samples” và “Low training error ≠ guaranteed generalization” bằng chữ đậm, giữ màu chữ gốc. Giữ khoảng cách dọc giữa thông điệp, dòng trạng thái và phụ đề. Đây là ví dụ minh họa, không phải tất cả mô hình ERM. |
+| 32–40s | Giảm độ sáng các điểm ở xa, highlight vùng giữa; hiện “Unconstrained between samples” bằng chữ đậm, giữ màu chữ gốc. Chỉ bắt đầu viết dòng “Low training error ≠ guaranteed generalization” khi lời đọc đến câu “Low training error, therefore, does not guarantee good generalization to unseen data.”, tại onset “Low training error, therefore” trong audio cuối cùng (32.818166s); không hiện dòng này trước câu đó. Giữ khoảng cách dọc giữa thông điệp, dòng trạng thái và phụ đề. Đây là ví dụ minh họa, không phải tất cả mô hình ERM. |
 | 40–45s | Fade các panel, ranh giới, trường xác suất và điểm dò; khôi phục độ sáng của hai bản sao tập điểm rồi di chuyển chúng về giữa, cho các điểm tương ứng trùng nhau thành một tập 14 điểm. Sau khi gộp xong, vẽ một đường khoanh quanh vùng trống ở giữa và hiện một dấu “?” đậm màu chữ `#F1F3F5`; giữ bố cục này đến hết câu hỏi chuyển tiếp. |
 
 ### Timing
 
-- Timeline video phân bổ: **00:59–01:38**; tổng **39s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
+- Timeline video phân bổ: **00:59–01:42**; tổng **43s**. Giữ nguyên 38.136s audio cũ; nối câu hỏi ở 38.5s, onset từ đầu tiên 38.590916s, kết thúc từ cuối 42.204541s; WAV đầy đủ 42.532s. Transition bắt đầu theo onset câu hỏi; giữ frame cuối đến 43s. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
 - Giữ phân bổ video trong `scripts/english_timeline.json`; đồng bộ từng beat và hiệu ứng bằng timestamp từ/cụm từ trong audio tiếng Anh cuối cùng, giữ nguyên thời lượng các scene không liên quan; Scene 10 và phần mở rộng Scene 06 theo audio đã đo, không cắt hay đổi tốc độ lời đọc.
 
 ### Transition
 
-Giữ dấu hỏi trực quan khi kết thúc phần giải thích “Low training error, therefore, does not guarantee good generalization to unseen data.”; không thêm câu hỏi vào narration. Sau khi các panel fade, khôi phục opacity của hai bản sao tập huấn luyện và đưa cả hai về giữa; các điểm tương ứng trùng nhau, chỉ còn một tập 14 điểm ở trung tâm. Chờ gộp hoàn tất mới vẽ một đường khoanh vùng trống giữa các mẫu và hiện một dấu “?” đậm màu chữ `#F1F3F5` để hỏi về thông tin trong vùng này. Giữ frame cuối theo phân bổ video, không chuyển sang thẻ Cat và không tạo điểm nội suy ở Scene 02.
+Bắt đầu hiệu ứng chuyển cảnh tại từ đầu tiên của câu thuyết minh “So how can we help the model generalize beyond the training samples?”, sau khi kết thúc phần giải thích “Low training error, therefore, does not guarantee good generalization to unseen data.” Sau khi các panel fade, khôi phục opacity của hai bản sao tập huấn luyện và đưa cả hai về giữa; các điểm tương ứng trùng nhau, chỉ còn một tập 14 điểm ở trung tâm. Chờ gộp hoàn tất mới vẽ một đường khoanh vùng trống giữa các mẫu và hiện một dấu “?” đậm màu chữ `#F1F3F5` để hỏi về thông tin trong vùng này. Giữ frame cuối đến hết câu hỏi và theo phân bổ video, không chuyển sang thẻ Cat và không tạo điểm nội suy ở Scene 02.
 
 ---
 
@@ -258,7 +277,7 @@ Giữ dấu hỏi trực quan khi kết thúc phần giải thích “Low traini
 
 ## Scene 03 — 2.1. Từ Data Augmentation đến Mixup
 
-**Mốc video:** 01:38–02:22 · **Thời lượng:** 45 giây (mốc script); **Video phân bổ:** 44s
+**Mốc video:** 01:42–02:26 · **Thời lượng:** 45 giây (mốc script); **Video phân bổ:** 44s
 
 ### Objective
 
@@ -306,7 +325,7 @@ So instead of designing transformations for each type of data, why not combine t
 
 ### Timing
 
-- Timeline video phân bổ: **01:38–02:22**; tổng **44s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
+- Timeline video phân bổ: **01:42–02:26**; tổng **44s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
 - Giữ phân bổ video trong `scripts/english_timeline.json`; đồng bộ từng beat và hiệu ứng bằng timestamp từ/cụm từ trong audio tiếng Anh cuối cùng, giữ nguyên thời lượng các scene không liên quan; Scene 10 và phần mở rộng Scene 06 theo audio đã đo, không cắt hay đổi tốc độ lời đọc.
 
 ### Transition
@@ -317,7 +336,7 @@ Câu hỏi đã nằm ở đoạn cuối narration gốc, không thêm câu mớ
 
 ## Scene 04 — 2.2. Giới thiệu Mixup
 
-**Mốc video:** 02:22–03:10 · **Thời lượng:** 45 giây (mốc script); **Video phân bổ:** 48s
+**Mốc video:** 02:26–03:14 · **Thời lượng:** 45 giây (mốc script); **Video phân bổ:** 48s
 
 ### Objective
 
@@ -365,7 +384,7 @@ So how exactly are these new examples created?
 
 ### Timing
 
-- Timeline video phân bổ: **02:22–03:10**; tổng **48s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
+- Timeline video phân bổ: **02:26–03:14**; tổng **48s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
 - Giữ phân bổ video trong `scripts/english_timeline.json`; đồng bộ từng beat và hiệu ứng bằng timestamp từ/cụm từ trong audio tiếng Anh cuối cùng, giữ nguyên thời lượng các scene không liên quan; Scene 10 và phần mở rộng Scene 06 theo audio đã đo, không cắt hay đổi tốc độ lời đọc.
 
 ### Transition
@@ -378,7 +397,7 @@ Giữ câu chuyển tiếp gốc. Fade chữ Data-agnostic; kéo hai ảnh gốc
 
 ## Scene 05 — 3.1. Nội suy dữ liệu đầu vào – Input Interpolation
 
-**Mốc video:** 03:10–03:56 · **Thời lượng:** 45 giây (mốc script); **Video phân bổ:** 46s
+**Mốc video:** 03:14–04:00 · **Thời lượng:** 45 giây (mốc script); **Video phân bổ:** 46s
 
 ### Objective
 
@@ -405,7 +424,7 @@ The result is a blended image containing information from both original samples.
 ### Visual elements
 
 - Hai ảnh CIFAR-10 cố định 32×32 RGB, Cat $x_i$, Dog $x_j$; giữ dòng nguồn CIFAR-10 ở chân hình. Công thức $\tilde{x}=\lambda x_i+(1-\lambda)x_j$, $0\leq\lambda\leq1$, rồi $\lambda=0.7$ và $\tilde{x}=0.7x_i+0.3x_j$.
-- Hai ô zoom lấy cùng tọa độ pixel $(r,c)$ trên hai ảnh; một pixel minh họa dạng vector RGB. Ví dụ tính minh họa riêng: $(200,100,50)$ và $(100,200,150)$ cho kết quả $(170,130,80)$ với trọng số 0.7/0.3. Nếu dùng pixel của ảnh thật, đọc giá trị từ chính mảng ảnh, không gắn số minh họa này lên pixel thật khi không trùng.
+- Hai ô zoom lấy cùng tọa độ pixel $(r,c)=(20,20)$ trên cặp ảnh chính: Cat $(9,4,1)$, Dog $(112,97,76)$. Với trọng số 0.7/0.3, kết quả chính xác là $(39.9,31.9,23.5)$; RGB uint8 hiển thị là $(40,32,24)$ sau `np.rint` (làm tròn về số chẵn khi ở đúng nửa đơn vị). Hai crop nearest-neighbor 5×5 đều lấy hàng `[18:23]`, cột `[18:23]`. Đọc giá trị từ chính mảng ảnh, giữ hai ảnh nguồn bất biến.
 - Mảng/lưới pixel đầu ra, mũi tên từ hai ảnh gốc đến ảnh kết quả; nhãn “70% / 30% pixel values”. Không chia hình thành hai vùng 70% và 30%.
 
 ### Layout
@@ -427,7 +446,7 @@ The result is a blended image containing information from both original samples.
 
 ### Timing
 
-- Timeline video phân bổ: **03:10–03:56**; tổng **46s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
+- Timeline video phân bổ: **03:14–04:00**; tổng **46s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
 - Giữ phân bổ video trong `scripts/english_timeline.json`; đồng bộ từng beat và hiệu ứng bằng timestamp từ/cụm từ trong audio tiếng Anh cuối cùng, giữ nguyên thời lượng các scene không liên quan; Scene 10 và phần mở rộng Scene 06 theo audio đã đo, không cắt hay đổi tốc độ lời đọc.
 
 ### Transition
@@ -438,11 +457,11 @@ Không có câu chuyển tiếp riêng trong script. Giữ $\tilde{x}$ và hai �
 
 ## Scene 06 — 3.2. Nội suy nhãn – Label Interpolation
 
-**Mốc video:** 03:56–05:05 · **Thời lượng:** 69 giây (mốc script); **Video phân bổ:** 69s
+**Mốc video:** 04:10.8–05:18.867 · **Thời lượng:** 69 giây (mốc script); **Video phân bổ:** 68.066667s
 
 ### Objective
 
-Giải thích vì sao không nên gán một hard label đơn lẻ cho ảnh nội suy, cách tạo soft label trên 10 lớp với cùng lambda, và việc sử dụng cặp dữ liệu–nhãn mới để huấn luyện mà không đổi kiến trúc network. Phần mở rộng phân biệt lambda được lấy mẫu và alpha điều khiển mức độ nội suy, rồi nối trực tiếp sang Scene 07.
+Giải thích vì sao không nên gán một hard label đơn lẻ cho ảnh nội suy, cách tạo soft label trên 10 lớp với cùng lambda, và việc sử dụng cặp dữ liệu–nhãn mới để huấn luyện mà không đổi kiến trúc network. Phần mở rộng phân biệt lambda được lấy mẫu và alpha điều khiển mức độ nội suy, rồi kết thúc khi lời thuyết minh đọc xong để chuyển sang Chapter 04.
 
 ### Narration
 
@@ -486,7 +505,7 @@ By adjusting the hyperparameter alpha, we can control the strength of interpolat
 - Sau khi tạo soft label, chuyển vector thành chart ở nửa phải, ảnh Mixup và thanh lambda ở nửa trái. Cuối scene thu gọn chart thành thẻ target, network xuất hiện ở giữa và loss ở bên phải.
 
 - Hạ nguồn CIFAR-10 đúng 0.5 đơn vị Manim từ y = -2.72 xuống y = -3.22; riêng Scene 06 đặt phụ đề tại y = -3.66 để giữ khoảng cách; không thay đổi thiết kế và animation không liên quan.
-- Frame cuối gồm đúng hai điểm A (Cat) và B (Dog), vị trí, hình dạng, màu và nhãn lấy từ helper `regularization_handoff()` dùng chung với đầu Scene 07: A ở (-2.4, 0.25), B ở (2.4, 0.25), nhãn ở y = -0.35; chưa có đường nối hoặc điểm nội suy trung gian.
+- Frame cuối giữ ba ảnh Cat/Mixup/Dog, công thức Beta với alpha = 8, thanh lambda và các chấm mờ; không tạo điểm A/B ở Scene 06.
 
 ### Animation sequence
 
@@ -501,19 +520,19 @@ By adjusting the hyperparameter alpha, we can control the strength of interpolat
 | Tới 55s (frame kết cũ) | Giữ hai câu hỏi tiếng Anh, fade network và loss; ba ảnh Cat/Mixup/Dog, công thức, thanh lambda và câu “Why lambda = 0.7?” hiện như cũ. Không tạo dấu hỏi vàng riêng cạnh giá trị lambda. |
 | Từ 55s, Beat 1 | Theo “In practice, lambda is not fixed…”, fade câu hỏi vàng; thay công thức nhãn bằng $\lambda\sim\mathrm{Beta}(\alpha,\alpha)$ và hiện “Random Sampling”. Lấy mẫu Beta(1,1), cập nhật đồng thời giá trị lambda, marker và pixel ảnh Mixup. |
 | Beat 2 | Theo “By adjusting the hyperparameter alpha…”, highlight hai alpha trong công thức; đổi tiêu đề thành “Controlling Mixup Strength”. Minh họa lần lượt alpha = 0.2, alpha = 8 trên cùng thanh, lưu chấm mờ tại các mẫu đã lấy và xóa chấm trước khi đổi alpha. |
-| Chuyển cảnh cuối | Fade công thức, thanh, ảnh Mixup và chấm mờ; di chuyển hai ảnh gốc rồi biến chúng thành đúng A/Cat và B/Dog theo đầu Scene 07. Chưa tạo điểm nội suy trung gian. |
+| Kết thúc | Sau beat alpha = 8, giữ nguyên frame cuối 0.5s rồi cắt sang Chapter 04. Công thức, thanh lambda, ba ảnh và chấm mờ giữ nguyên; bỏ chuyển cảnh biến hai ảnh thành điểm A/Cat và B/Dog. |
 
 ### Timing
 
-- Audio gốc 54.216s được giữ nguyên từng mẫu PCM; hai câu hỏi cũ kết thúc tại 53.875s. Hai đoạn mới dài tổng 12.528s, nối từ 55s, audio hoàn chỉnh dài 67.528s. Scene phân bổ 69s và bắt đầu chuyển hai ảnh thành A/B tại cuối PCM 67.528s.
-- Mốc hiệu ứng thực: công thức/tiêu đề tại 55s; “randomly sampled” tại 59.034083s; “By adjusting the hyperparameter alpha” tại 61.762916s; “we can control” tại 63.899291s. Phụ đề mới dùng đúng word timing của hai clip mới. Chưa render, phát nghe hoặc kiểm tra trực quan trong cập nhật này.
+- Audio gốc 54.216s được giữ nguyên từng mẫu PCM; hai câu hỏi cũ kết thúc tại 53.875s. Hai đoạn mới dài tổng 12.528s, nối từ 55s, audio hoàn chỉnh dài 67.528s. Scene kết thúc ở 68.066667s, ranh giới frame dùng chung cho 15/30fps sau audio và khoảng giữ hình cuối. Frame cuối được đóng băng đúng 15 frame (0.5s) ở 30fps; preview 15fps dùng 8 frame (0.533333s). Bỏ toàn bộ chuyển cảnh biến hai ảnh thành A/B.
+- Mốc hiệu ứng thực: công thức/tiêu đề tại 55s; “randomly sampled” tại 59.034083s; “By adjusting the hyperparameter alpha” tại 61.762916s; “we can control” tại 63.899291s. Phụ đề dùng đúng word timing của hai clip mới. Đã kiểm tra clock 15/30fps, render lại Scene 06 ở 1080p30 và xem frame cuối: ba ảnh, công thức Beta, alpha = 8, thanh lambda và chấm mờ còn nguyên. Audio và phụ đề cache giữ nguyên checksum; chưa phát nghe trong cập nhật này.
 
-- Timeline video phân bổ: **03:56–05:05**; tổng **69s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
+- Timeline video phân bổ: **04:10.8–05:18.867**; tổng **68.066667s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video. Cập nhật hold chỉ sửa mã nguồn và timeline; không render lại scene hoặc video theo yêu cầu người dùng.
 - Giữ phân bổ video trong `scripts/english_timeline.json`; đồng bộ từng beat và hiệu ứng bằng timestamp từ/cụm từ trong audio tiếng Anh cuối cùng, giữ nguyên thời lượng các scene không liên quan; Scene 10 và phần mở rộng Scene 06 theo audio đã đo, không cắt hay đổi tốc độ lời đọc.
 
 ### Transition
 
-Hai câu hỏi kết cũ được giữ nguyên trước hai beat mới. Sau beat alpha = 8, hai ảnh gốc biến thành hai điểm dữ liệu A (Cat) và B (Dog), cùng vị trí, hình dạng, màu và nhãn với đầu Scene 07; Scene 07 tự dựng lại đúng frame nối này. Không có điểm nội suy trung gian trong chuyển cảnh.
+Hai câu hỏi kết cũ được giữ nguyên trước hai beat mới. Sau beat alpha = 8, giữ frame cuối “Controlling Mixup Strength” trong 0.5s rồi cắt sang Chapter 04. Scene 07 tự dựng các điểm A (Cat) và B (Dog) khi bắt đầu sau chapter; Scene 06 không tạo frame nối A/B.
 
 ---
 
@@ -521,7 +540,7 @@ Hai câu hỏi kết cũ được giữ nguyên trước hai beat mới. Sau bea
 
 ## Scene 07 — 4.1. Cơ chế regularization của Mixup
 
-**Mốc video:** 05:05–06:03 · **Thời lượng:** 60 giây (mốc script); **Video phân bổ:** 58s
+**Mốc video:** 05:09–06:07 · **Thời lượng:** 60 giây (mốc script); **Video phân bổ:** 58s
 
 ### Objective
 
@@ -572,7 +591,7 @@ And that's how Mixup acts as a form of regularization.
 
 ### Timing
 
-- Timeline video phân bổ: **05:05–06:03**; tổng **58s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
+- Timeline video phân bổ: **05:09–06:07**; tổng **58s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
 - Giữ phân bổ video trong `scripts/english_timeline.json`; đồng bộ từng beat và hiệu ứng bằng timestamp từ/cụm từ trong audio tiếng Anh cuối cùng, giữ nguyên thời lượng các scene không liên quan; Scene 10 và phần mở rộng Scene 06 theo audio đã đo, không cắt hay đổi tốc độ lời đọc.
 
 ### Transition
@@ -583,11 +602,11 @@ Không có câu chuyển tiếp riêng trong script. Giữ đoạn nội suy và
 
 ## Scene 08 — 4.2. Ảnh hưởng của Mixup đến hành vi dự đoán
 
-**Mốc video:** 06:03–06:48 · **Thời lượng:** 45 giây (mốc script); **Video phân bổ:** 45s
+**Mốc video:** 06:07–06:52 · **Thời lượng:** 45 giây (mốc script); **Video phân bổ:** 45s
 
 ### Objective
 
-So sánh kết quả inference thực tế của hai mô hình cùng kiến trúc trên đúng cặp Cat–Dog đang dùng trong video. Giữ narration hiện hành, đồng thời phân biệt phát biểu khái quát với quan sát của cặp này: cả hai chỉ dự đoán Cat/Dog, không có unrelated-class argmax; Mixup có bước thay đổi cục bộ lớn nhất nhỏ hơn nhưng tổng biến thiên trên toàn đường nội suy lớn hơn ERM. Không xem cặp được chọn là bằng chứng đại diện cho CIFAR-10.
+So sánh kết quả inference thực tế của hai mô hình cùng kiến trúc trên cặp minh họa Cat train[21739]–Dog train[28144], được chọn từ candidate01 của notebook `scene08_between` và dùng làm cặp mẫu chính xuyên suốt video. Giữ narration hiện hành: ERM chuyển Cat→Deer→Dog, còn Mixup chỉ chuyển Cat→Dog; trên cặp này Mixup có ít unrelated-class argmax hơn, bước thay đổi cục bộ lớn nhất nhỏ hơn và tổng biến thiên trên toàn đường nội suy thấp hơn ERM. Đây là cặp được chủ ý chọn để minh họa, không phải bằng chứng đại diện cho toàn bộ CIFAR-10. Các ảnh Cat/Dog khác không thuộc cặp mẫu chính được giữ nguyên.
 
 ### Narration
 
@@ -606,14 +625,14 @@ In other words, Mixup helps the model learn not just how to classify individual 
 ### Visual elements
 
 - Hai panel “ERM” (xám) và “Mixup” (cyan theo theme); hai biểu tượng network giống hệt nhau với nhãn “Same architecture”. Một tracker lambda dùng chung cho hai chart và hai bản sao của đúng cùng một ảnh $x(\lambda)=\lambda\,Cat+(1-\lambda)\,Dog$ tại mọi frame.
-- Nguồn animation duy nhất là `assets/scene09_predictions/predictions.json`, dù tên thư mục giữ số Scene09 từ notebook; scene đang hoạt động trong repository là Scene 08. Đọc 101 mẫu lambda tăng từ 0 đến 1, bước 0.01, mỗi mẫu có đủ hai vector 10 lớp. Thứ tự chuẩn: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck; Cat index 3, Dog index 5. `predictions.csv`, `manifest.json` và `summary.json` dùng để đối chiếu/provenance, không thay dữ liệu chính bằng bảng số viết tay. Thiếu hoặc sai dữ liệu phải báo lỗi; không fallback sang xác suất giả định.
+- Nguồn animation duy nhất là `assets/scene08_predictions/predictions.json`. Đây là dữ liệu cho Scene 08. Bộ dữ liệu hiện hành được chọn từ `assets/scene08_between/candidate01_cat21739_dog28144/`, giữ nguyên xác suất/pixel và provenance Kaggle của ứng viên; manifest hiện hành ghi vai trò cặp đã chọn. Đọc 101 mẫu lambda tăng từ 0 đến 1, bước 0.01, mỗi mẫu có đủ hai vector 10 lớp. Thứ tự chuẩn: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck; Cat index 3, Dog index 5. `predictions.csv`, `manifest.json` và `summary.json` dùng để đối chiếu/provenance, không thay dữ liệu chính bằng bảng số viết tay. Thiếu hoặc sai dữ liệu phải báo lỗi; không fallback sang xác suất giả định.
 - Hai mô hình CIFAR-10 cùng `preact_resnet18` (PreAct ResNet-18), seed 0, 200 epochs, checkpoint `final` sau epoch 200. ERM alpha=0, Mixup alpha=1; các thiết lập batch size, optimizer và lịch learning rate khớp nhau theo manifest. Việc render chỉ đọc JSON/PNG bằng CPU; không load checkpoint, chạy inference, train lại hoặc yêu cầu PyTorch/GPU.
-- Hai ảnh RGB uint8 32×32 là mẫu training Cat index 9 và Dog index 27 trong `data_batch_1`; pixel trùng `assets/cifar10/train_cat_0.png` và `train_dog_0.png` đang dùng trong video. Đối chiếu pixel SHA-256 với manifest trước khi dùng. Không tự thay cặp, sửa ảnh hay các file thực nghiệm. Inference đã trộn tensor float32 trước Normalize, không lượng tử hóa uint8; ảnh hiển thị dùng đúng hai mảng RGB gốc và cùng lambda, chỉ làm tròn khi chuyển thành RGB uint8 để hiển thị.
-- Hai biểu đồ có đủ 10 cột, thứ tự cố định và cùng trục xác suất 0–1. Giữ toàn bộ xác suất đã xuất, kể cả các giá trị rất nhỏ ở tám lớp còn lại; không gán chúng bằng 0, chuẩn hóa lại, smoothing hoặc calibration. Tại các mốc đo dùng chính xác vector JSON; giữa hai mốc chỉ nội suy tuyến tính từng xác suất để chuyển động liên tục. Nhãn chart chuyển giữa “Trained model · measured sample” và “Display interpolation · not measured”, phân biệt kết quả inference với nội suy phục vụ hiển thị và với soft-label target.
-- Tính predicted class bằng argmax của vector hiện tại, tự động đánh dấu cột/nhãn thắng. Cat/Dog giữ màu lớp; lớp khác chỉ được nhấn nếu dữ liệu thực sự có argmax ở lớp đó, không cố định Frog. Cặp hiện tại không có unrelated-class argmax ở bất kỳ mốc đo nào (và không có trong các đoạn hiển thị nội suy tuyến tính), nên không hiện thông điệp khẳng định “Unrelated Class”. Tại lời “even predicting a class” phải hiện chú thích phạm vi: hiện tượng này không xảy ra ở cặp đang trình chiếu.
-- Quan sát: cả bốn đầu mút được phân loại đúng; ERM đổi Dog→Cat giữa lambda 0.41–0.42 và Mixup giữa 0.34–0.35 khi lambda tăng (đảo hướng khi phát Cat→Dog). Prediction Miss Rate của cả hai bằng 0/101 = 0%. Prediction Total Variation theo định nghĩa L1 của export là $\sum_{k=0}^{99}\|p_{k+1}-p_k\|_1$: ERM 2.002341, Mixup 2.358660; TV-distance path length bằng một nửa các số này. Không nói Mixup có tổng biến thiên nhỏ hơn trên cặp này.
-- Bước lambda 0.01 có độ thay đổi L1 lớn nhất: ERM 0.365273 tại 0.42–0.43, Mixup 0.226520 tại 0.35–0.36. Chọn đoạn replay chung 0.43↔0.42 từ cực đại cục bộ ERM để so sánh cùng thay đổi đầu vào; nhấn mạnh đây là so sánh cục bộ. Dòng giới hạn nêu cả PTV cao hơn của Mixup và PMR bằng 0 để tránh diễn giải “smoother” thành kết luận toàn đường hoặc toàn dataset.
-- Nguồn ngắn: “Source: Our CIFAR-10 reproduction — selected interpolation example.” tại y=-2.91, font 12. Dòng metadata từ manifest: “PreAct ResNet-18 · α: ERM 0 / Mixup 1 · final, epoch 200” tại y=-3.10, font 11; seed 0 được lưu trong provenance. Ghi chú riêng phân biệt 101 mốc đo với nội suy hiển thị. Các dòng nguồn, thông tin phạm vi và phụ đề ở các hàng riêng.
+- Hai ảnh RGB uint8 32×32 là mẫu training Cat index 21739 và Dog index 28144 (chỉ số toàn tập train, đếm từ 0), cùng thuộc `data_batch_3`; bản export `images/cat.png` và `images/dog.png` trong bộ dữ liệu hiện hành được giữ nguyên làm nguồn provenance. Sau khi đối chiếu pixel SHA-256 và artifact checksum của export với manifest, Scene 08 đọc asset runtime dùng chung `assets/cifar10/train_cat_0.png` và `assets/cifar10/train_dog_0.png`, bắt buộc khớp pixel/checksum nguồn. Không sửa pixel, xác suất hay bộ kết quả khảo sát gốc. Inference đã trộn tensor float32 trước Normalize, không lượng tử hóa uint8; ảnh hiển thị dùng đúng hai mảng RGB gốc và cùng lambda, chỉ `np.rint` khi chuyển thành RGB uint8 để hiển thị.
+- Hai biểu đồ có đủ 10 cột, thứ tự cố định và cùng trục xác suất 0–1. Giữ toàn bộ xác suất đã xuất, kể cả các giá trị rất nhỏ ở tám lớp còn lại; không gán chúng bằng 0, chuẩn hóa lại, smoothing hoặc calibration. Tại các mốc đo dùng chính xác vector JSON; giữa hai mốc chỉ nội suy tuyến tính từng xác suất để chuyển động liên tục. Dưới mỗi chart dùng một nhãn cố định “Trained model predictions”, giữ nguyên vị trí và cỡ chữ, không đổi nhãn theo lambda. Phân biệt kết quả inference tại mốc đo, nội suy phục vụ hiển thị và soft-label target trong tài liệu mô tả.
+- Tính predicted class bằng argmax của vector hiện tại, tự động đánh dấu cột/nhãn thắng. Cat/Dog giữ màu lớp; lớp khác chỉ được nhấn nếu dữ liệu thực sự có argmax ở lớp đó, không cố định Frog. Tại lời “even predicting a class”, dừng ở lambda 0.43 và highlight Deer của ERM với xác suất 0.999223; Mixup dự đoán Dog tại cùng đầu vào. “Unrelated Class” nghĩa là argmax nằm ngoài hai lớp nguồn Cat/Dog, không phải lỗi hard-label được xác định cho ảnh nội suy chưa có nhãn thật.
+- Quan sát: cả bốn đầu mút được phân loại đúng. Khi lambda tăng, ERM đổi Dog→Deer giữa 0.11–0.12 rồi Deer→Cat giữa 0.63–0.64; Mixup đổi Dog→Cat giữa 0.46–0.47 (đảo hướng khi phát Cat→Dog). ERM có Deer argmax tại 52/101 mốc, từ lambda 0.12 đến 0.63; Prediction Miss Rate là 51.4851%, còn Mixup 0/101 = 0%. Các biên nêu ở đây là mốc đo, không phải ước lượng ranh giới liên tục. Prediction Total Variation theo định nghĩa L1 của export là $\sum_{k=0}^{99}\|p_{k+1}-p_k\|_1$: ERM 3.899692565, Mixup 2.495391157; TV-distance path length bằng một nửa các số này.
+- Bước lambda 0.01 có độ thay đổi L1 lớn nhất: ERM 0.625851773 tại 0.63–0.64, Mixup 0.100295596 tại 0.48–0.49. Chọn đoạn replay chung 0.64↔0.63 từ cực đại cục bộ ERM để so sánh cùng thay đổi đầu vào: L1 của ERM 0.625851773, Mixup 0.031286733. Phân biệt bước thay đổi cục bộ này với PTV toàn đường; kết luận chỉ áp dụng cho cặp và lưới đo được chọn, không khẳng định Mixup luôn ổn định hơn ở mọi đầu vào.
+- Nguồn ngắn: “Source: Our CIFAR-10 reproduction — selected interpolation example.” tại y=-2.91, font 12. Dòng metadata từ manifest: “PreAct ResNet-18 · α: ERM 0 / Mixup 1 · final, epoch 200” tại y=-3.10, font 11; seed 0 được lưu trong provenance. Phần phân biệt 101 mốc đo với nội suy hiển thị được giải thích trong tài liệu mô tả; nhãn dưới chart giữ cố định “Trained model predictions”. Các dòng nguồn, thông tin phạm vi và phụ đề ở các hàng riêng.
 
 ### Layout
 
@@ -626,15 +645,15 @@ In other words, Mixup helps the model learn not just how to classify individual 
 | Thời gian | Hình ảnh và chuyển động theo narration |
 |---|---|
 | Mở scene → “As we move” (10.215916s) | Giữ bố cục hai network, ảnh, slider lambda=1 và cùng kiến trúc. Hiện chart inference thật, nguồn, metadata và chú thích mốc đo/nội suy hiển thị. Beat “Consider two neural networks” bắt đầu 3.840916s. |
-| “As we move” → “even predicting a class” (16.954541s) | Quét Cat→Dog đến vùng 0.43–0.42 theo dữ liệu; hai ảnh và đủ 10 cột cập nhật đồng bộ. Dừng tại mốc đo, highlight argmax thực tế. Không ép hiện tượng ở lambda 0.5. |
-| “even predicting a class” → “In contrast” (20.250000s) | Giữ kết quả đo và hiện rõ “No unrelated prediction observed for this pair.” để phân biệt câu narration khái quát với cặp này. Không dựng cột Frog thắng hoặc hiện nhãn “Unrelated Class”. |
-| “In contrast” → “As a result” (29.295458s) | Tiếp tục quét đến lambda=0, đi qua vùng đổi argmax ERM 0.42–0.41 và Mixup 0.35–0.34. Không ép dự đoán bằng soft target. Sau beat “more smoothly” (26.931833s), trở về 0.43 cho replay; nhãn mô tả chỉ nói về độ thay đổi cục bộ. |
-| “As a result” → “In other words” (36.931833s) | Phát lại đoạn chung 0.43↔0.42 với Δlambda=0.01; so sánh cùng bước đầu vào và highlight argmax theo dữ liệu của từng mô hình. Nhãn “Local ΔL1” lấy từ hai vector đo: ERM≈0.3653 / Mixup≈0.0209. Không hiển thị các số này như tổng biến thiên toàn đường. |
-| “In other words” → kết thúc 45s | Hiện “Smaller peak step; higher total variation”, PTV (L1) toàn đường ERM≈2.0023 / Mixup≈2.3587 và “Selected Cat–Dog pair; no dataset-wide conclusion”. PMR=0 được ghi trong phân tích, còn trong animation chú thích không có unrelated prediction đã xuất hiện ở beat tương ứng. Giữ chart đến beat “more consistently” (43.556833s), rồi fade ảnh/network/chart và các chú thích bổ sung. Giữ nhãn ERM/Mixup ở vị trí frame cuối hiện hành cho Scene 09. |
+| “As we move” → “even predicting a class” (16.954541s) | Quét Cat→Dog đến lambda 0.43 theo dữ liệu; hai ảnh và đủ 10 cột cập nhật đồng bộ, đi qua bước ERM Cat→Deer ở 0.64–0.63. Dừng tại mốc đo 0.43 để highlight argmax thực tế; không ép hiện tượng ở lambda 0.5. |
+| “even predicting a class” → “In contrast” (20.250000s) | Giữ kết quả đo, highlight Deer của ERM (p≈0.9992), nhãn chart “Unrelated Class” và trạng thái “Unrelated prediction: Deer”; Mixup vẫn dự đoán Dog tại cùng lambda. Chỉ nhấn lớp thắng từ dữ liệu, không dựng cột Frog. |
+| “In contrast” → “As a result” (29.295458s) | Tiếp tục quét đến lambda=0, đi qua vùng đổi argmax ERM Deer→Dog ở 0.12–0.11. Mixup chỉ có Cat/Dog argmax trên đường nội suy, ghi “Cat/Dog throughout this path”; không ép xác suất bằng soft target. Sau beat “more smoothly” (26.931833s), trở về 0.64 cho replay; nhãn mô tả phân biệt độ thay đổi cục bộ với PTV. |
+| “As a result” → “In other words” (36.931833s) | Phát lại đoạn chung 0.64↔0.63 với Δlambda=0.01; so sánh cùng bước đầu vào và highlight argmax theo dữ liệu của từng mô hình. Nhãn “Local ΔL1” lấy từ hai vector đo: ERM≈0.6259 / Mixup≈0.0313. Không hiển thị các số này như tổng biến thiên toàn đường. |
+| “In other words” → kết thúc 45s | Hiện “Smoother transitions on this pair”, PTV (L1) toàn đường ERM≈3.8997 / Mixup≈2.4954 và “Selected Cat–Dog pair; no dataset-wide conclusion”. PMR ngoài Cat/Dog ERM 52/101 / Mixup 0/101 được ghi trong dữ liệu và phần phân tích; các nhãn trước đó đã minh họa unrelated argmax. Giữ chart đến beat “more consistently” (43.556833s), rồi fade ảnh/network/chart và các chú thích bổ sung. Giữ nhãn ERM/Mixup ở vị trí frame cuối hiện hành cho Scene 09. |
 
 ### Timing
 
-- Timeline video phân bổ: **06:03–06:48**; tổng **45s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
+- Timeline video phân bổ: **06:07–06:52**; tổng **45s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
 - Giữ nguyên narration ở trên, WAV 44.832s, subtitle và `word_timing.json` đang hoạt động của Scene08 (nguồn `edge-tts-WordBoundary`, voice AndrewMultilingual, rate +10%); không tạo lại hoặc sửa audio/alignment. Cache hiện hành: `assets/voiceover_en/scene08/f120b410b307bf20f701d0d42fd2effa153323bf129c3a2127ddb9e37a03b6dd/`.
 - Giữ nguyên các biên nominal `(0, 4, 9, 12.2, 17.8, 22, 29.2, 32, 39, 44, 45)`; ánh xạ sang word onsets hiện hành `(0, 3.840916, 10.215916, 11.863625, 16.954541, 20.25, 26.931833, 29.295458, 36.931833, 43.556833, 45)`. Không đổi `scripts/english_timeline.json`, độ dài scene hoặc các mốc của scene khác; chỉ đổi nội dung/đích lambda trong các beat.
 
@@ -646,11 +665,11 @@ Không có câu chuyển tiếp riêng. Giữ nguyên frame mở và frame nối
 
 ## Scene 09 — 4.3. Từ Regularization đến Generalization
 
-**Mốc video:** 06:48–07:27 · **Thời lượng:** 35 giây (mốc script); **Video phân bổ:** 39s
+**Mốc video:** 07:05.467–07:43.8 · **Thời lượng:** 33 giây (mốc script, chưa gồm giữ hình cuối); **Video phân bổ:** 38.333333s
 
 ### Objective
 
-Kết nối regularization với giảm ghi nhớ/overfitting và khả năng generalization trong trường hợp minh họa; phân biệt việc thay đổi dữ liệu với hình phạt L1/L2 trên trọng số; nhắc giới hạn underfitting khi nội suy quá mạnh.
+Kết nối regularization với giảm ghi nhớ/overfitting và khả năng generalization qua đồ thị toy và phép đo CIFAR-10 ở một seed; phân biệt việc thay đổi dữ liệu với hình phạt L1/L2 trên trọng số; nhắc giới hạn underfitting khi nội suy quá mạnh.
 
 ### Narration
 
@@ -671,13 +690,13 @@ This gives us an intuition for why Mixup works. But do these benefits show up in
 ### Visual elements
 
 - Hai đồ thị 2D cùng bộ training/test points, cùng giới hạn trục, decision boundary ERM phức tạp và Mixup đơn giản hơn trong ví dụ. Training points ký hiệu đặc, test points viền rỗng; các lỗi test có dấu X nhỏ.
-- Biểu đồ cột Training Error/Test Error minh họa (trục chung, không lấy số thực nghiệm); để thấy trường hợp gap nhỏ hơn đi kèm test error tốt hơn, có thể dùng các mức ERM train 0%, test 25%, Mixup train 0%, test 8.3% tương ứng cùng 12 điểm test với 3 và 1 điểm lỗi. Nếu chọn số khác, phải khớp điểm hiển thị, luôn ghi “Toy example”.
+- Biểu đồ cột **thực nghiệm** từ `Source/results/scene09_generalization/generalization_gap.json`, do notebook `evaluate_generalization_gap.ipynb` đo trên toàn bộ 50.000 ảnh train và 10.000 ảnh test gốc, không augmentation/Mixup. Dùng đúng hai final checkpoint của Scene 08: CIFAR-10, PreAct ResNet-18, seed 0, epoch 200, ERM α=0 / Mixup α=1. ERM: Training Error **0.000%** (0/50.000 lỗi), Test Error **5.570%** (557/10.000 lỗi), Generalization Gap **5.570 pp**. Mixup: Training Error **0.024%** (12/50.000 lỗi), Test Error **4.150%** (415/10.000 lỗi), Generalization Gap **4.126 pp**. Giữ độ chính xác gốc để dựng cột, chỉ làm tròn nhãn. Chung trục tung 0–6%; không phóng đại cột train rất nhỏ, không dùng `train_mixed_acc` hoặc best checkpoint. Ghi rõ cấu hình, “one seed only” và Gap = Test Error − Training Error; kết quả một seed không chứng minh Mixup luôn tốt hơn. JSON và provenance được đóng gói nguyên byte trong `assets/results/scene09_generalization/` để render độc lập với Source.
 - Hai thẻ công thức: L1/L2 $J(\theta)=R_{\mathrm{emp}}(\theta)+\gamma\Omega(\theta)$, với $\Omega=\|\theta\|_1$ hoặc $\|\theta\|_2^2$ trên trọng số được regularize; Mixup $R_{\mathrm{mix}}(\theta)=\mathbb{E}[\ell(f_\theta(\tilde x),\tilde y)]$ (kỳ vọng theo cặp mẫu và lambda). Highlight penalty đối lập với cặp dữ liệu–nhãn. $\gamma$ là hệ số phạt, không trùng ký hiệu lambda của Mixup.
 - Hình minh họa underfitting: một ranh giới quá đơn giản bỏ sót cả một số điểm huấn luyện, hoặc đồ thị dự đoán bị làm phẳng quá mức; từ khóa “Underfitting”.
 
 ### Layout
 
-- Giữ hai panel như Scene 08. Ở lượt đầu, hai scatter plot nằm cạnh nhau, chú giải test/training chung; chart nhỏ xuất hiện bên dưới hoặc thay thế hai scatter plot sau khi test points được kiểm tra.
+- Giữ hai panel như Scene 08. Ở lượt đầu, hai scatter plot nằm cạnh nhau, chú giải test/training chung và nhãn “Toy example”. Sau khi test points được kiểm tra, fade toàn bộ scatter/chú thích toy và hiện biểu đồ CIFAR-10 với cấu hình riêng. Không biến các điểm toy thành cột thực nghiệm vì hai phần dùng dữ liệu khác nhau.
 - Chuyển sang hai thẻ so sánh L1/L2 và Mixup; chỉ giữ công thức ngắn và thành phần được highlight. Lượt cuối một đồ thị underfit lớn ở giữa, giảm chữ phụ để giữ tốc độ.
 - Hạ nội dung vào giữa tiêu đề scene và phụ đề: headline y=2.55, chú giải y=2.0, tên phương pháp y=1.38. Scatter thu còn 5.3×2.65, underfit 7.8×2.4, trục biểu đồ cột cao 2.3; giữ cỡ chữ và giãn các dòng thống kê, gap và ghi chú. Hạ toàn bộ hai thẻ công thức 0.6, tăng khoảng cách hai dòng chú thích. Khung nối Scene 10 dùng hai ô y=0 và câu hỏi y=-1.25; phụ đề giữ y=-3.43.
 
@@ -686,19 +705,20 @@ This gives us an intuition for why Mixup works. But do these benefits show up in
 | Thời gian | Hình ảnh và chuyển động theo narration |
 |---|---|
 | 0–6s | Vẽ hai boundary và cùng bộ điểm huấn luyện, highlight những điểm được phân loại đúng ở cả hai ví dụ. |
-| 6–13s | Thêm cùng một bộ test points vào hai panel; đánh dấu điểm sai (3/12 bên ERM, 1/12 bên Mixup nếu dùng số đề xuất). Thu các điểm thành hai cặp cột train/test, dùng dấu ngoặc chỉ Generalization Gap. |
+| 6–13s | Thêm cùng một bộ test points vào hai panel toy; đánh dấu điểm sai 3/12 bên ERM, 1/12 bên Mixup. Tại beat “limit overfitting” (nominal 10.5s), fade scatter và nhãn toy; hiện bốn cột Training Error/Test Error từ inference CIFAR-10, cùng cấu hình một seed. Dấu ngoặc và nhãn gap dùng chênh lệch test−train: 5.570 pp / 4.126 pp. |
 | 13–23s | Fade scatter/chart. Chia đôi thẻ: L1/L2 hiện risk và penalty; Mixup hiện cặp $(\tilde{x},\tilde{y})$ đi vào loss, highlight rằng phần thay đổi là dữ liệu/target. |
 | 23–30s | Giữ thẻ Mixup, chuyển sang ranh giới quá đơn giản, đánh dấu một số training points bị phân loại sai. Hiện “Underfitting” và ghi “Too strong interpolation (possible)”. |
-| 30–35s | Fade hình underfit khi đọc câu hỏi chuyển tiếp; giữ tên ERM/Mixup và màu phương pháp để chuẩn bị biểu đồ test error thực nghiệm. |
+| 30–33s | Fade hình underfit khi đọc câu hỏi chuyển tiếp; giữ tên ERM/Mixup và màu phương pháp để chuẩn bị biểu đồ test error thực nghiệm. |
 
 ### Timing
 
-- Timeline video phân bổ: **06:48–07:27**; tổng **39s**. Các mốc tương đối cũ là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
+- Timeline video phân bổ: **07:05.467–07:43.8**; tổng **38.333333s**. Các mốc tương đối là storyboard; hiệu ứng dùng word timing tiếng Anh và phân bổ video.
+- Từ cuối “experiments?” kết thúc tại **37.784082s** trong audio hiện hành. Giữ nguyên câu hỏi và legend ERM/Mixup thêm **0.5s**, rồi kết thúc scene tại **38.333333s** sau khi làm tròn lên lưới frame chung 15/30fps. Toàn bộ WAV **38.136s** được giữ nguyên; không render lại scene hoặc video trong lần sửa này.
 - Giữ phân bổ video trong `scripts/english_timeline.json`; đồng bộ từng beat và hiệu ứng bằng timestamp từ/cụm từ trong audio tiếng Anh cuối cùng, giữ nguyên thời lượng các scene không liên quan; Scene 10 và phần mở rộng Scene 06 theo audio đã đo, không cắt hay đổi tốc độ lời đọc.
 
 ### Transition
 
-Giữ câu hỏi cuối gốc. Biến hai cột minh họa thành hai ô legend ERM/Mixup, xóa toàn bộ giá trị minh họa trước khi biểu đồ tái lập của nhóm xuất hiện; Scene 10 phải được nhận diện rõ là kết quả thực nghiệm có nguồn.
+Giữ câu hỏi cuối gốc và narration/audio/timestamp hiện hành. Biến hình dạng hai cột test thành hai ô legend ERM/Mixup, xóa toàn bộ số liệu, trục và nhãn cấu hình trước Scene 10. Phân biệt rõ phép đo final checkpoint ở seed 0 trong Scene 09 với thống kê ba seed và quy tắc chọn metric của Scene 10; không dùng lẫn hai bộ số liệu.
 
 ---
 
@@ -706,7 +726,7 @@ Giữ câu hỏi cuối gốc. Biến hai cột minh họa thành hai ô legend 
 
 ## Scene 10 — 5.1. CIFAR-10 and CIFAR-100 Classification
 
-**Mốc video:** 07:27–08:16 · **Thời lượng:** 49 giây; **Video phân bổ:** 49s. Voiceover cuối cùng **47.328s**, handoff **0.55s** bắt đầu sau WAV; giữ frame cuối khoảng **1.122s** (sai số lượng tử frame khi render).
+**Mốc video:** 07:47.4–08:35.4 · **Thời lượng:** 49 giây (mốc script); **Video phân bổ:** 48s. Voiceover cuối cùng **47.328s** giữ nguyên; từ “paper.” kết thúc ở **46.988624s**, giữ frame kết quả thêm **1.0s** rồi cắt thẳng sang Scene 11, làm tròn lên lưới frame dùng chung 15/30fps. Bỏ handoff fade/header ở cuối.
 
 ### Objective
 
@@ -746,7 +766,7 @@ Although the exact numbers differ, our experiments reproduce the same overall tr
 ### Layout
 
 - Dùng nguyên nền, font, palette, header trái trên, headline y=2.98 và phụ đề từng từ của `NarratedScene` (y=-3.43). Không tạo design system mới.
-- Giới thiệu hai dataset cân đối trái/phải; architecture và settings hiện theo lời đọc. Sau đó thu gọn settings phía trên chart; legend ở vị trí chung `method_legend(y=2.75)` để nối Scene 11.
+- Giới thiệu hai dataset cân đối trái/phải; architecture và settings hiện theo lời đọc. Sau đó thu gọn settings phía trên chart; legend đi cùng phần chart và summary. Cuối scene giữ nguyên vị trí mọi thành phần, cắt trực tiếp sang Scene 11.
 - Chart lớn ở vùng nội dung chính; chiều rộng cột, baseline, vị trí hai nhóm và nhãn architecture giữ nguyên khi đổi dataset. Nhãn có thể ngắt dòng; giá trị nằm trên error bars. Notes y=-2.60, nguồn y=-2.95, tách khỏi phụ đề.
 - Summary dùng bốn thẻ gọn: hàng trên CIFAR-10, hàng dưới CIFAR-100; mỗi thẻ chứa dataset, architecture, cặp ERM → Mixup. Message y=-2.20, nguồn giữ nguyên đến khi các kết quả biến mất.
 
@@ -767,25 +787,25 @@ Các số beat trong code là định danh, không phải timestamp. Mỗi mốc
 | “Across all four experimental settings…” | Giữ chart CIFAR-100 vào đầu câu tổng hợp để có thêm thời gian đọc bốn số không được đọc thành tiếng. |
 | “Mixup consistently … lower test error” | Chuyển sang summary bốn kết quả đã xem; hiện thông điệp và highlight đồng thời bốn giá trị Mixup. |
 | “Although the exact numbers differ … same overall trend” | Giữ bốn kết quả, pulse thông điệp về xu hướng chung và giữ nguồn paper/reproduction; không thêm số paper. |
-| Sau cuối WAV đã đo | Fade số liệu, tên architecture, message và nguồn; giữ legend ERM/Mixup, đổi header thành đúng header mở đầu Scene 11; giữ frame handoff đến hết phân bổ. |
+| Sau khi đọc xong “paper.” | Giữ nguyên frame cuối với bốn kết quả, tên architecture, message, nguồn, title, header và legend trong 1.0s rồi cắt thẳng sang Scene 11. Không fade nội dung hoặc đổi header ở Scene 10. |
 
 ### Timing
 
-- Chỉ tạo mới voiceover, word alignment và subtitle cho Scene 10 bằng pipeline hiện hành, voice `en-US-AndrewMultilingualNeural`, language `en-US`, rate chung `+10%`, pitch `+0Hz`, volume `+0%`. Không đổi cấu hình chung hoặc tốc độ audio hậu kỳ.
-- Audio cuối cùng đo từ WAV: **47.328s**; phân bổ Scene 10: **49s**, tổng video **549s (09:09)**. Scene 10 tăng 4s so với phân bổ cũ; Scene 11–13 chỉ dịch offset tuyệt đối 4s, mọi thời lượng khác giữ nguyên. Cache `scene10/e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3/`. Mốc phrase, audio duration và scene duration lấy từ cache cuối cùng và timeline đã cập nhật. Không dùng các timestamp tuyệt đối hoặc phân bổ 45s cũ làm nguồn timing. Thêm thời gian sau audio để thực hiện handoff 0.55s và giữ frame; bảo toàn thời lượng mọi scene khác, chỉ dịch offset tuyệt đối của Scene 11–13.
-- Chạy kiểm tra dữ liệu/hình học, word/subtitle checksum và mô phỏng lịch animation bằng `construct()` với clock/animation mock, không gọi `render()`, không preview/still. Kiểm tra tổng video vẫn trong 5–10 phút. Chưa xác nhận bằng nghe hoặc xem video.
+- Giữ nguyên voiceover, word alignment và subtitle Scene 10, voice `en-US-AndrewMultilingualNeural`, language `en-US`, rate chung `+10%`, pitch `+0Hz`, volume `+0%`. Không tạo lại cache, đổi cấu hình chung hoặc tốc độ audio hậu kỳ.
+- Audio cuối cùng đo từ WAV: **47.328s**. Mốc kết thúc từ “paper.” theo WordBoundary là **46.988624s**. Tăng thời gian giữ frame kết quả thêm **0.5s**, từ **0.5s** lên **1.0s** sau mốc này rồi cắt sang Scene 11; phân bổ **48s** là ranh giới frame 15/30fps đầu tiên sau mốc yêu cầu **47.988624s**. Audio vẫn nằm trọn trong scene. Tổng video **602.266667s (10:02.267)**; chỉ offset tuyệt đối Scene 11–13 dịch **+0.466667s** do làm tròn theo frame, mọi thời lượng khác giữ nguyên. Cache `scene10/e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3/` giữ nguyên. Không render lại scene hoặc video trong cập nhật này.
+- Chạy kiểm tra dữ liệu/hình học, word/subtitle checksum và mô phỏng lịch animation bằng `construct()` với clock/animation mock, không gọi `render()`, không preview/still. Kiểm tra timeline tổng và offset nối scene. Chưa xác nhận bằng nghe hoặc xem video.
 
 ### Transition
 
 - Incoming: tái tạo đúng code frame cuối Scene 09 (hai thẻ tại x=±1.9,y=0, headline y=2.55, câu hỏi y=-1.25); không dùng lại toy counts hay toy percentages. Giữ màu phương pháp từ theme hiện hành.
-- Outgoing: sau khi audio kết thúc, fade mọi kết quả nhưng giữ `method_legend(y=2.75)` và header “5.2   BEHAVIOR BETWEEN TRAINING SAMPLES”, đúng frame mở đầu của code Scene 11 hiện có. Không thay narration hoặc code Scene 09/12; nguồn reproduction biến mất trước khi nguồn Figure 2 xuất hiện ở Scene 11. Không thêm narration chuyển cảnh.
+- Outgoing: đọc xong “paper.”, giữ nguyên toàn bộ kết quả và nguồn thêm 1.0s rồi cắt thẳng sang Scene 11. Bỏ fade, đổi header và di chuyển legend cuối Scene 10. Scene 11 mở bằng header/legend riêng đang có; không tái tạo summary của Scene 10 ở Scene 11. Không thay narration hoặc code Scene 09/11/12, không thêm narration chuyển cảnh.
 - Đã đối chiếu các đối tượng và tọa độ trong code lân cận; frame video hiện hành và chất lượng chuyển cảnh cần người dùng render/preview riêng để kiểm tra trực quan.
 
 ---
 
 ## Scene 11 — 5.2. Prediction Miss Rate and Gradient Norm
 
-**Mốc video:** 08:16–08:40.2 · **Thời lượng:** 24.2 giây; **Video phân bổ:** 24.2s; WAV 23.472s.
+**Mốc video:** 08:35.4–08:59.4 · **Thời lượng:** 24.2 giây (mốc script); **Video phân bổ:** 24s; WAV 23.472s giữ nguyên.
 
 ### Objective
 
@@ -813,7 +833,7 @@ Together, these results support more stable behavior between training samples.
 - At the same lambda, gradient norms are approximately 0.176752901 and 0.038286712; the relative reduction is 78.338850%. Display “ERM ≈ 0.177”, “Mixup ≈ 0.038” and “≈ 78% lower gradient norm”. Keep the lambda readout, but omit the separate absolute-reduction/detail rows for both panels.
 - Citation: “Zhang et al., ICLR 2018, Fig. 2”. Approximation note: “Approx. digitized from Fig. 2”. Both stay visible alongside all empirical results, in a source row above the separate progressive subtitle region.
 - Use the shared semantic `MIXUP_COLOR` (#36C7F4) for Mixup curves, markers, legend items, values/leaders, reductions, takeaway and Mixup-specific highlights. Keep background #121417, ERM #A0A0AB, neutral highlight #F3CD79, main text #F1F3F5, secondary #9298A3 and axes/grid #30343C. Focus transitions lower only the inactive curves' opacity to 0.55; titles, axes, definitions, values and results remain readable at their normal opacity. Restore both sets of curves for the conclusion.
-- Smaller typography is local to Scene 11: header/legend 16, headline 24, compact definitions 16, panel titles 21, ticks 14, units 13/18, lambda text 18, value callouts 15, reductions 18, takeaway/subtitles 17, source 12/11 and outgoing Cat/Dog captions 14. Keep the global theme and adjacent scenes unchanged.
+- Smaller typography is local to Scene 11: header/legend 16, headline 24, compact definitions 16, panel titles 21, ticks 14, units 13/18, lambda text 18, value callouts 15, reductions 18, takeaway/subtitles 17 and source 12/11. There is no outgoing Cat/Dog frame. Keep the global theme unchanged.
 - Keep the interpretation local to sampled intermediate points. Mixup's gradient is not smaller at every extracted endpoint; neither chart establishes universal robustness, perfect predictions or guaranteed generalization.
 
 ### Layout
@@ -825,7 +845,7 @@ Together, these results support more stable behavior between training samples.
 
 ### Animation sequence
 
-The final WAV's genuine WordBoundary alignment supplies the actual spoken onsets in `scripts/english_sync_11.json`. Each visual effect follows its matching phrase in the existing 23.472s recording; no fixed storyboard windows override speech timing. The video lasts 24.2s, with the final 0.6s reserved for the handoff. Beat IDs in code are not seconds.
+The final WAV's genuine WordBoundary alignment supplies the actual spoken onsets in `scripts/english_sync_11.json`. Each visual effect follows its matching phrase in the existing 23.472s recording; no fixed storyboard windows override speech timing. The video lasts 24s, keeping both charts and the conclusion for a requested 0.5s after the WAV, rounded up to the shared 15/30fps grid. Beat IDs in code are not seconds.
 
 | Measured onset | Narration cue | Animation |
 |---|---|---|
@@ -837,30 +857,30 @@ The final WAV's genuine WordBoundary alignment supplies the actual spoken onsets
 | 16.795458s | “approximately 78 percent” | Reveal and emphasize the relative gradient-norm reduction. |
 | 18.852291s | “Together, these results support” | Restore both sets of curves while retaining both quantitative results. |
 | 20.738625s | “more stable behavior” | Show takeaway while retaining both charts, comparisons and source. |
-| 23.600000s | After the measured WAV ends at 23.472s | Perform the existing 0.6s Cat/Dog handoff, ending at 24.2s. |
+| 23.472000s | After the complete measured WAV | Freeze both charts, results, source and takeaway for 0.5s, then cut directly to Scene 12 at the shared frame boundary of 24s. No fade or Cat/Dog handoff. |
 
 ### Timing
 
 - Reuse the existing 47-word recording, measured at **23.472s**, with Edge TTS voice en-US-AndrewMultilingualNeural, language en-US, common rate +10%, pitch +0Hz and volume +0%. No new speech request, trimming, private scene rate or postproduction speed change is needed.
 - Reuse its WAV/MP3, genuine WordBoundary events, signed word alignment, SRT/VTT, cues and manifest under `assets/voiceover_en/scene11/ca3159524aed1f8bfb2c333f877d81904aecb895fd5ae4f669b92216486b1250/`. Keep historical caches. The signed cache and `reports/scene11_dual_chart_proposal/data_and_timing.json` record the measured duration, audio checksum and active cache path.
-- Allocate **24.2s** rather than the previous repository allocation of 33s. Speech ends at 23.472s, the conclusion holds for 0.128s, then the existing handoff runs from 23.6–24.2s.
-- Scenes 12 and 13 follow Scene 11 at their current absolute offsets; all scene durations, narration, audio and subtitles remain unchanged when Conclusion is renumbered. Total active sequence: **584.2s (09:44.2)**.
+- Allocate **24s**: the complete WAV ends at 23.472s, then the final evidence frame stays visible for the requested **0.5s**, rounded up to the next shared frame boundary. Remove the former 23.6–24.2s Cat/Dog handoff entirely.
+- Scene 12 begins at **08:59.4**, following Scene 11's held charts. Combined with Scene 12's new ending, Scene 13 begins at **09:30.067** and runs for **32.2s**, ending immediately when progress reaches 100%. Total active sequence: **602.267s (10:02.267)**. Original narration, audio and local subtitles remain unchanged.
 - Complete curves appear together during the opening 0.6s fade and remain through the conclusion. Each effect uses a local measured phrase onset from the final English alignment.
 - `tools/prepare_scene11.py` refreshes this scene's sync manifest, audio-aligned allocation and timing summary from the signed cache without rendering or synthesizing.
 
 ### Transition
 
-Incoming: reconstruct Scene 10's actual outgoing header at 20-point type and legend at 19-point type/y=2.75. During the 0.6s entry, transform them into Scene 11's local 16-point header/legend, moving the legend to y=3.5, while both compact charts fade in together. Preserve the semantic Mixup color. Outgoing: retain both graphs and their results through the final word and hold until 23.6s, then restore the same Cat/Dog card/image geometry at x=-4.05/+4.05, image center y=0.7, with locally reduced 14-point captions. These final cards only connect to Scene 12; they do not reintroduce Cat/Dog interpolation or a prediction example. Keep both adjacent scenes unchanged.
+Incoming: cut directly from Scene 10's held summary to Scene 11's own 20-point header and 19-point legend at y=2.75. During the existing 0.6s entry, transform them into Scene 11's local 16-point header/legend, moving the legend to y=3.5, while both compact charts fade in together. Preserve the semantic Mixup color. Outgoing: keep both graphs, quantitative results, source and takeaway intact through the complete WAV, freeze that final frame for 0.5s, then cut directly to Scene 12. Do not fade the evidence or create Cat/Dog cards at the end of Scene 11. Scene 12 independently opens with its own existing cards.
 
 ### Verification
 
-Use source-vector equality, checksum/provenance, midpoint arithmetic, simultaneous-entry and fixed-midpoint checks, measured relative-reduction onset checks, simulated animation clocks at 15/30 fps and byte-preservation checks for unrelated assets. Verify that focus changes do not fade the already shown results and that handoff fits 23.6–24.2s after all speech. Do not call Scene.render, generate still frames or claim visual/listening review. Current task baseline: `reports/scene11_dual_chart_proposal/before_changes.json`. Detailed results: `reports/scene11_dual_chart_proposal/Implementation_Report.md`.
+Use source-vector equality, checksum/provenance, midpoint arithmetic, simultaneous-entry and fixed-midpoint checks, measured relative-reduction onset checks, simulated animation clocks at 15/30 fps and byte-preservation checks for unrelated assets. Verify that both graphs and results remain visible through the frozen final hold and that no outgoing fade or Cat/Dog handoff runs. Do not call Scene.render, generate still frames or claim visual/listening review. Historical dual-chart baseline and report: `reports/scene11_dual_chart_proposal/`; final-hold update checks: `.tmp_scene11_12_final_hold_checks/` at repository root.
 
 ---
 
 ## Scene 12 — 5.2. Memorization of Corrupted Labels
 
-**Mốc video:** Theo timeline hiện hành, sau Scene 11 · **Thời lượng:** 32 giây; **Video phân bổ:** 32s; WAV 30.120s
+**Mốc video:** 08:59.4–09:30.067 · **Thời lượng:** 34 giây (mốc script); **Video phân bổ:** 30.666667s; WAV giữ nguyên 30.120s
 
 ### Objective
 
@@ -885,7 +905,8 @@ Memorizing training labels is not the same as learning patterns that generalize.
 - Chỉ lấy `noise=80%`, `method=ERM` và `method=mixup (α=32)` từ `Source/results/exp 3.4/3.4/exp34_report.csv`. Parser loại phần tham khảo trong ngoặc đơn trước khi đọc mean và reported dispersion. Không đưa kết quả paper vào đồ họa.
 - Hai metrics duy nhất: `Train corrupted` → `Training error on corrupted labels`: ERM **1.04%**, Mixup **88.12%**; `Test last` → `Final test error`: ERM **73.71%**, Mixup **30.51%**. Không dùng `Test best`, `Train real`, training error toàn bộ, mức nhiễu khác hoặc phương pháp khác.
 - Experimental settings: `CIFAR-10 · 80% label corruption · 3 seeds`, `Mixup α = 32`. Chart tự dựng từ Manim, không chèn PNG curves. ERM/Mixup dùng màu phương pháp hiện hành từ theme, không mã hóa training error cao/thấp bằng màu good/bad.
-- Chú thích training: `Measured against assigned noisy labels`, `Fits most incorrect labels`, `Fits fewer incorrect labels`; không ghi `Lower is better` cho training. Chú thích test: `Clean test data · Lower is better`. Kết luận `Memorization ≠ Generalization` giữ nguyên hai metrics và bốn số.
+- Chú thích training: `Measured against assigned noisy labels`, `Fits most incorrect labels`, `Fits fewer incorrect labels`; không ghi `Lower is better` cho training. Chú thích test: `Clean test data · Lower is better`. Giữ nguyên hai metrics và bốn số đến câu kết luận; chỉ tại câu này chuyển trực tiếp sang card nhấn mạnh final test error.
+- Closing card: section label nhỏ `MEMORIZATION OF CORRUPTED LABELS`; tiêu đề đậm `Memorization ≠ Generalization`, ký hiệu ≠ màu cyan Mixup, đường ngang mờ. Dưới `Final Test Error`, ERM trái **73.71%** màu xám, Mixup phải **30.51%** màu cyan, hai thanh cùng thang 0–100%. Count-up dùng `ValueTracker` và các vị trí chữ số cố định, không dịch dấu thập phân hay dấu %. Số **−58.6%** tính từ `(73.71 − 30.51) / 73.71 × 100`, kèm `Relative reduction in test error`; đây là giảm tương đối test error, không phải tăng accuracy hay giảm theo điểm phần trăm. Footer `CIFAR-10 · 80% label corruption · 3 seeds · α = 32`; giữ nguồn reproduction.
 - Nguồn đi cùng mọi kết quả: `Source: Our reproduction of Zhang et al. (ICLR 2018), Sec. 3.4`. Nguồn ảnh CIFAR-10 hiện cùng các thẻ ảnh.
 - Provenance: CSV có `n_seeds=3`; XLSX không có sheet cấu hình/run metadata; PNG curves thể hiện 200 epochs nhưng không cung cấp dữ liệu theo epoch. Không có run logs, config, notebook exp34 hoặc aggregation code trong thư mục kết quả. `Source/README.md` gợi ý PreAct ResNet-18; chưa xác minh được model/epochs/seed IDs của chính các runs này. Không hiển thị architecture/epochs như thông tin đã xác minh.
 - `Source/cifar/data.py` đánh giá `train_corrupted` trên subset được chọn relabel với **nhãn nhiễu đã gán**, không phải nhãn gốc; test loader giữ nhãn sạch. `Source/core/data_utils.py` chọn ngẫu nhiên khoảng 80% và thay đều trên cả 10 lớp, có thể giữ lớp cũ (kỳ vọng khoảng 72% nhãn thực sự khác). Không có mask/log từ run để xác nhận số thực tế; narration theo yêu cầu dùng tỷ lệ danh nghĩa 80%. Không gọi subset này là chính xác 80% ảnh có nhãn khác ban đầu.
@@ -894,9 +915,9 @@ Memorizing training labels is not the same as learning patterns that generalize.
 ### Layout
 
 - Nền, Arial, headline/header, màu, image card và progressive subtitle y=-3.43 dùng hệ thống hiện hành. Header trái trên `5.2   MEMORIZATION OF CORRUPTED LABELS`; headline dưới header.
-- Phase A: từ cặp Cat/Dog handoff thật của Scene 11 ở x=±4.05, tâm ảnh y=0.7, đưa Cat về giữa và ẩn Dog; chỉ đổi nhãn. Mở trực tiếp thành lưới 2×5. Thẻ ảnh có cùng kích thước và nhãn đọc được; nguồn và note trên phụ đề.
+- Phase A: sau cut từ hai biểu đồ của Scene 11, Scene 12 tự mở bằng cặp Cat/Dog ở x=±4.05, tâm ảnh y=0.7; đưa Cat về giữa và ẩn Dog, chỉ đổi nhãn. Mở trực tiếp thành lưới 2×5. Thẻ ảnh có cùng kích thước và nhãn đọc được; nguồn và note trên phụ đề.
 - Phase B: hai panel bằng nhau ERM trái, Mixup phải. Hai hàng metrics training phía trên, final test phía dưới; tiêu đề metrics ở dải trái riêng. Bốn bars cùng chiều dài tối đa, thang 0–100%, cùng baseline cục bộ và hàng y tương ứng; không nối hai metric khác tập dữ liệu thành một phép đo. Số lớn đặt trên bar, endpoint 0%/100% nhỏ phía dưới. Thanh ERM 1.04% giữ tỷ lệ thật, không đặt chiều dài tối thiểu để phóng đại.
-- Phase C giữ nguyên comparison, không tạo bảng mới. Takeaway phía dưới charts, source y=-2.95. Không chồng subtitle hoặc settings.
+- Phase C chỉ thay bố cục tại câu kết luận: takeaway xuất hiện ở vị trí cũ rồi chuyển lên y=2.53, section label y=3.29; card có hai cột cân đối x=±3, thanh test error y=-0.55. Kết quả giảm tương đối y=-1.58, giải thích y=-2.2, điều kiện y=-2.64, nguồn y=-3.02; giữ riêng dải subtitle y=-3.43. Mọi đối tượng là Manim nguyên bản; không dùng ảnh nền tĩnh hoặc tạo scene thực nghiệm mới.
 
 ### Animation sequence
 
@@ -904,7 +925,7 @@ Beat IDs trong code không phải giây. Mỗi onset lấy từ final English Wo
 
 | Narration cue | Hình ảnh và chuyển động |
 |---|---|
-| `What happens` | Tái tạo cặp ảnh cuối Scene 11; đưa Cat ra giữa, hiện headline. |
+| `What happens` | Mở bằng cặp ảnh riêng của Scene 12 sau cut; đưa Cat ra giữa, hiện headline. |
 | `training labels themselves are wrong` | Đổi duy nhất nhãn Cat → Dog và viền cảnh báo; hiện `Corrupted label`. |
 | `In our experiment` | Mở lưới 10 mẫu với nhãn đúng, có ghi illustrative. |
 | `eighty percent` | Đổi đồng thời 8 nhãn, giữ ảnh; hiện tỷ lệ danh nghĩa và note random relabeling. |
@@ -914,23 +935,25 @@ Beat IDs trong code không phải giây. Mỗi onset lấy từ final English Wo
 | `73.71 percent` | Grow test bar ERM, giữ training 1.04%. |
 | `Mixup resisted memorizing` | Grow training bar Mixup 88.12%, giữ rõ đến hết comparison; chú thích fits fewer incorrect labels. |
 | `30.51 percent` | Grow test bar Mixup; giữ đồng thời bốn số và hai metrics. |
-| `Memorizing training labels` | Hiện `Memorization ≠ Generalization`, giữ comparison đến cuối WAV. |
-| Sau cuối WAV thực tế | Fade comparison/nguồn/headline, tái tạo cặp Cat/Dog chuẩn cho scene tiếp theo. |
+| `Memorizing training labels` — 25.068166s | Hiện takeaway tại vị trí cũ, chuyển lên tiêu đề card; pulse `Memorization`, hiện `Final Test Error` và count-up ERM 0.00% → 73.71% cùng thanh. |
+| `is not the same as` — 26.670458s | Pulse ký hiệu ≠ cyan; reveal Mixup và count-up 0.00% → 30.51% cùng thanh trên thang đo giống ERM. |
+| `learning patterns that generalize` — 28.000000s | Pulse `Generalization` và Mixup; FadeIn/Scale nhẹ **−58.6%**, giải thích giảm tương đối và điều kiện thực nghiệm. |
+| Sau cuối WAV 30.120s | Đóng băng trọn card kết quả thêm **0.5s** rồi cắt thẳng sang Scene 13; kết thúc ở **30.666667s** sau khi làm tròn lên lưới frame 15/30fps. Bỏ fade card và tái tạo cặp Cat/Dog ở cuối. |
 
 ### Timing
 
-- Tạo riêng audio Scene 12 bằng pipeline hiện có: AndrewMultilingualNeural, en-US, rate chung +10%, pitch +0Hz, volume +0%; không sửa narration hoặc tốc độ. WAV, word alignment, SRT/VTT, metadata và checksums nằm dưới `assets/voiceover_en/scene12/<content-key>/`.
-- Phân bổ Scene 12 sau khi đo WAV: 32s, gồm 0.6s handoff sau audio và thời gian giữ hình ngắn. Tổng video 584.2s (09:44.2). Mọi audio và thời lượng scene khác giữ nguyên; Conclusion là Scene 13 tại 09:12.2–09:44.2. `scripts/english_sync_12.json` ghi onset đo thật, không dùng timestamp ước lượng.
+- Giữ nguyên narration, WAV 30.120s, word alignment, SRT/VTT, metadata và checksums tại `assets/voiceover_en/scene12/<content-key>/`; không tạo TTS, thêm nhạc hoặc sound effects. Voice hiện có: AndrewMultilingualNeural, en-US, rate chung +10%, pitch +0Hz, volume +0%.
+- Scene 12 phân bổ **30.666667s**: sau WAV **30.120s**, giữ card kết quả thêm **0.5s**, làm tròn lên lưới frame 15/30fps rồi cắt thẳng sang Scene 13. Thay khoảng giữ **2.5s** cũ và bỏ handoff **0.6s** cùng khoảng giữ cặp ảnh sau đó. Ba nhịp dựng card vẫn lấy từ `phrase_time` của chính audio và giữ nguyên. Scene 11 đồng thời giảm **0.2s**; Scene 13 dịch sớm tổng **3.533333s**, sang **09:30.067–10:02.267**, thời lượng riêng **32.2s** sau cập nhật outro. Tổng video **602.267s (10:02.267)**. Subtitle cục bộ giữ nguyên; offset mới nằm trong video timeline. `scripts/english_sync_12.json` giữ nguyên ba onset thật. Không render lại scene hoặc video.
 - Chỉ kiểm tra data/provenance, geometry, cache/subtitle và animation state/clock tại 15/30fps, không gọi render/preview/still. Thời lượng scene là phân bổ đã kiểm tra clock; thời lượng container thực tế và đánh giá nghe/nhìn chờ người dùng render.
 
 ### Transition
 
-- Incoming được đối chiếu code cuối Scene 11: chỉ Cat/Dog có nhãn ở x=±4.05,y=0.7; không còn legend/header/charts. Scene 12 tái dựng đúng hình học này, không sửa Scene 11 và không coi Scene 11 là classification chart cũ.
-- Scene kế tiếp là Scene 13 — Conclusion, scene cuối cùng; outgoing giữ cặp Cat/Dog đúng vị trí mở đầu Scene 13, header Conclusion xuất hiện ở đầu Scene 13 theo code hiện hành. Không thêm narration chuyển cảnh, không thay nội dung scene kế tiếp.
+- Incoming: cắt thẳng từ hai biểu đồ và kết luận còn nguyên của Scene 11 sang cặp Cat/Dog riêng của Scene 12 ở x=±4.05,y=0.7. Phần mở đầu và minh họa nhãn nhiễu của Scene 12 giữ nguyên.
+- Outgoing: giữ nguyên card “Memorization ≠ Generalization”, hai kết quả, mức giảm tương đối và nguồn thêm 0.5s sau WAV, rồi cắt thẳng sang Scene 13 — Conclusion. Không fade card hoặc tạo cặp Cat/Dog ở cuối Scene 12. Scene 13 tự mở bằng cặp ảnh và header Conclusion đang có; không sửa nội dung, audio hoặc thời lượng riêng của scene kế tiếp.
 
 ## Scene 13 — 5.5. Kết luận
 
-**Mốc video:** 09:12.2–09:44.2 · **Thời lượng:** 30 giây (mốc script); **Video phân bổ:** 32s; WAV 31.128s
+**Mốc video:** 09:30.067–10:02.267 · **Thời lượng:** 30 giây (mốc script); **Video phân bổ:** 32.2s; WAV giữ nguyên 31.128s
 
 ### Objective
 
@@ -952,13 +975,15 @@ And sometimes, to help a model learn better, what we need to change is not the m
 
 - Hai ảnh Cat/Dog đã dùng xuyên suốt, hàng ảnh nội suy ở các lambda 1, 0.75, 0.5, 0.25, 0 (hoặc 7 mốc nếu bố cục đủ chỗ), thẻ nhãn kết hợp nhỏ dưới ảnh nếu cần.
 - Đoạn nối và các điểm dữ liệu trung gian có màu thay đổi theo tỷ lệ hai lớp; hai công thức $\tilde{x}=\lambda x_i+(1-\lambda)x_j$ và $\tilde{y}=\lambda y_i+(1-\lambda)y_j$.
-- Network đơn giản tái sử dụng từ Scene 01, nếu đủ chỗ chỉ hiện biểu tượng nhỏ để liên kết thông điệp “Same architecture”. Tiêu đề kết: “MIXUP” và “Beyond Empirical Risk Minimization”.
-- Thẻ tài liệu tham khảo: Hongyi Zhang, Moustapha Cisse, Yann N. Dauphin, David Lopez-Paz. mixup: Beyond Empirical Risk Minimization. ICLR 2018. arXiv:1710.09412. Thêm nguồn CIFAR-10 nếu dùng dữ liệu: ghi rõ nguồn dữ liệu và URL hoặc thông tin trích dẫn đầy đủ theo bộ dữ liệu thực dùng. Các nguồn khác phát sinh (nếu có) bổ sung vào danh mục cuối hoặc mô tả video.
+- Network đơn giản tái sử dụng từ Scene 01 giữ nguyên cùng nhãn “Same architecture” trước câu outro. Chỉ thay đoạn từ “And sometimes” trở đi.
+- End card bám sát ảnh người dùng `mixup_outro.png`, với nền trơn #141618 và bỏ hoàn toàn lưới trong mọi giai đoạn outro theo yêu cầu mới. Điểm mint #76DDC9 tại (299,797) và điểm hồng #EA83B4 tại (1620,385) trên canvas 1920×1080; hai cubic Bézier cyan mờ nối hai đầu, ba điểm trung gian chuyển màu mint→hồng, veil tối bán trong suốt tại vùng tiêu đề.
+- “MIXUP” lớn, đậm, tracking rộng, cyan #51C9ED; subtitle trắng “Beyond Empirical Risk Minimization”; kicker phía trên trái “MACHINE LEARNING • VISUAL EXPLAINED”; footer “RESEARCH PAPER EXPLAINED • ICLR 2018”. Typography được tái tạo bằng outline vector Manim từ chữ trong ảnh tham chiếu, không dùng toàn bộ ảnh làm ImageMobject và không đổi theme của các phần trước.
+- Thanh tiến trình cao 18px sát cạnh dưới. Hoàn tất ở 100% theo yêu cầu, dù ảnh tham chiếu đang thể hiện một thanh chưa đầy. Trích dẫn đầy đủ bài báo và dữ liệu vẫn được giữ trong nguồn đặc tả/mô tả video; không thêm các dòng tác giả lên end card khác thiết kế tham chiếu.
 
 ### Layout
 
 - Đặt Cat bên trái, Dog bên phải; các ảnh hỗn hợp cách đều ở giữa trên cùng một hàng. Khi chuyển thành điểm, giữ trật tự từ Cat đến Dog và đưa đoạn nối lên nửa trên, hai công thức lớn ở nửa dưới vùng nội dung.
-- Kết thúc: tiêu đề chính căn giữa, phụ đề tiếng Anh ngay dưới; thông tin bài báo cỡ nhỏ nhưng đọc được dưới tiêu đề. Nếu danh mục dài, dành màn hình riêng hoặc đưa danh mục đầy đủ vào mô tả video như yêu cầu môn học, không ép toàn bộ vào một frame.
+- Bố cục cuối theo đúng tọa độ ảnh tham chiếu: title x≈576–1344, y≈360–510; subtitle x≈434–1485, y≈580–642; kicker x≈99–1168, y≈84–114; footer x≈478–1442, y≈920–949. Veil x=367–1553, y=307–758 nằm trên đường cong/điểm giữa nhưng dưới chữ. Nền trơn phủ toàn bộ khung 16:9, thanh tiến trình ở y=1062–1080. Không tạo đối tượng lưới; giữ font và palette hiện tại.
 
 ### Animation sequence
 
@@ -967,19 +992,23 @@ And sometimes, to help a model learn better, what we need to change is not the m
 | 0–7s | Fade in hai ảnh gốc. Tạo các ảnh nội suy lần lượt từ Cat đến Dog bằng cách copy từ vị trí hai đầu và biến thành ảnh pixel tương ứng. |
 | 7–13s | Thu nhỏ từng thẻ ảnh thành chấm theo đúng trật tự trên đoạn nối; highlight các điểm ở giữa. Giữ hai đầu để người xem nhận ra ý nghĩa. |
 | 13–20s | Viết hai công thức cốt lõi; pulse lambda và 1−lambda đồng thời ở hai công thức. Nếu dùng network, hiện nhỏ kèm nhãn “Same architecture”, sau đó fade. |
-| 20–26s | Khi đọc thông điệp cuối, làm mờ phần đồ thị, giữ hai điểm/ảnh gốc và một dải điểm trung gian ngắn, transform thành bố cục tiêu đề “MIXUP”. |
-| 26–30s | Hiện subtitle “Beyond Empirical Risk Minimization”, thông tin bài báo và nguồn; giữ cuối frame. Không chèn lời đọc mới bắt buộc. |
+| Outro: 24.000–24.600s (audio thực) | Đúng “And sometimes”, fade nội dung trước trong **0.6s**; hiện nền trơn và hai điểm đầu mút. |
+| Khoảng 24.600–25.500s | Vẽ đồng thời hai đường cong trong **0.9s**, grow ba điểm trung gian và fade veil. Chưa hiện nhóm chữ outro. |
+| 26.875s — “what we need to change…” | Bắt đầu FadeIn/Scale riêng “MIXUP” trong **0.55s**, rồi hoàn tất scale title trong **0.35s**. Giữ các dòng chữ khác ẩn. Dùng đúng onset trong audio hiện hành; không đổi lời đọc. |
+| 29.431833s — “but the way…” | Bắt đầu reveal subtitle “Beyond Empirical Risk Minimization”, kicker và footer trong **0.65s**; giữ “MIXUP” đã hiện. Toàn bộ chữ hoàn chỉnh khoảng **30.08s**, trước đuôi WAV. |
+| Khoảng 30.080–31.128s | Giữ card đã đầy đủ chữ trong lúc narration kết thúc; mọi timestamp và nội dung phụ đề giữ nguyên. |
+| 31.128–32.200s | Sau đúng đuôi WAV, animate thanh tiến trình đến 100%. |
 
 ### Timing
 
-- Timeline video phân bổ: lấy offset từ `scripts/english_timeline.json`; tổng giữ nguyên **32s**. Conclusion là Scene 13, scene cuối cùng; các timestamp tương đối của audio và animation được giữ nguyên.
+- Timeline video phân bổ **32.2s**, tổng video hiện hành **602.266667s (10:02.267)**. Sau đúng đuôi WAV tại **31.128s**, animate thanh tiến trình đến 100% tại **32.2s** rồi kết thúc scene ngay; bỏ toàn bộ hold cuối **2.5s**. Nền, đường cong, chữ, animation trước đó và mọi allocation/offset của scene khác giữ nguyên. WAV Scene 13 vẫn **31.128s**, word cuối kết thúc ở **30.806833s**; không tạo TTS hoặc thay các byte audio/alignment/subtitle.
 - File triển khai: `scene13_conclusion.py`, lớp `Scene13Conclusion`; chọn bằng `render.py --scene 13`. Cache audio/phụ đề nằm dưới `assets/voiceover_en/scene13/<content-key>/` và dùng nguyên nội dung đã chuẩn bị.
 - Danh mục cụm từ đồng bộ của Conclusion nằm trong `scripts/english_sync_13.json`; giữ nguyên nội dung và trạng thái timestamp khi đổi số scene. Khi chạy, từng hiệu ứng vẫn resolve onset từ word alignment của audio hiện hành.
-- Giữ phân bổ video trong `scripts/english_timeline.json`; đồng bộ từng beat và hiệu ứng bằng timestamp từ/cụm từ trong audio tiếng Anh cuối cùng, giữ nguyên thời lượng các scene không liên quan; Scene 10 và phần mở rộng Scene 06 theo audio đã đo, không cắt hay đổi tốc độ lời đọc.
+- Helper `mixup_visuals/outro.py` dùng word alignment khi có audio và các mốc đã đo trong `assets/animation_timing.json` khi tắt tiếng; bản không tiếng không đọc cache voiceover. “MIXUP” vẫn theo “what we need to change is not the model itself” tại **26.875s**, các dòng chữ còn lại theo “but the way it sees the data” tại **29.431833s**. Thanh tiến trình chạy từ **31.128s** đến **32.2s**, kết thúc scene ngay khi đầy; không có hold cuối. Asset lưu cả checksum nguồn để đối chiếu timing với recording gốc. Chỉ kiểm tra animation clock/state ở 15/30fps trong cập nhật này, không render lại scene, preview, PNG hoặc video. `tools/preview_scene13_outro.py` dùng chung choreography khi người dùng tự render sau này; các artifact cũ trong `reports/scene13_outro` không dùng để xác nhận timing mới.
 
 ### Transition
 
-Đây là scene cuối; không có scene kế tiếp. Giữ end card đến hết timeline rồi fade hoặc hard cut sang đen. Thời gian đọc danh mục nguồn còn ngắn, cần kiểm tra khi ghép âm thanh; xem ghi chú timing.
+Đây là scene cuối; không có scene kế tiếp. Giữ end card đúng ảnh tham chiếu và thanh tiến trình đầy làm frame cuối cùng, không fade/hard cut sang đen trong Manim. FadeOut và âm thanh kết thúc bổ sung sẽ được làm trong CapCut; video xuất từ project kết thúc tại **32.2s** khi thanh tiến trình vừa đầy, không giữ thêm frame cuối.
 
 ---
 
@@ -997,7 +1026,7 @@ Các ghi chú dưới đây tách riêng khỏi các scene. Những nhận đị
 | N06 | 2.2, 3.1, 3.2 | “Hai hình ảnh chó và mèo … lần lượt ký hiệu $x_i$ và $x_j$” ở 3.1 có thể khiến hiểu $x_i$ là Dog, trong khi 3.2 cho Cat=0.7 và Dog=0.3 với lambda=0.7. | Đặc tả chọn $x_i$=Cat, $x_j$=Dog để khớp 3.2; không sửa narration. Nên đổi thứ tự từ “chó và mèo” thành “mèo và chó” ở câu đầu 3.1 nếu nhóm duyệt. |
 | N07 | 3.1–3.2 | “70% giá trị pixel” không phải 70% số pixel, diện tích ảnh hoặc độ giống ngữ nghĩa. Soft label cũng là mục tiêu được xây dựng từ tỷ lệ trộn, không phải xác suất thật đã biết của ảnh. | Giữ phép tính theo từng RGB, không dùng mask cắt ảnh; ghi “target” cho soft label và “prediction” cho đầu ra. |
 | N08 | 4.1 | Soft cross-entropy thường không bằng 0 tại dự đoán khớp soft target; loss tối thiểu tại target nhưng có thể dương. Độ chênh xác suất trong hình chỉ biểu thị mismatch, không phải giá trị CE. Mixup khuyến khích gần tuyến tính, không bắt buộc mô hình là hàm tuyến tính toàn cục. | Không gắn “Loss=0” ở các soft target; dùng mức loss tương đối và tách đoạn chênh lệch khỏi hàm loss. Việc fade các đường là hình ảnh ẩn dụ. |
-| N09 | 4.2–4.3 | Xác suất Mixup không bắt buộc đúng bằng lambda; giảm thay đổi cục bộ không bảo đảm tổng biến thiên nhỏ hơn, ổn định ở mọi hướng hoặc generalization tốt hơn. Cặp Cat–Dog thực tế ở Scene 08 có PMR=0 cho cả hai; Mixup có PTV L1≈2.359 lớn hơn ERM≈2.002 dù bước L1 lớn nhất nhỏ hơn. Gap giảm cũng không đồng nghĩa test error luôn giảm. | Scene 08 dùng inference JSON thực tế và ghi rõ phạm vi một cặp training; tại lời về unrelated class phải chú thích hiện tượng không xảy ra ở cặp này. Không suy diễn đại diện toàn CIFAR-10, không sửa dữ liệu/narration để tạo bằng chứng. Điểm và gap Scene 09 vẫn là toy example; giữ nhãn minh họa và không dùng gap đơn lẻ để kết luận. |
+| N09 | 4.2–4.3 | Xác suất Mixup không bắt buộc đúng bằng lambda; giảm thay đổi cục bộ không bảo đảm tổng biến thiên nhỏ hơn, ổn định ở mọi hướng hoặc generalization tốt hơn. Cặp Cat train[21739]–Dog train[28144] được chọn cho Scene 08 có PMR ngoài hai lớp nguồn ERM 52/101, Mixup 0/101; PTV L1 ERM≈3.900, Mixup≈2.495 và peak step của Mixup nhỏ hơn. Các kết quả này thuộc cặp minh họa được chủ ý chọn; gap giảm cũng không đồng nghĩa test error luôn giảm. | Scene 08 dùng inference JSON thực tế và ghi rõ phạm vi một cặp training; tại lời về unrelated class highlight Deer thực sự thắng ở lambda 0.43. Unrelated argmax nghĩa là ngoài Cat/Dog, không phải lỗi hard-label trên ảnh trộn. Không suy diễn đại diện toàn CIFAR-10, không sửa dữ liệu/narration để tạo bằng chứng. Điểm và gap Scene 09 vẫn là toy example; giữ nhãn minh họa và không dùng gap đơn lẻ để kết luận. |
 | N10 | 4.3 | Nội suy quá mạnh có thể gây underfitting, phụ thuộc dữ liệu/năng lực mô hình; α lớn không tự động dẫn đến underfitting. Paper §3.1 và Discussion nêu khác biệt giữa các thiết lập. | Giữ cách nói “có thể”, minh họa một trường hợp khả dĩ, không biến thành định luật chung. |
 | N11 | 5.1 | Scene 10 dùng kết quả tái lập của nhóm với hai kiến trúc và hai dataset, không hiển thị kết quả paper. | CSV thực tế, precision đầy đủ, ±1 sample SD qua seeds 0/1/2; chỉ làm tròn nhãn hai chữ số. Narration và từng hiệu ứng theo audio Scene 10 mới, giữ rate chung. |
 | N12 | 5.2 | Figure 2 của paper không cung cấp bảng giá trị từng lambda trong các file nguồn đang có; không có output tái lập của nhóm được cung cấp trong yêu cầu này. | Đặc tả mặc định dùng bản dựng lại có chú thích, chưa tạo dữ liệu thực nghiệm. Chỉ vẽ đường định lượng khi có dữ liệu số hoặc digitize có ghi chú; nếu dùng kết quả nhóm, cần file kết quả và cấu hình. |
@@ -1005,7 +1034,7 @@ Các ghi chú dưới đây tách riêng khỏi các scene. Những nhận đị
 
 ## Kiểm tra trước khi giao cho người viết Manim
 
-- [ ] Chốt đúng một cặp Cat/Dog và đúng thứ tự ký hiệu; lưu cùng mảng ảnh gốc để tất cả các scene dùng lại.
+- [ ] Giữ cặp chính Cat train[21739]/Dog train[28144] dùng chung và đúng thứ tự ký hiệu xuyên suốt video; Scene 08 dùng cùng asset đã đối chiếu bộ inference gốc, chỉ thay các ảnh thuộc cặp mẫu chính và giữ Scene 00 dùng CIFAR-100.
 - [ ] Chốt cách hiển thị ảnh X-quang minh họa, nguồn dataset, và phương án lấy số liệu Figure 2.
 - [ ] Kiểm tra cache tiếng Anh và timestamp từng từ của 13 scene đang hoạt động; xác nhận audio cũ không thay đổi và hai đoạn mới Scene 06 khớp phụ đề/hiệu ứng. Người dùng tự render preview.
 - [ ] Mỗi scene kết thúc với các đối tượng cần giữ sang scene sau, những đối tượng còn lại được xóa; nếu render các scene riêng, dựng lại đúng frame nối thay vì giả định Manim tự giữ state.

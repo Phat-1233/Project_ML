@@ -28,9 +28,12 @@ def test_pixel_zoom_reads_the_actual_pair_and_does_not_edit_inputs():
     original_cat, original_dog = cat.copy(), dog.copy()
     panel = PixelInterpolation(cat, dog)
 
-    assert panel.cat_rgb == (17, 19, 14)
-    assert panel.dog_rgb == (22, 22, 42)
-    np.testing.assert_allclose(panel.exact_rgb, (18.5, 19.9, 22.4))
+    assert panel.cat_rgb == (2, 2, 0)
+    assert panel.dog_rgb == (142, 137, 124)
+    np.testing.assert_allclose(panel.exact_rgb, (44, 42.5, 37.2))
+    # The production float64 expression uses 1 - 0.7; its green value is
+    # 42.50000000000001, which numpy.rint displays as 43.
+    assert panel.mixed_rgb == (44, 43, 37)
     assert panel.mixed_rgb == tuple(mixup_pixels(cat, dog, 0.7)[16, 16])
     assert panel.crop_bounds == (14, 19, 14, 19)
     np.testing.assert_array_equal(panel.zooms[0][0].get_pixel_array()[:, :, :3], cat[14:19, 14:19])
@@ -39,6 +42,23 @@ def test_pixel_zoom_reads_the_actual_pair_and_does_not_edit_inputs():
     assert not panel.dog_pixels.flags.writeable
     np.testing.assert_array_equal(cat, original_cat)
     np.testing.assert_array_equal(dog, original_dog)
+
+
+def test_scene05_selected_pixel_uses_the_new_endpoints_and_actual_rgb_arithmetic():
+    from scene05_input_interpolation import Scene05InputInterpolation
+
+    cat = image_card("cat")[1].get_pixel_array()[:, :, :3].copy()
+    dog = image_card("dog")[1].get_pixel_array()[:, :, :3].copy()
+    assert Scene05InputInterpolation.PIXEL == (20, 20)
+    panel = PixelInterpolation(cat, dog, pixel=Scene05InputInterpolation.PIXEL)
+
+    assert panel.cat_rgb == (9, 4, 1)
+    assert panel.dog_rgb == (112, 97, 76)
+    np.testing.assert_allclose(panel.exact_rgb, (39.9, 31.9, 23.5))
+    assert panel.mixed_rgb == (40, 32, 24)
+    assert panel.crop_bounds == (18, 23, 18, 23)
+    for zoom, source in zip(panel.zooms, (cat, dog)):
+        np.testing.assert_array_equal(zoom[0].get_pixel_array()[:, :, :3], source[18:23, 18:23])
 
 
 def test_marker_uses_top_down_image_rows_after_move_and_scale():

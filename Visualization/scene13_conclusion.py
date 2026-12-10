@@ -1,4 +1,4 @@
-"""Scene 13 / 5.5 — Original Mixup summary and cited end card."""
+"""Scene 13 / 5.5 — Original summary and the reference-matched vector outro."""
 
 import numpy as np
 from manim import (
@@ -9,6 +9,7 @@ from manim import (
 from mixup_visuals.components import image_card, neural_network
 from mixup_visuals.interpolation import mixup_pixels
 from mixup_visuals.narrated_scene import NarratedScene
+from mixup_visuals.outro import animate_mixup_outro
 from mixup_visuals.theme import ACCENT, BACKGROUND, CAT, DOG, GRID_COLOR, MIXUP, MUTED, label
 
 
@@ -83,15 +84,9 @@ class Scene13Conclusion(NarratedScene):
         architecture = label("Same architecture", 20, ACCENT).move_to([4.6, -2.1, 0])
         self.play(FadeIn(network), FadeIn(architecture), run_time=0.6)
         self._hold_to(20)
-        self.play(FadeOut(network), FadeOut(architecture), FadeOut(self.formulas),
-                  FadeOut(self.cat), FadeOut(self.dog), FadeOut(self.line),
-                  FadeOut(self.points), FadeOut(headline),
-                  FadeIn(label("MIXUP", 64, MIXUP).move_to([0, 1.15, 0])), run_time=0.9)
-        self._hold_to(26)
-        subtitle = label("Beyond Empirical Risk Minimization", 31).move_to([0, 0.05, 0])
-        paper = VGroup(
-            label("Hongyi Zhang · Moustapha Cisse · Yann N. Dauphin · David Lopez-Paz", 19, MUTED),
-            label("ICLR 2018 · arXiv:1710.09412", 21, MUTED),
-        ).arrange(np.array([0, -1, 0]), buff=0.2).move_to([0, -1.15, 0])
-        self.play(FadeIn(subtitle), FadeIn(paper), run_time=0.7)
-        self._hold_to(30)
+        outgoing = Group(header, source, headline, network, architecture, self.formulas,
+                         self.cat, self.dog, self.line, self.points)
+        self._show_outro(outgoing)
+
+    def _show_outro(self, outgoing):
+        animate_mixup_outro(self, outgoing)

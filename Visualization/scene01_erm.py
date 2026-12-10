@@ -1,20 +1,22 @@
 """Scene 01 / 1.1 — Empirical Risk Minimization, timed to English speech.
 
 Render through render.py, or use Manim's CLI from this directory.
-The six methods preserve the original visual beats and transition layout.
+The opening continues Scene 00; the later English visual beats are preserved.
 """
 
+import json
 from pathlib import Path
 
 from manim import (
     Arrow, Circle, Create, DOWN, Ellipse, FadeIn, FadeOut,
-    Group, Indicate, LaggedStart, LEFT, MathTex,
+    Group, GrowFromCenter, Indicate, LaggedStart, LEFT, MathTex,
     RIGHT, Succession, SurroundingRectangle, Transform,
-    TransformFromCopy, UP, VGroup, Write,
+    TransformFromCopy, UP, VGroup, Write, config, smooth,
 )
 
 from mixup_visuals.components import distribution, image_card, neural_network
-from mixup_visuals.english_sync import configure_english_timeline, hold_phrase
+from mixup_visuals.english_sync import configure_english_timeline, hold_phrase, phrase_run_time
+from mixup_visuals.introduction_visuals import intro_erm_handoff
 from mixup_visuals.narrated_scene import NarratedScene
 from mixup_visuals.theme import (
     ACCENT, BACKGROUND, CAT, DOG, ERM, FOREGROUND, MUTED, PANEL, label,
@@ -50,7 +52,60 @@ class Scene01ERM(NarratedScene):
         self.header.to_corner(UP + LEFT, buff=0.45)
         self.source = label("Images: CIFAR-10 · Krizhevsky, 2009 · cs.toronto.edu/~kriz/cifar.html", 13, MUTED)
         self.source.move_to([0, -2.72, 0])
-        self.add(self.header, self.source)
+        # Defer the header/source until the reveal: the first frame must match
+        # Scene 00's final question, without an opening flash of extra objects.
+        self.handoff_question = intro_erm_handoff()
+        self.add(self.handoff_question)
+
+    def _opening_reveal_spans(self):
+        """Use live word alignment or its packaged spans for silent renders."""
+        phrases = ("machine learning", "our goal", "models")
+        if self.voiceover_track.audio_path:
+            return {phrase: self.phrase_span(phrase) for phrase in phrases}
+        timing = json.loads((ROOT / "assets/animation_timing.json").read_text(encoding="utf-8"))
+        spans = timing["scenes"]["1"]["phrases"]
+        return {phrase: (spans[phrase]["start"], spans[phrase]["end"]) for phrase in phrases}
+
+    def _reveal_model(self, training):
+        spans = self._opening_reveal_spans()
+        # Each endpoint belongs to an actual spoken word; frame quantization
+        # changes it by at most half a frame and never extends the scene.
+        deadlines = (spans["machine learning"][1], spans["our goal"][1], spans["models"][0])
+        ends = [round(deadline * config.frame_rate) for deadline in deadlines]
+        if not 0 < ends[0] < ends[1] < ends[2]:
+            raise ValueError("Scene01 model reveal needs increasing final English word boundaries")
+
+        def until(frame):
+            current = round((self.time - self._narration_origin) * config.frame_rate)
+            if frame <= current:
+                raise ValueError("Scene01 model reveal overran its English word boundary")
+            return (frame - current) / config.frame_rate
+
+        final_center = self.network.get_center().copy()
+        reveal_scale = 1.35
+        self.network.scale(reveal_scale).move_to([0, .5, 0])
+        question = self.handoff_question
+        self.play_speech(FadeOut(question.other_words),
+                         question.model_word.animate.move_to(self.network),
+                         run_time=until(ends[0]), rate_func=smooth)
+        # Reveal the existing diagram around the word, using a crossfade and
+        # growing nodes/drawn connections rather than distorting letter shapes.
+        self.play_speech(
+            FadeOut(question.model_word, scale=.9),
+            Create(self.edges),
+            LaggedStart(*[GrowFromCenter(layer) for layer in self.layers], lag_ratio=.18),
+            run_time=until(ends[1]), rate_func=smooth,
+        )
+        self.remove(question, question.model_word, question.other_words,
+                    *self.layers, self.edges)
+        self.add(self.network)  # same nine nodes and twenty connections; no new network
+        self.play_speech(
+            self.network.animate.scale(1 / reveal_scale).move_to(final_center),
+            FadeIn(training, shift=UP * .15), Create(self.input_arrow),
+            FadeIn(self.layer_labels), FadeIn(self.network_label),
+            FadeIn(self.header), FadeIn(self.source),
+            run_time=until(ends[2]), rate_func=smooth,
+        )
 
     def _training_problem(self):
         self.train_cards = Group(*[
@@ -69,9 +124,7 @@ class Scene01ERM(NarratedScene):
         model = VGroup(self.network, self.layer_labels, self.network_label)
         opening = Group(training, self.input_arrow, model)
         opening.shift(LEFT * opening.get_x())
-        self.play(FadeIn(self.train_cards, shift=UP * 0.15), Write(self.train_title),
-                  FadeIn(self.network), FadeIn(self.layer_labels), FadeIn(self.network_label),
-                  Create(self.input_arrow), run_time=1.8)
+        self._reveal_model(training)
         self._hold_to(3.2)
         self.play(training.animate.scale(0.68).fade(0.78), run_time=0.65)
         self.play(training.animate.move_to([-4.65, 0.7, 0]),
@@ -154,8 +207,6 @@ class Scene01ERM(NarratedScene):
         self._hold_to(16)
 
     def _finite_sample(self):
-        self.play(Indicate(self.unknown, color=ACCENT, scale_factor=1.04), run_time=0.7)
-
         # Open vertical room for the sample without changing the class colors.
         population_target = self.population.copy()
         scatter = VGroup(population_target[0], population_target[1])
@@ -179,6 +230,9 @@ class Scene01ERM(NarratedScene):
             [-3.55, 0.15, 0]
         )
         self.play(Transform(self.population, population_target), run_time=0.7)
+        self._hold_for_phrase("usually unknown", 17.2)
+        self.play(Indicate(self.unknown, color=ACCENT, scale_factor=1.04),
+                  run_time=phrase_run_time(self, "usually unknown", 0.7))
         self._hold_for_phrase("All we have", 18.4)
         chosen = VGroup(*[self.cloud[i] for i in self.selected_indices])
         rings = VGroup(*[Circle(radius=0.15, color=ACCENT, stroke_width=1.5).move_to(p)

@@ -19,6 +19,8 @@ from scene07_regularization import Scene07Regularization
 from scene08_prediction_behavior import Scene08PredictionBehavior
 from scene09_generalization import Scene09Generalization
 from mixup_visuals.voiceover import VoiceoverSettings
+from mixup_visuals.chapters import CHAPTERS, chapter_metadata
+from mixup_visuals.video_timeline import load_video_timeline, video_segments
 
 ROOT = Path(__file__).resolve().parent
 PRESETS = {
@@ -52,7 +54,10 @@ def main():
                              "7: regularization; 8: prediction behavior; "
                              "9: generalization; 10: experiments; 11: Figure 2; "
                              "12: corrupted labels; 13: conclusion)")
-    parser.add_argument("--all", action="store_true", help="Render implemented scenes 00–13 sequentially")
+    parser.add_argument("--all", action="store_true", help="Render scenes 00–13 and five chapters in timeline order")
+    parser.add_argument("--chapter", type=int, choices=range(1, 6),
+                        help="Render one visual-only Chapter Journey (1–5)")
+    parser.add_argument("--chapters", action="store_true", help="Render all five chapter transitions only")
     parser.add_argument("--silent-preflight", action="store_true",
                         help="Check complete storyboard motion without audio; writes to english_preflight")
     parser.add_argument("--quality", choices=PRESETS, default="preview")
@@ -77,8 +82,61 @@ def main():
     if args.still:
         settings = replace(settings, enabled=False)
     width, height, fps = PRESETS[args.quality]
-    for scene_id in SCENES if args.all else [args.scene]:
-        render_scene(scene_id, settings, args, width, height, fps)
+    if sum((args.all, args.chapters, args.chapter is not None)) > 1:
+        parser.error("Choose only one of --all, --chapters or --chapter")
+    sequence = ([key for key, _ in video_segments(load_video_timeline())] if args.all else
+                [chapter.key for chapter in CHAPTERS] if args.chapters else
+                [chapter_metadata(args.chapter).key] if args.chapter is not None else [args.scene])
+    for key in sequence:
+        if isinstance(key, str):
+            render_chapter(int(key.removeprefix("chapter")), args, width, height, fps)
+        else:
+            render_scene(key, settings, args, width, height, fps)
+
+
+def render_chapter(chapter_number, args, width, height, fps):
+    """No narration cache, soundtrack or caption sidecars for visual-only clips."""
+    from mixup_visuals.chapter_journey import ChapterTransitionScene
+    chapter = chapter_metadata(chapter_number)
+    media_root = ROOT / ("media/english_preflight" if args.silent_preflight else "media/english")
+    output_name = f"{chapter.key}_transition"
+    with tempconfig({
+        "pixel_width": width, "pixel_height": height, "frame_rate": fps,
+        "frame_width": 128 / 9, "frame_height": 8,
+        "media_dir": str(media_root), "output_file": output_name,
+        "tex_dir": str(media_root / "Tex/chapters"),
+        "text_dir": str(media_root / "texts/chapters"),
+        "save_last_frame": args.still, "write_to_movie": not args.still,
+        "disable_caching": True, "verbosity": "WARNING", "progress_bar": "none",
+    }):
+        scene = ChapterTransitionScene()
+        scene.CHAPTER = chapter_number
+        scene.final_frame_only = args.still
+        scene.render()
+        writer = scene.renderer.file_writer
+        if args.still:
+            print(writer.image_file_path)
+            return Path(writer.image_file_path)
+        movie_path = Path(writer.movie_file_path)
+        import av
+        with av.open(str(movie_path)) as movie:
+            stream = movie.streams.video[0]
+            seconds, frames = float(stream.duration * stream.time_base), stream.frames
+            if movie.streams.audio:
+                raise ValueError("A Chapter Journey clip must not contain an audio stream")
+        if frames != round(chapter.seconds * fps) or abs(scene.time - chapter.seconds) > 1e-6:
+            raise ValueError(f"{chapter.key}: rendered duration differs from its chapter allocation")
+        metadata = {"kind": "chapter", "scene": chapter.key, "chapter": chapter_number,
+                    "before_scene": chapter.before_scene, "quality": args.quality,
+                    "allocated_video_seconds": chapter.seconds, "video_seconds": seconds,
+                    "video_frames": frames, "frame_rate": fps, "movie_path": str(movie_path),
+                    "voiceover_enabled": False, "subtitles_enabled": False,
+                    "audio_path": None, "audio_seconds": None, "subtitle_cues": 0,
+                    "silent_preflight": args.silent_preflight}
+        movie_path.with_suffix(".render.json").write_text(
+            json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"{chapter.key}: {seconds:.3f}s; visual-only; before Scene {chapter.before_scene:02d}")
+        return movie_path
 
 
 def render_scene(scene_id, settings, args, width, height, fps):

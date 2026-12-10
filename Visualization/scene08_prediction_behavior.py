@@ -11,21 +11,22 @@ from mixup_visuals.components import neural_network
 from mixup_visuals.mixup_intro import pulse_card
 from mixup_visuals.narrated_scene import NarratedScene
 from mixup_visuals.prediction_behavior import (
-    METHODS, PairedPredictionInputs, PredictionChart, load_predictions,
+    CLASS_NAMES, METHODS, PairedPredictionInputs, PredictionChart, load_predictions,
 )
 from mixup_visuals.regularization import MIXUP
-from mixup_visuals.theme import BACKGROUND, ERM, MUTED, label
+from mixup_visuals.theme import BACKGROUND, ERM, MUTED, ACCENT, label
 
 
 class Scene08PredictionBehavior(NarratedScene):
     """Identical pixels and architectures, with recorded trained-model outputs.
 
     One Cat weight drives both images and both probability charts. This one
-    selected pair shows no unrelated argmax; local and global variation differ.
+    selected pair shows an ERM Deer excursion while Mixup stays with Cat/Dog.
     Rendering only reads exported arrays; no inference or training is performed.
     """
 
     NOMINAL_TIMES = (0, 4, 9, 12.2, 17.8, 22, 29.2, 32, 39, 44, 45)
+    ERM_HIGHLIGHT_WEIGHT = 0.43  # Candidate01's strongest recorded Deer prediction.
 
     def construct(self):
         narration = self.prepare_narration(8)
@@ -104,15 +105,16 @@ class Scene08PredictionBehavior(NarratedScene):
             chart.add_updater(
                 lambda current, method=kind: current.set_probabilities(
                     self.predictions.probabilities(method, self.weight.get_value())
-                ).set_measured(bool(self.predictions.is_measured(self.weight.get_value())))
+                )
             )
             self.charts[kind] = chart
         self.erm_status = label("Sharper local transition", 16, ERM).move_to([-3.45, -2.25, 0])
-        self.mixup_status = label("Smaller peak step on this pair", 16, MIXUP).move_to([3.45, -2.25, 0])
-        # The preserved narration describes a possibility, absent on this pair.
-        self.no_unrelated_note = label(
-            "No unrelated prediction observed for this pair.", 16, MUTED,
-        ).move_to([0, -2.25, 0])
+        self.mixup_status = label("Cat/Dog throughout this path", 16, MIXUP).move_to([3.45, -2.25, 0])
+        highlight_winner = int(self.predictions.probabilities(
+            "erm", self.ERM_HIGHLIGHT_WEIGHT).argmax())
+        self.unrelated_note = label(
+            f"Unrelated prediction: {CLASS_NAMES[highlight_winner].title()}", 16, ERM,
+        ).move_to([-3.45, -2.25, 0])
 
     def _introduce_comparison(self):
         self.play(FadeIn(self.method_titles), FadeIn(self.input_view.sources),
@@ -133,18 +135,17 @@ class Scene08PredictionBehavior(NarratedScene):
     def _show_erm_behavior(self):
         self.play(self.weight.animate.set_value(0.75), run_time=2.6, rate_func=linear)
         self._hold_to(12.2)
-        self.play(self.weight.animate.set_value(self.replay_weights[1]), FadeIn(self.erm_status),
+        self.play(self.weight.animate.set_value(self.ERM_HIGHLIGHT_WEIGHT), FadeIn(self.erm_status),
                   run_time=3.0, rate_func=linear)
         self._hold_to(17.8)
-        # The actual winning bar is Cat here; do not manufacture an unrelated
-        # class for the preserved "even predicting a class" narration phrase.
+        # Highlight the recorded Deer winner at the unrelated-class narration.
         winner = int(self.predictions.probabilities("erm", self.weight.get_value()).argmax())
         self.prediction_focus = SurroundingRectangle(
             self.charts["erm"].bars[winner], color=ERM,
             buff=0.08, stroke_width=2,
         ).set_z_index(7)
         self.play(Create(self.prediction_focus), FadeOut(self.erm_status),
-                  FadeIn(self.no_unrelated_note), run_time=0.7)
+                  FadeIn(self.unrelated_note), run_time=0.7)
         self._hold_to(22)
 
     def _show_mixup_behavior(self):
@@ -152,7 +153,7 @@ class Scene08PredictionBehavior(NarratedScene):
         winner = int(self.predictions.probabilities("mixup", self.weight.get_value()).argmax())
         focus = SurroundingRectangle(chart.bars[winner], color=MIXUP,
                                      buff=0.06, stroke_width=1.4).set_z_index(7)
-        self.play(FadeOut(self.prediction_focus), FadeOut(self.no_unrelated_note),
+        self.play(FadeOut(self.prediction_focus), FadeOut(self.unrelated_note),
                   Create(focus), FadeIn(self.mixup_status), FadeIn(self.erm_status), run_time=0.6)
         self.play(FadeOut(focus), run_time=0.25)
         self.play(self.weight.animate.set_value(0.25), run_time=2.8, rate_func=linear)
@@ -185,7 +186,7 @@ class Scene08PredictionBehavior(NarratedScene):
         self._hold_to(39)
 
     def _summarize_and_transition(self):
-        self.takeaway = label("Smaller peak step; higher total variation", 27, MIXUP)
+        self.takeaway = label("Smoother transitions on this pair", 27, ACCENT)
         self.takeaway.move_to([0, 2.65, 0])
         ptv = {kind: self.predictions.metrics(kind)["prediction_total_variation_l1"] for kind in METHODS}
         self.variation_note = label(

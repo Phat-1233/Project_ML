@@ -22,6 +22,7 @@ from manim import (
 from mixup_visuals.theme import (
     FOREGROUND, ERM, GRID_COLOR, HIGHLIGHT_COLOR, MIXUP, MUTED, PANEL, label,
 )
+from mixup_visuals.canonical_pair import canonical_image_path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -139,7 +140,7 @@ class ExperimentalIntroduction:
     def __init__(self):
         self.datasets = Group()
         image_files = (
-            ("cifar10/train_cat_0.png", "cifar10/train_dog_0.png"),
+            (canonical_image_path("cat"), canonical_image_path("dog")),
             ("cifar100/train_orange_27735.png", "cifar100/train_spider_7758.png"),
         )
         for dataset, center_x, files in zip(DATASETS, (-2.85, 2.85), image_files):

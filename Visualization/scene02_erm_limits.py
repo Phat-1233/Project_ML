@@ -40,7 +40,7 @@ class Scene02ERMLimits(NarratedScene):
         configure_english_timeline(self, self.NOMINAL_TIMES, (
             "A high-capacity neural network", "Consider these two models",
             "But between those points", "One changes its predictions smoothly",
-            "That's because ERM", ("Low training error", 2),
+            "That's because ERM", "So how can we help",
         ))
         self.camera.background_color = BACKGROUND
         self._add_captions(narration.cues)
@@ -159,7 +159,9 @@ class Scene02ERMLimits(NarratedScene):
         self.readouts.clear_updaters(recursive=True)
         self.takeaway = self._label("Low training error ≠ guaranteed generalization", 27, bold=True)
         self.takeaway.next_to(self.statuses, DOWN, buff=0.36)
-        self.play(Succession(FadeOut(self.readouts), Write(self.takeaway)), run_time=1.0)
+        self.play(FadeOut(self.readouts), run_time=0.5)
+        hold_phrase(self, "Low training error, therefore", 36)
+        self.play(Write(self.takeaway), run_time=0.5)
         self._hold_to(40)
 
     def _transition(self):

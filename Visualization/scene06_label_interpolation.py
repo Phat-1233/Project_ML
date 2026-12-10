@@ -17,7 +17,6 @@ from mixup_visuals.mixup_intro import (
     INPUT_LAYOUT, MIXED, MixupDiagram, image_mix_arrows, pulse_card,
 )
 from mixup_visuals.narrated_scene import NarratedScene
-from mixup_visuals.regularization import regularization_handoff
 from mixup_visuals.theme import (
     ACCENT, BACKGROUND, CAT, DOG, ERROR_COLOR, FOREGROUND, MUTED, PANEL, label,
 )
@@ -26,17 +25,20 @@ from mixup_visuals.theme import (
 class Scene06LabelInterpolation(NarratedScene):
     """Distinguish training targets from predictions without changing the network."""
 
-    NOMINAL_TIMES = (0, 1.4, 3, 4.2, 6, 6.8, 8, 15, 15.4, 16, 16.8, 18, 23, 30, 32.5, 35.8, 37.7, 40, 43.52, 47, 48.5, 50, 52, 56, 58, 63, 65)
+    NOMINAL_TIMES = (0, 1.4, 3, 4.2, 6, 6.8, 8, 15, 15.4, 16, 16.8, 18, 23, 30, 32.5, 35.8, 37.7, 40, 43.52, 47, 48.5, 50, 52, 56, 58, 63, 63.5)
     CARD_SCALE = 0.65
     ORIGINAL_END = 55.0
     CAPTION_Y = -3.66
     SAMPLE_SEED = 11
     SAMPLE_COUNT = 10
+    FINAL_HOLD_SECONDS = 0.5
 
     def construct(self):
         narration = self.prepare_narration(6)
+        hold_frames = round(self.FINAL_HOLD_SECONDS * config.frame_rate)
+        sampling_end = self.video_duration - hold_frames / config.frame_rate
         # English phrase onsets drive individual visual beats; the final
-        # boundary is the allocated video timeline, independent of audio length.
+        # sampling beat leaves a frozen final frame before the next chapter.
         if narration.audio_path:
             actual_times = (
                 0,
@@ -64,11 +66,11 @@ class Scene06LabelInterpolation(NarratedScene):
                 self.phrase_time('randomly sampled'),  # new sampling beat
                 self.phrase_time('By adjusting the hyperparameter alpha'),
                 self.phrase_time('we can control'),
-                narration.duration,  # finish speaking before the handoff
+                sampling_end,
                 self.video_duration,
             )
         else:
-            actual_times = (*self.NOMINAL_TIMES[:-1], self.video_duration)
+            actual_times = (*self.NOMINAL_TIMES[:-2], sampling_end, self.video_duration)
         self.configure_timeline(self.NOMINAL_TIMES, actual_times)
         self.camera.background_color = BACKGROUND
         self._add_captions(narration.cues)
@@ -84,7 +86,9 @@ class Scene06LabelInterpolation(NarratedScene):
         self._transition()
         self._random_sampling()
         self._control_strength()
-        self._handoff_to_regularization()
+        # Frozen waits use integer frame counts; the tiny offset prevents a
+        # floating-point division from dropping the final frame in Cairo.
+        self.wait(hold_frames / config.frame_rate + 1e-8, frozen_frame=True)
 
     def _add_chrome(self):
         self.header = label("3.2   LABEL INTERPOLATION", 20)
@@ -409,26 +413,3 @@ class Scene06LabelInterpolation(NarratedScene):
         self._sample_until(0.2, 58)
         self._change_alpha(8)
         self._sample_until(8, 63)
-
-    def _handoff_to_regularization(self):
-        self.handoff_points, self.handoff_names = regularization_handoff()
-        # The original images collapse to the two observed samples. No mixed
-        # points are created here; Scene 07 introduces intermediate targets.
-        self.play_speech(
-            FadeOut(self.beta_formula), FadeOut(self.alpha_badge),
-            FadeOut(self.beat_title), FadeOut(self.slider),
-            FadeOut(self.sample_trail), FadeOut(self.diagram.result),
-            FadeOut(self.output_name), FadeOut(self.source),
-            *(card.animate.scale(0.12, about_point=card[0].get_center()).shift(
-                point.get_center() - card[0].get_center())
-              for card, point in zip((self.diagram.cat, self.diagram.dog), self.handoff_points)),
-            run_time=0.65,
-        )
-        next_header = label("08 / 5.1   REGULARIZATION MECHANISM", 20)
-        next_header.to_corner(UP + LEFT, buff=0.45)
-        self.play_speech(
-            FadeOut(self.diagram.cat, scale=0.1), FadeOut(self.diagram.dog, scale=0.1),
-            FadeIn(self.handoff_points), FadeIn(self.handoff_names),
-            Transform(self.header, next_header), run_time=0.45,
-        )
-        self._hold_to(65)

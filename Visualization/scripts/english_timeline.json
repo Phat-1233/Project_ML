@@ -1,13 +1,13 @@
 {
-  "target_total_seconds": 584.2,
-  "policy": "Implemented scenes 00-13 play in order, ending with Scene13 Conclusion. Preserve unrelated audio and scene durations.",
+  "target_total_seconds": 602.2666666666668,
+  "policy": "Five visual-only Chapter Journey clips are interleaved before scenes 00, 03, 05, 07 and 10. Local narration and subtitles are preserved; Scene06 retains its audio and freezes its final sampling frame for 0.5s before Chapter04 instead of the outgoing A/B transformation. Scene10 holds its final results for 1.0s after the last word paper. and cuts directly to Scene11; the outgoing fade/header handoff is removed. Scenes11 and 12 retain their final evidence/results frame for 0.5s after the complete WAV and cut directly to Scenes12 and 13; both outgoing Cat/Dog handoffs are removed. Scene09 ends after the final spoken experiments? plus a requested 0.5s frozen question/legend hold, rounded up to the shared 15/30fps boundary. Scene13 ends at 32.2s as progress reaches 100% after the unchanged WAV tail at 31.128s; its former 2.5s final-frame hold is removed.",
   "scenes": {
     "0": {
       "target_seconds": 28,
       "video_seconds": 28,
       "audio_sync_status": "measured append-only transition at unchanged +10%; visual/listening review pending user render",
-      "start_seconds": 0,
-      "end_seconds": 28,
+      "start_seconds": 3.6,
+      "end_seconds": 31.6,
       "leading_silence_seconds": 1,
       "audio_seconds": 27.768,
       "speech_seconds": 26.768,
@@ -21,107 +21,169 @@
     "1": {
       "target_seconds": 35,
       "video_seconds": 31,
-      "start_seconds": 28,
-      "end_seconds": 59
+      "start_seconds": 31.6,
+      "end_seconds": 62.6
     },
     "2": {
       "target_seconds": 45,
-      "video_seconds": 39,
-      "start_seconds": 59,
-      "end_seconds": 98
+      "video_seconds": 43,
+      "start_seconds": 62.6,
+      "end_seconds": 105.6,
+      "audio_seconds": 42.532,
+      "original_audio_seconds": 38.136,
+      "appended_audio_seconds": 4.032,
+      "addition_start_seconds": 38.5,
+      "append_gap_seconds": 0.364,
+      "transition_start_seconds": 38.590916,
+      "final_hold_seconds": 0.468,
+      "preserved_prefix_seconds": 38.5,
+      "audio_sync_status": "measured append-only transition at unchanged +10%; visual/listening review pending user render"
     },
     "3": {
       "target_seconds": 45,
       "video_seconds": 44,
-      "start_seconds": 98,
-      "end_seconds": 142
+      "start_seconds": 109.19999999999999,
+      "end_seconds": 153.2
     },
     "4": {
       "target_seconds": 45,
       "video_seconds": 48,
-      "start_seconds": 142,
-      "end_seconds": 190
+      "start_seconds": 153.2,
+      "end_seconds": 201.2
     },
     "5": {
       "target_seconds": 45,
       "video_seconds": 46,
-      "start_seconds": 190,
-      "end_seconds": 236
+      "start_seconds": 204.79999999999998,
+      "end_seconds": 250.79999999999998
     },
     "6": {
       "target_seconds": 69,
-      "video_seconds": 69,
+      "video_seconds": 68.06666666666666,
       "preserved_prefix_seconds": 55,
-      "audio_sync_status": "measured appended English audio; visual review pending user render",
+      "audio_sync_status": "Original English audio retained; final sampling frame freezes for 0.5s at 30fps (8 frames at 15fps) before Chapter04, without the outgoing A/B transformation",
       "original_audio_seconds": 54.216,
       "appended_audio_seconds": 12.528,
       "audio_seconds": 67.528,
-      "handoff_start_seconds": 67.528,
-      "start_seconds": 236,
-      "end_seconds": 305
+      "start_seconds": 250.79999999999998,
+      "end_seconds": 318.8666666666667,
+      "final_hold_seconds": 0.5386666666666571,
+      "final_frame_hold_seconds": 0.5
     },
     "7": {
       "target_seconds": 60,
       "video_seconds": 58,
-      "start_seconds": 305,
-      "end_seconds": 363
+      "start_seconds": 322.4666666666667,
+      "end_seconds": 380.4666666666667
     },
     "8": {
       "target_seconds": 45,
       "video_seconds": 45,
-      "start_seconds": 363,
-      "end_seconds": 408
+      "start_seconds": 380.4666666666667,
+      "end_seconds": 425.4666666666667
     },
     "9": {
-      "target_seconds": 35,
-      "video_seconds": 39,
-      "start_seconds": 408,
-      "end_seconds": 447
+      "target_seconds": 33,
+      "video_seconds": 38.333333333333336,
+      "start_seconds": 425.4666666666667,
+      "end_seconds": 463.8,
+      "audio_seconds": 38.136,
+      "speech_end_seconds": 37.784082,
+      "final_frame_hold_seconds": 0.5,
+      "final_hold_seconds": 0.5492513333333378,
+      "audio_sync_status": "Original WAV, word alignment and subtitles retained; freeze the final question and ERM/Mixup legend for 0.5s after experiments? ends at 37.784082s, rounded up to the shared 15/30fps boundary; no render"
     },
     "10": {
       "target_seconds": 49,
-      "video_seconds": 49,
-      "start_seconds": 447,
-      "end_seconds": 496,
+      "video_seconds": 48.0,
+      "start_seconds": 467.40000000000003,
+      "end_seconds": 515.4000000000001,
       "audio_seconds": 47.328,
-      "handoff_start_seconds": 47.328,
-      "handoff_animation_seconds": 0.55,
-      "final_hold_seconds": 1.122,
-      "audio_sync_status": "measured final English voiceover; per-phrase anchors verified; no render or listening review"
+      "final_hold_seconds": 1.0113759999999985,
+      "audio_sync_status": "Original audio/alignment/subtitles retained; final results hold increased by a requested 0.5s to 1.0s after paper. ends at 46.988624s, rounded up to the shared 15/30fps boundary; direct cut to Scene11; no render",
+      "speech_end_seconds": 46.988624,
+      "final_frame_hold_seconds": 1.0
     },
     "11": {
       "target_seconds": 24.2,
-      "video_seconds": 24.2,
-      "start_seconds": 496,
-      "end_seconds": 520.2,
+      "video_seconds": 24.0,
+      "start_seconds": 515.4000000000001,
+      "end_seconds": 539.4000000000001,
       "audio_seconds": 23.472,
-      "handoff_start_seconds": 23.6,
-      "handoff_animation_seconds": 0.6,
-      "final_hold_seconds": 0,
-      "audio_sync_status": "dual-chart narration; measured WAV and genuine WordBoundary alignment; user review pending",
-      "pre_handoff_hold_seconds": 0.128
+      "final_hold_seconds": 0.5279999999999987,
+      "audio_sync_status": "Original WAV, word alignment and subtitles retained; final results freeze for a requested 0.5s after the complete WAV, rounded up to the shared 15/30fps boundary; direct cut to the next scene without the Cat/Dog handoff",
+      "final_frame_hold_seconds": 0.5
     },
     "12": {
-      "target_seconds": 32,
-      "video_seconds": 32,
+      "target_seconds": 34,
+      "video_seconds": 30.666666666666668,
       "audio_seconds": 30.12,
-      "handoff_start_seconds": 30.12,
-      "handoff_animation_seconds": 0.6,
-      "final_hold_seconds": 1.279999999999999,
-      "audio_sync_status": "measured final English WAV and WordBoundary alignment; pending user render/listening",
-      "start_seconds": 520.2,
-      "end_seconds": 552.2
+      "final_hold_seconds": 0.5466666666666669,
+      "audio_sync_status": "Original WAV, word alignment and subtitles retained; final results freeze for a requested 0.5s after the complete WAV, rounded up to the shared 15/30fps boundary; direct cut to the next scene without the Cat/Dog handoff",
+      "start_seconds": 539.4000000000001,
+      "end_seconds": 570.0666666666667,
+      "result_hold_seconds": 0.5,
+      "final_frame_hold_seconds": 0.5
     },
     "13": {
       "target_seconds": 30,
-      "video_seconds": 32,
-      "start_seconds": 552.2,
-      "end_seconds": 584.2
+      "video_seconds": 32.2,
+      "start_seconds": 570.0666666666667,
+      "end_seconds": 602.2666666666668,
+      "audio_seconds": 31.128,
+      "outro_start_seconds": 24.0,
+      "outro_complete_seconds": 32.2,
+      "final_hold_seconds": 0,
+      "audio_sync_status": "Original WAV, word alignment and subtitles retained; unchanged lettering onsets at 26.875s and 29.431833s; progress animates from the full WAV end at 31.128s to 100% at 32.2s; scene ends immediately without a final hold or fade",
+      "outro_title_start_seconds": 26.875,
+      "outro_remaining_text_start_seconds": 29.431833
     }
   },
   "common_rate": "+10%",
-  "allocation_reason": "Scene11 shows both Figure 2 charts simultaneously in 24.2s; the accepted 23.472s common-rate narration ends before the 23.6s handoff. All other scene durations/audio are preserved; downstream absolute offsets follow Scene11.",
-  "validation": "Audio and metadata checks plus animation state/clock tests only. No scene, still frame or full video rendered.",
-  "status": "audio_timed_pending_user_render",
-  "reserved_scenes": {}
+  "allocation_reason": "Scene02 extends from 39s to 43s for its appended transition question at unchanged +10%; original speech and all other scene durations/audio are preserved. Downstream absolute offsets follow Scene02. Scene11 retains its measured 24.2s dual-chart allocation. Scene13 alone extends from 32s to 36s for the reference-matched outro; all preceding scene allocations and original audio remain unchanged. Scene12 extends from 32s to 34s to hold the final test-error highlight for 2.5s after its unchanged WAV; only Scene13 absolute offsets shift by 2s, with its audio, local subtitles and 36s duration preserved. Five 3.6s chapter transitions add 18s without retiming any scene audio or animation. Scene06 extends to 68.06666666666666s, the first shared 15/30fps boundary allowing at least 0.5s after the unchanged 67.528s WAV. Its final sampling frame holds for 0.5s at 30fps and 8 frames at 15fps; downstream absolute offsets shift by 0.5333333333333333s. Scene10 shortens from 49s to 47.53333333333333s: the last word paper. ends at 46.988624s, followed by a requested 0.5s hold, rounded up to the shared 15/30fps grid. All original 47.328s audio fits intact. Only Scene11-13 absolute offsets shift; their local durations are unchanged. Scenes11 and 12 now allocate 24s and 30.666666666666668s respectively, the first shared 15/30fps boundaries after their unchanged 23.472s and 30.120s WAVs plus a requested 0.5s final-frame hold. Their outgoing 0.6s Cat/Dog handoffs are removed; Scene12 also replaces its old 2.5s card hold. Scene12 starts 0.2s earlier and Scene13 starts 3.533333333333333s earlier; every other local scene duration is unchanged. Scene09 shortens from 39s to 38.333333333333336s: experiments? ends at 37.784082s, followed by a requested 0.5s final-frame hold, rounded up to the shared 15/30fps grid. Its complete 38.136s WAV fits intact. Only downstream chapter/scene absolute offsets and total runtime change; every other local scene duration and all narration/subtitle bytes are preserved. Scene10 final-frame hold increases by a requested 0.5s, from 0.5s to 1.0s after the final word paper.; shared 15/30fps rounding sets its allocation to 48s. Only Scene11-13 absolute offsets and total runtime follow this extension; original speech, subtitles, all earlier beat times and every other scene allocation are unchanged. Scene13 shortens from 36s to 32.2s: progress now fills during 31.128-32.2s and the scene ends immediately, removing the former 33.5-36s hold. The complete original WAV, phrase onsets, previous animation beats, every other allocation and all preceding absolute offsets are preserved.",
+  "validation": "88 focused tests passed, including Scene06 sampling at 15/30fps, English beat anchors and chapter timeline checks. Hold is 15 frames at 30fps and 8 frames at 15fps. Render stopped at user request; existing Scene06 movie, all other clips and narration/alignment/subtitle cache checksums verified unchanged. Video outputs still predate this source change. Scene10 final-word hold: 52 focused tests passed, including simulated full animation clocks at 15/30fps, retained final results/source/header, frozen ending and timeline/English anchors. Original narration for all scenes, Scene10 video/audio/alignment/subtitles and neighboring scene sources verified unchanged. No scene or video rendered. Scene11/12 final holds: 57 focused tests passed, including voiced/silent full animation clocks at 15/30fps, preserved final chart/card visibility, frozen endings and timeline anchors. Original narrations for all scenes, Scene11/12 videos and signed audio/alignment/subtitle caches, and all other scene sources verified unchanged. Preparation helpers retain chapter offsets and the new holds. No scene, still or video rendered by this update. Scene13 outro phrase sync: 5 focused tests passed, including full animation clocks at 15/30fps. MIXUP starts at the 26.875s phrase, remaining lettering starts at the 29.431833s phrase, with no premature text. Original prefix, final lettering geometry, 36s scene allocation, 33.5s progress completion, 2.5s final hold, all scene offsets and signed audio/subtitle bytes are unchanged. No scene, image or video rendered. Scene09 final-phrase hold: 77 focused checks passed across the initial run and targeted reruns, including voiced/silent full animation clocks at 15/30fps, English anchors, timeline and chapter sequence. The final experiments? word ends at 37.784082s; the question and ERM/Mixup legend remain frozen through the 38.333333s cut. Original narration, signed audio/alignment/subtitles and existing video bytes are preserved. No project scene, still or video rendered; the combiner test creates only tiny synthetic fixtures in its temporary directory. Scene10 extra final hold: 56 focused checks passed, including full animation clocks at 15/30fps, English phrase anchors, timeline and chapter sequence. Requested hold increased from 0.5s to 1.0s; allocation is 48s after shared-frame rounding. Original narration text, signed audio/alignment/subtitle caches and existing Scene10 video bytes verified unchanged. Other local scene durations are preserved. No render invoked by this update. Scene13 shortened ending: 58 focused checks passed, with one historical rendered-frame comparison deselected. Full animation clocks at 15/30fps verify unchanged prefix and lettering onsets, progress beginning at the full 31.128s WAV tail, 100% progress and complete lettering at 32.2s, and immediate scene end with zero final hold. Signed audio/alignment/subtitles, packaged animation timing, lettering geometry and existing Scene13 outputs were checksum-verified unchanged; Scenes00-12 and every chapter allocation/offset are preserved. No scene, still, preview or video rendered.",
+  "status": "scene13_progress_ends_at_32_2_source_updated_not_rendered",
+  "reserved_scenes": {},
+  "chapter_transitions": {
+    "chapter01": {
+      "before_scene": 0,
+      "video_seconds": 3.6,
+      "visual_only": true,
+      "title": "The Problem with ERM",
+      "start_seconds": 0,
+      "end_seconds": 3.6
+    },
+    "chapter02": {
+      "before_scene": 3,
+      "video_seconds": 3.6,
+      "visual_only": true,
+      "title": "The Mixup Idea",
+      "start_seconds": 105.6,
+      "end_seconds": 109.19999999999999
+    },
+    "chapter03": {
+      "before_scene": 5,
+      "video_seconds": 3.6,
+      "visual_only": true,
+      "title": "The Mathematics of Mixup",
+      "start_seconds": 201.2,
+      "end_seconds": 204.79999999999998
+    },
+    "chapter04": {
+      "before_scene": 7,
+      "video_seconds": 3.6,
+      "visual_only": true,
+      "title": "Why Mixup Works",
+      "start_seconds": 318.8666666666667,
+      "end_seconds": 322.4666666666667
+    },
+    "chapter05": {
+      "before_scene": 10,
+      "video_seconds": 3.6,
+      "visual_only": true,
+      "title": "Experimental Evidence",
+      "start_seconds": 463.8,
+      "end_seconds": 467.40000000000003
+    }
+  }
 }

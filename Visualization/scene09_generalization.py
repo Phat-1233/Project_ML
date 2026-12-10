@@ -1,9 +1,9 @@
-"""Scene 09 / 4.3 — Connect regularization to a toy generalization example."""
+"""Scene 09 / 4.3 — Toy intuition, measured generalization errors and objectives."""
 
 from manim import (
     Arrow, Circle, Create, DOWN, FadeIn, FadeOut, Indicate, LEFT, MathTex, RIGHT,
     RoundedRectangle, SurroundingRectangle, Transform, TransformFromCopy,
-    UP, VGroup, Write,
+    UP, VGroup, Write, config,
 )
 
 from mixup_visuals.generalization_visuals import (
@@ -17,13 +17,14 @@ from mixup_visuals.theme import (
 
 
 class Scene09Generalization(NarratedScene):
-    """Computed toy errors, contrasting objectives, and possible underfitting.
+    """Toy boundaries, measured CIFAR-10 errors and possible underfitting.
 
-    Analytic boundaries illustrate the argument; they are not fitted models or
-    experimental results. All numerical graphics derive from the same points.
+    Analytic boundaries are illustrative. The separate error chart uses full
+    original train/test inference on the same final checkpoints as Scene 08.
     """
 
-    NOMINAL_TIMES = (0, 6, 10.5, 13, 18, 23, 30, 32, 35)
+    FINAL_HOLD_SECONDS = 0.5
+    NOMINAL_TIMES = (0, 6, 10.5, 13, 18, 23, 30, 32, 33, 33.5)
 
     def construct(self):
         narration = self.prepare_narration(9)
@@ -39,10 +40,13 @@ class Scene09Generalization(NarratedScene):
                 self.phrase_time('However, if the mixing'),  # storyboard 23s
                 self.phrase_time('This gives us an intuition'),  # storyboard 30s
                 self.phrase_time('But do these benefits'),  # storyboard 32s
+                self.phrase_span('show up in experiments')[1],
                 self.video_duration,
             )
         else:
-            actual_times = (*self.NOMINAL_TIMES[:-1], self.video_duration)
+            actual_times = (*self.NOMINAL_TIMES[:-2],
+                            self.video_duration - self.FINAL_HOLD_SECONDS,
+                            self.video_duration)
         self.configure_timeline(self.NOMINAL_TIMES, actual_times)
         self.camera.background_color = BACKGROUND
         self._add_captions(narration.cues)
@@ -54,6 +58,7 @@ class Scene09Generalization(NarratedScene):
         self._show_underfitting()
         self._prepare_experiments()
         self._transition_to_evidence()
+        self._hold_final_frame()
 
     def _add_chrome(self):
         header = label("4.3   FROM REGULARIZATION TO GENERALIZATION", 20)
@@ -99,25 +104,16 @@ class Scene09Generalization(NarratedScene):
                   FadeIn(self.left.test_count), FadeIn(self.right.test_count), run_time=0.7)
         self._hold_to(10.5)
         self.error_chart = GeneralizationErrorChart(height=2.3)
-        self.error_chart.all.shift(DOWN * 0.05)
-        self.error_chart.illustration.set_y(1.55)
-        self.error_chart.split_labels.set_y(-1.8)
-        self.error_chart.counts.set_y(-2.23)
-        for gap in self.error_chart.gaps:
-            gap[1].set_y(-2.64)
-        # Copies collect the displayed observations into bars; the numerical
-        # heights and labels are calculated from those observations' errors.
-        collect_points = [
-            TransformFromCopy(points, self.error_chart.bars[kind][split])
-            for kind, panel in (("erm", self.left), ("mixup", self.right))
-            for split, points in (("train", panel.training_points), ("test", panel.test_points))
-        ]
+        # Fade between the toy illustration and measured data. Turning toy
+        # points into these bars would falsely imply they supplied the counts.
         self.play(FadeOut(self.scatter), FadeOut(self.legend),
-                  FadeIn(self.error_chart.base), *collect_points,
-                  Transform(self.headline, label("Lower test error with a smaller gap", 29)
+                  FadeOut(self.toy_note), FadeIn(self.error_chart.base),
+                  FadeIn(self.error_chart.bar_group),
+                  Transform(self.headline, label("Training Error, Test Error & Generalization Gap", 27)
                             .move_to(self.headline)), run_time=0.7)
         self.play(FadeIn(self.error_chart.values), FadeIn(self.error_chart.counts),
                   Create(self.error_chart.gaps), run_time=0.7)
+        self.add(self.error_chart.all)
         self._hold_to(13)
 
     def _make_objective_cards(self):
@@ -186,7 +182,7 @@ class Scene09Generalization(NarratedScene):
 
     def _contrast_weight_penalty(self):
         self._make_objective_cards()
-        self.play(FadeOut(self.error_chart.all), FadeOut(self.toy_note),
+        self.play(FadeOut(self.error_chart.all),
                   FadeOut(self.method_titles),
                   Transform(self.headline, label("Two routes to regularization", 29)
                             .move_to(self.headline)),
@@ -244,8 +240,8 @@ class Scene09Generalization(NarratedScene):
             label("Mixup", 26, MIXUP).move_to(cells[1]),
         ).set_z_index(2)
         self.handoff_legend = VGroup(cells, names)
-        # Only the bar shapes return as legend cells. All toy counts, axes,
-        # percentages and gap labels stay removed before empirical Scene 10.
+        # Only the bar shapes return as legend cells. All counts, settings,
+        # percentages and gap labels stay removed before the multi-seed Scene 10.
         self.play(
             FadeOut(self.underfit_display), FadeOut(self.possible_note),
             FadeOut(self.mixup_summary), FadeOut(self.toy_note),
@@ -262,4 +258,10 @@ class Scene09Generalization(NarratedScene):
         self.evidence_question = label("Do these benefits appear in experiments?", 29, ACCENT)
         self.evidence_question.move_to([0, -1.25, 0])
         self.play(FadeIn(self.evidence_question), run_time=0.8)
-        self._hold_to(35)
+        self._hold_to(33)  # End of the final spoken word, "experiments?".
+
+    def _hold_final_frame(self):
+        frames = (round((self._narration_origin + self.video_duration) * config.frame_rate)
+                  - round(self.time * config.frame_rate))
+        # Keep the question and ERM/Mixup legend after speech until the cut.
+        self.wait(frames / config.frame_rate + 1e-8, frozen_frame=True)

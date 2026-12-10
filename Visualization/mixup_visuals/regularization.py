@@ -16,8 +16,8 @@ from mixup_visuals.theme import (
 )
 
 
-S_CURVE = "#EDAA67"
-OSCILLATING = "#C4F284"
+S_CURVE = "#EF9B47"
+OSCILLATING = "#9AF366"
 TARGET_WEIGHTS = (0.25, 0.5, 0.75)
 CURVE_COLORS = {"linear": MIXUP, "s_curve": S_CURVE, "oscillating": OSCILLATING}
 
@@ -117,8 +117,8 @@ class RegularizationPlot:
             .rotate(np.pi / 2).move_to([-6.1, -0.275, 0]),
             label("λ", 22, CAT).move_to([1.92, -1.65, 0]),
         ).set_z_index(3)
-        self.illustration = label("Illustration / Minh họa", 14, MUTED)
-        self.illustration.move_to([-1.85, -2.34, 0]).set_z_index(3)
+        self.illustration = label("Illustration", 14, MUTED)
+        self.illustration.move_to([self.axes.c2p(0.5, 0)[0], -2.34, 0]).set_z_index(3)
         self.base = VGroup(self.frame, self.grid, self.axes, self.tick_labels,
                            self.axis_titles, self.illustration)
         self.endpoints = VGroup(

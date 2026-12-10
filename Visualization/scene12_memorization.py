@@ -1,17 +1,18 @@
 """Scene 12 / 5.2 — Memorization of Corrupted Labels, our 80% reproduction."""
 
-from manim import FadeIn, FadeOut, GrowFromEdge, LEFT, Transform, UP
+from manim import FadeIn, FadeOut, GrowFromEdge, Indicate, LEFT, Transform, UP, config, smooth
 
 from mixup_visuals.corrupted_labels import (
-    IMAGE_SOURCE_TEXT, MemorizationComparison, handoff_cards,
+    IMAGE_SOURCE_TEXT, MemorizationComparison, MemorizationResultHighlight, handoff_cards,
     load_corrupted_results, training_grid,
 )
 from mixup_visuals.narrated_scene import NarratedScene
-from mixup_visuals.theme import BACKGROUND, ERROR_COLOR, MUTED, label
+from mixup_visuals.theme import BACKGROUND, ERROR_COLOR, MIXUP, MUTED, label
 
 
 class Scene12Memorization(NarratedScene):
     CAPTION_FONT_SIZE = 17
+    RESULT_HOLD_SECONDS = 0.5
 
     # Beat IDs, not seconds. Every voiced onset comes from the final WAV.
     BEATS = (
@@ -26,8 +27,10 @@ class Scene12Memorization(NarratedScene):
         "Mixup resisted memorizing",
         "30.51 percent",
         "Memorizing training labels",
+        "is not the same as",
+        "learning patterns that generalize",
     )
-    NOMINAL_TIMES = tuple(range(14))
+    NOMINAL_TIMES = tuple(range(16))
 
     def construct(self):
         narration = self.prepare_narration(12)
@@ -35,8 +38,9 @@ class Scene12Memorization(NarratedScene):
             actual = (0, *(self.phrase_time(phrase) for phrase in self.BEATS),
                       narration.duration, self.video_duration)
         else:
-            actual = tuple(index * self.video_duration / self.NOMINAL_TIMES[-1]
-                           for index in self.NOMINAL_TIMES)
+            speech_end = self.video_duration - self.RESULT_HOLD_SECONDS
+            actual = (*[index * speech_end / self.NOMINAL_TIMES[-2]
+                        for index in self.NOMINAL_TIMES[:-1]], self.video_duration)
         self.configure_timeline(self.NOMINAL_TIMES, actual)
         self.camera.background_color = BACKGROUND
         self._add_captions(narration.cues)
@@ -44,7 +48,7 @@ class Scene12Memorization(NarratedScene):
         self._introduce_corruption()
         self._show_eighty_percent()
         self._compare_results()
-        self._handoff()
+        self._hold_final_frame()
 
     def _introduce_corruption(self):
         self.incoming = handoff_cards()
@@ -107,7 +111,45 @@ class Scene12Memorization(NarratedScene):
         self._hold_to(10)
         self._reveal(self.comparison.test["Mixup"])
         self._hold_to(11)
-        self.play_speech(FadeIn(self.comparison.takeaway), run_time=0.4)
+        self._highlight_results()
+
+    def _highlight_results(self):
+        self.highlight = MemorizationResultHighlight(self.results)
+        title = self.highlight.title
+        title.scale(22 / self.highlight.TITLE_SIZE).move_to(self.comparison.takeaway)
+        # Reserve a little breathing room before each next acoustic onset.
+        first = self.narration_time(12) - self.narration_time(11)
+        self.play_speech(FadeIn(title), run_time=first * 0.16)
+        self.comparison.all.remove(self.comparison.takeaway)
+        self.play_speech(
+            FadeOut(self.comparison.all), FadeOut(self.header), FadeOut(self.headline),
+            title.animate.scale(self.highlight.TITLE_SIZE / 22).move_to([0, self.highlight.TITLE_Y, 0]),
+            FadeIn(self.highlight.base), FadeIn(self.highlight.columns["ERM"].all),
+            run_time=first * 0.28, rate_func=smooth)
+        erm = self.highlight.columns["ERM"]
+        self.play_speech(erm.tracker.animate.set_value(erm.mean),
+                         Indicate(self.highlight.memorization, color=MIXUP, scale_factor=1.035),
+                         run_time=first * 0.44, rate_func=smooth)
+        erm.finish()
+
+        self._hold_to(12)
+        second = self.narration_time(13) - self.narration_time(12)
+        mixup = self.highlight.columns["Mixup"]
+        self.play_speech(FadeIn(mixup.all), run_time=second * 0.2)
+        self.play_speech(mixup.tracker.animate.set_value(mixup.mean),
+                         Indicate(self.highlight.not_equal, color=MIXUP, scale_factor=1.14),
+                         run_time=second * 0.68, rate_func=smooth)
+        mixup.finish()
+
+        self._hold_to(13)
+        third = self.narration_time(14) - self.narration_time(13)
+        self.play_speech(
+            Indicate(self.highlight.generalization, color=MIXUP, scale_factor=1.035),
+            Indicate(mixup.method_name, color=MIXUP, scale_factor=1.08),
+            FadeIn(self.highlight.reduction, scale=0.94),
+            FadeIn(self.highlight.explanation), FadeIn(self.highlight.context),
+            run_time=third * 0.45, rate_func=smooth)
+        self.remove(erm.tracker, mixup.tracker)
 
     def _reveal(self, metric, interpretation=None):
         animations = [GrowFromEdge(metric.bar, LEFT), FadeIn(metric.value)]
@@ -115,9 +157,9 @@ class Scene12Memorization(NarratedScene):
             animations.append(FadeIn(interpretation))
         self.play_speech(*animations, run_time=0.45)
 
-    def _handoff(self):
-        self._hold_to(12)  # Actual decoded WAV end; no estimated speech timing.
-        self.outgoing = handoff_cards()
-        self.play_speech(FadeOut(self.comparison.all), FadeOut(self.header), FadeOut(self.headline),
-                         *(FadeIn(card) for card in self.outgoing), run_time=0.6)
-        self._hold_to(13)
+    def _hold_final_frame(self):
+        self._hold_to(14)  # Actual decoded WAV end; preserve all existing captions/audio.
+        frames = (round((self._narration_origin + self.video_duration) * config.frame_rate)
+                  - round(self.time * config.frame_rate))
+        # Leave the completed result card on screen until the cut to Scene13.
+        self.wait(frames / config.frame_rate + 1e-8, frozen_frame=True)

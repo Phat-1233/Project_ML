@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "source": "Measured phrase spans from the unchanged final English word alignment; silent animation timing without audio/cache files.",
+  "scenes": {
+    "1": {
+      "audio_seconds": 30.864,
+      "source_audio_sha256": "d2b1367fec29ce9cd78d30d3d6ba8b0bcf32befeac13d3d425b47ac065cd9d67",
+      "source_word_timing_sha256": "3f5d2255b5d379ddee02ed51aaa11446327d48de4f4d3ad77bc2629972f3532c",
+      "phrases": {
+        "machine learning": {
+          "start": 0.147708,
+          "end": 0.829541
+        },
+        "our goal": {
+          "start": 1.204541,
+          "end": 1.738625
+        },
+        "models": {
+          "start": 2.409083,
+          "end": 2.784083
+        }
+      }
+    },
+    "13": {
+      "audio_seconds": 31.128,
+      "source_audio_sha256": "5796feb114689da46cf07e099da774f70a50e372b532c7c6b57f865d60dcace6",
+      "source_word_timing_sha256": "ec952c86496e7538024cde3e3c1bdbbe0dff922ab6cc5ef6428ad627ad791b9a",
+      "phrases": {
+        "And sometimes": {
+          "start": 24.0,
+          "end": 24.909083
+        },
+        "what we need to change is not the model itself": {
+          "start": 26.875,
+          "end": 29.193166
+        },
+        "but the way it sees the data": {
+          "start": 29.431833,
+          "end": 30.806833
+        }
+      }
+    }
+  }
+}

@@ -1,7 +1,5 @@
 """Small reusable Manim objects; no scene timing or global config changes."""
 
-from pathlib import Path
-
 import numpy as np
 from manim import (
     Circle, DashedVMobject, Dot, Group, ImageMobject, Line,
@@ -9,13 +7,13 @@ from manim import (
 )
 
 from mixup_visuals.theme import CAT, DOG, GRID_COLOR, MUTED, PANEL, label
-
-ASSETS = Path(__file__).resolve().parents[1] / "assets/cifar10"
+from mixup_visuals.canonical_pair import ASSETS, canonical_image_path
 
 
 def image_card(kind: str, index: int = 0, *, unseen: bool = False) -> Group:
     color = CAT if kind == "cat" else DOG
-    path = ASSETS / f"{'unseen' if unseen else 'train'}_{kind}_{index}.png"
+    path = (canonical_image_path(kind) if index == 0 and not unseen else
+            ASSETS / f"{'unseen' if unseen else 'train'}_{kind}_{index}.png")
     if not path.exists():
         raise FileNotFoundError(f"Missing {path}. Run tools/prepare_cifar_assets.py first.")
     image = ImageMobject(path).set_height(0.86)

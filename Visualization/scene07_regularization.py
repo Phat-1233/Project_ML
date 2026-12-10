@@ -271,7 +271,8 @@ class Scene07Regularization(NarratedScene):
         self.handoff_direction.move_to([0, -0.75, 0])
         self.cifar_source = label("CIFAR-10 · Krizhevsky, 2009", 14, MUTED)
         self.cifar_source.move_to([0, -2.78, 0])
-        self.play(FadeOut(chart), FadeOut(self.strip.endpoint_labels),
+        # Restore the title's original position for the following image frame.
+        self.play(title.animate.set_y(1.93), FadeOut(chart), FadeOut(self.strip.endpoint_labels),
                   FadeOut(self.strip.samples), FadeOut(conclusion), run_time=0.35)
         handoff_line = Line([-4.05, 0.7, 0], [4.05, 0.7, 0], color=GRID_COLOR,
                             stroke_width=2.2).set_z_index(0)

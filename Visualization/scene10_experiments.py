@@ -2,7 +2,7 @@
 
 from manim import (
     DOWN, LEFT, ORIGIN, UP, FadeIn, FadeOut, Group, GrowFromEdge, Indicate,
-    ReplacementTransform, RoundedRectangle, Transform, VGroup,
+    ReplacementTransform, RoundedRectangle, Transform, VGroup, config,
 )
 
 from mixup_visuals.evidence_visuals import method_legend
@@ -16,6 +16,7 @@ from mixup_visuals.theme import ACCENT, BACKGROUND, ERM, MIXUP, label
 
 class Scene10Experiments(NarratedScene):
     CHART_SCALE = 0.90
+    FINAL_HOLD_SECONDS = 1.0
 
     # Beat identifiers, not seconds or a target duration. Each voiced boundary
     # is resolved independently from the final recording below.
@@ -48,11 +49,12 @@ class Scene10Experiments(NarratedScene):
         if narration.audio_path:
             actual = (0, *(self.phrase_time(phrase, occurrence)
                            for phrase, occurrence in self.BEATS),
-                      narration.duration, self.video_duration)
+                      self.phrase_span("paper.")[1], self.video_duration)
         else:
-            # Spread silent storyboard beats across the full video allocation.
-            actual = tuple(beat * self.video_duration / self.NOMINAL_TIMES[-1]
-                           for beat in self.NOMINAL_TIMES)
+            # Reserve the same final pause without requiring narration cache.
+            speech_end = self.video_duration - self.FINAL_HOLD_SECONDS
+            actual = (*[beat * speech_end / self.NOMINAL_TIMES[-2]
+                        for beat in self.NOMINAL_TIMES[:-1]], self.video_duration)
         self.configure_timeline(self.NOMINAL_TIMES, actual)
         self.camera.background_color = BACKGROUND
         self._add_captions(narration.cues)
@@ -69,7 +71,7 @@ class Scene10Experiments(NarratedScene):
         self._show_cifar10()
         self._show_cifar100()
         self._summarize()
-        self._outgoing_handoff()
+        self._hold_final_frame()
 
     def _incoming_handoff(self):
         # Recreate Scene09's actual final frame for independent scene renders.
@@ -188,13 +190,10 @@ class Scene10Experiments(NarratedScene):
         self.play_speech(Indicate(self.summary.message, color=ACCENT,
                                   scale_factor=1.025), run_time=0.6)
 
-    def _outgoing_handoff(self):
-        self._hold_to(21)  # Measured WAV end, never an estimated speech timestamp.
-        next_header = label("5.2   BEHAVIOR BETWEEN TRAINING SAMPLES", 20)
-        next_header.to_corner(UP + LEFT, buff=0.45)
-        self.play_speech(FadeOut(self.summary.all), FadeOut(self.title),
-                         FadeOut(self.source), Transform(self.header, next_header),
-                         Transform(self.legend, method_legend(y=2.75)),
-                         run_time=0.55)
-        # method_legend(y=2.75) and header exactly match Scene11's opening.
-        self._hold_to(22)
+    def _hold_final_frame(self):
+        self._hold_to(21)  # End of the final spoken word, "paper.".
+        frames = (round((self._narration_origin + self.video_duration) * config.frame_rate)
+                  - round(self.time * config.frame_rate))
+        # Preserve every result and its source until the direct cut to Scene11.
+        # The epsilon prevents Cairo's integer division from dropping a frame.
+        self.wait(frames / config.frame_rate + 1e-8, frozen_frame=True)

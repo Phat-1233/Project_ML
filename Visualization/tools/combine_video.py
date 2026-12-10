@@ -14,7 +14,8 @@ import av
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from mixup_visuals.video_timeline import ACTIVE_SCENE_IDS, load_video_timeline
+from mixup_visuals.video_timeline import ACTIVE_SCENE_IDS, load_video_timeline, video_segments
+from mixup_visuals.chapters import CHAPTER_BY_KEY, clip_label
 
 PRESETS = {
     "preview": (854, 480, 15, "480p15"),
@@ -24,7 +25,7 @@ PRESETS = {
 
 @dataclass(frozen=True)
 class Source:
-    scene: int
+    scene: int | str
     path: Path
     frames: int
 
@@ -52,8 +53,7 @@ def discover_sources(directory, quality, timeline=None):
     allocations = timeline["scenes"]
     if set(allocations) != {str(scene) for scene in ACTIVE_SCENE_IDS}:
         raise ValueError("Timeline must include exactly all active scenes")
-    expected = {scene: frame_count(allocations[str(scene)]["video_seconds"], fps)
-                for scene in ACTIVE_SCENE_IDS}
+    expected = {key: frame_count(seconds, fps) for key, seconds in video_segments(timeline)}
     if abs(sum(expected.values()) / fps - float(timeline["target_total_seconds"])) > 1e-6:
         raise ValueError("Scene allocations do not match the timeline total")
     sources = {}
@@ -61,24 +61,30 @@ def discover_sources(directory, quality, timeline=None):
     for sidecar in sorted(directory.glob("*.render.json")):
         data = json.loads(sidecar.read_text(encoding="utf-8"))
         scene = data.get("scene")
-        if type(scene) is not int or scene not in expected:
+        if type(scene) not in (int, str) or scene not in expected:
             raise ValueError(f"{sidecar.name}: invalid scene ID {scene!r}")
+        if isinstance(scene, str):
+            chapter = CHAPTER_BY_KEY[scene]
+            if (data.get("kind") != "chapter" or data.get("chapter") != chapter.number or
+                    data.get("before_scene") != chapter.before_scene):
+                raise ValueError(f"{scene}: invalid chapter identification metadata")
         if scene in sources:
-            raise ValueError(f"Duplicate render metadata for Scene {scene:02d}")
+            raise ValueError(f"Duplicate render metadata for {clip_label(scene)}")
         path = sidecar.with_name(sidecar.name.removesuffix(".render.json") + ".mp4")
-        if not path.name.startswith(f"scene{scene:02d}_"):
+        prefix = f"{scene}_" if isinstance(scene, str) else f"scene{scene:02d}_"
+        if not path.name.startswith(prefix):
             raise ValueError(f"{sidecar.name}: filename and scene ID disagree")
         if (data.get("quality") != quality or data.get("frame_rate") != fps
                 or data.get("silent_preflight") is not True
                 or data.get("voiceover_enabled") is not False
                 or data.get("subtitles_enabled") is not False):
-            raise ValueError(f"Scene {scene:02d}: a silent {quality} render is required")
+            raise ValueError(f"{clip_label(scene)}: a silent {quality} render is required")
         if (frame_count(data["allocated_video_seconds"], fps) != expected[scene]
                 or data.get("video_frames") != expected[scene]):
-            raise ValueError(f"Scene {scene:02d}: stale allocation/frame metadata; render again")
+            raise ValueError(f"{clip_label(scene)}: stale allocation/frame metadata; render again")
         with av.open(str(path)) as movie:
             if len(movie.streams) != 1 or len(movie.streams.video) != 1:
-                raise ValueError(f"Scene {scene:02d}: exactly one silent video stream is required")
+                raise ValueError(f"{clip_label(scene)}: exactly one silent video stream is required")
             video = movie.streams.video[0]
             duration = float(video.duration * video.time_base) if video.duration is not None else None
             if (video.codec_context.name != "h264"
@@ -86,18 +92,18 @@ def discover_sources(directory, quality, timeline=None):
                     or video.base_rate != fps or video.start_time != 0
                     or video.frames != expected[scene] or duration is None
                     or abs(duration - expected[scene] / fps) > 1 / fps):
-                raise ValueError(f"Scene {scene:02d}: actual video does not match {quality} metadata")
+                raise ValueError(f"{clip_label(scene)}: actual video does not match {quality} metadata")
             if abs(float(data["video_seconds"]) - duration) > 1e-6:
-                raise ValueError(f"Scene {scene:02d}: stale movie duration metadata; render again")
+                raise ValueError(f"{clip_label(scene)}: stale movie duration metadata; render again")
             current_signature = codec_signature(video)
             if signature is not None and current_signature != signature:
-                raise ValueError(f"Scene {scene:02d}: H264 parameters differ; render all scenes at one quality")
+                raise ValueError(f"{clip_label(scene)}: H264 parameters differ; render all scenes at one quality")
             signature = current_signature
         sources[scene] = Source(scene, path, expected[scene])
-    missing = sorted(set(expected) - sources.keys())
+    missing = sorted(set(expected) - sources.keys(), key=str)
     if missing:
         raise FileNotFoundError(f"Missing {quality} renders for active scenes: {missing}")
-    return [sources[scene] for scene in ACTIVE_SCENE_IDS]
+    return [sources[scene] for scene in expected]
 
 
 def copy_packets(sources, output, stream, fps):
@@ -113,14 +119,14 @@ def copy_packets(sources, output, stream, fps):
             video = movie.streams.video[0]
             current_signature = codec_signature(video)
             if signature is not None and current_signature != signature:
-                raise ValueError(f"Scene {source.scene:02d}: H264 parameters changed during combination")
+                raise ValueError(f"{clip_label(source.scene)}: H264 parameters changed during combination")
             signature = current_signature
             seen = set()
             for packet in movie.demux(video):
                 if packet.dts is None:
                     continue
                 if packet.pts is None or (not seen and not packet.is_keyframe):
-                    raise ValueError(f"Scene {source.scene:02d}: missing timestamps or opening keyframe")
+                    raise ValueError(f"{clip_label(source.scene)}: missing timestamps or opening keyframe")
                 base = Fraction(packet.time_base)
                 frame = round(packet.pts * base * fps)
                 decode_frame = round(packet.dts * base * fps)
@@ -128,7 +134,7 @@ def copy_packets(sources, output, stream, fps):
                 if (abs(packet.pts * base - Fraction(frame, fps)) > tolerance
                         or abs(packet.dts * base - Fraction(decode_frame, fps)) > tolerance
                         or frame in seen or not 0 <= frame < source.frames):
-                    raise ValueError(f"Scene {source.scene:02d}: irregular or duplicate video frames")
+                    raise ValueError(f"{clip_label(source.scene)}: irregular or duplicate video frames")
                 seen.add(frame)
                 packet.pts = (offset + frame) * int(ticks)
                 packet.dts = (offset + decode_frame) * int(ticks)
@@ -140,7 +146,7 @@ def copy_packets(sources, output, stream, fps):
                 previous_dts = packet.dts
                 output.mux(packet)
             if seen != set(range(source.frames)):
-                raise ValueError(f"Scene {source.scene:02d}: missing video frames")
+                raise ValueError(f"{clip_label(source.scene)}: missing video frames")
         offset += source.frames
 
 
@@ -170,10 +176,14 @@ def validate_output(path, quality, expected_frames):
             raise ValueError("Combined output has missing or extra video frames")
 
 
-def combine(sources, destination, quality, *, force=False):
+def combine(sources, destination, quality, *, force=False, timeline=None):
     """Publish only a validated temporary output; never replace a source file."""
-    if [source.scene for source in sources] != list(ACTIVE_SCENE_IDS):
+    timeline = load_video_timeline() if timeline is None else timeline
+    segments = video_segments(timeline)
+    if [source.scene for source in sources] != [key for key, _ in segments]:
         raise ValueError("Combination requires all active scenes in timeline order")
+    if [source.frames for source in sources] != [frame_count(seconds, PRESETS[quality][2]) for _, seconds in segments]:
+        raise ValueError("Combination requires current frame allocations for every clip")
     destination = Path(destination).resolve()
     if destination.suffix.lower() != ".mp4":
         raise ValueError("Output must be an .mp4 file")

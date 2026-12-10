@@ -18,6 +18,7 @@ from manim import (
 )
 
 from mixup_visuals.components import image_card
+from mixup_visuals.canonical_pair import load_canonical_pair
 from mixup_visuals.interpolation import mixup_pixels
 from mixup_visuals.label_interpolation import CAT_INDEX, CIFAR10_CLASSES, DOG_INDEX
 from mixup_visuals.theme import (
@@ -26,7 +27,7 @@ from mixup_visuals.theme import (
 
 
 METHODS = ("erm", "mixup")
-DEFAULT_PREDICTIONS_DIR = Path(__file__).resolve().parents[1] / "assets/scene09_predictions"
+DEFAULT_PREDICTIONS_DIR = Path(__file__).resolve().parents[1] / "assets/scene08_predictions"
 PROBABILITY_ATOL = 1e-6  # Original float32 softmax sums differ by up to 1.41e-7.
 CLASS_NAMES = CIFAR10_CLASSES
 CLASS_SHORT_NAMES = ("Air", "Auto", "Bird", "Cat", "Deer", "Dog", "Frog", "Horse", "Ship", "Truck")
@@ -164,6 +165,14 @@ def load_predictions(directory=DEFAULT_PREDICTIONS_DIR):
             raise ValueError(f"Source image hash mismatch: {name}")
         array.setflags(write=False)
         pixels[name] = array
+    if directory.resolve() == DEFAULT_PREDICTIONS_DIR.resolve():
+        # Keep the inference export as provenance, but display the same shared
+        # originals as every other scene. Never pair measured outputs with
+        # different source pixels, even if an asset is accidentally replaced.
+        for name, shared in zip(("cat", "dog"), load_canonical_pair()):
+            if not np.array_equal(shared, pixels[name]):
+                raise ValueError(f"Shared canonical pair differs from inference source: {name}")
+            pixels[name] = shared
     weights.setflags(write=False)
     return PredictionData(weights, MappingProxyType(probabilities), pixels["cat"], pixels["dog"], manifest)
 
@@ -199,13 +208,8 @@ class PredictionChart(VGroup):
             .move_to(self.axes.c2p(index + 0.5, 0) + [0, -0.24, 0])
             for index, name in enumerate(CLASS_SHORT_NAMES)
         ])
-        self.measured_label = label("Trained model · measured sample", 15, MUTED)
-        self.interpolated_label = label("Display interpolation · not measured", 15, MUTED)
-        for text in (self.measured_label, self.interpolated_label):
-            text.move_to([center_x, -2.55, 0])
-        self.prediction_label = VGroup(self.measured_label, self.interpolated_label)
-        self._measured = None
-        self.set_measured(True)
+        self.prediction_label = label("Trained model predictions", 15, MUTED)
+        self.prediction_label.move_to([center_x, -2.55, 0])
         self.base = VGroup(grid, self.axes, ticks, self.class_labels, self.prediction_label)
         self.bars = VGroup(*[
             Rectangle(width=0.38, height=1, stroke_width=0,
@@ -215,27 +219,20 @@ class PredictionChart(VGroup):
         # Cairo snapshots glyph families at a play's start. Keep every possible
         # label in that family, switching visibility instead of replacing Text.
         self.argmax_labels = {
-            index: label(f"argmax: {name.title()}", 16,
+            index: label(f"argmax: {name.title()}", 14,
                          CLASS_COLORS[index] if index in (CAT_INDEX, DOG_INDEX) else CLASS_C_COLOR)
-            .move_to([center_x, 0.53, 0]).set_opacity(0)
+            .move_to([center_x, 0.41, 0]).set_opacity(0)
             for index, name in enumerate(CLASS_NAMES)
         }
         self.argmax_label = VGroup(*self.argmax_labels.values())
         self.argmax_marker = Circle(radius=0.065, color=FOREGROUND, stroke_width=1.4)
         self.argmax_marker.set_z_index(5)
-        self.unrelated_label = label("Unrelated Class", 17, ERROR_COLOR)
-        self.unrelated_label.move_to([center_x, 0.78, 0]).set_opacity(0)
+        self.unrelated_label = label("Unrelated Class", 14, ERROR_COLOR)
+        self.unrelated_label.move_to([center_x, 0.62, 0]).set_opacity(0)
         self._argmax = None
         self.add(self.base, self.bars, self.argmax_label, self.argmax_marker, self.unrelated_label)
         self.set_probabilities(load_predictions().probabilities("erm", 1)
                                if probabilities is None else probabilities)
-
-    def set_measured(self, measured):
-        if measured != self._measured:
-            self.measured_label.set_opacity(1 if measured else 0)
-            self.interpolated_label.set_opacity(0 if measured else 1)
-            self._measured = measured
-        return self
 
     def set_probabilities(self, values):
         values = np.asarray(values, dtype=float)

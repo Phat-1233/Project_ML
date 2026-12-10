@@ -3,13 +3,13 @@
 import json
 from pathlib import Path
 
-from manim import FadeIn, FadeOut, Group, Transform, config
+from manim import FadeIn, FadeOut, Group, Transform, config, smooth
 
 from mixup_visuals.introduction_data import load_intro_assets
 from mixup_visuals.introduction_visuals import CAPTION_Y, IntroductionLayout
 from mixup_visuals.narrated_scene import NarratedScene
 from mixup_visuals.mixup_intro import pulse_card
-from mixup_visuals.theme import BACKGROUND
+from mixup_visuals.theme import ACCENT, BACKGROUND
 
 TRIGGERS = (
     "These eight images", "correctly classifies",
@@ -135,5 +135,7 @@ class Scene00Introduction(NarratedScene):
         self.play_speech(FadeOut(self.layout.source),
                          FadeIn(self.layout.transition_message), run_time=.45)
         self._hold_to(training_start)
+        self.play_speech(self.layout.transition_message.model_word.animate.set_color(ACCENT),
+                         run_time=.4, rate_func=smooth)
         self._hold_to(self.video_duration)
-        # Scene01 owns its unchanged opening on the same dark background.
+        # Scene01 starts on this exact question and continues the model reveal.

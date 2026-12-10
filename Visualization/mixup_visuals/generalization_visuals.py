@@ -1,5 +1,6 @@
-"""Plot geometry for the toy generalization example, separate from scene timing."""
+"""Toy decision panels and a separate measured CIFAR-10 error chart for Scene 09."""
 
+import math
 import numpy as np
 from manim import (
     Axes, Circle, Line, Rectangle, Triangle, VGroup, VMobject,
@@ -8,8 +9,9 @@ from manim import (
 from mixup_visuals.components import class_point
 from mixup_visuals.generalization_models import (
     TEST_CLASSES, TEST_POINTS, TRAINING_CLASSES, TRAINING_POINTS,
-    boundary_x, error_mask, error_rate, generalization_gap,
+    boundary_x, error_mask,
 )
+from mixup_visuals.generalization_results import load_generalization_results
 from mixup_visuals.theme import (
     ACCENT, CAT, DOG, ERM, ERROR_COLOR, FOREGROUND, GRID_COLOR, MIXUP, MUTED, PANEL, label,
 )
@@ -117,15 +119,21 @@ class ToyDecisionPanel:
 
 
 class GeneralizationErrorChart:
-    """Four error bars on one percentage scale, derived from displayed points.
+    """Four measured error bars on one zero-based percentage scale.
 
-    Zero training errors use exactly flat outlined bars. Every value, count and
-    gap is calculated from ``generalization_models`` instead of a second table.
+    Heights retain full exported precision, including Mixup's 0.024% training
+    error. Zero error is flat; small nonzero errors are never enlarged for display.
+    The toy panels' point counts do not enter these experimental measurements.
     """
 
-    def __init__(self, *, height: float = 2.75):
+    def __init__(self, results=None, *, height: float = 2.75):
+        self.results = results if results is not None else load_generalization_results()
+        highest = max(record.error(split) for record in self.results.records for split in ("train", "test"))
+        tick_step = 2 if highest <= 10 else 10
+        maximum = max(tick_step, math.ceil(highest * 1.05 / tick_step) * tick_step)
+        tick_values = range(0, maximum + 1, tick_step)
         self.axes = Axes(
-            x_range=(0, 12, 1), y_range=(0, 30, 10),
+            x_range=(0, 12, 1), y_range=(0, maximum, tick_step),
             x_length=12, y_length=height, tips=False,
             axis_config={"include_ticks": False, "stroke_color": GRID_COLOR, "stroke_width": 1.2},
         )
@@ -134,24 +142,30 @@ class GeneralizationErrorChart:
         grid = VGroup(*[
             Line(self.axes.c2p(0, value), self.axes.c2p(12, value), color=GRID_COLOR,
                  stroke_width=0.7, stroke_opacity=0.7)
-            for value in (10, 20, 30)
+            for value in tick_values if value > 0
         ])
         ticks = VGroup(*[
             label(f"{value}%", 15, MUTED).move_to(self.axes.c2p(0, value) + [-0.32, 0, 0])
-            for value in (0, 10, 20, 30)
+            for value in tick_values
         ])
-        self.illustration = label("Toy example / Minh họa", 15, MUTED).move_to([0, 1.77, 0])
+        self.settings = label(
+            "CIFAR-10 · PreAct ResNet-18 · seed 0 · final checkpoint · epoch 200", 15, MUTED,
+        ).move_to([0, 1.96, 0])
+        self.y_label = label("Error (%)", 15, MUTED).move_to([-5.95, 1.20, 0])
+        self.note = label(
+            "Measured on original data · one seed only · Gap = Test Error − Training Error", 14, MUTED,
+        ).move_to([0, -3.0, 0])
         self.split_labels = VGroup()
         self.bars = {kind: {} for kind in ("erm", "mixup")}
-        self.bar_positions = {"erm": {"train": 1.85, "test": 3.25},
-                              "mixup": {"train": 8.75, "test": 10.15}}
+        self.bar_positions = {"erm": {"train": 1.6, "test": 3.6},
+                              "mixup": {"train": 8.5, "test": 10.5}}
         self.bar_width = 0.7
         self.values, self.counts, self.gaps = (VGroup() for _ in range(3))
-        bar_group = VGroup()
+        self.bar_group = VGroup()
         for kind, positions in self.bar_positions.items():
+            record = self.results.record(kind)
             for split, x in positions.items():
-                probability = error_rate(kind, split)
-                percentage = 100 * probability
+                percentage = record.error(split)
                 bar = VMobject(
                     stroke_color=METHOD_COLORS[kind],
                     stroke_width=2 if split == "train" else 0,
@@ -163,19 +177,18 @@ class GeneralizationErrorChart:
                     self.axes.c2p(x - 0.35, percentage), self.axes.c2p(x - 0.35, 0),
                 ]).set_z_index(3)
                 self.bars[kind][split] = bar
-                bar_group.add(bar)
-                value = label(f"{percentage:.1f}%", 22, METHOD_COLORS[kind])
+                self.bar_group.add(bar)
+                value = label(f"{percentage:.3f}%", 22, METHOD_COLORS[kind])
                 value.move_to(self.axes.c2p(x, percentage) + [0, 0.22, 0])
                 self.values.add(value)
-                self.split_labels.add(label(split.title(), 19, MUTED)
-                                      .move_to([x - 6, -1.64, 0]))
-                total = len(TRAINING_POINTS) if split == "train" else len(TEST_POINTS)
-                count = np.count_nonzero(error_mask(kind, split))
-                self.counts.add(label(f"{count}/{total} errors", 16, MUTED)
-                                .move_to([x - 6, -1.98, 0]))
+                split_text = "Training Error" if split == "train" else "Test Error"
+                self.split_labels.add(label(split_text, 18, MUTED)
+                                      .move_to([x - 6, -1.80, 0]))
+                self.counts.add(label(f"{record.errors(split):,}/{record.samples(split):,} errors", 15, MUTED)
+                                .move_to([x - 6, -2.18, 0]))
             bracket_x = positions["test"] + 0.8
-            train_y = 100 * error_rate(kind, "train")
-            test_y = 100 * error_rate(kind, "test")
+            train_y = record.train_err
+            test_y = record.test_err
             bracket = VGroup(
                 Line(self.axes.c2p(bracket_x, train_y), self.axes.c2p(bracket_x, test_y),
                      color=ACCENT, stroke_width=1.5),
@@ -184,8 +197,8 @@ class GeneralizationErrorChart:
                   for value in (train_y, test_y)],
             )
             center_x = -3.45 if kind == "erm" else 3.45
-            gap_text = label(f"Generalization gap: {100 * generalization_gap(kind):.1f} pp",
-                             18, ACCENT).move_to([center_x, -2.43, 0])
+            gap_text = label(f"Generalization Gap: {record.generalization_gap:.3f} pp",
+                             18, ACCENT).move_to([center_x, -2.64, 0])
             self.gaps.add(VGroup(bracket, gap_text))
-        self.base = VGroup(grid, self.axes, ticks, self.split_labels, self.illustration)
-        self.all = VGroup(self.base, bar_group, self.values, self.counts, self.gaps)
+        self.base = VGroup(grid, self.axes, ticks, self.split_labels, self.settings, self.y_label, self.note)
+        self.all = VGroup(self.base, self.bar_group, self.values, self.counts, self.gaps)
