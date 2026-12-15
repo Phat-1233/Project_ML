@@ -1,0 +1,714 @@
+[
+  {
+    "scene": 6,
+    "storyboard_seconds": 1.4,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "new image",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 3,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "Labeling it as a cat",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 4.2,
+    "effect": "Dog contribution highlight / loss of Cat contribution during candidate rejection",
+    "english_phrase": "information from the dog image",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 6,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "Labeling it as a dog",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 6.8,
+    "effect": "Dog contribution highlight / loss of Cat contribution during candidate rejection",
+    "english_phrase": "fail to reflect",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 8,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "So Mixup combines",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 15,
+    "effect": "Yellow pulse of all ten class names in both one-hot vectors",
+    "english_phrase": "ten classes",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 15.4,
+    "effect": "Yellow pulse of all ten numeric values in both one-hot vectors",
+    "english_phrase": "ten elements",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 16,
+    "effect": "Numeric lambda/one-minus-lambda formula appears at the actual first lambda=0.7 explanation",
+    "english_phrase": "With lambda set to 0.7",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 16.8,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "0.7 to the cat class",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 18,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "0.3 to the dog class",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 23,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "Instead of asking",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 30,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "The key",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 32.5,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "inputs and labels",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 35.8,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "mixed using",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 37.7,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "exactly the same lambda",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 40,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "We then train",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 43.52,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "The network architecture",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 47,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "But why choose",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 48.5,
+    "effect": "label/image/soft-target lambda and training beat",
+    "english_phrase": "Does Mixup always",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 50,
+    "effect": "Preserve original final frame at 55s; fade yellow Why lambda question, replace label interpolation formula with Beta and show Random Sampling",
+    "english_phrase": "In practice, lambda is not fixed",
+    "occurrence": 1,
+    "timestamp_source": "preserved original video boundary",
+    "status": "measured audio metadata verified; no video render or playback review",
+    "actual_seconds": 55.0,
+    "narration_onset_seconds": 55.090916
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 52,
+    "effect": "Sample ten Beta(1,1) lambda values with seed 11; slider value, marker and Mixup pixels share the tracker",
+    "english_phrase": "randomly sampled",
+    "occurrence": 1,
+    "timestamp_source": "appended English word_timing.json",
+    "status": "measured audio metadata verified; no video render or playback review",
+    "actual_seconds": 59.034083
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 56,
+    "effect": "Highlight alpha, show Controlling Mixup Strength and alpha=0.2, clear previous sample dots; draw ten seeded samples with fading history",
+    "english_phrase": "By adjusting the hyperparameter alpha",
+    "occurrence": 1,
+    "timestamp_source": "appended English word_timing.json",
+    "status": "measured audio metadata verified; no video render or playback review",
+    "actual_seconds": 61.762916
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 58,
+    "effect": "Switch alpha to 8 on the same slider, clear alpha=0.2 dots, draw ten seeded samples and update Mixup pixels",
+    "english_phrase": "we can control",
+    "occurrence": 1,
+    "timestamp_source": "appended English word_timing.json",
+    "status": "measured audio metadata verified; no video render or playback review",
+    "actual_seconds": 63.899291
+  },
+  {
+    "scene": 6,
+    "storyboard_seconds": 63,
+    "effect": "At the measured audio end, fade sampling content and morph the two original images into A/Cat and B/Dog through shared regularization_handoff, no intermediate data points",
+    "english_phrase": "between data samples",
+    "occurrence": 1,
+    "timestamp_source": "full composite PCM duration, after narration",
+    "status": "measured audio metadata verified; no video render or playback review",
+    "actual_seconds": 67.528
+  },
+  {
+    "scene": 7,
+    "storyboard_seconds": 5,
+    "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+    "english_phrase": "Suppose we have",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 7,
+    "storyboard_seconds": 7,
+    "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+    "english_phrase": "With ERM",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 7,
+    "storyboard_seconds": 9,
+    "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+    "english_phrase": "Many different prediction functions",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 7,
+    "storyboard_seconds": 20,
+    "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+    "english_phrase": "Mixup addresses this problem",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 7,
+    "storyboard_seconds": 26,
+    "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+    "english_phrase": "Now, the model",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 7,
+    "storyboard_seconds": 31,
+    "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+    "english_phrase": "Prediction functions that fluctuate",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 7,
+    "storyboard_seconds": 41,
+    "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+    "english_phrase": "By minimizing this loss",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 7,
+    "storyboard_seconds": 49,
+    "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+    "english_phrase": "This indirectly controls",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 7,
+    "storyboard_seconds": 55,
+    "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+    "english_phrase": "And that's how",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 7,
+    "storyboard_seconds": 57,
+    "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+    "english_phrase": "form of regularization",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 8,
+    "storyboard_seconds": 4,
+    "effect": "paired probability charts, interpolation and stability beat",
+    "english_phrase": "Consider two neural networks",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 8,
+    "storyboard_seconds": 9,
+    "effect": "paired probability charts, interpolation and stability beat",
+    "english_phrase": "As we move",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 8,
+    "storyboard_seconds": 12.2,
+    "effect": "paired probability charts, interpolation and stability beat",
+    "english_phrase": "to one in class B",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 8,
+    "storyboard_seconds": 17.8,
+    "effect": "paired probability charts, interpolation and stability beat",
+    "english_phrase": "even predicting a class",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 8,
+    "storyboard_seconds": 22,
+    "effect": "paired probability charts, interpolation and stability beat",
+    "english_phrase": "In contrast",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 8,
+    "storyboard_seconds": 29.2,
+    "effect": "paired probability charts, interpolation and stability beat",
+    "english_phrase": "more smoothly",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 8,
+    "storyboard_seconds": 32,
+    "effect": "paired probability charts, interpolation and stability beat",
+    "english_phrase": "As a result",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 8,
+    "storyboard_seconds": 39,
+    "effect": "paired probability charts, interpolation and stability beat",
+    "english_phrase": "In other words",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 8,
+    "storyboard_seconds": 44,
+    "effect": "paired probability charts, interpolation and stability beat",
+    "english_phrase": "more consistently",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 9,
+    "storyboard_seconds": 6,
+    "effect": "generalization, objectives, underfitting and evidence beat",
+    "english_phrase": "By encouraging simpler",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 9,
+    "storyboard_seconds": 10.5,
+    "effect": "generalization, objectives, underfitting and evidence beat",
+    "english_phrase": "limit overfitting",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 9,
+    "storyboard_seconds": 13,
+    "effect": "generalization, objectives, underfitting and evidence beat",
+    "english_phrase": "Unlike L1 or L2",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 9,
+    "storyboard_seconds": 18,
+    "effect": "generalization, objectives, underfitting and evidence beat",
+    "english_phrase": "Instead, it regularizes",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 9,
+    "storyboard_seconds": 23,
+    "effect": "generalization, objectives, underfitting and evidence beat",
+    "english_phrase": "However, if the mixing",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 9,
+    "storyboard_seconds": 30,
+    "effect": "generalization, objectives, underfitting and evidence beat",
+    "english_phrase": "This gives us an intuition",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 9,
+    "storyboard_seconds": 32,
+    "effect": "generalization, objectives, underfitting and evidence beat",
+    "english_phrase": "But do these benefits",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 9,
+    "storyboard_seconds": 33,
+    "effect": "End the spoken question; freeze question and ERM/Mixup legend for 0.5s before the cut",
+    "english_phrase": "show up in experiments",
+    "occurrence": 1,
+    "actual_seconds": 36.556833,
+    "phrase_end_seconds": 37.784082,
+    "trigger_edge": "end",
+    "final_frame_hold_seconds": 0.5,
+    "video_end_seconds": 38.333333333333336,
+    "timestamp_source": "final English signed word_timing.json; existing WAV retained",
+    "status": "measured metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 1,
+    "effect": "Scene10 BEATS[0]",
+    "english_phrase": "we reproduced",
+    "occurrence": 1,
+    "actual_seconds": 3.477291,
+    "phrase_end_seconds": 4.136333,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 2,
+    "effect": "Scene10 BEATS[1]",
+    "english_phrase": "CIFAR-10",
+    "occurrence": 1,
+    "actual_seconds": 4.977291,
+    "phrase_end_seconds": 5.840916,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 3,
+    "effect": "Scene10 BEATS[2]",
+    "english_phrase": "CIFAR-100",
+    "occurrence": 1,
+    "actual_seconds": 6.181833,
+    "phrase_end_seconds": 7.624999,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 4,
+    "effect": "Scene10 BEATS[3]",
+    "english_phrase": "PreAct ResNet-18",
+    "occurrence": 1,
+    "actual_seconds": 9.795458,
+    "phrase_end_seconds": 11.545458,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 5,
+    "effect": "Scene10 BEATS[4]",
+    "english_phrase": "WideResNet",
+    "occurrence": 1,
+    "actual_seconds": 11.852291,
+    "phrase_end_seconds": 12.659124,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 6,
+    "effect": "Scene10 BEATS[5]",
+    "english_phrase": "two hundred epochs",
+    "occurrence": 1,
+    "actual_seconds": 14.295458,
+    "phrase_end_seconds": 15.227291,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 7,
+    "effect": "Scene10 BEATS[6]",
+    "english_phrase": "three runs",
+    "occurrence": 1,
+    "actual_seconds": 17.602291,
+    "phrase_end_seconds": 18.443166,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 8,
+    "effect": "Scene10 BEATS[7]",
+    "english_phrase": "On CIFAR-10",
+    "occurrence": 2,
+    "actual_seconds": 18.818166,
+    "phrase_end_seconds": 19.727291,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 9,
+    "effect": "Scene10 BEATS[8]",
+    "english_phrase": "5.34",
+    "occurrence": 1,
+    "actual_seconds": 22.340916,
+    "phrase_end_seconds": 23.5454579,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 10,
+    "effect": "Scene10 BEATS[9]",
+    "english_phrase": "4.25",
+    "occurrence": 1,
+    "actual_seconds": 23.840916,
+    "phrase_end_seconds": 25.113666,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 11,
+    "effect": "Scene10 BEATS[10]",
+    "english_phrase": "and from 4.64",
+    "occurrence": 1,
+    "actual_seconds": 27.090916,
+    "phrase_end_seconds": 28.261374,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 12,
+    "effect": "Scene10 BEATS[11]",
+    "english_phrase": "4.64",
+    "occurrence": 1,
+    "actual_seconds": 27.306833,
+    "phrase_end_seconds": 28.261374,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 13,
+    "effect": "Scene10 BEATS[12]",
+    "english_phrase": "3.32",
+    "occurrence": 1,
+    "actual_seconds": 28.511375,
+    "phrase_end_seconds": 29.795457,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 14,
+    "effect": "Scene10 BEATS[13]",
+    "english_phrase": "with WideResNet",
+    "occurrence": 1,
+    "actual_seconds": 29.886375,
+    "phrase_end_seconds": 30.795458,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 15,
+    "effect": "Scene10 BEATS[14]",
+    "english_phrase": "We observed similar improvements",
+    "occurrence": 1,
+    "actual_seconds": 31.159083,
+    "phrase_end_seconds": 32.749999,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 16,
+    "effect": "Scene10 BEATS[15]",
+    "english_phrase": "Across all four experimental settings",
+    "occurrence": 1,
+    "actual_seconds": 34.454541,
+    "phrase_end_seconds": 36.238625,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 17,
+    "effect": "Scene10 BEATS[16]",
+    "english_phrase": "Mixup consistently",
+    "occurrence": 1,
+    "actual_seconds": 36.579541,
+    "phrase_end_seconds": 37.613624,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 18,
+    "effect": "Scene10 BEATS[17]",
+    "english_phrase": "lower test error",
+    "occurrence": 1,
+    "actual_seconds": 38.204541,
+    "phrase_end_seconds": 39.306833,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 19,
+    "effect": "Scene10 BEATS[18]",
+    "english_phrase": "Although the exact numbers differ",
+    "occurrence": 1,
+    "actual_seconds": 40.602291,
+    "phrase_end_seconds": 42.238666,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 20,
+    "effect": "Scene10 BEATS[19]",
+    "english_phrase": "same overall trend",
+    "occurrence": 1,
+    "actual_seconds": 44.102291,
+    "phrase_end_seconds": 45.636374,
+    "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+    "status": "measured audio metadata verified; no render, preview or listening review"
+  },
+  {
+    "scene": 10,
+    "beat_id": 21,
+    "effect": "Keep summary, architecture names, message, source, title, header and legend intact; freeze the final frame after paper., then cut directly to Scene11",
+    "actual_seconds": 46.988624,
+    "timestamp_source": "final English WordBoundary end of paper.; shared 15/30fps video end",
+    "status": "source update; no render, preview or listening review",
+    "english_phrase": "paper.",
+    "occurrence": 1,
+    "phrase_end_seconds": 46.988624,
+    "requested_hold_seconds": 1.0,
+    "video_end_seconds": 48.0
+  }
+]

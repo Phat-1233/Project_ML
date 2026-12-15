@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <!--Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation.-->
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="158" time="125.117" timestamp="2026-12-08T01:26:34.143099+07:00" hostname="LAPTOP-G1LHL4UO">
+    <testcase classname="Visualization.tests.test_introduction" name="test_selected_erm_predictions_match_team_evidence_and_requested_order" time="0.001" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_float_midpoints_cannot_overflow_and_rounded_full_confidence_is_explicit" time="0.001" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_prepared_manifest_paths_pixels_and_evidence_are_valid" time="0.033" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_missing_or_corrupt_assets_fail_closed_with_preparation_command" time="0.045" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_both_layouts_fit_without_scaling_or_overlapping_long_class_names" time="2.179" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_complete_schedule_preserves_question_keyframe_then_reveals_transition[True-True-15]" time="4.127" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_complete_schedule_preserves_question_keyframe_then_reveals_transition[True-True-30]" time="4.206" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_complete_schedule_preserves_question_keyframe_then_reveals_transition[False-True-15]" time="4.169" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_complete_schedule_preserves_question_keyframe_then_reveals_transition[False-True-30]" time="4.217" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_complete_schedule_preserves_question_keyframe_then_reveals_transition[True-False-15]" time="2.857" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_complete_schedule_preserves_question_keyframe_then_reveals_transition[True-False-30]" time="2.849" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_complete_schedule_preserves_question_keyframe_then_reveals_transition[False-False-15]" time="2.892" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_complete_schedule_preserves_question_keyframe_then_reveals_transition[False-False-30]" time="2.848" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_scene00_audio_cache_and_narration_remain_bound_to_shared_settings" time="0.014" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_missing_intro_cache_fails_offline_with_specific_path_and_command[True]" time="0.017" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_missing_intro_cache_fails_offline_with_specific_path_and_command[False]" time="0.023" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_silent_preflight_still_loads_real_intro_alignment" time="0.025" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_timeline_shifts_only_absolute_offsets_and_keeps_existing_allocations" time="0.007" />
+    <testcase classname="Visualization.tests.test_introduction" name="test_all_existing_scene_specifications_are_preserved_except_absolute_times" time="0.017" />
+    <testcase classname="Visualization.tests.test_voiceover_append" name="test_append_synthesizes_only_new_paragraphs_and_preserves_original_pcm_and_cues" time="0.156" />
+    <testcase classname="Visualization.tests.test_voiceover_append" name="test_append_rejects_overlap_and_missing_original_without_synthesizing" time="0.034" />
+    <testcase classname="Visualization.tests.test_voiceover_append" name="test_append_preserves_and_validates_an_existing_signed_lead_in" time="0.148" />
+    <testcase classname="Visualization.tests.test_voiceover_lead_in" name="test_opt_in_lead_in_preserves_every_speech_sample_and_shifts_all_metadata[1]" time="0.058" />
+    <testcase classname="Visualization.tests.test_voiceover_lead_in" name="test_opt_in_lead_in_preserves_every_speech_sample_and_shifts_all_metadata[2]" time="0.073" />
+    <testcase classname="Visualization.tests.test_voiceover_lead_in" name="test_silence_is_part_of_identity_but_other_scene_keys_remain_exactly_unchanged" time="0.012" />
+    <testcase classname="Visualization.tests.test_voiceover_lead_in" name="test_invalid_silence_is_rejected[-1]" time="0.001" />
+    <testcase classname="Visualization.tests.test_voiceover_lead_in" name="test_invalid_silence_is_rejected[inf]" time="0.001" />
+    <testcase classname="Visualization.tests.test_voiceover_lead_in" name="test_invalid_silence_is_rejected[nan]" time="0.001" />
+    <testcase classname="Visualization.tests.test_voiceover_lead_in" name="test_lead_in_metadata_is_read_without_entering_narration_or_subtitles" time="0.007" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_generates_exact_text_with_requested_voice_and_boundary_timing" time="0.040" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_unchanged_narration_reuses_audio_even_when_visual_timing_changes" time="0.046" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_changed_narration_generates_new_audio_and_preserves_old_recording" time="0.074" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_independent_scenes_get_separate_audio_and_correct_text" time="0.073" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_paragraph_requests_join_audio_and_offset_cues_by_decoded_samples" time="0.062" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_paragraph_flag_reuses_existing_full_scene_recording" time="0.055" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_missing_subtitle_sidecars_require_explicit_repair_without_tts" time="0.053" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_rendering_reads_subtitles_without_attempting_to_write" time="0.042" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_word_metadata_reuses_audio_and_keeps_sentence_animation_times" time="0.062" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_corrupt_cache_is_regenerated_instead_of_reusing_invalid_audio[narration.wav]" time="0.069" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_corrupt_cache_is_regenerated_instead_of_reusing_invalid_audio[boundaries.json]" time="0.074" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_corrupt_cache_is_regenerated_instead_of_reusing_invalid_audio[manifest.json]" time="0.062" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_disabled_voiceover_uses_valid_cached_timing_but_never_generates" time="0.037" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_rendering_missing_audio_reports_its_path_without_synthesis" time="0.004" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_rendering_reuses_audio_and_rejects_corruption_without_replacing_it" time="0.085" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_malformed_manifest_schema_is_treated_as_a_cache_miss[invalid_files0]" time="0.064" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_malformed_manifest_schema_is_treated_as_a_cache_miss[None]" time="0.065" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_malformed_manifest_schema_is_treated_as_a_cache_miss[invalid]" time="0.067" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_failed_generation_never_leaves_usable_cache[fail_stream-ConnectionError]" time="0.035" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_failed_generation_never_leaves_usable_cache[wrong_text-ValueError]" time="0.038" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_boundary_alignment_preserves_literal_script_and_clips_overlapping_subtitles" time="0.001" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_settings_paths_resolve_from_config_and_voice_cannot_change" time="0.006" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_explicit_missing_config_does_not_fall_back_to_enabled_defaults[False]" time="0.003" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_explicit_missing_config_does_not_fall_back_to_enabled_defaults[True]" time="0.003" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_timing_report_marks_significant_deltas_and_accumulates_starts" time="0.004" />
+    <testcase classname="Visualization.tests.test_voiceover" name="test_partial_report_does_not_invent_start_times_for_missing_scene_audio" time="0.004" />
+    <testcase classname="Visualization.tests.test_english_voiceover" name="test_english_source_includes_all_transitions_without_editorial_labels" time="0.009" />
+    <testcase classname="Visualization.tests.test_english_voiceover" name="test_expanded_pronunciations_map_real_word_union_to_exact_source_tokens" time="0.001" />
+    <testcase classname="Visualization.tests.test_english_voiceover" name="test_word_cache_reuses_audio_and_fails_closed_on_missing_or_mismatched_alignment" time="0.040" />
+    <testcase classname="Visualization.tests.test_english_voiceover" name="test_english_cache_identity_includes_pronunciation_and_every_speech_setting" time="0.001" />
+    <testcase classname="Visualization.tests.test_english_voiceover" name="test_derived_sidecar_corruption_fails_without_mutating_audio[subtitles.srt]" time="0.057" />
+    <testcase classname="Visualization.tests.test_english_voiceover" name="test_derived_sidecar_corruption_fails_without_mutating_audio[subtitles.vtt]" time="0.051" />
+    <testcase classname="Visualization.tests.test_english_voiceover" name="test_derived_sidecar_corruption_fails_without_mutating_audio[cues.json]" time="0.058" />
+    <testcase classname="Visualization.tests.test_narration" name="test_english_scenes_preserve_original_narration_and_active_timeline" time="0.008" />
+    <testcase classname="Visualization.tests.test_narration" name="test_modified_narration_and_duration_are_read_from_spec" time="0.015" />
+    <testcase classname="Visualization.tests.test_narration" name="test_sentence_spans_keep_exact_text[Lambda b\u1eb1ng 0.7. Cat b\u1eb1ng 5.6%. Dog b\u1eb1ng 4.2%.-expected0]" time="0.001" />
+    <testcase classname="Visualization.tests.test_narration" name="test_sentence_spans_keep_exact_text[H\u1ec7 s\u1ed1 b\u1eb1ng 1\\. \u0110\u1ea7u v\xe0o (x\\_i) gi\u1eef nguy\xean.-expected1]" time="0.001" />
+    <testcase classname="Visualization.tests.test_narration" name="test_sentence_spans_keep_exact_text[  C\xe2u \u0111\u1ea7u!\n\nC\xe2u ti\u1ebfp?  \u0110o\u1ea1n cu\u1ed1i ch\u01b0a c\xf3 d\u1ea5u  -expected2]" time="0.001" />
+    <testcase classname="Visualization.tests.test_narration" name="test_sentence_spans_keep_exact_text[C\xf4ng th\u1ee9c $a. b$ \u0111\u01b0\u1ee3c gi\u1eef. Ti\u1ebfp t\u1ee5c.-expected3]" time="0.001" />
+    <testcase classname="Visualization.tests.test_narration" name="test_sentence_spans_keep_exact_text[Xem Fig. 2. V\xed d\u1ee5 e.g. kh\xf4ng t\xe1ch.-expected4]" time="0.001" />
+    <testcase classname="Visualization.tests.test_narration" name="test_sentence_spans_keep_exact_text[\u201cC\xe2u \u0111\u1ea7u.\u201d C\xe2u ti\u1ebfp.-expected5]" time="0.001" />
+    <testcase classname="Visualization.tests.test_narration" name="test_actual_sentences_preserve_every_nonwhitespace_character" time="0.004" />
+    <testcase classname="Visualization.tests.test_narration" name="test_invalid_spec_fails_before_render[# No scenes\n-No scene headings]" time="0.005" />
+    <testcase classname="Visualization.tests.test_narration" name="test_invalid_spec_fails_before_render[## Scene 01 \u2014 Test\n### Narration\nWords.\n-needs Narration and Th\u1eddi l\u01b0\u1ee3ng]" time="0.004" />
+    <testcase classname="Visualization.tests.test_narration" name="test_invalid_spec_fails_before_render[## Scene 01 \u2014 Test\n**Th\u1eddi l\u01b0\u1ee3ng:** 1 gi\xe2y\n### Narration\n\n### Visual elements\n-empty Narration]" time="0.004" />
+    <testcase classname="Visualization.tests.test_narration" name="test_invalid_spec_fails_before_render[## Scene 01 \u2014 Test\n**Th\u1eddi l\u01b0\u1ee3ng:** 0 gi\xe2y\n### Narration\nWords.\n-positive duration]" time="0.005" />
+    <testcase classname="Visualization.tests.test_narration" name="test_invalid_spec_fails_before_render[body4-Duplicate Scene]" time="0.004" />
+    <testcase classname="Visualization.tests.test_progressive_captions" name="test_all_script_phrases_preserve_text_and_fit_one_readable_line" time="0.037" />
+    <testcase classname="Visualization.tests.test_progressive_captions" name="test_meaningful_clause_break_keeps_technical_units_together" time="0.001" />
+    <testcase classname="Visualization.tests.test_progressive_captions" name="test_actual_font_width_can_force_an_additional_break" time="0.001" />
+    <testcase classname="Visualization.tests.test_progressive_captions" name="test_restrictive_clause_does_not_leave_a_noun_phrase_or_auxiliary_hanging" time="0.001" />
+    <testcase classname="Visualization.tests.test_progressive_captions" name="test_irregular_acoustic_onsets_are_preserved_across_phrase_changes_and_gaps" time="0.001" />
+    <testcase classname="Visualization.tests.test_progressive_captions" name="test_alignment_fragments_reassemble_exact_vietnamese_words_and_punctuation" time="0.001" />
+    <testcase classname="Visualization.tests.test_progressive_captions" name="test_sidecar_is_bound_to_unchanged_audio_and_original_sentence_timestamps" time="0.017" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_independent_scene_attaches_its_own_audio[True-True-1]" time="0.002" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_independent_scene_attaches_its_own_audio[False-True-0]" time="0.002" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_independent_scene_attaches_its_own_audio[True-False-0]" time="0.002" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_scene01_anchors_each_visual_beat_to_corresponding_narration" time="0.004" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_uncached_silent_scene_uses_storyboard_without_audio_generation" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_play_never_lengthens_a_beat_and_wait_is_on_actual_clock" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_hold_reaches_speech_boundary_and_advances_segment" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_hold_reports_animation_overrun" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_invalid_speech_timeline_is_rejected[nominal0-actual0]" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_invalid_speech_timeline_is_rejected[nominal1-actual1]" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_invalid_speech_timeline_is_rejected[nominal2-actual2]" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_invalid_speech_timeline_is_rejected[nominal3-actual3]" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_subtitles_reveal_words_at_audio_onsets_without_moving_the_center" time="0.178" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_real_audio_with_missing_word_timestamps_has_an_actionable_error" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_subtitles_can_be_disabled_independently" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_phrase_lookup_uses_correct_repeated_occurrence_and_real_offsets" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_video_allocation_rejects_audio_overflow_instead_of_extending_video" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_timeline_cannot_end_on_audio_duration_instead_of_video_allocation" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_caption_emphasis_is_presentation_only_and_preserves_word_onsets" time="0.082" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_frozen_observation_hold_keeps_every_allocated_frame[15]" time="0.001" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_frozen_observation_hold_keeps_every_allocated_frame[30]" time="0.002" />
+    <testcase classname="Visualization.tests.test_narrated_scene" name="test_missing_english_allocation_never_uses_old_target_durations" time="0.001" />
+    <testcase classname="Visualization.tests.test_english_sync" name="test_all_migrated_early_scene_effect_phrases_exist_in_official_narration" time="0.005" />
+    <testcase classname="Visualization.tests.test_english_sync" name="test_english_timeline_ends_at_video_allocation_even_with_shorter_audio" time="0.001" />
+    <testcase classname="Visualization.tests.test_english_sync" name="test_missing_final_english_trigger_cannot_use_nominal_hint" time="0.000" />
+    <testcase classname="Visualization.tests.test_english_sync" name="test_silent_layout_can_use_nominal_hint_without_acoustic_claim" time="0.001" />
+    <testcase classname="Visualization.tests.test_video_timeline" name="test_timeline_accepts_current_total_instead_of_historic545_seconds" time="0.004" />
+    <testcase classname="Visualization.tests.test_video_timeline" name="test_timeline_total_must_match_allocations" time="0.005" />
+    <testcase classname="Visualization.tests.test_scene06_extension" name="test_sampling_uses_real_beta_draws_and_resets_history_before_the_handoff[15]" time="45.984" />
+    <testcase classname="Visualization.tests.test_scene06_extension" name="test_sampling_uses_real_beta_draws_and_resets_history_before_the_handoff[30]" time="29.099" />
+    <testcase classname="Visualization.tests.test_scene06_extension" name="test_chrome_has_no_dataset_tag_or_isolated_question_and_keeps_caption_clearance" time="13.796" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_every_scene_resolves_english_words_and_ends_at_video_allocation[6]" time="0.008" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_every_scene_resolves_english_words_and_ends_at_video_allocation[7]" time="0.005" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_every_scene_resolves_english_words_and_ends_at_video_allocation[8]" time="0.004" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_every_scene_resolves_english_words_and_ends_at_video_allocation[9]" time="0.004" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_every_scene_resolves_english_words_and_ends_at_video_allocation[10]" time="0.006" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_every_scene_resolves_english_words_and_ends_at_video_allocation[11]" time="0.005" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_every_scene_resolves_english_words_and_ends_at_video_allocation[12]" time="0.005" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_missing_english_alignment_fails_before_animation_is_configured[6]" time="0.004" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_missing_english_alignment_fails_before_animation_is_configured[7]" time="0.003" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_missing_english_alignment_fails_before_animation_is_configured[8]" time="0.003" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_missing_english_alignment_fails_before_animation_is_configured[9]" time="0.004" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_missing_english_alignment_fails_before_animation_is_configured[10]" time="0.004" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_missing_english_alignment_fails_before_animation_is_configured[11]" time="0.003" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_missing_english_alignment_fails_before_animation_is_configured[12]" time="0.004" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[6-4.2-information from the dog image]" time="0.012" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[6-6.8-fail to reflect]" time="0.014" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[6-15.4-our label vector has ten elements]" time="0.012" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[6-16-With lambda set to 0.7]" time="0.012" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[6-16.8-0.7 to the cat class]" time="0.012" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[6-18-0.3 to the dog class]" time="0.013" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[6-52-randomly sampled]" time="0.013" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[6-56-By adjusting the hyperparameter alpha]" time="0.013" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[6-58-we can control]" time="0.012" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[7-31-Prediction functions that fluctuate]" time="0.007" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[8-17.8-even predicting a class]" time="0.007" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[9-23-However, if the mixing]" time="0.006" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[10-20-5.6]" time="0.007" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[10-22-4.2 percent]" time="0.007" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[10-8-PreAct ResNet-18]" time="0.007" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[10-9-WideResNet]" time="0.007" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[10-10-DenseNet]" time="0.006" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[10-27-3.8]" time="0.007" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[10-29-2.7 percent]" time="0.007" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_key_effect_uses_its_own_spoken_phrase[12-13-By interpolating both inputs and labels]" time="0.006" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_scene06_preserves_original_end_before_appended_speech" time="0.011" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_silent_storyboard_end_follows_reallocated_video_duration[6]" time="0.005" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_silent_storyboard_end_follows_reallocated_video_duration[7]" time="0.004" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_silent_storyboard_end_follows_reallocated_video_duration[8]" time="0.004" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_silent_storyboard_end_follows_reallocated_video_duration[9]" time="0.004" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_silent_storyboard_end_follows_reallocated_video_duration[10]" time="0.004" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_silent_storyboard_end_follows_reallocated_video_duration[11]" time="0.004" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_silent_storyboard_end_follows_reallocated_video_duration[12]" time="0.004" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_figure3_errors_are_the_exact_specification_values_and_heights" time="0.765" />
+    <testcase classname="Visualization.tests.test_english_scenes_06_12" name="test_figure2_redraw_has_no_invented_numerical_y_axis" time="0.209" />
+  </testsuite>
+</testsuites>

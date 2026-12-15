@@ -1,0 +1,26 @@
+{
+  "artifact": "D:\\Project_ML\\Visualization\\reports\\scene13_outro\\outro_preview.mp4",
+  "scene": 13,
+  "partial_scene_preview": true,
+  "original_audio": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene13\\b5d291ca019d399826d84b25107bbe422f123f7e9aaaadce4be04816c1e8de6c\\narration.wav",
+  "original_audio_sha256": "5796feb114689da46cf07e099da774f70a50e372b532c7c6b57f865d60dcace6",
+  "source_offset_seconds": 24.0,
+  "preview_seconds": 11.999999999999977,
+  "full_scene_seconds": 36.0,
+  "reference_sha256": "0b1d7f17cac53b6e5cb3832c4c150bb35f70d37e122a93c82f241c2201ce5aeb",
+  "timing": {
+    "start": 24.0,
+    "curves": 26.875,
+    "data": 29.431833,
+    "speech_end": 30.806833,
+    "audio_end": 31.128,
+    "complete": 33.5,
+    "end": 36.0
+  },
+  "frame_rate": 15,
+  "resolution": [
+    854,
+    480
+  ],
+  "final_progress": 1
+}

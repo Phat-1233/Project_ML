@@ -1,0 +1,1791 @@
+{
+  "schema_version": "1.0",
+  "dataset": "cifar10",
+  "configuration": {
+    "random_seed": 42,
+    "n_pairs_requested": 1000,
+    "top_k": 12,
+    "fine_extra_top_n": 100,
+    "inference_batch_size": 128,
+    "pair_chunk_size": 16,
+    "source_input": "/kaggle/input/datasets/hoangnhiii/mixupsource/Source",
+    "input_root": "/kaggle/input",
+    "data_dir": "/kaggle/working/data",
+    "output": "/kaggle/working/results/scene08_between",
+    "coarse_lambdas": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "fine_lambdas": [
+      0.0,
+      0.01,
+      0.02,
+      0.03,
+      0.04,
+      0.05,
+      0.06,
+      0.07,
+      0.08,
+      0.09,
+      0.1,
+      0.11,
+      0.12,
+      0.13,
+      0.14,
+      0.15,
+      0.16,
+      0.17,
+      0.18,
+      0.19,
+      0.2,
+      0.21,
+      0.22,
+      0.23,
+      0.24,
+      0.25,
+      0.26,
+      0.27,
+      0.28,
+      0.29,
+      0.3,
+      0.31,
+      0.32,
+      0.33,
+      0.34,
+      0.35,
+      0.36,
+      0.37,
+      0.38,
+      0.39,
+      0.4,
+      0.41,
+      0.42,
+      0.43,
+      0.44,
+      0.45,
+      0.46,
+      0.47,
+      0.48,
+      0.49,
+      0.5,
+      0.51,
+      0.52,
+      0.53,
+      0.54,
+      0.55,
+      0.56,
+      0.57,
+      0.58,
+      0.59,
+      0.6,
+      0.61,
+      0.62,
+      0.63,
+      0.64,
+      0.65,
+      0.66,
+      0.67,
+      0.68,
+      0.69,
+      0.7,
+      0.71,
+      0.72,
+      0.73,
+      0.74,
+      0.75,
+      0.76,
+      0.77,
+      0.78,
+      0.79,
+      0.8,
+      0.81,
+      0.82,
+      0.83,
+      0.84,
+      0.85,
+      0.86,
+      0.87,
+      0.88,
+      0.89,
+      0.9,
+      0.91,
+      0.92,
+      0.93,
+      0.94,
+      0.95,
+      0.96,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+    ],
+    "lambda_convention": "lambda*Cat + (1-lambda)*Dog",
+    "checkpoint_sha256": {
+      "erm": "7ef2ac445e1dad2da9e9b9d4fafa3cc04fc3b89e657aa65fc294f1d361b1e8ad",
+      "mixup": "131a7b413b2073c6c2239b8fbe4b4eb23feb2053d1583af6ccd04122b3a92935"
+    }
+  },
+  "mandatory_criteria": {
+    "all_four_endpoint_predictions_correct": true,
+    "erm_interior_unrelated_argmax_count_minimum": 1,
+    "erm_prediction_miss_rate_strictly_greater_than_mixup": true,
+    "final_validation_lambda_count": 101
+  },
+  "ranking_policy": {
+    "type": "lexicographic descending; no soft preference is a rejection rule",
+    "priority_order": [
+      "preferred illustration: >=5 ERM miss points, >=0.05 PMR gap, >=5 consecutive ERM miss points",
+      "larger ERM-minus-Mixup PMR gap",
+      "longer continuous ERM unrelated-argmax lambda span (any unrelated classes)",
+      "Mixup zero miss",
+      "higher ERM confidence while unrelated argmax",
+      "ERM miss nearer lambda=0.5",
+      "larger ERM-minus-Mixup maximum local variation gap",
+      "larger ERM-minus-Mixup local variation gap on the ERM peak interval",
+      "larger ERM-minus-Mixup total variation gap",
+      "lower Mixup Cat/Dog monotonicity violation",
+      "smaller Cat then Dog training indices (deterministic tie break)"
+    ],
+    "visual_recognizability": "human review in contact sheet; no automatic claim"
+  },
+  "fine_qualifying_pairs": 156,
+  "exported_count": 12,
+  "candidates": [
+    {
+      "pair_id": 521,
+      "cat_index": 21739,
+      "dog_index": 28144,
+      "stage": "fine",
+      "lambda_count": 101,
+      "fine_index": 0,
+      "all_four_endpoint_predictions_correct": true,
+      "erm_interior_unrelated_argmax": true,
+      "erm_miss_rate_greater_than_mixup": true,
+      "validated_on_101_lambdas": true,
+      "mandatory_pass": true,
+      "erm_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.9083763957023621,
+          "true_class_probability": 0.9083763957023621,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 1.0,
+          "true_class_probability": 1.0,
+          "correct": true
+        }
+      },
+      "erm_prediction_miss_count": 52,
+      "erm_prediction_miss_rate": 0.5148514851485149,
+      "erm_interior_prediction_miss_count": 52,
+      "erm_interior_prediction_miss_rate": 0.5252525252525253,
+      "erm_unrelated_argmax_intervals": [
+        {
+          "start_index": 12,
+          "end_index": 63,
+          "lambda_start": 0.12,
+          "lambda_end": 0.63,
+          "class_id": 4,
+          "class_name": "deer",
+          "point_count": 52,
+          "lambda_span": 0.51
+        }
+      ],
+      "erm_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 12,
+          "end_index": 63,
+          "lambda_start": 0.12,
+          "lambda_end": 0.63,
+          "point_count": 52,
+          "lambda_span": 0.51
+        }
+      ],
+      "erm_longest_unrelated_argmax_span": 0.51,
+      "erm_longest_unrelated_argmax_point_count": 52,
+      "erm_peak_unrelated_class_probability": 0.9992234706878662,
+      "erm_peak_unrelated_class_lambda": 0.43,
+      "erm_peak_unrelated_class_id": 4,
+      "erm_peak_unrelated_class_name": "deer",
+      "erm_peak_confidence_during_unrelated_argmax": 0.9992234706878662,
+      "erm_nearest_unrelated_argmax_to_midpoint": 0.0,
+      "erm_argmax_change_count": 2,
+      "erm_prediction_total_variation_l1": 3.899692565315718,
+      "erm_maximum_local_variation_l1": 0.625851772699896,
+      "erm_maximum_local_variation_lambda_interval": [
+        0.63,
+        0.64
+      ],
+      "erm_maximum_local_variation_step_index": 63,
+      "erm_cat_dog_monotonicity_violation_l1": 0.016982274177725243,
+      "mixup_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.8825138211250305,
+          "true_class_probability": 0.8825138211250305,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9351274967193604,
+          "true_class_probability": 0.9351274967193604,
+          "correct": true
+        }
+      },
+      "mixup_prediction_miss_count": 0,
+      "mixup_prediction_miss_rate": 0.0,
+      "mixup_interior_prediction_miss_count": 0,
+      "mixup_interior_prediction_miss_rate": 0.0,
+      "mixup_unrelated_argmax_intervals": [],
+      "mixup_unrelated_argmax_runs_any_class": [],
+      "mixup_longest_unrelated_argmax_span": 0.0,
+      "mixup_longest_unrelated_argmax_point_count": 0,
+      "mixup_peak_unrelated_class_probability": 0.204533189535141,
+      "mixup_peak_unrelated_class_lambda": 0.45,
+      "mixup_peak_unrelated_class_id": 4,
+      "mixup_peak_unrelated_class_name": "deer",
+      "mixup_peak_confidence_during_unrelated_argmax": null,
+      "mixup_nearest_unrelated_argmax_to_midpoint": null,
+      "mixup_argmax_change_count": 1,
+      "mixup_prediction_total_variation_l1": 2.495391156815458,
+      "mixup_maximum_local_variation_l1": 0.10029559566464741,
+      "mixup_maximum_local_variation_lambda_interval": [
+        0.48,
+        0.49
+      ],
+      "mixup_maximum_local_variation_step_index": 48,
+      "mixup_cat_dog_monotonicity_violation_l1": 0.0058816224336624146,
+      "erm_max_local_variation_lambda_interval": [
+        0.63,
+        0.64
+      ],
+      "erm_local_variation_at_erm_max": 0.625851772699896,
+      "mixup_local_variation_at_erm_max": 0.03128673345781863,
+      "miss_rate_gap": 0.5148514851485149,
+      "total_variation_gap_l1": 1.40430140850026,
+      "maximum_local_variation_gap_l1": 0.5255561770352486,
+      "same_erm_interval_variation_gap_l1": 0.5945650392420774,
+      "preferred_illustration": true,
+      "rank": 1,
+      "directory": "candidate01_cat21739_dog28144"
+    },
+    {
+      "pair_id": 743,
+      "cat_index": 40985,
+      "dog_index": 7908,
+      "stage": "fine",
+      "lambda_count": 101,
+      "fine_index": 1,
+      "all_four_endpoint_predictions_correct": true,
+      "erm_interior_unrelated_argmax": true,
+      "erm_miss_rate_greater_than_mixup": true,
+      "validated_on_101_lambdas": true,
+      "mandatory_pass": true,
+      "erm_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 1.0,
+          "true_class_probability": 1.0,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9999998807907104,
+          "true_class_probability": 0.9999998807907104,
+          "correct": true
+        }
+      },
+      "erm_prediction_miss_count": 46,
+      "erm_prediction_miss_rate": 0.45544554455445546,
+      "erm_interior_prediction_miss_count": 46,
+      "erm_interior_prediction_miss_rate": 0.46464646464646464,
+      "erm_unrelated_argmax_intervals": [
+        {
+          "start_index": 23,
+          "end_index": 31,
+          "lambda_start": 0.23,
+          "lambda_end": 0.31,
+          "class_id": 6,
+          "class_name": "frog",
+          "point_count": 9,
+          "lambda_span": 0.07999999999999999
+        },
+        {
+          "start_index": 32,
+          "end_index": 68,
+          "lambda_start": 0.32,
+          "lambda_end": 0.68,
+          "class_id": 4,
+          "class_name": "deer",
+          "point_count": 37,
+          "lambda_span": 0.36000000000000004
+        }
+      ],
+      "erm_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 23,
+          "end_index": 68,
+          "lambda_start": 0.23,
+          "lambda_end": 0.68,
+          "point_count": 46,
+          "lambda_span": 0.45000000000000007
+        }
+      ],
+      "erm_longest_unrelated_argmax_span": 0.45000000000000007,
+      "erm_longest_unrelated_argmax_point_count": 46,
+      "erm_peak_unrelated_class_probability": 0.7564200758934021,
+      "erm_peak_unrelated_class_lambda": 0.6,
+      "erm_peak_unrelated_class_id": 4,
+      "erm_peak_unrelated_class_name": "deer",
+      "erm_peak_confidence_during_unrelated_argmax": 0.7564200758934021,
+      "erm_nearest_unrelated_argmax_to_midpoint": 0.0,
+      "erm_argmax_change_count": 3,
+      "erm_prediction_total_variation_l1": 5.109976674307502,
+      "erm_maximum_local_variation_l1": 0.4428404147891172,
+      "erm_maximum_local_variation_lambda_interval": [
+        0.21,
+        0.22
+      ],
+      "erm_maximum_local_variation_step_index": 21,
+      "erm_cat_dog_monotonicity_violation_l1": 0.024069073231657967,
+      "mixup_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.8153193593025208,
+          "true_class_probability": 0.8153193593025208,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.909300684928894,
+          "true_class_probability": 0.909300684928894,
+          "correct": true
+        }
+      },
+      "mixup_prediction_miss_count": 0,
+      "mixup_prediction_miss_rate": 0.0,
+      "mixup_interior_prediction_miss_count": 0,
+      "mixup_interior_prediction_miss_rate": 0.0,
+      "mixup_unrelated_argmax_intervals": [],
+      "mixup_unrelated_argmax_runs_any_class": [],
+      "mixup_longest_unrelated_argmax_span": 0.0,
+      "mixup_longest_unrelated_argmax_point_count": 0,
+      "mixup_peak_unrelated_class_probability": 0.19791211187839508,
+      "mixup_peak_unrelated_class_lambda": 0.42,
+      "mixup_peak_unrelated_class_id": 6,
+      "mixup_peak_unrelated_class_name": "frog",
+      "mixup_peak_confidence_during_unrelated_argmax": null,
+      "mixup_nearest_unrelated_argmax_to_midpoint": null,
+      "mixup_argmax_change_count": 1,
+      "mixup_prediction_total_variation_l1": 2.3628675764775835,
+      "mixup_maximum_local_variation_l1": 0.24343611288350075,
+      "mixup_maximum_local_variation_lambda_interval": [
+        0.42,
+        0.43
+      ],
+      "mixup_maximum_local_variation_step_index": 42,
+      "mixup_cat_dog_monotonicity_violation_l1": 0.038041272200644016,
+      "erm_max_local_variation_lambda_interval": [
+        0.21,
+        0.22
+      ],
+      "erm_local_variation_at_erm_max": 0.4428404147891172,
+      "mixup_local_variation_at_erm_max": 0.005216232530074194,
+      "miss_rate_gap": 0.45544554455445546,
+      "total_variation_gap_l1": 2.7471090978299184,
+      "maximum_local_variation_gap_l1": 0.19940430190561642,
+      "same_erm_interval_variation_gap_l1": 0.437624182259043,
+      "preferred_illustration": true,
+      "rank": 2,
+      "directory": "candidate02_cat40985_dog7908"
+    },
+    {
+      "pair_id": 5,
+      "cat_index": 13918,
+      "dog_index": 42932,
+      "stage": "fine",
+      "lambda_count": 101,
+      "fine_index": 3,
+      "all_four_endpoint_predictions_correct": true,
+      "erm_interior_unrelated_argmax": true,
+      "erm_miss_rate_greater_than_mixup": true,
+      "validated_on_101_lambdas": true,
+      "mandatory_pass": true,
+      "erm_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.9999996423721313,
+          "true_class_probability": 0.9999996423721313,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9999994039535522,
+          "true_class_probability": 0.9999994039535522,
+          "correct": true
+        }
+      },
+      "erm_prediction_miss_count": 36,
+      "erm_prediction_miss_rate": 0.3564356435643564,
+      "erm_interior_prediction_miss_count": 36,
+      "erm_interior_prediction_miss_rate": 0.36363636363636365,
+      "erm_unrelated_argmax_intervals": [
+        {
+          "start_index": 44,
+          "end_index": 68,
+          "lambda_start": 0.44,
+          "lambda_end": 0.68,
+          "class_id": 2,
+          "class_name": "bird",
+          "point_count": 25,
+          "lambda_span": 0.24000000000000005
+        },
+        {
+          "start_index": 69,
+          "end_index": 79,
+          "lambda_start": 0.69,
+          "lambda_end": 0.79,
+          "class_id": 4,
+          "class_name": "deer",
+          "point_count": 11,
+          "lambda_span": 0.10000000000000009
+        }
+      ],
+      "erm_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 44,
+          "end_index": 79,
+          "lambda_start": 0.44,
+          "lambda_end": 0.79,
+          "point_count": 36,
+          "lambda_span": 0.35000000000000003
+        }
+      ],
+      "erm_longest_unrelated_argmax_span": 0.35000000000000003,
+      "erm_longest_unrelated_argmax_point_count": 36,
+      "erm_peak_unrelated_class_probability": 0.9996046423912048,
+      "erm_peak_unrelated_class_lambda": 0.53,
+      "erm_peak_unrelated_class_id": 2,
+      "erm_peak_unrelated_class_name": "bird",
+      "erm_peak_confidence_during_unrelated_argmax": 0.9996046423912048,
+      "erm_nearest_unrelated_argmax_to_midpoint": 0.0,
+      "erm_argmax_change_count": 3,
+      "erm_prediction_total_variation_l1": 5.9571844489014065,
+      "erm_maximum_local_variation_l1": 0.5707917905584168,
+      "erm_maximum_local_variation_lambda_interval": [
+        0.79,
+        0.8
+      ],
+      "erm_maximum_local_variation_step_index": 79,
+      "erm_cat_dog_monotonicity_violation_l1": 0.00014044995229944846,
+      "mixup_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.9199358224868774,
+          "true_class_probability": 0.9199358224868774,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9051638841629028,
+          "true_class_probability": 0.9051638841629028,
+          "correct": true
+        }
+      },
+      "mixup_prediction_miss_count": 0,
+      "mixup_prediction_miss_rate": 0.0,
+      "mixup_interior_prediction_miss_count": 0,
+      "mixup_interior_prediction_miss_rate": 0.0,
+      "mixup_unrelated_argmax_intervals": [],
+      "mixup_unrelated_argmax_runs_any_class": [],
+      "mixup_longest_unrelated_argmax_span": 0.0,
+      "mixup_longest_unrelated_argmax_point_count": 0,
+      "mixup_peak_unrelated_class_probability": 0.04640331119298935,
+      "mixup_peak_unrelated_class_lambda": 0.7,
+      "mixup_peak_unrelated_class_id": 7,
+      "mixup_peak_unrelated_class_name": "horse",
+      "mixup_peak_confidence_during_unrelated_argmax": null,
+      "mixup_nearest_unrelated_argmax_to_midpoint": null,
+      "mixup_argmax_change_count": 1,
+      "mixup_prediction_total_variation_l1": 2.068960133008659,
+      "mixup_maximum_local_variation_l1": 0.16977627389132977,
+      "mixup_maximum_local_variation_lambda_interval": [
+        0.59,
+        0.6
+      ],
+      "mixup_maximum_local_variation_step_index": 59,
+      "mixup_cat_dog_monotonicity_violation_l1": 0.004066653549671173,
+      "erm_max_local_variation_lambda_interval": [
+        0.79,
+        0.8
+      ],
+      "erm_local_variation_at_erm_max": 0.5707917905584168,
+      "mixup_local_variation_at_erm_max": 0.006358642829582095,
+      "miss_rate_gap": 0.3564356435643564,
+      "total_variation_gap_l1": 3.8882243158927476,
+      "maximum_local_variation_gap_l1": 0.401015516667087,
+      "same_erm_interval_variation_gap_l1": 0.5644331477288347,
+      "preferred_illustration": true,
+      "rank": 3,
+      "directory": "candidate03_cat13918_dog42932"
+    },
+    {
+      "pair_id": 728,
+      "cat_index": 33801,
+      "dog_index": 14627,
+      "stage": "fine",
+      "lambda_count": 101,
+      "fine_index": 4,
+      "all_four_endpoint_predictions_correct": true,
+      "erm_interior_unrelated_argmax": true,
+      "erm_miss_rate_greater_than_mixup": true,
+      "validated_on_101_lambdas": true,
+      "mandatory_pass": true,
+      "erm_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.9999277591705322,
+          "true_class_probability": 0.9999277591705322,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.999982476234436,
+          "true_class_probability": 0.999982476234436,
+          "correct": true
+        }
+      },
+      "erm_prediction_miss_count": 35,
+      "erm_prediction_miss_rate": 0.3465346534653465,
+      "erm_interior_prediction_miss_count": 35,
+      "erm_interior_prediction_miss_rate": 0.35353535353535354,
+      "erm_unrelated_argmax_intervals": [
+        {
+          "start_index": 36,
+          "end_index": 70,
+          "lambda_start": 0.36,
+          "lambda_end": 0.7,
+          "class_id": 4,
+          "class_name": "deer",
+          "point_count": 35,
+          "lambda_span": 0.33999999999999997
+        }
+      ],
+      "erm_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 36,
+          "end_index": 70,
+          "lambda_start": 0.36,
+          "lambda_end": 0.7,
+          "point_count": 35,
+          "lambda_span": 0.33999999999999997
+        }
+      ],
+      "erm_longest_unrelated_argmax_span": 0.33999999999999997,
+      "erm_longest_unrelated_argmax_point_count": 35,
+      "erm_peak_unrelated_class_probability": 0.9999901056289673,
+      "erm_peak_unrelated_class_lambda": 0.54,
+      "erm_peak_unrelated_class_id": 4,
+      "erm_peak_unrelated_class_name": "deer",
+      "erm_peak_confidence_during_unrelated_argmax": 0.9999901056289673,
+      "erm_nearest_unrelated_argmax_to_midpoint": 0.0,
+      "erm_argmax_change_count": 2,
+      "erm_prediction_total_variation_l1": 4.068095812298953,
+      "erm_maximum_local_variation_l1": 0.7281275764222528,
+      "erm_maximum_local_variation_lambda_interval": [
+        0.7,
+        0.71
+      ],
+      "erm_maximum_local_variation_step_index": 70,
+      "erm_cat_dog_monotonicity_violation_l1": 8.826169539588591e-05,
+      "mixup_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.8898478150367737,
+          "true_class_probability": 0.8898478150367737,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9017956852912903,
+          "true_class_probability": 0.9017956852912903,
+          "correct": true
+        }
+      },
+      "mixup_prediction_miss_count": 0,
+      "mixup_prediction_miss_rate": 0.0,
+      "mixup_interior_prediction_miss_count": 0,
+      "mixup_interior_prediction_miss_rate": 0.0,
+      "mixup_unrelated_argmax_intervals": [],
+      "mixup_unrelated_argmax_runs_any_class": [],
+      "mixup_longest_unrelated_argmax_span": 0.0,
+      "mixup_longest_unrelated_argmax_point_count": 0,
+      "mixup_peak_unrelated_class_probability": 0.44453704357147217,
+      "mixup_peak_unrelated_class_lambda": 0.58,
+      "mixup_peak_unrelated_class_id": 4,
+      "mixup_peak_unrelated_class_name": "deer",
+      "mixup_peak_confidence_during_unrelated_argmax": null,
+      "mixup_nearest_unrelated_argmax_to_midpoint": null,
+      "mixup_argmax_change_count": 1,
+      "mixup_prediction_total_variation_l1": 3.051727660582401,
+      "mixup_maximum_local_variation_l1": 0.22279127058573067,
+      "mixup_maximum_local_variation_lambda_interval": [
+        0.48,
+        0.49
+      ],
+      "mixup_maximum_local_variation_step_index": 48,
+      "mixup_cat_dog_monotonicity_violation_l1": 0.0728930477052927,
+      "erm_max_local_variation_lambda_interval": [
+        0.7,
+        0.71
+      ],
+      "erm_local_variation_at_erm_max": 0.7281275764222528,
+      "mixup_local_variation_at_erm_max": 0.06436657096492127,
+      "miss_rate_gap": 0.3465346534653465,
+      "total_variation_gap_l1": 1.0163681517165521,
+      "maximum_local_variation_gap_l1": 0.5053363058365221,
+      "same_erm_interval_variation_gap_l1": 0.6637610054573315,
+      "preferred_illustration": true,
+      "rank": 4,
+      "directory": "candidate04_cat33801_dog14627"
+    },
+    {
+      "pair_id": 29,
+      "cat_index": 45661,
+      "dog_index": 42943,
+      "stage": "fine",
+      "lambda_count": 101,
+      "fine_index": 11,
+      "all_four_endpoint_predictions_correct": true,
+      "erm_interior_unrelated_argmax": true,
+      "erm_miss_rate_greater_than_mixup": true,
+      "validated_on_101_lambdas": true,
+      "mandatory_pass": true,
+      "erm_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.999846339225769,
+          "true_class_probability": 0.999846339225769,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9999971389770508,
+          "true_class_probability": 0.9999971389770508,
+          "correct": true
+        }
+      },
+      "erm_prediction_miss_count": 34,
+      "erm_prediction_miss_rate": 0.33663366336633666,
+      "erm_interior_prediction_miss_count": 34,
+      "erm_interior_prediction_miss_rate": 0.3434343434343434,
+      "erm_unrelated_argmax_intervals": [
+        {
+          "start_index": 31,
+          "end_index": 64,
+          "lambda_start": 0.31,
+          "lambda_end": 0.64,
+          "class_id": 6,
+          "class_name": "frog",
+          "point_count": 34,
+          "lambda_span": 0.33
+        }
+      ],
+      "erm_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 31,
+          "end_index": 64,
+          "lambda_start": 0.31,
+          "lambda_end": 0.64,
+          "point_count": 34,
+          "lambda_span": 0.33
+        }
+      ],
+      "erm_longest_unrelated_argmax_span": 0.33,
+      "erm_longest_unrelated_argmax_point_count": 34,
+      "erm_peak_unrelated_class_probability": 0.9997825026512146,
+      "erm_peak_unrelated_class_lambda": 0.44,
+      "erm_peak_unrelated_class_id": 6,
+      "erm_peak_unrelated_class_name": "frog",
+      "erm_peak_confidence_during_unrelated_argmax": 0.9997825026512146,
+      "erm_nearest_unrelated_argmax_to_midpoint": 0.0,
+      "erm_argmax_change_count": 2,
+      "erm_prediction_total_variation_l1": 4.022375832864346,
+      "erm_maximum_local_variation_l1": 0.5879390474170256,
+      "erm_maximum_local_variation_lambda_interval": [
+        0.3,
+        0.31
+      ],
+      "erm_maximum_local_variation_step_index": 30,
+      "erm_cat_dog_monotonicity_violation_l1": 0.007773215876568429,
+      "mixup_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.8947612047195435,
+          "true_class_probability": 0.8947612047195435,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9169484972953796,
+          "true_class_probability": 0.9169484972953796,
+          "correct": true
+        }
+      },
+      "mixup_prediction_miss_count": 0,
+      "mixup_prediction_miss_rate": 0.0,
+      "mixup_interior_prediction_miss_count": 0,
+      "mixup_interior_prediction_miss_rate": 0.0,
+      "mixup_unrelated_argmax_intervals": [],
+      "mixup_unrelated_argmax_runs_any_class": [],
+      "mixup_longest_unrelated_argmax_span": 0.0,
+      "mixup_longest_unrelated_argmax_point_count": 0,
+      "mixup_peak_unrelated_class_probability": 0.1493774950504303,
+      "mixup_peak_unrelated_class_lambda": 0.56,
+      "mixup_peak_unrelated_class_id": 6,
+      "mixup_peak_unrelated_class_name": "frog",
+      "mixup_peak_confidence_during_unrelated_argmax": null,
+      "mixup_nearest_unrelated_argmax_to_midpoint": null,
+      "mixup_argmax_change_count": 1,
+      "mixup_prediction_total_variation_l1": 2.4473634341266006,
+      "mixup_maximum_local_variation_l1": 0.10300278943032026,
+      "mixup_maximum_local_variation_lambda_interval": [
+        0.68,
+        0.69
+      ],
+      "mixup_maximum_local_variation_step_index": 68,
+      "mixup_cat_dog_monotonicity_violation_l1": 0.05920965224504471,
+      "erm_max_local_variation_lambda_interval": [
+        0.3,
+        0.31
+      ],
+      "erm_local_variation_at_erm_max": 0.5879390474170256,
+      "mixup_local_variation_at_erm_max": 0.019605651730671525,
+      "miss_rate_gap": 0.33663366336633666,
+      "total_variation_gap_l1": 1.5750123987377451,
+      "maximum_local_variation_gap_l1": 0.48493625798670537,
+      "same_erm_interval_variation_gap_l1": 0.5683333956863541,
+      "preferred_illustration": true,
+      "rank": 5,
+      "directory": "candidate05_cat45661_dog42943"
+    },
+    {
+      "pair_id": 781,
+      "cat_index": 21510,
+      "dog_index": 1072,
+      "stage": "fine",
+      "lambda_count": 101,
+      "fine_index": 2,
+      "all_four_endpoint_predictions_correct": true,
+      "erm_interior_unrelated_argmax": true,
+      "erm_miss_rate_greater_than_mixup": true,
+      "validated_on_101_lambdas": true,
+      "mandatory_pass": true,
+      "erm_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.9990487694740295,
+          "true_class_probability": 0.9990487694740295,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9999996423721313,
+          "true_class_probability": 0.9999996423721313,
+          "correct": true
+        }
+      },
+      "erm_prediction_miss_count": 33,
+      "erm_prediction_miss_rate": 0.32673267326732675,
+      "erm_interior_prediction_miss_count": 33,
+      "erm_interior_prediction_miss_rate": 0.3333333333333333,
+      "erm_unrelated_argmax_intervals": [
+        {
+          "start_index": 33,
+          "end_index": 65,
+          "lambda_start": 0.33,
+          "lambda_end": 0.65,
+          "class_id": 4,
+          "class_name": "deer",
+          "point_count": 33,
+          "lambda_span": 0.32
+        }
+      ],
+      "erm_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 33,
+          "end_index": 65,
+          "lambda_start": 0.33,
+          "lambda_end": 0.65,
+          "point_count": 33,
+          "lambda_span": 0.32
+        }
+      ],
+      "erm_longest_unrelated_argmax_span": 0.32,
+      "erm_longest_unrelated_argmax_point_count": 33,
+      "erm_peak_unrelated_class_probability": 0.9999188184738159,
+      "erm_peak_unrelated_class_lambda": 0.51,
+      "erm_peak_unrelated_class_id": 4,
+      "erm_peak_unrelated_class_name": "deer",
+      "erm_peak_confidence_during_unrelated_argmax": 0.9999188184738159,
+      "erm_nearest_unrelated_argmax_to_midpoint": 0.0,
+      "erm_argmax_change_count": 2,
+      "erm_prediction_total_variation_l1": 4.0047431352952865,
+      "erm_maximum_local_variation_l1": 0.5740084026985528,
+      "erm_maximum_local_variation_lambda_interval": [
+        0.65,
+        0.66
+      ],
+      "erm_maximum_local_variation_step_index": 65,
+      "erm_cat_dog_monotonicity_violation_l1": 0.0005466134007301449,
+      "mixup_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.891160249710083,
+          "true_class_probability": 0.891160249710083,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9160284996032715,
+          "true_class_probability": 0.9160284996032715,
+          "correct": true
+        }
+      },
+      "mixup_prediction_miss_count": 0,
+      "mixup_prediction_miss_rate": 0.0,
+      "mixup_interior_prediction_miss_count": 0,
+      "mixup_interior_prediction_miss_rate": 0.0,
+      "mixup_unrelated_argmax_intervals": [],
+      "mixup_unrelated_argmax_runs_any_class": [],
+      "mixup_longest_unrelated_argmax_span": 0.0,
+      "mixup_longest_unrelated_argmax_point_count": 0,
+      "mixup_peak_unrelated_class_probability": 0.09040925651788712,
+      "mixup_peak_unrelated_class_lambda": 0.56,
+      "mixup_peak_unrelated_class_id": 4,
+      "mixup_peak_unrelated_class_name": "deer",
+      "mixup_peak_confidence_during_unrelated_argmax": null,
+      "mixup_nearest_unrelated_argmax_to_midpoint": null,
+      "mixup_argmax_change_count": 1,
+      "mixup_prediction_total_variation_l1": 2.245744405561709,
+      "mixup_maximum_local_variation_l1": 0.18927052221260965,
+      "mixup_maximum_local_variation_lambda_interval": [
+        0.5,
+        0.51
+      ],
+      "mixup_maximum_local_variation_step_index": 50,
+      "mixup_cat_dog_monotonicity_violation_l1": 0.035796405747532845,
+      "erm_max_local_variation_lambda_interval": [
+        0.65,
+        0.66
+      ],
+      "erm_local_variation_at_erm_max": 0.5740084026985528,
+      "mixup_local_variation_at_erm_max": 0.02548110912903212,
+      "miss_rate_gap": 0.32673267326732675,
+      "total_variation_gap_l1": 1.7589987297335776,
+      "maximum_local_variation_gap_l1": 0.38473788048594315,
+      "same_erm_interval_variation_gap_l1": 0.5485272935695207,
+      "preferred_illustration": true,
+      "rank": 6,
+      "directory": "candidate06_cat21510_dog1072"
+    },
+    {
+      "pair_id": 535,
+      "cat_index": 7411,
+      "dog_index": 44290,
+      "stage": "fine",
+      "lambda_count": 101,
+      "fine_index": 5,
+      "all_four_endpoint_predictions_correct": true,
+      "erm_interior_unrelated_argmax": true,
+      "erm_miss_rate_greater_than_mixup": true,
+      "validated_on_101_lambdas": true,
+      "mandatory_pass": true,
+      "erm_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.9999985694885254,
+          "true_class_probability": 0.9999985694885254,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 1.0,
+          "true_class_probability": 1.0,
+          "correct": true
+        }
+      },
+      "erm_prediction_miss_count": 33,
+      "erm_prediction_miss_rate": 0.32673267326732675,
+      "erm_interior_prediction_miss_count": 33,
+      "erm_interior_prediction_miss_rate": 0.3333333333333333,
+      "erm_unrelated_argmax_intervals": [
+        {
+          "start_index": 39,
+          "end_index": 71,
+          "lambda_start": 0.39,
+          "lambda_end": 0.71,
+          "class_id": 4,
+          "class_name": "deer",
+          "point_count": 33,
+          "lambda_span": 0.31999999999999995
+        }
+      ],
+      "erm_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 39,
+          "end_index": 71,
+          "lambda_start": 0.39,
+          "lambda_end": 0.71,
+          "point_count": 33,
+          "lambda_span": 0.31999999999999995
+        }
+      ],
+      "erm_longest_unrelated_argmax_span": 0.31999999999999995,
+      "erm_longest_unrelated_argmax_point_count": 33,
+      "erm_peak_unrelated_class_probability": 0.9999696016311646,
+      "erm_peak_unrelated_class_lambda": 0.59,
+      "erm_peak_unrelated_class_id": 4,
+      "erm_peak_unrelated_class_name": "deer",
+      "erm_peak_confidence_during_unrelated_argmax": 0.9999696016311646,
+      "erm_nearest_unrelated_argmax_to_midpoint": 0.0,
+      "erm_argmax_change_count": 2,
+      "erm_prediction_total_variation_l1": 4.0022269874023415,
+      "erm_maximum_local_variation_l1": 0.5754703863532624,
+      "erm_maximum_local_variation_lambda_interval": [
+        0.71,
+        0.72
+      ],
+      "erm_maximum_local_variation_step_index": 71,
+      "erm_cat_dog_monotonicity_violation_l1": 3.837797243344196e-05,
+      "mixup_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.8426072001457214,
+          "true_class_probability": 0.8426072001457214,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9239784479141235,
+          "true_class_probability": 0.9239784479141235,
+          "correct": true
+        }
+      },
+      "mixup_prediction_miss_count": 0,
+      "mixup_prediction_miss_rate": 0.0,
+      "mixup_interior_prediction_miss_count": 0,
+      "mixup_interior_prediction_miss_rate": 0.0,
+      "mixup_unrelated_argmax_intervals": [],
+      "mixup_unrelated_argmax_runs_any_class": [],
+      "mixup_longest_unrelated_argmax_span": 0.0,
+      "mixup_longest_unrelated_argmax_point_count": 0,
+      "mixup_peak_unrelated_class_probability": 0.06797853112220764,
+      "mixup_peak_unrelated_class_lambda": 0.46,
+      "mixup_peak_unrelated_class_id": 4,
+      "mixup_peak_unrelated_class_name": "deer",
+      "mixup_peak_confidence_during_unrelated_argmax": null,
+      "mixup_nearest_unrelated_argmax_to_midpoint": null,
+      "mixup_argmax_change_count": 1,
+      "mixup_prediction_total_variation_l1": 2.2104135842528194,
+      "mixup_maximum_local_variation_l1": 0.24316356342751533,
+      "mixup_maximum_local_variation_lambda_interval": [
+        0.61,
+        0.62
+      ],
+      "mixup_maximum_local_variation_step_index": 61,
+      "mixup_cat_dog_monotonicity_violation_l1": 0.05065405461937189,
+      "erm_max_local_variation_lambda_interval": [
+        0.71,
+        0.72
+      ],
+      "erm_local_variation_at_erm_max": 0.5754703863532624,
+      "mixup_local_variation_at_erm_max": 0.004965045489370823,
+      "miss_rate_gap": 0.32673267326732675,
+      "total_variation_gap_l1": 1.791813403149522,
+      "maximum_local_variation_gap_l1": 0.3323068229257471,
+      "same_erm_interval_variation_gap_l1": 0.5705053408638916,
+      "preferred_illustration": true,
+      "rank": 7,
+      "directory": "candidate07_cat7411_dog44290"
+    },
+    {
+      "pair_id": 975,
+      "cat_index": 25527,
+      "dog_index": 12326,
+      "stage": "fine",
+      "lambda_count": 101,
+      "fine_index": 6,
+      "all_four_endpoint_predictions_correct": true,
+      "erm_interior_unrelated_argmax": true,
+      "erm_miss_rate_greater_than_mixup": true,
+      "validated_on_101_lambdas": true,
+      "mandatory_pass": true,
+      "erm_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 1.0,
+          "true_class_probability": 1.0,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9990164041519165,
+          "true_class_probability": 0.9990164041519165,
+          "correct": true
+        }
+      },
+      "erm_prediction_miss_count": 33,
+      "erm_prediction_miss_rate": 0.32673267326732675,
+      "erm_interior_prediction_miss_count": 33,
+      "erm_interior_prediction_miss_rate": 0.3333333333333333,
+      "erm_unrelated_argmax_intervals": [
+        {
+          "start_index": 55,
+          "end_index": 87,
+          "lambda_start": 0.55,
+          "lambda_end": 0.87,
+          "class_id": 4,
+          "class_name": "deer",
+          "point_count": 33,
+          "lambda_span": 0.31999999999999995
+        }
+      ],
+      "erm_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 55,
+          "end_index": 87,
+          "lambda_start": 0.55,
+          "lambda_end": 0.87,
+          "point_count": 33,
+          "lambda_span": 0.31999999999999995
+        }
+      ],
+      "erm_longest_unrelated_argmax_span": 0.31999999999999995,
+      "erm_longest_unrelated_argmax_point_count": 33,
+      "erm_peak_unrelated_class_probability": 0.9995717406272888,
+      "erm_peak_unrelated_class_lambda": 0.77,
+      "erm_peak_unrelated_class_id": 4,
+      "erm_peak_unrelated_class_name": "deer",
+      "erm_peak_confidence_during_unrelated_argmax": 0.9995717406272888,
+      "erm_nearest_unrelated_argmax_to_midpoint": 0.050000000000000044,
+      "erm_argmax_change_count": 2,
+      "erm_prediction_total_variation_l1": 4.147353214293508,
+      "erm_maximum_local_variation_l1": 0.6306648245143265,
+      "erm_maximum_local_variation_lambda_interval": [
+        0.87,
+        0.88
+      ],
+      "erm_maximum_local_variation_step_index": 87,
+      "erm_cat_dog_monotonicity_violation_l1": 0.07248867991284358,
+      "mixup_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.9201354384422302,
+          "true_class_probability": 0.9201354384422302,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9100856781005859,
+          "true_class_probability": 0.9100856781005859,
+          "correct": true
+        }
+      },
+      "mixup_prediction_miss_count": 0,
+      "mixup_prediction_miss_rate": 0.0,
+      "mixup_interior_prediction_miss_count": 0,
+      "mixup_interior_prediction_miss_rate": 0.0,
+      "mixup_unrelated_argmax_intervals": [],
+      "mixup_unrelated_argmax_runs_any_class": [],
+      "mixup_longest_unrelated_argmax_span": 0.0,
+      "mixup_longest_unrelated_argmax_point_count": 0,
+      "mixup_peak_unrelated_class_probability": 0.04793703928589821,
+      "mixup_peak_unrelated_class_lambda": 0.75,
+      "mixup_peak_unrelated_class_id": 4,
+      "mixup_peak_unrelated_class_name": "deer",
+      "mixup_peak_confidence_during_unrelated_argmax": null,
+      "mixup_nearest_unrelated_argmax_to_midpoint": null,
+      "mixup_argmax_change_count": 1,
+      "mixup_prediction_total_variation_l1": 2.165286813979037,
+      "mixup_maximum_local_variation_l1": 0.18069332287996076,
+      "mixup_maximum_local_variation_lambda_interval": [
+        0.68,
+        0.69
+      ],
+      "mixup_maximum_local_variation_step_index": 68,
+      "mixup_cat_dog_monotonicity_violation_l1": 0.023771047592163086,
+      "erm_max_local_variation_lambda_interval": [
+        0.87,
+        0.88
+      ],
+      "erm_local_variation_at_erm_max": 0.6306648245143265,
+      "mixup_local_variation_at_erm_max": 0.010782760684378445,
+      "miss_rate_gap": 0.32673267326732675,
+      "total_variation_gap_l1": 1.982066400314471,
+      "maximum_local_variation_gap_l1": 0.4499715016343657,
+      "same_erm_interval_variation_gap_l1": 0.619882063829948,
+      "preferred_illustration": true,
+      "rank": 8,
+      "directory": "candidate08_cat25527_dog12326"
+    },
+    {
+      "pair_id": 467,
+      "cat_index": 27275,
+      "dog_index": 30279,
+      "stage": "fine",
+      "lambda_count": 101,
+      "fine_index": 8,
+      "all_four_endpoint_predictions_correct": true,
+      "erm_interior_unrelated_argmax": true,
+      "erm_miss_rate_greater_than_mixup": true,
+      "validated_on_101_lambdas": true,
+      "mandatory_pass": true,
+      "erm_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.9998249411582947,
+          "true_class_probability": 0.9998249411582947,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 1.0,
+          "true_class_probability": 1.0,
+          "correct": true
+        }
+      },
+      "erm_prediction_miss_count": 41,
+      "erm_prediction_miss_rate": 0.40594059405940597,
+      "erm_interior_prediction_miss_count": 41,
+      "erm_interior_prediction_miss_rate": 0.41414141414141414,
+      "erm_unrelated_argmax_intervals": [
+        {
+          "start_index": 19,
+          "end_index": 59,
+          "lambda_start": 0.19,
+          "lambda_end": 0.59,
+          "class_id": 4,
+          "class_name": "deer",
+          "point_count": 41,
+          "lambda_span": 0.39999999999999997
+        }
+      ],
+      "erm_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 19,
+          "end_index": 59,
+          "lambda_start": 0.19,
+          "lambda_end": 0.59,
+          "point_count": 41,
+          "lambda_span": 0.39999999999999997
+        }
+      ],
+      "erm_longest_unrelated_argmax_span": 0.39999999999999997,
+      "erm_longest_unrelated_argmax_point_count": 41,
+      "erm_peak_unrelated_class_probability": 0.9999904632568359,
+      "erm_peak_unrelated_class_lambda": 0.38,
+      "erm_peak_unrelated_class_id": 4,
+      "erm_peak_unrelated_class_name": "deer",
+      "erm_peak_confidence_during_unrelated_argmax": 0.9999904632568359,
+      "erm_nearest_unrelated_argmax_to_midpoint": 0.0,
+      "erm_argmax_change_count": 2,
+      "erm_prediction_total_variation_l1": 4.018750846043562,
+      "erm_maximum_local_variation_l1": 0.518874685137094,
+      "erm_maximum_local_variation_lambda_interval": [
+        0.59,
+        0.6
+      ],
+      "erm_maximum_local_variation_step_index": 59,
+      "erm_cat_dog_monotonicity_violation_l1": 0.0012536909960213346,
+      "mixup_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.8978840112686157,
+          "true_class_probability": 0.8978840112686157,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.886162281036377,
+          "true_class_probability": 0.886162281036377,
+          "correct": true
+        }
+      },
+      "mixup_prediction_miss_count": 9,
+      "mixup_prediction_miss_rate": 0.0891089108910891,
+      "mixup_interior_prediction_miss_count": 9,
+      "mixup_interior_prediction_miss_rate": 0.09090909090909091,
+      "mixup_unrelated_argmax_intervals": [
+        {
+          "start_index": 42,
+          "end_index": 50,
+          "lambda_start": 0.42,
+          "lambda_end": 0.5,
+          "class_id": 4,
+          "class_name": "deer",
+          "point_count": 9,
+          "lambda_span": 0.08000000000000002
+        }
+      ],
+      "mixup_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 42,
+          "end_index": 50,
+          "lambda_start": 0.42,
+          "lambda_end": 0.5,
+          "point_count": 9,
+          "lambda_span": 0.08000000000000002
+        }
+      ],
+      "mixup_longest_unrelated_argmax_span": 0.08000000000000002,
+      "mixup_longest_unrelated_argmax_point_count": 9,
+      "mixup_peak_unrelated_class_probability": 0.5493922829627991,
+      "mixup_peak_unrelated_class_lambda": 0.47,
+      "mixup_peak_unrelated_class_id": 4,
+      "mixup_peak_unrelated_class_name": "deer",
+      "mixup_peak_confidence_during_unrelated_argmax": 0.5493922829627991,
+      "mixup_nearest_unrelated_argmax_to_midpoint": 0.0,
+      "mixup_argmax_change_count": 2,
+      "mixup_prediction_total_variation_l1": 3.0843759868294,
+      "mixup_maximum_local_variation_l1": 0.13344819657504559,
+      "mixup_maximum_local_variation_lambda_interval": [
+        0.48,
+        0.49
+      ],
+      "mixup_maximum_local_variation_step_index": 48,
+      "mixup_cat_dog_monotonicity_violation_l1": 0.026078501250594854,
+      "erm_max_local_variation_lambda_interval": [
+        0.59,
+        0.6
+      ],
+      "erm_local_variation_at_erm_max": 0.518874685137094,
+      "mixup_local_variation_at_erm_max": 0.050519253592938185,
+      "miss_rate_gap": 0.3168316831683169,
+      "total_variation_gap_l1": 0.9343748592141621,
+      "maximum_local_variation_gap_l1": 0.3854264885620484,
+      "same_erm_interval_variation_gap_l1": 0.4683554315441558,
+      "preferred_illustration": true,
+      "rank": 9,
+      "directory": "candidate09_cat27275_dog30279"
+    },
+    {
+      "pair_id": 974,
+      "cat_index": 28020,
+      "dog_index": 15365,
+      "stage": "fine",
+      "lambda_count": 101,
+      "fine_index": 7,
+      "all_four_endpoint_predictions_correct": true,
+      "erm_interior_unrelated_argmax": true,
+      "erm_miss_rate_greater_than_mixup": true,
+      "validated_on_101_lambdas": true,
+      "mandatory_pass": true,
+      "erm_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 1.0,
+          "true_class_probability": 1.0,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9999984502792358,
+          "true_class_probability": 0.9999984502792358,
+          "correct": true
+        }
+      },
+      "erm_prediction_miss_count": 32,
+      "erm_prediction_miss_rate": 0.31683168316831684,
+      "erm_interior_prediction_miss_count": 32,
+      "erm_interior_prediction_miss_rate": 0.32323232323232326,
+      "erm_unrelated_argmax_intervals": [
+        {
+          "start_index": 40,
+          "end_index": 43,
+          "lambda_start": 0.4,
+          "lambda_end": 0.43,
+          "class_id": 4,
+          "class_name": "deer",
+          "point_count": 4,
+          "lambda_span": 0.02999999999999997
+        },
+        {
+          "start_index": 44,
+          "end_index": 71,
+          "lambda_start": 0.44,
+          "lambda_end": 0.71,
+          "class_id": 2,
+          "class_name": "bird",
+          "point_count": 28,
+          "lambda_span": 0.26999999999999996
+        }
+      ],
+      "erm_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 40,
+          "end_index": 71,
+          "lambda_start": 0.4,
+          "lambda_end": 0.71,
+          "point_count": 32,
+          "lambda_span": 0.30999999999999994
+        }
+      ],
+      "erm_longest_unrelated_argmax_span": 0.30999999999999994,
+      "erm_longest_unrelated_argmax_point_count": 32,
+      "erm_peak_unrelated_class_probability": 0.9971440434455872,
+      "erm_peak_unrelated_class_lambda": 0.65,
+      "erm_peak_unrelated_class_id": 2,
+      "erm_peak_unrelated_class_name": "bird",
+      "erm_peak_confidence_during_unrelated_argmax": 0.9971440434455872,
+      "erm_nearest_unrelated_argmax_to_midpoint": 0.0,
+      "erm_argmax_change_count": 3,
+      "erm_prediction_total_variation_l1": 5.36170368077471,
+      "erm_maximum_local_variation_l1": 0.6637035010487295,
+      "erm_maximum_local_variation_lambda_interval": [
+        0.71,
+        0.72
+      ],
+      "erm_maximum_local_variation_step_index": 71,
+      "erm_cat_dog_monotonicity_violation_l1": 0.006935544397896598,
+      "mixup_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.944180428981781,
+          "true_class_probability": 0.944180428981781,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.8899291157722473,
+          "true_class_probability": 0.8899291157722473,
+          "correct": true
+        }
+      },
+      "mixup_prediction_miss_count": 0,
+      "mixup_prediction_miss_rate": 0.0,
+      "mixup_interior_prediction_miss_count": 0,
+      "mixup_interior_prediction_miss_rate": 0.0,
+      "mixup_unrelated_argmax_intervals": [],
+      "mixup_unrelated_argmax_runs_any_class": [],
+      "mixup_longest_unrelated_argmax_span": 0.0,
+      "mixup_longest_unrelated_argmax_point_count": 0,
+      "mixup_peak_unrelated_class_probability": 0.1445082277059555,
+      "mixup_peak_unrelated_class_lambda": 0.43,
+      "mixup_peak_unrelated_class_id": 0,
+      "mixup_peak_unrelated_class_name": "airplane",
+      "mixup_peak_confidence_during_unrelated_argmax": null,
+      "mixup_nearest_unrelated_argmax_to_midpoint": null,
+      "mixup_argmax_change_count": 1,
+      "mixup_prediction_total_variation_l1": 3.1554255307419226,
+      "mixup_maximum_local_variation_l1": 0.10865605529397726,
+      "mixup_maximum_local_variation_lambda_interval": [
+        0.43,
+        0.44
+      ],
+      "mixup_maximum_local_variation_step_index": 43,
+      "mixup_cat_dog_monotonicity_violation_l1": 0.37566183088347316,
+      "erm_max_local_variation_lambda_interval": [
+        0.71,
+        0.72
+      ],
+      "erm_local_variation_at_erm_max": 0.6637035010487295,
+      "mixup_local_variation_at_erm_max": 0.08838238986209035,
+      "miss_rate_gap": 0.31683168316831684,
+      "total_variation_gap_l1": 2.2062781500327873,
+      "maximum_local_variation_gap_l1": 0.5550474457547523,
+      "same_erm_interval_variation_gap_l1": 0.5753211111866392,
+      "preferred_illustration": true,
+      "rank": 10,
+      "directory": "candidate10_cat28020_dog15365"
+    },
+    {
+      "pair_id": 19,
+      "cat_index": 1124,
+      "dog_index": 27922,
+      "stage": "fine",
+      "lambda_count": 101,
+      "fine_index": 10,
+      "all_four_endpoint_predictions_correct": true,
+      "erm_interior_unrelated_argmax": true,
+      "erm_miss_rate_greater_than_mixup": true,
+      "validated_on_101_lambdas": true,
+      "mandatory_pass": true,
+      "erm_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.9999998807907104,
+          "true_class_probability": 0.9999998807907104,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 1.0,
+          "true_class_probability": 1.0,
+          "correct": true
+        }
+      },
+      "erm_prediction_miss_count": 30,
+      "erm_prediction_miss_rate": 0.297029702970297,
+      "erm_interior_prediction_miss_count": 30,
+      "erm_interior_prediction_miss_rate": 0.30303030303030304,
+      "erm_unrelated_argmax_intervals": [
+        {
+          "start_index": 30,
+          "end_index": 59,
+          "lambda_start": 0.3,
+          "lambda_end": 0.59,
+          "class_id": 6,
+          "class_name": "frog",
+          "point_count": 30,
+          "lambda_span": 0.29
+        }
+      ],
+      "erm_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 30,
+          "end_index": 59,
+          "lambda_start": 0.3,
+          "lambda_end": 0.59,
+          "point_count": 30,
+          "lambda_span": 0.29
+        }
+      ],
+      "erm_longest_unrelated_argmax_span": 0.29,
+      "erm_longest_unrelated_argmax_point_count": 30,
+      "erm_peak_unrelated_class_probability": 0.9999879598617554,
+      "erm_peak_unrelated_class_lambda": 0.42,
+      "erm_peak_unrelated_class_id": 6,
+      "erm_peak_unrelated_class_name": "frog",
+      "erm_peak_confidence_during_unrelated_argmax": 0.9999879598617554,
+      "erm_nearest_unrelated_argmax_to_midpoint": 0.0,
+      "erm_argmax_change_count": 2,
+      "erm_prediction_total_variation_l1": 4.0005497571130135,
+      "erm_maximum_local_variation_l1": 0.5617906828884562,
+      "erm_maximum_local_variation_lambda_interval": [
+        0.29,
+        0.3
+      ],
+      "erm_maximum_local_variation_step_index": 29,
+      "erm_cat_dog_monotonicity_violation_l1": 2.1586809062553044e-05,
+      "mixup_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.8653898239135742,
+          "true_class_probability": 0.8653898239135742,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.8918134570121765,
+          "true_class_probability": 0.8918134570121765,
+          "correct": true
+        }
+      },
+      "mixup_prediction_miss_count": 0,
+      "mixup_prediction_miss_rate": 0.0,
+      "mixup_interior_prediction_miss_count": 0,
+      "mixup_interior_prediction_miss_rate": 0.0,
+      "mixup_unrelated_argmax_intervals": [],
+      "mixup_unrelated_argmax_runs_any_class": [],
+      "mixup_longest_unrelated_argmax_span": 0.0,
+      "mixup_longest_unrelated_argmax_point_count": 0,
+      "mixup_peak_unrelated_class_probability": 0.1724374145269394,
+      "mixup_peak_unrelated_class_lambda": 0.42,
+      "mixup_peak_unrelated_class_id": 4,
+      "mixup_peak_unrelated_class_name": "deer",
+      "mixup_peak_confidence_during_unrelated_argmax": null,
+      "mixup_nearest_unrelated_argmax_to_midpoint": null,
+      "mixup_argmax_change_count": 1,
+      "mixup_prediction_total_variation_l1": 2.656543281627819,
+      "mixup_maximum_local_variation_l1": 0.3020711038261652,
+      "mixup_maximum_local_variation_lambda_interval": [
+        0.38,
+        0.39
+      ],
+      "mixup_maximum_local_variation_step_index": 38,
+      "mixup_cat_dog_monotonicity_violation_l1": 0.013670126907527447,
+      "erm_max_local_variation_lambda_interval": [
+        0.29,
+        0.3
+      ],
+      "erm_local_variation_at_erm_max": 0.5617906828884562,
+      "mixup_local_variation_at_erm_max": 0.006849523168057203,
+      "miss_rate_gap": 0.297029702970297,
+      "total_variation_gap_l1": 1.3440064754851946,
+      "maximum_local_variation_gap_l1": 0.25971957906229104,
+      "same_erm_interval_variation_gap_l1": 0.554941159720399,
+      "preferred_illustration": true,
+      "rank": 11,
+      "directory": "candidate11_cat1124_dog27922"
+    },
+    {
+      "pair_id": 139,
+      "cat_index": 42071,
+      "dog_index": 37685,
+      "stage": "fine",
+      "lambda_count": 101,
+      "fine_index": 9,
+      "all_four_endpoint_predictions_correct": true,
+      "erm_interior_unrelated_argmax": true,
+      "erm_miss_rate_greater_than_mixup": true,
+      "validated_on_101_lambdas": true,
+      "mandatory_pass": true,
+      "erm_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.9999998807907104,
+          "true_class_probability": 0.9999998807907104,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9999958276748657,
+          "true_class_probability": 0.9999958276748657,
+          "correct": true
+        }
+      },
+      "erm_prediction_miss_count": 33,
+      "erm_prediction_miss_rate": 0.32673267326732675,
+      "erm_interior_prediction_miss_count": 33,
+      "erm_interior_prediction_miss_rate": 0.3333333333333333,
+      "erm_unrelated_argmax_intervals": [
+        {
+          "start_index": 29,
+          "end_index": 60,
+          "lambda_start": 0.29,
+          "lambda_end": 0.6,
+          "class_id": 6,
+          "class_name": "frog",
+          "point_count": 32,
+          "lambda_span": 0.31
+        },
+        {
+          "start_index": 61,
+          "end_index": 61,
+          "lambda_start": 0.61,
+          "lambda_end": 0.61,
+          "class_id": 4,
+          "class_name": "deer",
+          "point_count": 1,
+          "lambda_span": 0.0
+        }
+      ],
+      "erm_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 29,
+          "end_index": 61,
+          "lambda_start": 0.29,
+          "lambda_end": 0.61,
+          "point_count": 33,
+          "lambda_span": 0.32
+        }
+      ],
+      "erm_longest_unrelated_argmax_span": 0.32,
+      "erm_longest_unrelated_argmax_point_count": 33,
+      "erm_peak_unrelated_class_probability": 0.9998250603675842,
+      "erm_peak_unrelated_class_lambda": 0.39,
+      "erm_peak_unrelated_class_id": 6,
+      "erm_peak_unrelated_class_name": "frog",
+      "erm_peak_confidence_during_unrelated_argmax": 0.9998250603675842,
+      "erm_nearest_unrelated_argmax_to_midpoint": 0.0,
+      "erm_argmax_change_count": 3,
+      "erm_prediction_total_variation_l1": 4.829873449947219,
+      "erm_maximum_local_variation_l1": 0.582106333702459,
+      "erm_maximum_local_variation_lambda_interval": [
+        0.28,
+        0.29
+      ],
+      "erm_maximum_local_variation_step_index": 28,
+      "erm_cat_dog_monotonicity_violation_l1": 9.321033735432138e-05,
+      "mixup_endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.8768711686134338,
+          "true_class_probability": 0.8768711686134338,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.8863205909729004,
+          "true_class_probability": 0.8863205909729004,
+          "correct": true
+        }
+      },
+      "mixup_prediction_miss_count": 4,
+      "mixup_prediction_miss_rate": 0.039603960396039604,
+      "mixup_interior_prediction_miss_count": 4,
+      "mixup_interior_prediction_miss_rate": 0.04040404040404041,
+      "mixup_unrelated_argmax_intervals": [
+        {
+          "start_index": 45,
+          "end_index": 48,
+          "lambda_start": 0.45,
+          "lambda_end": 0.48,
+          "class_id": 6,
+          "class_name": "frog",
+          "point_count": 4,
+          "lambda_span": 0.02999999999999997
+        }
+      ],
+      "mixup_unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 45,
+          "end_index": 48,
+          "lambda_start": 0.45,
+          "lambda_end": 0.48,
+          "point_count": 4,
+          "lambda_span": 0.02999999999999997
+        }
+      ],
+      "mixup_longest_unrelated_argmax_span": 0.02999999999999997,
+      "mixup_longest_unrelated_argmax_point_count": 4,
+      "mixup_peak_unrelated_class_probability": 0.3969736099243164,
+      "mixup_peak_unrelated_class_lambda": 0.45,
+      "mixup_peak_unrelated_class_id": 6,
+      "mixup_peak_unrelated_class_name": "frog",
+      "mixup_peak_confidence_during_unrelated_argmax": 0.3969736099243164,
+      "mixup_nearest_unrelated_argmax_to_midpoint": 0.020000000000000018,
+      "mixup_argmax_change_count": 2,
+      "mixup_prediction_total_variation_l1": 2.688692068797536,
+      "mixup_maximum_local_variation_l1": 0.19191056140698493,
+      "mixup_maximum_local_variation_lambda_interval": [
+        0.42,
+        0.43
+      ],
+      "mixup_maximum_local_variation_step_index": 42,
+      "mixup_cat_dog_monotonicity_violation_l1": 0.029923117719590664,
+      "erm_max_local_variation_lambda_interval": [
+        0.28,
+        0.29
+      ],
+      "erm_local_variation_at_erm_max": 0.582106333702459,
+      "mixup_local_variation_at_erm_max": 0.0022220093524083495,
+      "miss_rate_gap": 0.28712871287128716,
+      "total_variation_gap_l1": 2.141181381149683,
+      "maximum_local_variation_gap_l1": 0.3901957722954741,
+      "same_erm_interval_variation_gap_l1": 0.5798843243500507,
+      "preferred_illustration": true,
+      "rank": 12,
+      "directory": "candidate12_cat42071_dog37685"
+    }
+  ],
+  "claims_limit": "This is a deliberately selected training Cat-Dog illustration; it does not establish that Mixup always outperforms ERM."
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "scene": 13,
+    "storyboard_seconds": 3,
+    "effect": "image combinations, input/label formulas and end card",
+    "english_phrase": "Instead of learning",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 13,
+    "storyboard_seconds": 7,
+    "effect": "image combinations, input/label formulas and end card",
+    "english_phrase": "combinations of them",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 13,
+    "storyboard_seconds": 13,
+    "effect": "image combinations, input/label formulas and end card",
+    "english_phrase": "By interpolating both inputs and labels",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 13,
+    "storyboard_seconds": 17,
+    "effect": "image combinations, input/label formulas and end card",
+    "english_phrase": "It can act as an effective regularizer",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 13,
+    "storyboard_seconds": 20,
+    "effect": "image combinations, input/label formulas and end card",
+    "english_phrase": "And sometimes",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  },
+  {
+    "scene": 13,
+    "storyboard_seconds": 26,
+    "effect": "image combinations, input/label formulas and end card",
+    "english_phrase": "but the way it sees the data",
+    "occurrence": 1,
+    "timestamp_source": "final English word_timing.json; resolved during preview",
+    "status": "pending final audio/preview"
+  }
+]

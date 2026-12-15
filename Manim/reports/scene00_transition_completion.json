@@ -1,0 +1,123 @@
+{
+  "status": "complete",
+  "scope": "Scene00 ending and transition only; later scene absolute offsets shifted by 7s",
+  "narration_addition": "To understand this behavior, let's first look at what we want a machine learning model to achieve, and how we train it to achieve that goal.",
+  "visual_only_text": "What do we want a model to learn?",
+  "modified_files": [
+    "README.md",
+    "assets/voiceover_en/timing_report.json",
+    "mixup_visuals/introduction_visuals.py",
+    "mixup_visuals/voiceover_append.py",
+    "scene00_introduction.py",
+    "scripts/Mixup_Scene_Specification_EN.md",
+    "scripts/english_sync_00.json",
+    "scripts/english_timeline.json",
+    "tests/test_introduction.py",
+    "tests/test_voiceover_append.py"
+  ],
+  "created_files": [
+    "assets/voiceover_en/scene00/2ee4955ed17dba01db8dd026b7977afa580cd27f79b41ea0c12aaf680c7478bd/boundaries.json",
+    "assets/voiceover_en/scene00/2ee4955ed17dba01db8dd026b7977afa580cd27f79b41ea0c12aaf680c7478bd/cues.json",
+    "assets/voiceover_en/scene00/2ee4955ed17dba01db8dd026b7977afa580cd27f79b41ea0c12aaf680c7478bd/manifest.json",
+    "assets/voiceover_en/scene00/2ee4955ed17dba01db8dd026b7977afa580cd27f79b41ea0c12aaf680c7478bd/narration.txt",
+    "assets/voiceover_en/scene00/2ee4955ed17dba01db8dd026b7977afa580cd27f79b41ea0c12aaf680c7478bd/narration.wav",
+    "assets/voiceover_en/scene00/2ee4955ed17dba01db8dd026b7977afa580cd27f79b41ea0c12aaf680c7478bd/subtitles.srt",
+    "assets/voiceover_en/scene00/2ee4955ed17dba01db8dd026b7977afa580cd27f79b41ea0c12aaf680c7478bd/subtitles.vtt",
+    "assets/voiceover_en/scene00/2ee4955ed17dba01db8dd026b7977afa580cd27f79b41ea0c12aaf680c7478bd/tts_text.txt",
+    "assets/voiceover_en/scene00/2ee4955ed17dba01db8dd026b7977afa580cd27f79b41ea0c12aaf680c7478bd/word_timing.json",
+    "assets/voiceover_en/scene00_additions/091d19e8c627010b9a7cb4343cc4d5ec3ac257a56656998426364dd23441daa0/boundaries.json",
+    "assets/voiceover_en/scene00_additions/091d19e8c627010b9a7cb4343cc4d5ec3ac257a56656998426364dd23441daa0/cues.json",
+    "assets/voiceover_en/scene00_additions/091d19e8c627010b9a7cb4343cc4d5ec3ac257a56656998426364dd23441daa0/manifest.json",
+    "assets/voiceover_en/scene00_additions/091d19e8c627010b9a7cb4343cc4d5ec3ac257a56656998426364dd23441daa0/narration.mp3",
+    "assets/voiceover_en/scene00_additions/091d19e8c627010b9a7cb4343cc4d5ec3ac257a56656998426364dd23441daa0/narration.txt",
+    "assets/voiceover_en/scene00_additions/091d19e8c627010b9a7cb4343cc4d5ec3ac257a56656998426364dd23441daa0/narration.wav",
+    "assets/voiceover_en/scene00_additions/091d19e8c627010b9a7cb4343cc4d5ec3ac257a56656998426364dd23441daa0/subtitles.srt",
+    "assets/voiceover_en/scene00_additions/091d19e8c627010b9a7cb4343cc4d5ec3ac257a56656998426364dd23441daa0/subtitles.vtt",
+    "assets/voiceover_en/scene00_additions/091d19e8c627010b9a7cb4343cc4d5ec3ac257a56656998426364dd23441daa0/tts_text.txt",
+    "assets/voiceover_en/scene00_additions/091d19e8c627010b9a7cb4343cc4d5ec3ac257a56656998426364dd23441daa0/word_timing.json",
+    "reports/scene00_transition_completion.json",
+    "reports/scene00_transition_preservation_baseline.json",
+    "reports/scene00_transition_tests.xml",
+    "reports/scene00_transition_validation.json",
+    "tools/check_scene00_transition.py"
+  ],
+  "audio": {
+    "original_seconds": 19.984,
+    "original_pcm_preserved": true,
+    "original_frames_preserved": 479616,
+    "addition_seconds": 6.768,
+    "addition_start_seconds": 21,
+    "inserted_silence_seconds": 1.016,
+    "combined_seconds": 27.768,
+    "old_alignment_and_subtitles_preserved": true,
+    "offset_ticks": 210000000,
+    "final_cache": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene00\\2ee4955ed17dba01db8dd026b7977afa580cd27f79b41ea0c12aaf680c7478bd",
+    "composition": {
+      "original_audio": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene00\\7ad39d38c36f63543687fbabbf1a154d7586935ec8bc8f58ad7c87244a591e57\\narration.wav",
+      "original_sha256": "9b57de474530d01224417ca7dcdbee5031b7d0e421d1a63fe0514ccb8f436a2b",
+      "original_frames_preserved": 479616,
+      "silence_frames": 24384,
+      "addition_audio": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene00_additions\\091d19e8c627010b9a7cb4343cc4d5ec3ac257a56656998426364dd23441daa0\\narration.wav",
+      "addition_sha256": "516d935679519f3e562731fa057eb720e89c203be961e726c08726c79ad3a4f0",
+      "addition_start_seconds": 21.0,
+      "addition_duration_seconds": 6.768
+    },
+    "waveform_join_check": "Original last 50ms RMS 0; addition first 50ms RMS 0.1 PCM16 units; both WAV endpoints zero. No playback review."
+  },
+  "timing": {
+    "scene00_before_seconds": 21,
+    "scene00_after_seconds": 28,
+    "following_scene_offset_seconds": 7,
+    "unchanged_other_scene_seconds": 517,
+    "new_video_total_seconds": 545,
+    "new_video_total_clock": "09:05"
+  },
+  "voiceover": {
+    "engine": "edge-tts",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "language": "en-US",
+    "rate": "+10%",
+    "pitch": "+0Hz",
+    "volume": "+0%",
+    "shared_configuration_unchanged": true,
+    "rate_survey_rerun": false,
+    "postproduction_speed_change": false
+  },
+  "verification": {
+    "syntax": "6 modified/new Python files compile successfully",
+    "static_checks": "JSON metadata valid; timeline contiguous; specification absolute times match timeline; final audio fits allocation; total <=600s",
+    "tests": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "165",
+      "time": "125.117",
+      "timestamp": "2026-12-08T01:26:34.143099+07:00",
+      "hostname": "LAPTOP-G1LHL4UO"
+    },
+    "junit_report": "reports/scene00_transition_tests.xml",
+    "unchanged_existing_files": 6751,
+    "unchanged_other_active_scene_caches": 12,
+    "other_scene_sources_visuals_audio_captions_word_timing_and_local_durations_preserved": true,
+    "scene00_original_construct_prefix_and_layout_AST_preserved": true,
+    "schedule_checks_fps": [
+      15,
+      30
+    ],
+    "voiceover_subtitle_toggles_checked": true,
+    "render_executed": false,
+    "listening_review_executed": false,
+    "preservation_report": "reports/scene00_transition_validation.json"
+  },
+  "known_nonblocking_test_warnings": [
+    "Existing pydub warning: ffmpeg/avconv executable not found on PATH. WAV decoding/composition used the existing PyAV pipeline successfully.",
+    "Existing Manim set_height deprecation warnings in unchanged Scene06 components."
+  ],
+  "blockers": [],
+  "pending_user_review": [
+    "Render Scene00 preview to inspect visuals and listen to the transition. Existing unrelated preview videos were preserved."
+  ],
+  "preview_powershell": "Set-Location 'D:\\Project_ML'\n.\\.venv\\Scripts\\python.exe Visualization\\render.py --scene 0 --quality preview --voiceover --subtitles",
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

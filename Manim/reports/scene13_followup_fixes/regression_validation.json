@@ -1,0 +1,51 @@
+{
+  "aggregation": "latest actual result per test case across initial run and targeted rechecks",
+  "unique_tests": 137,
+  "passed": 137,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "initial_failed_cases_resolved": [
+    "Visualization.tests.test_conclusion_scene13::test_conclusion_reuses_every_original_audio_and_subtitle_byte",
+    "Visualization.tests.test_introduction::test_selected_erm_predictions_match_team_evidence_and_requested_order",
+    "Visualization.tests.test_introduction::test_prepared_manifest_paths_pixels_and_evidence_are_valid",
+    "Visualization.tests.test_scene11_paper::test_dual_charts_keep_fixed_geometry_and_measured_focus_schedule[15]",
+    "Visualization.tests.test_scene11_paper::test_dual_charts_keep_fixed_geometry_and_measured_focus_schedule[30]",
+    "Visualization.tests.test_scene11_paper::test_silent_preflight_keeps_the_audio_sized_storyboard[15]",
+    "Visualization.tests.test_scene11_paper::test_silent_preflight_keeps_the_audio_sized_storyboard[30]",
+    "Visualization.tests.test_combine_preview::test_discovery_ignores_metadata_outside_the_active_scene_sequence"
+  ],
+  "new_followup_preservation_cases": 1,
+  "source_runs": [
+    {
+      "path": "Visualization/reports/conclusion_scene13/tests.xml",
+      "sha256": "892cf3f39433ad49794ac83c6f51c233d7d98003a1c5b746831e104da8c2ad63",
+      "tests": 136,
+      "failures_or_errors": 8
+    },
+    {
+      "path": "Visualization/reports/scene13_followup_fixes/clocks.xml",
+      "sha256": "f7efa58bae81b135d533822a3c2b96d711d8f8bda8ddec299a56a73aea273fc6",
+      "tests": 6,
+      "failures_or_errors": 0
+    },
+    {
+      "path": "Visualization/reports/scene13_followup_fixes/metadata_tests.xml",
+      "sha256": "01144e8f19e734382381b5e975202c07d7bda2bbdc2d484721e5f9ada0289fc7",
+      "tests": 8,
+      "failures_or_errors": 0
+    }
+  ],
+  "final_junit": "Visualization/reports/scene13_followup_fixes/final_regression.xml",
+  "scene11_clock_fps": [
+    15,
+    30
+  ],
+  "conclusion13_clock_fps": [
+    15,
+    30
+  ],
+  "tts_requested": false,
+  "rendered": false,
+  "listening_review": false
+}

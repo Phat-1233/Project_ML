@@ -1,0 +1,159 @@
+{
+  "scope": "Visualization entire tree including ignored assets, media, reports and local tests",
+  "baseline_files": 7105,
+  "current_files": 7111,
+  "selected_pair": {
+    "cat_train_index": 21739,
+    "dog_train_index": 28144,
+    "batch": "data_batch_3",
+    "cat_batch_index": 1739,
+    "dog_batch_index": 8144,
+    "lambda_convention": "lambda*Cat + (1-lambda)*Dog"
+  },
+  "changed_existing_files_this_task": [
+    "Visualization/README.md",
+    "Visualization/assets/cifar10/manifest.json",
+    "Visualization/assets/cifar10/train_cat_0.png",
+    "Visualization/assets/cifar10/train_dog_0.png",
+    "Visualization/mixup_visuals/components.py",
+    "Visualization/mixup_visuals/experiment_results.py",
+    "Visualization/mixup_visuals/prediction_behavior.py",
+    "Visualization/reports/scene10_data_provenance.json",
+    "Visualization/scripts/Mixup_Scene_Specification_EN.md",
+    "Visualization/tests/test_input_pixels.py",
+    "Visualization/tools/prepare_cifar_assets.py"
+  ],
+  "new_files_this_task": [
+    "Visualization/assets/cifar10/canonical_pair.json",
+    "Visualization/assets/cifar10/checksums.json",
+    "Visualization/mixup_visuals/canonical_pair.py",
+    "Visualization/reports/canonical_pair_sync.json",
+    "Visualization/scripts/sync_canonical_pair.py",
+    "Visualization/tests/test_canonical_pair.py"
+  ],
+  "unexpected_changes": [],
+  "observed_media_changes_during_initial_baseline": {
+    "files": [
+      "Visualization/media/english/videos/480p15/scene08_prediction_behavior.mp4",
+      "Visualization/media/english/videos/480p15/partial_movie_files/Scene08PredictionBehavior/uncached_00026.mp4",
+      "Visualization/media/english/videos/480p15/partial_movie_files/Scene08PredictionBehavior/uncached_00027.mp4"
+    ],
+    "explanation": "All three modification times precede completion of the initial baseline and the first production edit. No render command was run by this task. The observed existing outputs were preserved; actor not established.",
+    "baseline_capture_completed_utc": "2026-12-09T16:45:48.696307+00:00",
+    "file_modification_times_utc": {
+      "Visualization/media/english/videos/480p15/scene08_prediction_behavior.mp4": "2026-12-09T16:45:47.071749+00:00",
+      "Visualization/media/english/videos/480p15/partial_movie_files/Scene08PredictionBehavior/uncached_00026.mp4": "2026-12-09T16:45:39.324866+00:00",
+      "Visualization/media/english/videos/480p15/partial_movie_files/Scene08PredictionBehavior/uncached_00027.mp4": "2026-12-09T16:45:44.404476+00:00"
+    }
+  },
+  "scene_review": {
+    "00": "Preserved: CIFAR-100 images, interpolation arrays, manifest and scene code unchanged.",
+    "01": "Updated: first Cat/Dog training cards use shared pair; other training and unseen cards unchanged.",
+    "02": "Preserved: toy geometry, no main raster pair.",
+    "03": "Updated: Cat augmentation, orientation example and outgoing pair use shared sources.",
+    "04": "Updated: all tracker-driven RGB interpolation uses shared sources.",
+    "05": "Updated: all interpolation, 5x5 crops, RGB arithmetic, swatch and scan use shared sources.",
+    "06": "Updated: input images and sampled Beta interpolation use shared sources; targets unchanged.",
+    "07": "Updated: outgoing Cat/Dog handoff uses shared pair.",
+    "08": "Updated: shared originals are loaded after validation against immutable inference export; outputs unchanged.",
+    "09": "Preserved: toy generalization geometry, no main raster pair.",
+    "10": "Updated: CIFAR-10 thumbnails and provenance use shared pair; result data and CIFAR-100 unchanged.",
+    "11": "Updated: outgoing Cat/Dog handoff uses shared pair; paper figure data unchanged.",
+    "12": "Updated: handoffs and main-pair grid copies use shared pair; other examples/results unchanged.",
+    "13": "Updated: endpoints and lambda .75/.5/.25 interpolation use shared sources."
+  },
+  "all_14_scene_source_files_byte_identical_to_task_start": true,
+  "preservation": {
+    "Visualization/assets/cifar100/": {
+      "files": 23,
+      "byte_identical": true
+    },
+    "Visualization/assets/scene08_between/": {
+      "files": 99,
+      "byte_identical": true
+    },
+    "Visualization/assets/scene09_predictions/": {
+      "files": 7,
+      "byte_identical": true
+    },
+    "Visualization/assets/voiceover_en/": {
+      "files": 420,
+      "byte_identical": true
+    },
+    "Visualization/assets/whisper/": {
+      "files": 1,
+      "byte_identical": true
+    },
+    "Visualization/assets/xray/": {
+      "files": 5,
+      "byte_identical": true
+    },
+    "Visualization/assets/results/": {
+      "files": 4,
+      "byte_identical": true
+    },
+    "Visualization/media/": {
+      "files": 6351,
+      "byte_identical": false
+    }
+  },
+  "timeline_and_voiceover_config_preserved": true,
+  "native_asset_scan": {
+    "scanned_pngs": 49,
+    "stale_old_main_pair": []
+  },
+  "derived_assets": "No persisted old-pair derivatives existed in active assets. Runtime RGB interpolation, crops, augmentation and both Scene08 panels were regenerated and verified without rendering.",
+  "checks": [
+    {
+      "junit_xml": ".tmp_pair_sync_geometry/results.xml",
+      "passed": 114,
+      "failed": [
+        "Visualization.tests.test_scene12_memorization::test_unrelated_scene_sources_and_all_cached_bytes_are_preserved"
+      ]
+    },
+    {
+      "junit_xml": ".tmp_pair_sync_final/results.xml",
+      "passed": 38,
+      "failed": []
+    },
+    {
+      "name": "canonical synchronization --check",
+      "result": "passed; 6 files checked, 0 rewritten"
+    },
+    {
+      "name": "git diff --check",
+      "result": "passed"
+    },
+    {
+      "name": "source data identity",
+      "result": "All eight CIFAR-10 PNGs match local source batches/classes; selected pair has frozen RGB and artifact checksums."
+    },
+    {
+      "name": "narration preservation",
+      "result": "All 14 narration texts and expected durations match repository source; all existing 420 voiceover files byte-identical to task start."
+    },
+    {
+      "name": "prediction provenance",
+      "result": "97 survey checksums, 6 inference export artifact checksums and selected source manifest checksum passed; export untouched."
+    }
+  ],
+  "unresolved": [
+    {
+      "kind": "preexisting_historical_snapshot_test_mismatch",
+      "test": "Visualization/tests/test_scene12_memorization.py::test_unrelated_scene_sources_and_all_cached_bytes_are_preserved",
+      "file": "Visualization/scene01_erm.py",
+      "expected_historical_sha256": "b4e1389a3269535164e1312052e6e05c550bdd4a4be513892c5e8610b9bdc66b",
+      "task_start_sha256": "b80e5e6663663c82cf2e9e9addf95c72f379b31c4df21d852fccb04b7cacb617",
+      "current_sha256": "b80e5e6663663c82cf2e9e9addf95c72f379b31c4df21d852fccb04b7cacb617",
+      "resolution": "Current source equals task-start source; historical snapshots were preserved instead of rewriting unrelated evidence. All 14 scene source files match task-start hashes."
+    }
+  ],
+  "limitations": [
+    "No video rendered. Existing historical videos/stills/cache outputs are preserved and may show the previous pair; they are not scene input assets.",
+    "Historical before_changes/preservation baseline reports intentionally keep their original hashes; current Scene10 image provenance was refreshed."
+  ],
+  "unique_test_results": {
+    "passed": 145,
+    "failed": 1
+  }
+}

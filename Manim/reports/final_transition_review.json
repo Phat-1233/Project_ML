@@ -1,0 +1,137 @@
+{
+  "review": "Reviewed 24 decoded boundary frames across all twelve scene transitions.",
+  "source": "Visualization\\media\\english\\mixup_english_preview.mp4",
+  "sheets": [
+    {
+      "artifact": "Visualization\\media\\english\\transition_review\\transitions_01_04.png",
+      "transitions": [
+        {
+          "from_scene": 1,
+          "to_scene": 2,
+          "boundary_seconds": 31,
+          "sample_seconds": [
+            30.933333333333334,
+            31.066666666666666
+          ]
+        },
+        {
+          "from_scene": 2,
+          "to_scene": 3,
+          "boundary_seconds": 70,
+          "sample_seconds": [
+            69.93333333333334,
+            70.06666666666666
+          ]
+        },
+        {
+          "from_scene": 3,
+          "to_scene": 4,
+          "boundary_seconds": 114,
+          "sample_seconds": [
+            113.93333333333334,
+            114.06666666666666
+          ]
+        },
+        {
+          "from_scene": 4,
+          "to_scene": 5,
+          "boundary_seconds": 162,
+          "sample_seconds": [
+            161.93333333333334,
+            162.06666666666666
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": "Visualization\\media\\english\\transition_review\\transitions_05_08.png",
+      "transitions": [
+        {
+          "from_scene": 5,
+          "to_scene": 6,
+          "boundary_seconds": 208,
+          "sample_seconds": [
+            207.93333333333334,
+            208.06666666666666
+          ]
+        },
+        {
+          "from_scene": 6,
+          "to_scene": 7,
+          "boundary_seconds": 263,
+          "sample_seconds": [
+            262.93333333333334,
+            263.06666666666666
+          ]
+        },
+        {
+          "from_scene": 7,
+          "to_scene": 7,
+          "boundary_seconds": 305,
+          "sample_seconds": [
+            304.93333333333334,
+            305.06666666666666
+          ]
+        },
+        {
+          "from_scene": 7,
+          "to_scene": 8,
+          "boundary_seconds": 363,
+          "sample_seconds": [
+            362.93333333333334,
+            363.06666666666666
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": "Visualization\\media\\english\\transition_review\\transitions_09_12.png",
+      "transitions": [
+        {
+          "from_scene": 8,
+          "to_scene": 9,
+          "boundary_seconds": 408,
+          "sample_seconds": [
+            407.93333333333334,
+            408.06666666666666
+          ]
+        },
+        {
+          "from_scene": 9,
+          "to_scene": 10,
+          "boundary_seconds": 447,
+          "sample_seconds": [
+            446.93333333333334,
+            447.06666666666666
+          ]
+        },
+        {
+          "from_scene": 10,
+          "to_scene": 11,
+          "boundary_seconds": 492,
+          "sample_seconds": [
+            491.93333333333334,
+            492.06666666666666
+          ]
+        },
+        {
+          "from_scene": 11,
+          "to_scene": 12,
+          "boundary_seconds": 513,
+          "sample_seconds": [
+            512.9333333333333,
+            513.0666666666667
+          ]
+        }
+      ]
+    }
+  ],
+  "listening_review": "not performed",
+  "findings": [
+    "No sampled clipping or source/subtitle collisions.",
+    "Shared image handoffs and class/method colors remain consistent; intentional cuts and title changes are retained."
+  ],
+  "continuous_playback_review": false,
+  "source_sha256": "a88fa76e84ae7c435b4a987e3b29d370894389fd18ddd6250b26e05ed3f5b325",
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

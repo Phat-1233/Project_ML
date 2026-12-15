@@ -1,0 +1,5215 @@
+{
+  "configuration": {
+    "voice": "en-US-AndrewMultilingualNeural",
+    "language": "en-US",
+    "rate": "+10%",
+    "pitch": "+0Hz",
+    "volume": "+0%"
+  },
+  "generated_at_utc": "2026-12-07T12:39:38.180507+00:00",
+  "config_path": "Visualization/voiceover.json",
+  "rate_survey": {
+    "voice": "en-US-AndrewMultilingualNeural",
+    "language": "en-US",
+    "pitch": "+0Hz",
+    "volume": "+0%",
+    "representative_scenes": [
+      1,
+      6,
+      10
+    ],
+    "candidate_rates": [
+      "+0%",
+      "+5%",
+      "+10%",
+      "+15%",
+      "+20%"
+    ],
+    "measurements": [
+      {
+        "scene": 1,
+        "rate": "+0%",
+        "audio_seconds": 33.648,
+        "target_seconds": 35.0,
+        "headroom_seconds": 1.3519999999999968,
+        "words_per_minute": 144.43651925820257,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene01\\61c2d2daa8fdc8226d48d8b06e09ace00d0c56fba09d4c030ce269f25d5681e9\\narration.wav",
+        "cache_key": "61c2d2daa8fdc8226d48d8b06e09ace00d0c56fba09d4c030ce269f25d5681e9",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 1,
+        "rate": "+5%",
+        "audio_seconds": 32.064,
+        "target_seconds": 35.0,
+        "headroom_seconds": 2.936,
+        "words_per_minute": 151.57185628742516,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene01\\9a655fc20ccc6eb2f81e82b521fca1af10ca0ab15bfaf02ee48e104adddffe87\\narration.wav",
+        "cache_key": "9a655fc20ccc6eb2f81e82b521fca1af10ca0ab15bfaf02ee48e104adddffe87",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 6,
+        "rate": "+0%",
+        "audio_seconds": 59.856,
+        "target_seconds": 50.0,
+        "headroom_seconds": -9.856000000000002,
+        "words_per_minute": 161.38732959101844,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene06\\b9a790bd6a918d440a32d814e7c2e8c722f83df9ed2672fb569d2bae709174e4\\narration.wav",
+        "cache_key": "b9a790bd6a918d440a32d814e7c2e8c722f83df9ed2672fb569d2bae709174e4",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 10,
+        "rate": "+0%",
+        "audio_seconds": 48.792,
+        "target_seconds": 40.0,
+        "headroom_seconds": -8.792000000000002,
+        "words_per_minute": 113.1333005410723,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene10\\400b13250a4833ab706f315c6aa6cc3ee0fd536abce488bfeb991a9f4b5aa1b1\\narration.wav",
+        "cache_key": "400b13250a4833ab706f315c6aa6cc3ee0fd536abce488bfeb991a9f4b5aa1b1",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 6,
+        "rate": "+5%",
+        "audio_seconds": 56.88,
+        "target_seconds": 50.0,
+        "headroom_seconds": -6.880000000000003,
+        "words_per_minute": 169.831223628692,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene06\\bd4a0efb518ee6150f34c598a18d68050fd5074599d7b68da916ec0c0dda6eff\\narration.wav",
+        "cache_key": "bd4a0efb518ee6150f34c598a18d68050fd5074599d7b68da916ec0c0dda6eff",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 10,
+        "rate": "+5%",
+        "audio_seconds": 47.592,
+        "target_seconds": 40.0,
+        "headroom_seconds": -7.591999999999999,
+        "words_per_minute": 115.98587997982854,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene10\\4994b7df0736d89b33b96219f9949029857aef0ad4502b1f839bab0aafe3987d\\narration.wav",
+        "cache_key": "4994b7df0736d89b33b96219f9949029857aef0ad4502b1f839bab0aafe3987d",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 1,
+        "rate": "+10%",
+        "audio_seconds": 30.864,
+        "target_seconds": 35.0,
+        "headroom_seconds": 4.135999999999999,
+        "words_per_minute": 157.46500777604976,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene01\\b0eb646f29d98e353bf1fc7ce399cde2cf75b1b9e29e88b9cd993dc48c055dab\\narration.wav",
+        "cache_key": "b0eb646f29d98e353bf1fc7ce399cde2cf75b1b9e29e88b9cd993dc48c055dab",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 1,
+        "rate": "+15%",
+        "audio_seconds": 29.352,
+        "target_seconds": 35.0,
+        "headroom_seconds": 5.648,
+        "words_per_minute": 165.57645134914145,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene01\\371fbf90ff82c72d46e776be11f00b9d465de04ac6c9b29a875c7863cf679033\\narration.wav",
+        "cache_key": "371fbf90ff82c72d46e776be11f00b9d465de04ac6c9b29a875c7863cf679033",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 1,
+        "rate": "+20%",
+        "audio_seconds": 28.272,
+        "target_seconds": 35.0,
+        "headroom_seconds": 6.7280000000000015,
+        "words_per_minute": 171.90152801358235,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene01\\8b561c87aae2bb1f4bc4d6ffc0a74e12425fd34d868185fdaca5bb56d7344855\\narration.wav",
+        "cache_key": "8b561c87aae2bb1f4bc4d6ffc0a74e12425fd34d868185fdaca5bb56d7344855",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      }
+    ],
+    "errors": [
+      {
+        "scene": 6,
+        "rate": "+10%",
+        "error": "ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
+        "attempt": 2,
+        "recorded_at_utc": "2026-12-06T21:04:49.367125+00:00"
+      }
+    ],
+    "attempt_errors": [
+      {
+        "scene": 6,
+        "rate": "+5%",
+        "error": "ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md"
+      },
+      {
+        "scene": 10,
+        "rate": "+0%",
+        "error": "ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
+        "attempt": 1,
+        "recorded_at_utc": "2026-12-06T21:00:12.550756+00:00"
+      },
+      {
+        "scene": 6,
+        "rate": "+10%",
+        "error": "ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
+        "attempt": 1,
+        "recorded_at_utc": "2026-12-06T21:04:28.838190+00:00"
+      },
+      {
+        "scene": 6,
+        "rate": "+10%",
+        "error": "ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
+        "attempt": 2,
+        "recorded_at_utc": "2026-12-06T21:04:49.367125+00:00"
+      }
+    ],
+    "complete": false,
+    "throttle_seconds_after_new_recording": 3,
+    "application_retries_on_service_1006": 1,
+    "retry_delay_seconds": 10,
+    "selection": "Apply one reviewed common rate in voiceover.json, then prepare all 13 scenes.",
+    "selected_rate": "+10%",
+    "selection_reason": "Selected one common rate of +10% after measuring +0%, +5%, +10%, +15% and +20% on Scene 01, supplemented by Scenes 06 and 11 at +0% and +5%. Scene 01 measured 33.648, 32.064, 30.864, 29.352 and 28.272 seconds respectively. +10% gives about 157.5 source words per minute on that sample and all thirteen final recordings total 537.624 seconds, fitting the 545-second video budget after redistribution. Faster rates are unnecessary. No individual speech rate or audio time stretching is used. Natural prosody still requires a listening review.",
+    "selection_validation": {
+      "all13_audio_measured": true,
+      "audio_total_seconds": 537.624,
+      "video_budget_seconds": 545,
+      "preview_scenes": 13,
+      "combined_video_frames": 8175,
+      "combined_video_seconds": 545,
+      "listening_review": "not performed"
+    }
+  },
+  "rate_selection": {
+    "configured_common_rate": "+10%",
+    "selected_common_rate": "+10%",
+    "reason": "Selected one common rate of +10% after measuring +0%, +5%, +10%, +15% and +20% on Scene 01, supplemented by Scenes 06 and 11 at +0% and +5%. Scene 01 measured 33.648, 32.064, 30.864, 29.352 and 28.272 seconds respectively. +10% gives about 157.5 source words per minute on that sample and all thirteen final recordings total 537.624 seconds, fitting the 545-second video budget after redistribution. Faster rates are unnecessary. No individual speech rate or audio time stretching is used. Natural prosody still requires a listening review.",
+    "candidate_rates": [
+      "+0%",
+      "+5%",
+      "+10%",
+      "+15%",
+      "+20%"
+    ],
+    "valid_measurements": [
+      {
+        "scene": 1,
+        "rate": "+0%",
+        "audio_seconds": 33.648,
+        "target_seconds": 35.0,
+        "headroom_seconds": 1.3519999999999968,
+        "words_per_minute": 144.43651925820257,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene01\\61c2d2daa8fdc8226d48d8b06e09ace00d0c56fba09d4c030ce269f25d5681e9\\narration.wav",
+        "cache_key": "61c2d2daa8fdc8226d48d8b06e09ace00d0c56fba09d4c030ce269f25d5681e9",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 1,
+        "rate": "+5%",
+        "audio_seconds": 32.064,
+        "target_seconds": 35.0,
+        "headroom_seconds": 2.936,
+        "words_per_minute": 151.57185628742516,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene01\\9a655fc20ccc6eb2f81e82b521fca1af10ca0ab15bfaf02ee48e104adddffe87\\narration.wav",
+        "cache_key": "9a655fc20ccc6eb2f81e82b521fca1af10ca0ab15bfaf02ee48e104adddffe87",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 10,
+        "rate": "+0%",
+        "audio_seconds": 48.792,
+        "target_seconds": 40.0,
+        "headroom_seconds": -8.792000000000002,
+        "words_per_minute": 113.1333005410723,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene10\\400b13250a4833ab706f315c6aa6cc3ee0fd536abce488bfeb991a9f4b5aa1b1\\narration.wav",
+        "cache_key": "400b13250a4833ab706f315c6aa6cc3ee0fd536abce488bfeb991a9f4b5aa1b1",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 10,
+        "rate": "+5%",
+        "audio_seconds": 47.592,
+        "target_seconds": 40.0,
+        "headroom_seconds": -7.591999999999999,
+        "words_per_minute": 115.98587997982854,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene10\\4994b7df0736d89b33b96219f9949029857aef0ad4502b1f839bab0aafe3987d\\narration.wav",
+        "cache_key": "4994b7df0736d89b33b96219f9949029857aef0ad4502b1f839bab0aafe3987d",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 1,
+        "rate": "+10%",
+        "audio_seconds": 30.864,
+        "target_seconds": 35.0,
+        "headroom_seconds": 4.135999999999999,
+        "words_per_minute": 157.46500777604976,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene01\\b0eb646f29d98e353bf1fc7ce399cde2cf75b1b9e29e88b9cd993dc48c055dab\\narration.wav",
+        "cache_key": "b0eb646f29d98e353bf1fc7ce399cde2cf75b1b9e29e88b9cd993dc48c055dab",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 1,
+        "rate": "+15%",
+        "audio_seconds": 29.352,
+        "target_seconds": 35.0,
+        "headroom_seconds": 5.648,
+        "words_per_minute": 165.57645134914145,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene01\\371fbf90ff82c72d46e776be11f00b9d465de04ac6c9b29a875c7863cf679033\\narration.wav",
+        "cache_key": "371fbf90ff82c72d46e776be11f00b9d465de04ac6c9b29a875c7863cf679033",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      },
+      {
+        "scene": 1,
+        "rate": "+20%",
+        "audio_seconds": 28.272,
+        "target_seconds": 35.0,
+        "headroom_seconds": 6.7280000000000015,
+        "words_per_minute": 171.90152801358235,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene01\\8b561c87aae2bb1f4bc4d6ffc0a74e12425fd34d868185fdaca5bb56d7344855\\narration.wav",
+        "cache_key": "8b561c87aae2bb1f4bc4d6ffc0a74e12425fd34d868185fdaca5bb56d7344855",
+        "word_timing_source": "edge-tts-WordBoundary",
+        "listening_review": "not performed"
+      }
+    ]
+  },
+  "narration_source": "scripts\\Mixup_Scene_Specification_EN.md",
+  "narration_total_words": 1317,
+  "original_english_audio_total_seconds": 222.096,
+  "original_english_audio_scenes": 5,
+  "prepared_audio_scenes": 12,
+  "final_english_preview_scenes": 12,
+  "allocated_video_total_seconds": 517,
+  "encoded_total_tolerance_seconds": 0.800012,
+  "frame_count_video_total_seconds": 517.0,
+  "target_total_seconds": 517.0,
+  "active_scene_count": 12,
+  "measured_audio_total_seconds": 509.56,
+  "measured_video_total_seconds": 516.9921875,
+  "technical_complete": false,
+  "combined_preview": {
+    "mode": "final thirteen-scene preview",
+    "quality": "480p15 preview only",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "+10%",
+    "language": "en-US",
+    "pitch": "+0Hz",
+    "volume": "+0%",
+    "total_seconds": 545.0,
+    "probe": {
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "width": 854,
+      "height": 480,
+      "video_frames": 8175,
+      "video_seconds": 545.0,
+      "frame_rate": 15.0,
+      "audio_seconds": 545.0,
+      "audio_sample_rate": 48000,
+      "streams": 2,
+      "video_packets": 8175
+    },
+    "sources": [
+      {
+        "scene": 1,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene01_erm.mp4",
+        "movie_sha256": "9a090cc3892e9aa923265f1ee1ed67a4f91a7f09b46bb81e7a11b3c52ca92c39",
+        "start_seconds": 0.0,
+        "video_seconds": 31.0,
+        "video_frames": 465,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene01\\b0eb646f29d98e353bf1fc7ce399cde2cf75b1b9e29e88b9cd993dc48c055dab\\narration.wav",
+        "audio_sha256": "d2b1367fec29ce9cd78d30d3d6ba8b0bcf32befeac13d3d425b47ac065cd9d67",
+        "render_metadata_sha256": "51a6d231e1425eae78301e4c9640242d823451660c90e255250beb67093622f1"
+      },
+      {
+        "scene": 2,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene02_erm_limits.mp4",
+        "movie_sha256": "e115ebeba215c1ca5d2617ad48c4634f61aa0012e1b4034c2d5711a81b72079a",
+        "start_seconds": 31.0,
+        "video_seconds": 39.0,
+        "video_frames": 585,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene02\\40f3f7af4d68893b0b703a71bc73bac45a63bc5bf967d96492116a4a0904fac4\\narration.wav",
+        "audio_sha256": "6e51c221a0f74e2bc9daf42c2ffa180984a293457716530ed6a95402080e035e",
+        "render_metadata_sha256": "aacf7aa8028391f279fb6beeffb7a67181f97b5cf7031d55960ffa19416fe620"
+      },
+      {
+        "scene": 3,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene03_augmentation.mp4",
+        "movie_sha256": "43a502e062a878f0c9c1c42323396704dd7c9bf68fc53ed618ac0873329abaf3",
+        "start_seconds": 70.0,
+        "video_seconds": 44.0,
+        "video_frames": 660,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene03\\7a250cf4cbdca6ab9f48ac544dda182a7d6d43129770072addb199a796454bc4\\narration.wav",
+        "audio_sha256": "a23f8f7754100285f392abc861a7ef1a777ab5b9ea00c99c2e8c26767901f8a3",
+        "render_metadata_sha256": "2b6c82bb66d3dd8f585fe641a9c2ff28007d5fafc3bd6c5560ee341a075cd30f"
+      },
+      {
+        "scene": 4,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene04_mixup_intro.mp4",
+        "movie_sha256": "6ffd0a91ed6fd23da875b02ace1e4f4a9da80db79d394266e4c315bd0cf8cb36",
+        "start_seconds": 114.0,
+        "video_seconds": 48.0,
+        "video_frames": 720,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene04\\b445ca8cabf1a34fe922016e2826e0f39dec56b24393339d6ca12d62201d7243\\narration.wav",
+        "audio_sha256": "1280a1c1821a3279dd510d64efa6f29e5148cf375ae525bed0568099b53bbbb1",
+        "render_metadata_sha256": "d5c721d71e133da32a7a4855dc66be0c07b446e18a2b87383d2df1fd25129c42"
+      },
+      {
+        "scene": 5,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene05_input_interpolation.mp4",
+        "movie_sha256": "69705803afd22c145f58067d9f38e44e1d6871cceb085c32ea0d7c973c5daba4",
+        "start_seconds": 162.0,
+        "video_seconds": 46.0,
+        "video_frames": 690,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene05\\07b052c46e2ffd3d57298bb5a1777f7e54c0907914d27f1044c7ebe640ee1ee7\\narration.wav",
+        "audio_sha256": "bfcf6672a96a4f6b7632896e557c9d4b6f72daf3cd61465dcc053a0c8f2def0b",
+        "render_metadata_sha256": "c6eac9506fc567994f6a80f364f3368beef71b4fb5d2a4883b32ae5750c7efa8"
+      },
+      {
+        "scene": 6,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene06_label_interpolation.mp4",
+        "movie_sha256": "84999e5307dbf31264b9cc0607b54f8876963e5b73dcec5ff3c87216a52e23df",
+        "start_seconds": 208.0,
+        "video_seconds": 55.0,
+        "video_frames": 825,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene06\\baee4929dd751feea11cedb5c48005482df1ef8fc67cc4dcd5f2e342ef82b63a\\narration.wav",
+        "audio_sha256": "0f2eb8a6e4f5e3626f1c65c9e45600e8161126435e6616a338a92b64dd6c2a92",
+        "render_metadata_sha256": "b1c8d4d10e8b99a77e69c468bb4706f8651afc4f4801082593e0594abb7fc85c"
+      },
+      {
+        "scene": 7,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene07_regularization.mp4",
+        "movie_sha256": "44a0903b4c224866506900768a09b02bf04c20c61357fa42a32a27fbd3d849d0",
+        "start_seconds": 305.0,
+        "video_seconds": 58.0,
+        "video_frames": 870,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene07\\b9ad70a28cc490714d1a89865d01989c5cb13b76a2edda74be532b66d25248c7\\narration.wav",
+        "audio_sha256": "061ab7d1fbfffd37635b3ac15496a3b954a2c321b1a6d74ae20307a3de7e1aa2",
+        "render_metadata_sha256": "eb0f2b88e586bcf69a20483d9394494798108387a0990008a07cc62f7c2ac29c"
+      },
+      {
+        "scene": 8,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene08_prediction_behavior.mp4",
+        "movie_sha256": "16a923421de01616aa08d121d366a21ae86488547a7834635113f1f33130cb5a",
+        "start_seconds": 363.0,
+        "video_seconds": 45.0,
+        "video_frames": 675,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene08\\f120b410b307bf20f701d0d42fd2effa153323bf129c3a2127ddb9e37a03b6dd\\narration.wav",
+        "audio_sha256": "602ebf9a46ffd7f48a37501b8f3a2882def35a8a20f18d3a75dfe156805d8761",
+        "render_metadata_sha256": "48cc2553da045a9480b03942c125f6309356e44753934cd7b8a17e59a898d7a9"
+      },
+      {
+        "scene": 9,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene09_generalization.mp4",
+        "movie_sha256": "bc3c0d092f3fd78c2efa596c5ccfe5676bab65d109c42284ec27f4c5c8d7806e",
+        "start_seconds": 408.0,
+        "video_seconds": 39.0,
+        "video_frames": 585,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene09\\b14fe9198f3f670088ef6500498af72ccb39d7dcf58b5cebb8e9aa6f44286d7b\\narration.wav",
+        "audio_sha256": "3452b7764ef949e222e5f99c7daa9a67b9f17af6b20d665895378429f4ca1073",
+        "render_metadata_sha256": "8b6248f56541983d5b7beb6122b65a022e195e34fd28526f8955afbd4fc0fb7a"
+      },
+      {
+        "scene": 10,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene10_experiments.mp4",
+        "movie_sha256": "dc57b76d38c08c8ae1aee56a2df5ce0f92a57c5aeb26d03f73ca492c61b91c4d",
+        "start_seconds": 447.0,
+        "video_seconds": 45.0,
+        "video_frames": 675,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene10\\c786aa1be590f06abfc77a9b9fde391d1922d7d95ca3e70121820bdba876ce65\\narration.wav",
+        "audio_sha256": "d9421a6ce2e7449a0846fff0b1b92235d0f307c5d73f25b036f77d7623f5ed14",
+        "render_metadata_sha256": "0df0dc52db49e230f53af6b84917f54b24adf77db8eac6bacae78816eabfc43d"
+      },
+      {
+        "scene": 11,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene11_evidence.mp4",
+        "movie_sha256": "d326e675404b178e42b94451e75e693bebced7753d03c1fbeaa5b8fc562e863b",
+        "start_seconds": 492.0,
+        "video_seconds": 21.0,
+        "video_frames": 315,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene11\\bbf0ff88d070de32b93e5e40efca7bbabe497d43097a46daaf46a384a3823473\\narration.wav",
+        "audio_sha256": "10046694dbfb060a48e39139cebf5276750900af1b6c2ef72a6f5a524c7e9988",
+        "render_metadata_sha256": "6f58ba23a65359c645bd93f8de592681de9a70f075503834513655708d6e14e9"
+      },
+      {
+        "scene": 12,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene12_conclusion.mp4",
+        "movie_sha256": "d1d66b119cb4ceaa64cf8a1fc03122b556d6703de3e4416ac6ad3d6d2d8032dd",
+        "start_seconds": 513.0,
+        "video_seconds": 32.0,
+        "video_frames": 480,
+        "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene12\\b5d291ca019d399826d84b25107bbe422f123f7e9aaaadce4be04816c1e8de6c\\narration.wav",
+        "audio_sha256": "5796feb114689da46cf07e099da774f70a50e372b532c7c6b57f865d60dcace6",
+        "render_metadata_sha256": "ade0a952e5521bff8a1dfc0f3a0ec79d2d696e8dbc3c267b7c93953aafc506e3"
+      }
+    ],
+    "subtitle_cues": 184,
+    "audio_placement": [
+      {
+        "scene": 1,
+        "start_sample": 0,
+        "allocated_samples": 1488000,
+        "decoded_samples": 1482752,
+        "silence_padding_samples": 5248,
+        "discarded_aac_padding_samples": 0
+      },
+      {
+        "scene": 2,
+        "start_sample": 1488000,
+        "allocated_samples": 1872000,
+        "decoded_samples": 1831936,
+        "silence_padding_samples": 40064,
+        "discarded_aac_padding_samples": 0
+      },
+      {
+        "scene": 3,
+        "start_sample": 3360000,
+        "allocated_samples": 2112000,
+        "decoded_samples": 2074624,
+        "silence_padding_samples": 37376,
+        "discarded_aac_padding_samples": 0
+      },
+      {
+        "scene": 4,
+        "start_sample": 5472000,
+        "allocated_samples": 2304000,
+        "decoded_samples": 2258944,
+        "silence_padding_samples": 45056,
+        "discarded_aac_padding_samples": 0
+      },
+      {
+        "scene": 5,
+        "start_sample": 7776000,
+        "allocated_samples": 2208000,
+        "decoded_samples": 2190336,
+        "silence_padding_samples": 17664,
+        "discarded_aac_padding_samples": 0
+      },
+      {
+        "scene": 6,
+        "start_sample": 9984000,
+        "allocated_samples": 2640000,
+        "decoded_samples": 2604032,
+        "silence_padding_samples": 35968,
+        "discarded_aac_padding_samples": 0
+      },
+      {
+        "scene": 7,
+        "start_sample": 14640000,
+        "allocated_samples": 2784000,
+        "decoded_samples": 2759680,
+        "silence_padding_samples": 24320,
+        "discarded_aac_padding_samples": 0
+      },
+      {
+        "scene": 8,
+        "start_sample": 17424000,
+        "allocated_samples": 2160000,
+        "decoded_samples": 2153472,
+        "silence_padding_samples": 6528,
+        "discarded_aac_padding_samples": 0
+      },
+      {
+        "scene": 9,
+        "start_sample": 19584000,
+        "allocated_samples": 1872000,
+        "decoded_samples": 1831936,
+        "silence_padding_samples": 40064,
+        "discarded_aac_padding_samples": 0
+      },
+      {
+        "scene": 10,
+        "start_sample": 21456000,
+        "allocated_samples": 2160000,
+        "decoded_samples": 2148352,
+        "silence_padding_samples": 11648,
+        "discarded_aac_padding_samples": 0
+      },
+      {
+        "scene": 11,
+        "start_sample": 23616000,
+        "allocated_samples": 1008000,
+        "decoded_samples": 1004544,
+        "silence_padding_samples": 3456,
+        "discarded_aac_padding_samples": 0
+      },
+      {
+        "scene": 12,
+        "start_sample": 24624000,
+        "allocated_samples": 1536000,
+        "decoded_samples": 1496064,
+        "silence_padding_samples": 39936,
+        "discarded_aac_padding_samples": 0
+      }
+    ],
+    "video_encoding": "H264 packet stream copy; exact 15fps frame grid",
+    "audio_encoding": "one continuous AAC stream; unchanged speech pace; silence padded to video allocations",
+    "visual_review": "not performed by combination tool",
+    "listening_review": "not performed"
+  },
+  "transition_review": {
+    "review": "Reviewed 24 decoded boundary frames across all twelve scene transitions.",
+    "source": "Visualization\\media\\english\\mixup_english_preview.mp4",
+    "sheets": [
+      {
+        "artifact": "Visualization\\media\\english\\transition_review\\transitions_01_04.png",
+        "transitions": [
+          {
+            "from_scene": 1,
+            "to_scene": 2,
+            "boundary_seconds": 31,
+            "sample_seconds": [
+              30.933333333333334,
+              31.066666666666666
+            ]
+          },
+          {
+            "from_scene": 2,
+            "to_scene": 3,
+            "boundary_seconds": 70,
+            "sample_seconds": [
+              69.93333333333334,
+              70.06666666666666
+            ]
+          },
+          {
+            "from_scene": 3,
+            "to_scene": 4,
+            "boundary_seconds": 114,
+            "sample_seconds": [
+              113.93333333333334,
+              114.06666666666666
+            ]
+          },
+          {
+            "from_scene": 4,
+            "to_scene": 5,
+            "boundary_seconds": 162,
+            "sample_seconds": [
+              161.93333333333334,
+              162.06666666666666
+            ]
+          }
+        ]
+      },
+      {
+        "artifact": "Visualization\\media\\english\\transition_review\\transitions_05_08.png",
+        "transitions": [
+          {
+            "from_scene": 5,
+            "to_scene": 6,
+            "boundary_seconds": 208,
+            "sample_seconds": [
+              207.93333333333334,
+              208.06666666666666
+            ]
+          },
+          {
+            "from_scene": 6,
+            "to_scene": 7,
+            "boundary_seconds": 263,
+            "sample_seconds": [
+              262.93333333333334,
+              263.06666666666666
+            ]
+          },
+          {
+            "from_scene": 7,
+            "to_scene": 7,
+            "boundary_seconds": 305,
+            "sample_seconds": [
+              304.93333333333334,
+              305.06666666666666
+            ]
+          },
+          {
+            "from_scene": 7,
+            "to_scene": 8,
+            "boundary_seconds": 363,
+            "sample_seconds": [
+              362.93333333333334,
+              363.06666666666666
+            ]
+          }
+        ]
+      },
+      {
+        "artifact": "Visualization\\media\\english\\transition_review\\transitions_09_12.png",
+        "transitions": [
+          {
+            "from_scene": 8,
+            "to_scene": 9,
+            "boundary_seconds": 408,
+            "sample_seconds": [
+              407.93333333333334,
+              408.06666666666666
+            ]
+          },
+          {
+            "from_scene": 9,
+            "to_scene": 10,
+            "boundary_seconds": 447,
+            "sample_seconds": [
+              446.93333333333334,
+              447.06666666666666
+            ]
+          },
+          {
+            "from_scene": 10,
+            "to_scene": 11,
+            "boundary_seconds": 492,
+            "sample_seconds": [
+              491.93333333333334,
+              492.06666666666666
+            ]
+          },
+          {
+            "from_scene": 11,
+            "to_scene": 12,
+            "boundary_seconds": 513,
+            "sample_seconds": [
+              512.9333333333333,
+              513.0666666666667
+            ]
+          }
+        ]
+      }
+    ],
+    "listening_review": "not performed",
+    "findings": [
+      "No sampled clipping or source/subtitle collisions.",
+      "Shared image handoffs and class/method colors remain consistent; intentional cuts and title changes are retained."
+    ],
+    "continuous_playback_review": false,
+    "source_sha256": "a88fa76e84ae7c435b4a987e3b29d370894389fd18ddd6250b26e05ed3f5b325"
+  },
+  "asr_diagnostics": [
+    {
+      "path": "assets/voiceover_en/scene10/c786aa1be590f06abfc77a9b9fde391d1922d7d95ca3e70121820bdba876ce65/asr_diagnostic.json",
+      "scene": 10,
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "+10%",
+      "audio_sha256": "d9421a6ce2e7449a0846fff0b1b92235d0f307c5d73f25b036f77d7623f5ed14",
+      "model": "base.pt",
+      "language": "en",
+      "official_narration": "To evaluate Mixup, the authors ran experiments across several datasets and neural network architectures.\n\nOn CIFAR-10 and CIFAR-100, they compared ERM and Mixup using three architectures: PreAct ResNet-18, WideResNet, and DenseNet.\n\nThe models were trained for 200 epochs, with Mixup's alpha set to one.\n\nLet's look at the CIFAR-10 results.\n\nWith PreAct ResNet-18, Mixup reduced the test error from 5.6 to 4.2 percent.\n\nWith WideResNet, it dropped from 3.8 to 2.7 percent.\n\nSimilar improvements were observed on CIFAR-100.\n\nThese results show that Mixup can benefit different architectures under the experimental settings studied.",
+      "diagnostic_transcript": "To evaluate mix-up, the authors ran experiments across several data sets and neural network architectures. On C-FAR 10 and C-FAR 100, they compared ERM and mix-up using three architectures, Pre-Act ResNet 18, Wide ResNet, and DenseNet. The models were trained for 200 epochs with mix-ups alpha set to 1. Let's look at the C-FAR 10 results with Pre-Act ResNet 18. Mixup reduced the test error from 5.6 to 4.2 percent. With wide res net, it dropped from 3.8 to 2.7 percent. Similar improvements were observed on C-FAR 100. These results show that mixup can benefit different architectures under the experimental setting studied.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 6.48,
+          "text": " To evaluate mix-up, the authors ran experiments across several data sets and neural network architectures."
+        },
+        {
+          "start": 6.48,
+          "end": 12.96,
+          "text": " On C-FAR 10 and C-FAR 100, they compared ERM and mix-up using three architectures,"
+        },
+        {
+          "start": 12.96,
+          "end": 17.36,
+          "text": " Pre-Act ResNet 18, Wide ResNet, and DenseNet."
+        },
+        {
+          "start": 17.36,
+          "end": 21.84,
+          "text": " The models were trained for 200 epochs with mix-ups alpha set to 1."
+        },
+        {
+          "start": 21.84,
+          "end": 26.72,
+          "text": " Let's look at the C-FAR 10 results with Pre-Act ResNet 18."
+        },
+        {
+          "start": 26.72,
+          "end": 30.96,
+          "text": " Mixup reduced the test error from 5.6 to 4.2 percent."
+        },
+        {
+          "start": 30.96,
+          "end": 35.48,
+          "text": " With wide res net, it dropped from 3.8 to 2.7 percent."
+        },
+        {
+          "start": 35.48,
+          "end": 38.76,
+          "text": " Similar improvements were observed on C-FAR 100."
+        },
+        {
+          "start": 38.76,
+          "end": 42.8,
+          "text": " These results show that mixup can benefit different architectures"
+        },
+        {
+          "start": 42.8,
+          "end": 44.56,
+          "text": " under the experimental setting studied."
+        }
+      ],
+      "listening_review": "not performed",
+      "pronunciation_and_naturalness": "not confirmed by ASR; listening review still required"
+    }
+  ],
+  "final_visual_review_reports": [
+    "reports/final_visual_review_01_06.json",
+    "reports/final_visual_review_07_12.json"
+  ],
+  "silent_preflight": {
+    "kind": "separate silent motion preflight, never final English audiovisual preview",
+    "scenes": [
+      {
+        "scene": 1,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene01_erm.mp4",
+        "video_seconds": 34.999348958333336,
+        "frames": 525,
+        "frame_count_seconds": 35.0,
+        "frame_rate": 15.0,
+        "audio_streams": 0,
+        "video_end_seconds": 34.999348958333336,
+        "audio_end_seconds": null,
+        "sampled_frames_reviewed": [
+          1.0,
+          4.0,
+          6.0,
+          9.066341145833333,
+          12.066341145833333,
+          13.3330078125,
+          14.9330078125,
+          18.066341145833334,
+          21.066341145833334,
+          24.066341145833334,
+          27.066341145833334,
+          29.066341145833334,
+          33.066341145833334,
+          34.666015625
+        ],
+        "visual_review": "sampled frames reviewed",
+        "review_limits": "Silent motion only; no English audio, subtitle or word-trigger synchronization review."
+      },
+      {
+        "scene": 2,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene02_erm_limits.mp4",
+        "video_seconds": 44.999348958333336,
+        "frames": 675,
+        "frame_count_seconds": 45.0,
+        "frame_rate": 15.0,
+        "audio_streams": 0,
+        "video_end_seconds": 44.999348958333336,
+        "audio_end_seconds": null,
+        "sampled_frames_reviewed": [
+          1.0,
+          5.0,
+          9.0,
+          14.066341145833333,
+          17.066341145833334,
+          21.066341145833334,
+          24.066015625,
+          28.066015625,
+          31.066015625,
+          35.066015625,
+          40.066015625,
+          44.066015625
+        ],
+        "visual_review": "sampled frames reviewed",
+        "review_limits": "Silent motion only; no English audio, subtitle or word-trigger synchronization review."
+      },
+      {
+        "scene": 3,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene03_augmentation.mp4",
+        "video_seconds": 44.999348958333336,
+        "frames": 675,
+        "frame_count_seconds": 45.0,
+        "frame_rate": 15.0,
+        "audio_streams": 0,
+        "video_end_seconds": 44.999348958333336,
+        "audio_end_seconds": null,
+        "sampled_frames_reviewed": [
+          1.0,
+          3.0,
+          6.0,
+          8.0,
+          11.0,
+          14.0,
+          18.0,
+          21.0,
+          23.066341145833334,
+          27.066341145833334,
+          29.5330078125,
+          34.066015625,
+          42.066015625
+        ],
+        "visual_review": "sampled frames reviewed",
+        "review_limits": "Silent motion only; no English audio, subtitle or word-trigger synchronization review."
+      },
+      {
+        "scene": 4,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene04_mixup_intro.mp4",
+        "video_seconds": 44.999674479166664,
+        "frames": 675,
+        "frame_count_seconds": 45.0,
+        "frame_rate": 15.0,
+        "audio_streams": 0,
+        "video_end_seconds": 44.999674479166664,
+        "audio_end_seconds": null,
+        "sampled_frames_reviewed": [
+          1.0,
+          6.0,
+          8.0,
+          12.0,
+          14.4,
+          15.0,
+          18.0,
+          23.0,
+          28.0,
+          32.0,
+          35.0,
+          40.066341145833334,
+          44.066341145833334
+        ],
+        "visual_review": "sampled frames reviewed",
+        "review_limits": "Silent motion only; no English audio, subtitle or word-trigger synchronization review."
+      },
+      {
+        "scene": 5,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene05_input_interpolation.mp4",
+        "video_seconds": 44.999348958333336,
+        "frames": 675,
+        "frame_count_seconds": 45.0,
+        "frame_rate": 15.0,
+        "audio_streams": 0,
+        "video_end_seconds": 44.999348958333336,
+        "audio_end_seconds": null,
+        "sampled_frames_reviewed": [
+          1.0,
+          1.8,
+          2.8,
+          5.0,
+          6.0,
+          9.0,
+          12.0,
+          16.0,
+          18.0,
+          21.0,
+          25.066341145833334,
+          27.066341145833334,
+          32.066341145833334,
+          37.066341145833334,
+          43.066341145833334
+        ],
+        "visual_review": "sampled frames reviewed",
+        "review_limits": "Silent motion only; no English audio, subtitle or word-trigger synchronization review."
+      },
+      {
+        "scene": 6,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene06_label_interpolation.mp4",
+        "video_seconds": 49.999348958333336,
+        "frames": 750,
+        "frame_count_seconds": 50.0,
+        "frame_rate": 15.0,
+        "audio_streams": 0,
+        "video_end_seconds": 49.999348958333336,
+        "audio_end_seconds": null,
+        "sampled_frames_reviewed": [
+          3.3,
+          4.7,
+          15.15,
+          15.55,
+          16.6,
+          19.2,
+          21.5,
+          34,
+          43
+        ],
+        "visual_review": "sampled frames reviewed",
+        "review_limits": "Silent motion only; no English audio, subtitle or word-trigger synchronization review."
+      },
+      {
+        "scene": 7,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene07_regularization.mp4",
+        "video_seconds": 59.997395833333336,
+        "frames": 900,
+        "frame_count_seconds": 60.0,
+        "frame_rate": 15.0,
+        "audio_streams": 0,
+        "video_end_seconds": 59.997395833333336,
+        "audio_end_seconds": null,
+        "sampled_frames_reviewed": [
+          33,
+          43,
+          51
+        ],
+        "visual_review": "sampled frames reviewed",
+        "review_limits": "Silent motion only; no English audio, subtitle or word-trigger synchronization review."
+      },
+      {
+        "scene": 8,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene08_prediction_behavior.mp4",
+        "video_seconds": 44.999674479166664,
+        "frames": 675,
+        "frame_count_seconds": 45.0,
+        "frame_rate": 15.0,
+        "audio_streams": 0,
+        "video_end_seconds": 44.999674479166664,
+        "audio_end_seconds": null,
+        "sampled_frames_reviewed": [
+          19,
+          35
+        ],
+        "visual_review": "sampled frames reviewed",
+        "review_limits": "Silent motion only; no English audio, subtitle or word-trigger synchronization review."
+      },
+      {
+        "scene": 9,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene09_generalization.mp4",
+        "video_seconds": 35.0,
+        "frames": 525,
+        "frame_count_seconds": 35.0,
+        "frame_rate": 15.0,
+        "audio_streams": 0,
+        "video_end_seconds": 35.0,
+        "audio_end_seconds": null,
+        "sampled_frames_reviewed": [
+          20,
+          26
+        ],
+        "visual_review": "sampled frames reviewed",
+        "review_limits": "Silent motion only; no English audio, subtitle or word-trigger synchronization review."
+      },
+      {
+        "scene": 10,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene10_experiments.mp4",
+        "video_seconds": 39.998697916666664,
+        "frames": 600,
+        "frame_count_seconds": 40.0,
+        "frame_rate": 15.0,
+        "audio_streams": 0,
+        "video_end_seconds": 39.998697916666664,
+        "audio_end_seconds": null,
+        "sampled_frames_reviewed": [
+          9.2,
+          21,
+          34
+        ],
+        "visual_review": "sampled frames reviewed",
+        "review_limits": "Silent motion only; no English audio, subtitle or word-trigger synchronization review."
+      },
+      {
+        "scene": 11,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene11_evidence.mp4",
+        "video_seconds": 24.999674479166668,
+        "frames": 375,
+        "frame_count_seconds": 25.0,
+        "frame_rate": 15.0,
+        "audio_streams": 0,
+        "video_end_seconds": 24.999674479166668,
+        "audio_end_seconds": null,
+        "sampled_frames_reviewed": [
+          22
+        ],
+        "visual_review": "sampled frames reviewed",
+        "review_limits": "Silent motion only; no English audio, subtitle or word-trigger synchronization review."
+      },
+      {
+        "scene": 12,
+        "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene12_conclusion.mp4",
+        "video_seconds": 29.999674479166668,
+        "frames": 450,
+        "frame_count_seconds": 30.0,
+        "frame_rate": 15.0,
+        "audio_streams": 0,
+        "video_end_seconds": 29.999674479166668,
+        "audio_end_seconds": null,
+        "sampled_frames_reviewed": [
+          18,
+          28
+        ],
+        "visual_review": "sampled frames reviewed",
+        "review_limits": "Silent motion only; no English audio, subtitle or word-trigger synchronization review."
+      }
+    ],
+    "rendered_scenes": 12,
+    "encoded_total_seconds": 499.99153645833337,
+    "frame_count_total_seconds": 500.0,
+    "total_frames": 7500,
+    "reviewed_sample_count": 89
+  },
+  "technical_changes": {
+    "files": [
+      {
+        "path": "Visualization/.gitignore",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/README.md",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/mixup_visuals/captions.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/mixup_visuals/narrated_scene.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/mixup_visuals/narration.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/mixup_visuals/voiceover.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/mixup_visuals/word_alignment.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/render.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/scene01_erm.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/scene02_erm_limits.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/scene03_augmentation.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/scene04_mixup_intro.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/scene05_input_interpolation.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/scene06_label_interpolation.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/scene07_regularization.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/scene08_prediction_behavior.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/scene09_generalization.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/scripts/Mixup_Scene_Specification.md",
+        "kind": "deleted",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/scripts/Scripts.md",
+        "kind": "deleted",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/scripts/scene01_captions.json",
+        "kind": "deleted",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_augmentation.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/tests/test_erm_limits.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_generalization.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_input_interpolation.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/tests/test_label_interpolation.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_mixup_intro.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/tests/test_narrated_scene.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/tests/test_narration.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/tests/test_prediction_behavior.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_progressive_captions.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_regularization.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_voiceover.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tools/prepare_captions.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tools/prepare_voiceover.py",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/voiceover.json",
+        "kind": "modified",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/mixup_visuals/english_sync.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/mixup_visuals/evidence_visuals.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/scene10_experiments.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/scene11_evidence.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/scene12_conclusion.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/scripts/Mixup_Scene_Specification_EN.md",
+        "kind": "new",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/scripts/english_sync_01_05.json",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/scripts/english_sync_06_12.json",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/scripts/english_timeline.json",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/english_scene_fixture.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_combine_preview.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_english_scenes_06_12.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_english_sync.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_english_voiceover.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_rate_survey.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_scene04_timing.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/tests/test_scene05_timing.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": true
+      },
+      {
+        "path": "Visualization/tests/test_scene06_extension.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_video_timeline.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tests/test_voiceover_append.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tools/append_voiceover.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tools/check_english.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tools/check_english_timeline.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tools/combine_preview.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tools/diagnose_english_tts.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tools/review_english_audio.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      },
+      {
+        "path": "Visualization/tools/survey_english_rates.py",
+        "kind": "new",
+        "preexisting_uncommitted_edits": false
+      }
+    ],
+    "other_current_dirty_paths_not_attributed_to_task": [
+      "Visualization/mixup_visuals/augmentation_visuals.py",
+      "Visualization/mixup_visuals/components.py",
+      "Visualization/mixup_visuals/decision_plot.py",
+      "Visualization/mixup_visuals/generalization_models.py",
+      "Visualization/mixup_visuals/generalization_visuals.py",
+      "Visualization/mixup_visuals/input_interpolation.py",
+      "Visualization/mixup_visuals/label_interpolation.py",
+      "Visualization/mixup_visuals/mixup_intro.py",
+      "Visualization/mixup_visuals/prediction_behavior.py",
+      "Visualization/mixup_visuals/regularization.py",
+      "Visualization/mixup_visuals/theme.py",
+      "Visualization/assets/xray/",
+      "Visualization/mixup_visuals/video_timeline.py",
+      "Visualization/mixup_visuals/voiceover_append.py",
+      "Visualization/reports/"
+    ],
+    "scope_note": "Git status is current state, not proof that all dirty changes were introduced here. Known pre-existing edits are identified and preserved in place.",
+    "reused_modules": [
+      "SceneNarration/load_narrations",
+      "VoiceoverSettings/ensure_voiceover/cache_key",
+      "word_alignment source mapping and checksum validation",
+      "split_caption_cues",
+      "NarratedScene audio/captions/phrase_time/play_speech",
+      "english_sync shared beat helpers",
+      "existing visual components, image resources, graphs and formula constructors",
+      "render.py shared workflow"
+    ],
+    "replaced_policies": [
+      "Narration and subtitles use the exact official English Narration.",
+      "Old ban on TTS/audio regeneration superseded by authorized English edge-tts generation.",
+      "Video allocations follow the consecutive 00–12 timeline; Scene06 includes its new ending.",
+      "Whole-scene animation stretching replaced by actual phrase anchors and concurrent effects.",
+      "Per-scene speech rates and post-production retiming prohibited; common config owns voice/rate/pitch/volume.",
+      "Render requires valid signed cache; metadata repair is an explicit preparation action."
+    ],
+    "speech_only_pronunciations": {
+      "ERM": "E R M",
+      "RGB": "R G B",
+      "CIFAR-10": "see far ten",
+      "CIFAR-100": "see far one hundred",
+      "PreAct": "Pre Act",
+      "ResNet-18": "Rez Net eighteen",
+      "WideResNet": "Wide Rez Net",
+      "DenseNet": "Dense Net",
+      "L1": "L one",
+      "L2": "L two"
+    },
+    "recorded_test_logs": [
+      {
+        "path": "media\\english\\pytest-final-guard.log",
+        "summary": "22 passed, 1 warning in 3.08s",
+        "modified_at_utc": "2026-12-07T09:06:21.510062+00:00"
+      },
+      {
+        "path": "media\\english\\pytest-final.log",
+        "summary": "254 passed, 96 warnings in 98.42s (0:01:38)",
+        "modified_at_utc": "2026-12-07T08:57:33.682905+00:00"
+      }
+    ],
+    "generated_artifacts": [
+      "assets/voiceover_en/ (English audio, alignment, subtitles, survey and service diagnostics)",
+      "media/english/ (final audiovisual previews and measured render metadata)",
+      "media/english_preflight/ (separate silent motion review artifacts)",
+      "reports/English_Migration_Report.md",
+      "reports/English_Migration_Report.json",
+      "reports/english_quality.json",
+      "reports/timeline_check.json"
+    ]
+  },
+  "service_diagnostics": {
+    "voice": "en-US-AndrewMultilingualNeural",
+    "language": "en-US",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "volume": "+0%",
+    "text": "In machine learning, our goal is to build models that make accurate predictions on unseen data.",
+    "final_cache_modified": false,
+    "requests": [
+      {
+        "boundary": "WordBoundary",
+        "metadata_events": 16,
+        "audio_bytes": 37296,
+        "decoded_seconds": 6.216
+      },
+      {
+        "boundary": "SentenceBoundary",
+        "metadata_events": 1,
+        "audio_bytes": 36720,
+        "decoded_seconds": 6.12
+      }
+    ],
+    "voice_catalog": {
+      "count": 315,
+      "requested_voice": [
+        {
+          "Name": "Microsoft Server Speech Text to Speech Voice (en-US, AndrewMultilingualNeural)",
+          "ShortName": "en-US-AndrewMultilingualNeural",
+          "Gender": "Male",
+          "Locale": "en-US",
+          "LocaleName": "English (United States)",
+          "SuggestedCodec": "audio-24khz-48kbitrate-mono-mp3",
+          "FriendlyName": "Microsoft AndrewMultilingual Online (Natural) - English (United States)",
+          "Status": "GA",
+          "VoiceTag": {
+            "ContentCategories": [
+              "Conversation",
+              "Copilot"
+            ],
+            "VoicePersonalities": [
+              "Warm",
+              "Confident",
+              "Authentic",
+              "Honest"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "network_attempt_errors": [
+    {
+      "scene": 6,
+      "rate": "+5%",
+      "error": "ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md"
+    },
+    {
+      "scene": 10,
+      "rate": "+0%",
+      "error": "ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
+      "attempt": 1,
+      "recorded_at_utc": "2026-12-06T21:00:12.550756+00:00"
+    },
+    {
+      "scene": 6,
+      "rate": "+10%",
+      "error": "ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
+      "attempt": 1,
+      "recorded_at_utc": "2026-12-06T21:04:28.838190+00:00"
+    },
+    {
+      "scene": 6,
+      "rate": "+10%",
+      "error": "ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
+      "attempt": 2,
+      "recorded_at_utc": "2026-12-06T21:04:49.367125+00:00"
+    }
+  ],
+  "timeline_schedule_checks": [
+    {
+      "scene": 6,
+      "status": "schedule passed",
+      "error": null,
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "+0%",
+      "audio_seconds": 59.856,
+      "target_seconds": 50.0,
+      "allocated_video_seconds": 50.0,
+      "provisional_video_seconds": 60.456,
+      "extra_allocation_required_seconds": 10.456000000000003,
+      "elapsed_seconds": 60.46666656666666,
+      "video_seconds": 60.456,
+      "provisional_budget": true,
+      "schedule_error": null,
+      "last_word_end_seconds": 59.4875,
+      "last_motion_end_seconds": 57.133333223333324,
+      "static_after_audio_seconds": 0.6000000000000014,
+      "holds_longer_than_four_seconds": [
+        {
+          "nominal_boundary": 15.8,
+          "speech_boundary": 24.6125,
+          "start": 18.79999995,
+          "end": 24.599999959999998,
+          "wait_seconds": 5.800000009999998
+        },
+        {
+          "nominal_boundary": 47,
+          "speech_boundary": 54.525,
+          "start": 49.33333322333333,
+          "end": 54.53333323333332,
+          "wait_seconds": 5.200000009999997
+        }
+      ],
+      "holds": [
+        {
+          "nominal_boundary": 1.4,
+          "speech_boundary": 1.2125,
+          "start": 0.5999999899999999,
+          "end": 1.2,
+          "wait_seconds": 0.60000001
+        },
+        {
+          "nominal_boundary": 3,
+          "speech_boundary": 2.2875,
+          "start": 1.5333333233333333,
+          "end": 2.2666666666666666,
+          "wait_seconds": 0.7333333433333333
+        },
+        {
+          "nominal_boundary": 4.2,
+          "speech_boundary": 4.3,
+          "start": 2.8666666566666663,
+          "end": 4.266666666666666,
+          "wait_seconds": 1.4000000099999994
+        },
+        {
+          "nominal_boundary": 6,
+          "speech_boundary": 6.2875,
+          "start": 5.333333313333333,
+          "end": 6.266666656666667,
+          "wait_seconds": 0.9333333433333335
+        },
+        {
+          "nominal_boundary": 6.8,
+          "speech_boundary": 7.8875,
+          "start": 6.666666646666667,
+          "end": 7.866666656666667,
+          "wait_seconds": 1.2000000100000001
+        },
+        {
+          "nominal_boundary": 8,
+          "speech_boundary": 11.125,
+          "start": 8.79999997,
+          "end": 11.133333313333333,
+          "wait_seconds": 2.333333343333333
+        },
+        {
+          "nominal_boundary": 15,
+          "speech_boundary": 15.5125,
+          "start": 13.666666616666665,
+          "end": 15.533333293333332,
+          "wait_seconds": 1.8666666766666662
+        },
+        {
+          "nominal_boundary": 15.4,
+          "speech_boundary": 18.55,
+          "start": 15.799999949999998,
+          "end": 18.53333329333333,
+          "wait_seconds": 2.7333333433333333
+        },
+        {
+          "nominal_boundary": 15.8,
+          "speech_boundary": 24.6125,
+          "start": 18.79999995,
+          "end": 24.599999959999998,
+          "wait_seconds": 5.800000009999998
+        },
+        {
+          "nominal_boundary": 18.0,
+          "speech_boundary": 26.8625,
+          "start": 25.733333273333333,
+          "end": 26.866666616666667,
+          "wait_seconds": 1.1333333433333337
+        },
+        {
+          "nominal_boundary": 23,
+          "speech_boundary": 31.9,
+          "start": 29.19999992,
+          "end": 31.866666596666665,
+          "wait_seconds": 2.666666676666665
+        },
+        {
+          "nominal_boundary": 30,
+          "speech_boundary": 38.225,
+          "start": 34.666666576666664,
+          "end": 38.199999919999996,
+          "wait_seconds": 3.5333333433333323
+        },
+        {
+          "nominal_boundary": 32.5,
+          "speech_boundary": 39.0625,
+          "start": 38.86666656666666,
+          "end": 39.066666576666655,
+          "wait_seconds": 0.20000000999999656
+        },
+        {
+          "nominal_boundary": 35.8,
+          "speech_boundary": 40.3,
+          "start": 40.066666566666655,
+          "end": 40.26666657666665,
+          "wait_seconds": 0.20000000999999656
+        },
+        {
+          "nominal_boundary": 37.7,
+          "speech_boundary": 41.1,
+          "start": 40.73333323333332,
+          "end": 41.066666576666655,
+          "wait_seconds": 0.33333334333333653
+        },
+        {
+          "nominal_boundary": 40,
+          "speech_boundary": 43.125,
+          "start": 41.93333323333332,
+          "end": 43.13333324333332,
+          "wait_seconds": 1.2000000099999966
+        },
+        {
+          "nominal_boundary": 43.52,
+          "speech_boundary": 48.525,
+          "start": 45.93333322333332,
+          "end": 48.53333323333332,
+          "wait_seconds": 2.6000000100000022
+        },
+        {
+          "nominal_boundary": 47,
+          "speech_boundary": 54.525,
+          "start": 49.33333322333333,
+          "end": 54.53333323333332,
+          "wait_seconds": 5.200000009999997
+        },
+        {
+          "nominal_boundary": 48.5,
+          "speech_boundary": 56.825,
+          "start": 55.19999988999999,
+          "end": 56.79999989999999,
+          "wait_seconds": 1.6000000100000022
+        },
+        {
+          "nominal_boundary": 50,
+          "speech_boundary": 60.456,
+          "start": 57.133333223333324,
+          "end": 60.46666656666666,
+          "wait_seconds": 3.3333333433333365
+        }
+      ],
+      "events": [
+        {
+          "start": 0.0,
+          "end": 0.5999999899999999,
+          "kind": "animation",
+          "animations": [
+            "FadeOut",
+            "FadeIn",
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 0.5999999899999999,
+          "end": 1.2,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 1.2,
+          "end": 1.5333333233333333,
+          "kind": "animation",
+          "animations": [
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 1.5333333233333333,
+          "end": 2.2666666666666666,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 2.2666666666666666,
+          "end": 2.8666666566666663,
+          "kind": "animation",
+          "animations": [
+            "Indicate"
+          ]
+        },
+        {
+          "start": 2.8666666566666663,
+          "end": 4.266666666666666,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 4.266666666666666,
+          "end": 4.933333323333333,
+          "kind": "animation",
+          "animations": [
+            "Indicate",
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 4.933333323333333,
+          "end": 5.333333313333333,
+          "kind": "animation",
+          "animations": [
+            "_AnimationBuilder"
+          ]
+        },
+        {
+          "start": 5.333333313333333,
+          "end": 6.266666656666667,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 6.266666656666667,
+          "end": 6.666666646666667,
+          "kind": "animation",
+          "animations": [
+            "Indicate"
+          ]
+        },
+        {
+          "start": 6.666666646666667,
+          "end": 7.866666656666667,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 7.866666656666667,
+          "end": 8.533333313333333,
+          "kind": "animation",
+          "animations": [
+            "Transform",
+            "Indicate"
+          ]
+        },
+        {
+          "start": 8.533333313333333,
+          "end": 8.79999997,
+          "kind": "animation",
+          "animations": [
+            "_AnimationBuilder"
+          ]
+        },
+        {
+          "start": 8.79999997,
+          "end": 11.133333313333333,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 11.133333313333333,
+          "end": 12.133333303333332,
+          "kind": "animation",
+          "animations": [
+            "FadeOut",
+            "FadeOut",
+            "FadeOut",
+            "FadeOut",
+            "Transform",
+            "_AnimationBuilder",
+            "_AnimationBuilder",
+            "_AnimationBuilder",
+            "Transform",
+            "_AnimationBuilder"
+          ]
+        },
+        {
+          "start": 12.133333303333332,
+          "end": 12.933333293333332,
+          "kind": "animation",
+          "animations": [
+            "FadeIn",
+            "FadeIn",
+            "Write"
+          ]
+        },
+        {
+          "start": 12.933333293333332,
+          "end": 13.666666616666665,
+          "kind": "animation",
+          "animations": [
+            "Write"
+          ]
+        },
+        {
+          "start": 13.666666616666665,
+          "end": 15.533333293333332,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 15.533333293333332,
+          "end": 15.799999949999998,
+          "kind": "animation",
+          "animations": [
+            "Indicate",
+            "Indicate"
+          ]
+        },
+        {
+          "start": 15.799999949999998,
+          "end": 18.53333329333333,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 18.53333329333333,
+          "end": 18.79999995,
+          "kind": "animation",
+          "animations": [
+            "Indicate",
+            "Indicate"
+          ]
+        },
+        {
+          "start": 18.79999995,
+          "end": 24.599999959999998,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 24.599999959999998,
+          "end": 25.399999949999998,
+          "kind": "animation",
+          "animations": [
+            "Transform",
+            "Transform",
+            "Transform"
+          ]
+        },
+        {
+          "start": 25.399999949999998,
+          "end": 25.733333273333333,
+          "kind": "animation",
+          "animations": [
+            "Indicate",
+            "Indicate"
+          ]
+        },
+        {
+          "start": 25.733333273333333,
+          "end": 26.866666616666667,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 26.866666616666667,
+          "end": 27.666666606666666,
+          "kind": "animation",
+          "animations": [
+            "Transform",
+            "Transform"
+          ]
+        },
+        {
+          "start": 27.666666606666666,
+          "end": 27.99999993,
+          "kind": "animation",
+          "animations": [
+            "Indicate",
+            "Indicate"
+          ]
+        },
+        {
+          "start": 27.99999993,
+          "end": 29.19999992,
+          "kind": "animation",
+          "animations": [
+            "Create",
+            "FadeIn",
+            "FadeIn",
+            "TransformFromCopy",
+            "TransformFromCopy"
+          ]
+        },
+        {
+          "start": 29.19999992,
+          "end": 31.866666596666665,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 31.866666596666665,
+          "end": 33.93333325333333,
+          "kind": "animation",
+          "animations": [
+            "FadeOut",
+            "FadeOut",
+            "FadeOut",
+            "FadeOut",
+            "FadeOut",
+            "FadeOut",
+            "Transform",
+            "_AnimationBuilder",
+            "_AnimationBuilder",
+            "_AnimationBuilder",
+            "ReplacementTransform"
+          ]
+        },
+        {
+          "start": 33.93333325333333,
+          "end": 34.666666576666664,
+          "kind": "animation",
+          "animations": [
+            "Indicate",
+            "Indicate"
+          ]
+        },
+        {
+          "start": 34.666666576666664,
+          "end": 38.199999919999996,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 38.199999919999996,
+          "end": 38.46666657666666,
+          "kind": "animation",
+          "animations": [
+            "FadeIn",
+            "FadeIn",
+            "Transform"
+          ]
+        },
+        {
+          "start": 38.46666657666666,
+          "end": 38.86666656666666,
+          "kind": "animation",
+          "animations": [
+            "_AnimationBuilder"
+          ]
+        },
+        {
+          "start": 38.86666656666666,
+          "end": 39.066666576666655,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 39.066666576666655,
+          "end": 40.066666566666655,
+          "kind": "animation",
+          "animations": [
+            "_AnimationBuilder"
+          ]
+        },
+        {
+          "start": 40.066666566666655,
+          "end": 40.26666657666665,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 40.26666657666665,
+          "end": 40.73333323333332,
+          "kind": "animation",
+          "animations": [
+            "_AnimationBuilder"
+          ]
+        },
+        {
+          "start": 40.73333323333332,
+          "end": 41.066666576666655,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 41.066666576666655,
+          "end": 41.93333323333332,
+          "kind": "animation",
+          "animations": [
+            "_AnimationBuilder"
+          ]
+        },
+        {
+          "start": 41.93333323333332,
+          "end": 43.13333324333332,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 43.13333324333332,
+          "end": 44.73333323333332,
+          "kind": "animation",
+          "animations": [
+            "FadeOut",
+            "FadeOut",
+            "FadeOut",
+            "Transform",
+            "_AnimationBuilder",
+            "_AnimationBuilder",
+            "FadeIn",
+            "FadeIn",
+            "FadeIn",
+            "FadeIn",
+            "FadeIn",
+            "FadeIn",
+            "Create"
+          ]
+        },
+        {
+          "start": 44.73333323333332,
+          "end": 45.93333322333332,
+          "kind": "animation",
+          "animations": [
+            "Indicate",
+            "Indicate",
+            "Indicate"
+          ]
+        },
+        {
+          "start": 45.93333322333332,
+          "end": 48.53333323333332,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 48.53333323333332,
+          "end": 49.33333322333333,
+          "kind": "animation",
+          "animations": [
+            "FadeIn",
+            "Indicate"
+          ]
+        },
+        {
+          "start": 49.33333322333333,
+          "end": 54.53333323333332,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 54.53333323333332,
+          "end": 55.19999988999999,
+          "kind": "animation",
+          "animations": [
+            "FadeOut",
+            "FadeOut",
+            "FadeIn",
+            "FadeIn",
+            "_AnimationBuilder",
+            "_AnimationBuilder",
+            "_AnimationBuilder",
+            "FadeIn",
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 55.19999988999999,
+          "end": 56.79999989999999,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 56.79999989999999,
+          "end": 57.133333223333324,
+          "kind": "animation",
+          "animations": [
+            "Write"
+          ]
+        },
+        {
+          "start": 57.133333223333324,
+          "end": 60.46666656666666,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        }
+      ],
+      "sync_events": [
+        {
+          "phrase": "new image",
+          "occurrence": 1,
+          "start": 1.2125,
+          "end": 1.8875,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Labeling it as a cat",
+          "occurrence": 1,
+          "start": 2.2875,
+          "end": 3.4125,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "information from the dog image",
+          "occurrence": 1,
+          "start": 4.3,
+          "end": 5.8875,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Labeling it as a dog",
+          "occurrence": 1,
+          "start": 6.2875,
+          "end": 7.3125,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "fail to reflect",
+          "occurrence": 1,
+          "start": 7.8875,
+          "end": 9.0125,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "So Mixup combines",
+          "occurrence": 1,
+          "start": 11.125,
+          "end": 12.3125,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Since CIFAR-10",
+          "occurrence": 1,
+          "start": 15.5125,
+          "end": 16.7625,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "our label vector has ten elements",
+          "occurrence": 1,
+          "start": 18.55,
+          "end": 20.4625,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "0.7 to the cat class",
+          "occurrence": 1,
+          "start": 24.6125,
+          "end": 26.475,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "0.3 to the dog class",
+          "occurrence": 1,
+          "start": 26.8625,
+          "end": 29.025,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Instead of asking",
+          "occurrence": 1,
+          "start": 31.9,
+          "end": 32.7125,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "The key",
+          "occurrence": 1,
+          "start": 38.225,
+          "end": 38.6375,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "inputs and labels",
+          "occurrence": 1,
+          "start": 39.0625,
+          "end": 40.1,
+          "matches": 2,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "mixed using",
+          "occurrence": 1,
+          "start": 40.3,
+          "end": 41.1,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "exactly the same lambda",
+          "occurrence": 1,
+          "start": 41.1,
+          "end": 42.7375,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "We then train",
+          "occurrence": 1,
+          "start": 43.125,
+          "end": 43.7375,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "The network architecture",
+          "occurrence": 1,
+          "start": 48.525,
+          "end": 49.8125,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "But why choose",
+          "occurrence": 1,
+          "start": 54.525,
+          "end": 55.3,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Does Mixup always",
+          "occurrence": 1,
+          "start": 56.825,
+          "end": 57.975,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        }
+      ],
+      "limits": "Schedule-only diagnostic. No audiovisual playback, pronunciation or subtitle-layout validation."
+    },
+    {
+      "scene": 10,
+      "status": "schedule passed",
+      "error": null,
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "+0%",
+      "audio_seconds": 48.792,
+      "target_seconds": 40.0,
+      "allocated_video_seconds": 40.0,
+      "provisional_video_seconds": 49.392,
+      "extra_allocation_required_seconds": 9.392000000000003,
+      "elapsed_seconds": 49.39999996999999,
+      "video_seconds": 49.392,
+      "provisional_budget": true,
+      "schedule_error": null,
+      "last_word_end_seconds": 48.4125,
+      "last_motion_end_seconds": 47.39999995999999,
+      "static_after_audio_seconds": 0.6000000000000014,
+      "holds_longer_than_four_seconds": [
+        {
+          "nominal_boundary": 7,
+          "speech_boundary": 7.1625,
+          "start": 0.6666666566666666,
+          "end": 7.133333333333333,
+          "wait_seconds": 6.466666676666666
+        },
+        {
+          "nominal_boundary": 8,
+          "speech_boundary": 13.9625,
+          "start": 7.933333323333333,
+          "end": 13.933333333333334,
+          "wait_seconds": 6.000000010000001
+        },
+        {
+          "nominal_boundary": 15,
+          "speech_boundary": 23.9125,
+          "start": 19.199999990000002,
+          "end": 23.933333333333337,
+          "wait_seconds": 4.733333343333335
+        },
+        {
+          "nominal_boundary": 20,
+          "speech_boundary": 30.8625,
+          "start": 26.866666646666673,
+          "end": 30.866666656666673,
+          "wait_seconds": 4.000000010000001
+        }
+      ],
+      "holds": [
+        {
+          "nominal_boundary": 7,
+          "speech_boundary": 7.1625,
+          "start": 0.6666666566666666,
+          "end": 7.133333333333333,
+          "wait_seconds": 6.466666676666666
+        },
+        {
+          "nominal_boundary": 8,
+          "speech_boundary": 13.9625,
+          "start": 7.933333323333333,
+          "end": 13.933333333333334,
+          "wait_seconds": 6.000000010000001
+        },
+        {
+          "nominal_boundary": 9,
+          "speech_boundary": 16.55,
+          "start": 14.466666656666668,
+          "end": 16.533333333333335,
+          "wait_seconds": 2.0666666766666673
+        },
+        {
+          "nominal_boundary": 10,
+          "speech_boundary": 17.6375,
+          "start": 17.06666665666667,
+          "end": 17.666666666666668,
+          "wait_seconds": 0.6000000099999987
+        },
+        {
+          "nominal_boundary": 11,
+          "speech_boundary": 18.7,
+          "start": 18.199999990000002,
+          "end": 18.666666666666668,
+          "wait_seconds": 0.46666667666666584
+        },
+        {
+          "nominal_boundary": 15,
+          "speech_boundary": 23.9125,
+          "start": 19.199999990000002,
+          "end": 23.933333333333337,
+          "wait_seconds": 4.733333343333335
+        },
+        {
+          "nominal_boundary": 18,
+          "speech_boundary": 26.35,
+          "start": 25.26666664666667,
+          "end": 26.33333332333334,
+          "wait_seconds": 1.0666666766666673
+        },
+        {
+          "nominal_boundary": 20,
+          "speech_boundary": 30.8625,
+          "start": 26.866666646666673,
+          "end": 30.866666656666673,
+          "wait_seconds": 4.000000010000001
+        },
+        {
+          "nominal_boundary": 22,
+          "speech_boundary": 32.4,
+          "start": 31.19999998000001,
+          "end": 32.399999990000005,
+          "wait_seconds": 1.2000000099999966
+        },
+        {
+          "nominal_boundary": 25,
+          "speech_boundary": 33.975,
+          "start": 32.66666664666667,
+          "end": 33.999999990000006,
+          "wait_seconds": 1.3333333433333365
+        },
+        {
+          "nominal_boundary": 27,
+          "speech_boundary": 35.9625,
+          "start": 34.53333331333334,
+          "end": 35.933333323333336,
+          "wait_seconds": 1.4000000099999994
+        },
+        {
+          "nominal_boundary": 29,
+          "speech_boundary": 37.1875,
+          "start": 36.19999998,
+          "end": 37.19999999,
+          "wait_seconds": 1.0000000100000008
+        },
+        {
+          "nominal_boundary": 32,
+          "speech_boundary": 38.8375,
+          "start": 37.46666664666667,
+          "end": 38.866666656666666,
+          "wait_seconds": 1.4000000099999994
+        },
+        {
+          "nominal_boundary": 36,
+          "speech_boundary": 42.525,
+          "start": 40.399999959999995,
+          "end": 42.53333330333333,
+          "wait_seconds": 2.1333333433333337
+        },
+        {
+          "nominal_boundary": 39,
+          "speech_boundary": 46.8875,
+          "start": 43.19999995999999,
+          "end": 46.86666663666666,
+          "wait_seconds": 3.666666676666665
+        },
+        {
+          "nominal_boundary": 40,
+          "speech_boundary": 49.392,
+          "start": 47.39999995999999,
+          "end": 49.39999996999999,
+          "wait_seconds": 2.000000010000001
+        }
+      ],
+      "events": [
+        {
+          "start": 0.0,
+          "end": 0.6666666566666666,
+          "kind": "animation",
+          "animations": [
+            "FadeIn",
+            "FadeIn",
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 0.6666666566666666,
+          "end": 7.133333333333333,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 7.133333333333333,
+          "end": 7.933333323333333,
+          "kind": "animation",
+          "animations": [
+            "Transform",
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 7.933333323333333,
+          "end": 13.933333333333334,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 13.933333333333334,
+          "end": 14.466666656666668,
+          "kind": "animation",
+          "animations": [
+            "Indicate"
+          ]
+        },
+        {
+          "start": 14.466666656666668,
+          "end": 16.533333333333335,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 16.533333333333335,
+          "end": 17.06666665666667,
+          "kind": "animation",
+          "animations": [
+            "Indicate"
+          ]
+        },
+        {
+          "start": 17.06666665666667,
+          "end": 17.666666666666668,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 17.666666666666668,
+          "end": 18.199999990000002,
+          "kind": "animation",
+          "animations": [
+            "Indicate"
+          ]
+        },
+        {
+          "start": 18.199999990000002,
+          "end": 18.666666666666668,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 18.666666666666668,
+          "end": 19.199999990000002,
+          "kind": "animation",
+          "animations": [
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 19.199999990000002,
+          "end": 23.933333333333337,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 23.933333333333337,
+          "end": 24.599999990000004,
+          "kind": "animation",
+          "animations": [
+            "GrowFromEdge",
+            "GrowFromEdge",
+            "GrowFromEdge",
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 24.599999990000004,
+          "end": 25.26666664666667,
+          "kind": "animation",
+          "animations": [
+            "GrowFromEdge",
+            "GrowFromEdge",
+            "GrowFromEdge",
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 25.26666664666667,
+          "end": 26.33333332333334,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 26.33333332333334,
+          "end": 26.866666646666673,
+          "kind": "animation",
+          "animations": [
+            "Indicate"
+          ]
+        },
+        {
+          "start": 26.866666646666673,
+          "end": 30.866666656666673,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 30.866666656666673,
+          "end": 31.19999998000001,
+          "kind": "animation",
+          "animations": [
+            "Indicate"
+          ]
+        },
+        {
+          "start": 31.19999998000001,
+          "end": 32.399999990000005,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 32.399999990000005,
+          "end": 32.66666664666667,
+          "kind": "animation",
+          "animations": [
+            "Indicate",
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 32.66666664666667,
+          "end": 33.999999990000006,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 33.999999990000006,
+          "end": 34.53333331333334,
+          "kind": "animation",
+          "animations": [
+            "Indicate"
+          ]
+        },
+        {
+          "start": 34.53333331333334,
+          "end": 35.933333323333336,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 35.933333323333336,
+          "end": 36.19999998,
+          "kind": "animation",
+          "animations": [
+            "Indicate"
+          ]
+        },
+        {
+          "start": 36.19999998,
+          "end": 37.19999999,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 37.19999999,
+          "end": 37.46666664666667,
+          "kind": "animation",
+          "animations": [
+            "Indicate",
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 37.46666664666667,
+          "end": 38.866666656666666,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 38.866666656666666,
+          "end": 39.333333313333334,
+          "kind": "animation",
+          "animations": [
+            "FadeOut",
+            "FadeOut",
+            "Transform",
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 39.333333313333334,
+          "end": 39.866666636666665,
+          "kind": "animation",
+          "animations": [
+            "GrowFromEdge",
+            "GrowFromEdge",
+            "GrowFromEdge",
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 39.866666636666665,
+          "end": 40.399999959999995,
+          "kind": "animation",
+          "animations": [
+            "GrowFromEdge",
+            "GrowFromEdge",
+            "GrowFromEdge",
+            "FadeIn"
+          ]
+        },
+        {
+          "start": 40.399999959999995,
+          "end": 42.53333330333333,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 42.53333330333333,
+          "end": 43.19999995999999,
+          "kind": "animation",
+          "animations": [
+            "Indicate"
+          ]
+        },
+        {
+          "start": 43.19999995999999,
+          "end": 46.86666663666666,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        },
+        {
+          "start": 46.86666663666666,
+          "end": 47.39999995999999,
+          "kind": "animation",
+          "animations": [
+            "FadeOut",
+            "FadeOut",
+            "FadeOut",
+            "FadeOut"
+          ]
+        },
+        {
+          "start": 47.39999995999999,
+          "end": 49.39999996999999,
+          "kind": "wait",
+          "animations": [
+            "Wait"
+          ]
+        }
+      ],
+      "sync_events": [
+        {
+          "phrase": "On CIFAR-10 and CIFAR-100",
+          "occurrence": 1,
+          "start": 7.1625,
+          "end": 9.475,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "PreAct ResNet-18",
+          "occurrence": 1,
+          "start": 13.9625,
+          "end": 16.1,
+          "matches": 2,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "WideResNet",
+          "occurrence": 1,
+          "start": 16.55,
+          "end": 17.3,
+          "matches": 2,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "DenseNet",
+          "occurrence": 1,
+          "start": 17.6375,
+          "end": 18.2875,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "The models were trained",
+          "occurrence": 1,
+          "start": 18.7,
+          "end": 19.6875,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Let's look at the CIFAR-10 results",
+          "occurrence": 1,
+          "start": 23.9125,
+          "end": 25.9375,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "With PreAct ResNet-18",
+          "occurrence": 1,
+          "start": 26.35,
+          "end": 28.75,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "5.6",
+          "occurrence": 1,
+          "start": 30.8625,
+          "end": 32.05,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "4.2 percent",
+          "occurrence": 1,
+          "start": 32.4,
+          "end": 33.5625,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "With WideResNet",
+          "occurrence": 1,
+          "start": 33.975,
+          "end": 34.95,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "3.8",
+          "occurrence": 1,
+          "start": 35.9625,
+          "end": 36.8875,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "2.7 percent",
+          "occurrence": 1,
+          "start": 37.1875,
+          "end": 38.425,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Similar improvements",
+          "occurrence": 1,
+          "start": 38.8375,
+          "end": 39.8625,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "These results show",
+          "occurrence": 1,
+          "start": 42.525,
+          "end": 43.85,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "experimental settings studied",
+          "occurrence": 1,
+          "start": 46.8875,
+          "end": 48.4125,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        }
+      ],
+      "limits": "Schedule-only diagnostic. No audiovisual playback, pronunciation or subtitle-layout validation."
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "1.1. Empirical Risk Minimization",
+      "narration_word_count": 81,
+      "narration_paragraph_count": 5,
+      "narration_sha256": "0c0137e116b513f3d3663a93932979111d00479069fb981185cdc9bd5ab2429d",
+      "target_seconds": 35.0,
+      "allocated_video_seconds": 31,
+      "original_english_audio_seconds": 33.648,
+      "original_english_audio_evidence": "validated +0% audio cache",
+      "final_audio_seconds": 30.864,
+      "final_video_seconds": 30.999348958333332,
+      "difference_from_target_seconds": -4.000651041666668,
+      "synchronization_status": "metadata/encoded timing passed; visual/listening review recorded separately",
+      "issues": [],
+      "audio_path": "assets\\voiceover_en\\scene01\\b0eb646f29d98e353bf1fc7ce399cde2cf75b1b9e29e88b9cd993dc48c055dab\\narration.wav",
+      "words": 81,
+      "subtitle_cues": 10,
+      "last_word_end_seconds": 30.534083,
+      "end_observation_seconds": 0.465917000000001,
+      "video_frames": 465,
+      "frame_count_seconds": 31.0,
+      "frame_rate": 15.0,
+      "coded_audio_end_seconds": 30.890666666666668,
+      "coded_video_end_seconds": 30.999348958333332,
+      "coded_audio_clearance_seconds": 0.1086822916666641,
+      "duration_tolerance_seconds": 0.06666766666666667,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene01_erm.mp4",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_evidence": {
+        "visual_review": "sampled_frames_reviewed",
+        "visual_review_samples": 17,
+        "visual_review_times": [
+          3.0,
+          4.7330078125,
+          6.5330078125,
+          9.9330078125,
+          10.866341145833333,
+          11.266341145833334,
+          12.066341145833333,
+          12.5330078125,
+          16.5330078125,
+          19.999674479166668,
+          20.3330078125,
+          24.266341145833334,
+          24.466341145833333,
+          25.5330078125,
+          25.7330078125,
+          29.5330078125,
+          30.666015625
+        ],
+        "visual_review_artifacts": [
+          "Visualization\\media\\english\\final_review_01_06\\scene01_part1.png",
+          "Visualization\\media\\english\\final_review_01_06\\scene01_part2.png",
+          "Visualization\\media\\english\\final_review_01_06\\scene01_formula_pulses.png"
+        ],
+        "visual_review_report": "reports/final_visual_review_01_06.json",
+        "visual_review_limits": "Reviewed these decoded final +10% preview frames only, aligned with real word-trigger metadata. This is not complete playback or a listening/naturalness assessment."
+      }
+    },
+    {
+      "scene": 2,
+      "title": "1.2. Hạn chế của ERM",
+      "narration_word_count": 95,
+      "narration_paragraph_count": 6,
+      "narration_sha256": "1dec94f3cf22faf82ecb2a19b75c175976c629d55d72ca1f2b3a049f289f9771",
+      "target_seconds": 45.0,
+      "allocated_video_seconds": 39,
+      "original_english_audio_seconds": 41.4,
+      "original_english_audio_evidence": "validated +0% audio cache",
+      "final_audio_seconds": 38.136,
+      "final_video_seconds": 38.999348958333336,
+      "difference_from_target_seconds": -6.000651041666664,
+      "synchronization_status": "metadata/encoded timing passed; visual/listening review recorded separately",
+      "issues": [],
+      "audio_path": "assets\\voiceover_en\\scene02\\40f3f7af4d68893b0b703a71bc73bac45a63bc5bf967d96492116a4a0904fac4\\narration.wav",
+      "words": 95,
+      "subtitle_cues": 14,
+      "last_word_end_seconds": 37.806791,
+      "end_observation_seconds": 1.193209000000003,
+      "video_frames": 585,
+      "frame_count_seconds": 39.0,
+      "frame_rate": 15.0,
+      "coded_audio_end_seconds": 38.165333333333336,
+      "coded_video_end_seconds": 38.999348958333336,
+      "coded_audio_clearance_seconds": 0.8340156249999993,
+      "duration_tolerance_seconds": 0.06666766666666667,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene02_erm_limits.mp4",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_evidence": {
+        "visual_review": "sampled_frames_reviewed",
+        "visual_review_samples": 11,
+        "visual_review_times": [
+          3.533333333333333,
+          8.0,
+          14.5330078125,
+          17.866341145833335,
+          20.666341145833332,
+          24.466341145833333,
+          27.9330078125,
+          30.066015625,
+          34.466015625,
+          36.53268229166667,
+          38.53268229166667
+        ],
+        "visual_review_artifacts": [
+          "Visualization\\media\\english\\final_review_01_06\\scene02_part1.png",
+          "Visualization\\media\\english\\final_review_01_06\\scene02_part2.png"
+        ],
+        "visual_review_report": "reports/final_visual_review_01_06.json",
+        "visual_review_limits": "Reviewed these decoded final +10% preview frames only, aligned with real word-trigger metadata. This is not complete playback or a listening/naturalness assessment."
+      }
+    },
+    {
+      "scene": 3,
+      "title": "2.1. Từ Data Augmentation đến Mixup",
+      "narration_word_count": 103,
+      "narration_paragraph_count": 6,
+      "narration_sha256": "efc93f08c51c003a59c64f03e55bccfa6888dc8c2eb447c29bda898b500bc720",
+      "target_seconds": 45.0,
+      "allocated_video_seconds": 44,
+      "original_english_audio_seconds": 47.544,
+      "original_english_audio_evidence": "validated +0% audio cache",
+      "final_audio_seconds": 43.2,
+      "final_video_seconds": 43.998372395833336,
+      "difference_from_target_seconds": -1.0016276041666643,
+      "synchronization_status": "metadata/encoded timing passed; visual/listening review recorded separately",
+      "issues": [],
+      "audio_path": "assets\\voiceover_en\\scene03\\7a250cf4cbdca6ab9f48ac544dda182a7d6d43129770072addb199a796454bc4\\narration.wav",
+      "words": 103,
+      "subtitle_cues": 13,
+      "last_word_end_seconds": 42.863624,
+      "end_observation_seconds": 1.1363759999999985,
+      "video_frames": 660,
+      "frame_count_seconds": 44.0,
+      "frame_rate": 15.0,
+      "coded_audio_end_seconds": 43.221333333333334,
+      "coded_video_end_seconds": 43.998372395833336,
+      "coded_audio_clearance_seconds": 0.7770390625000019,
+      "duration_tolerance_seconds": 0.06666766666666667,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene03_augmentation.mp4",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_evidence": {
+        "visual_review": "sampled_frames_reviewed",
+        "visual_review_samples": 15,
+        "visual_review_times": [
+          3.0,
+          5.133333333333334,
+          6.333333333333333,
+          7.733333333333333,
+          10.7330078125,
+          14.066015625,
+          17.132682291666665,
+          18.532356770833335,
+          21.932356770833334,
+          26.265690104166666,
+          28.065690104166666,
+          32.53235677083333,
+          39.0650390625,
+          42.53170572916667,
+          43.6650390625
+        ],
+        "visual_review_artifacts": [
+          "Visualization\\media\\english\\final_review_01_06\\scene03_part1.png",
+          "Visualization\\media\\english\\final_review_01_06\\scene03_part2.png"
+        ],
+        "visual_review_report": "reports/final_visual_review_01_06.json",
+        "visual_review_limits": "Reviewed these decoded final +10% preview frames only, aligned with real word-trigger metadata. This is not complete playback or a listening/naturalness assessment."
+      }
+    },
+    {
+      "scene": 4,
+      "title": "2.2. Giới thiệu Mixup",
+      "narration_word_count": 121,
+      "narration_paragraph_count": 7,
+      "narration_sha256": "c356cce1d467225e412703dd7a1a9a6a4d366cda5693bb0e016e21f9e6772446",
+      "target_seconds": 45.0,
+      "allocated_video_seconds": 48,
+      "original_english_audio_seconds": 50.712,
+      "original_english_audio_evidence": "validated +0% audio cache",
+      "final_audio_seconds": 47.04,
+      "final_video_seconds": 47.999674479166664,
+      "difference_from_target_seconds": 2.9996744791666643,
+      "synchronization_status": "metadata/encoded timing passed; visual/listening review recorded separately",
+      "issues": [],
+      "audio_path": "assets\\voiceover_en\\scene04\\b445ca8cabf1a34fe922016e2826e0f39dec56b24393339d6ca12d62201d7243\\narration.wav",
+      "words": 121,
+      "subtitle_cues": 16,
+      "last_word_end_seconds": 46.704541,
+      "end_observation_seconds": 1.295459000000001,
+      "video_frames": 720,
+      "frame_count_seconds": 48.0,
+      "frame_rate": 15.0,
+      "coded_audio_end_seconds": 47.06133333333333,
+      "coded_video_end_seconds": 47.999674479166664,
+      "coded_audio_clearance_seconds": 0.9383411458333342,
+      "duration_tolerance_seconds": 0.06666766666666667,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene04_mixup_intro.mp4",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_evidence": {
+        "visual_review": "sampled_frames_reviewed",
+        "visual_review_samples": 18,
+        "visual_review_times": [
+          7.933333333333334,
+          12.533333333333333,
+          16.8,
+          18.8,
+          19.2,
+          19.733333333333334,
+          20.0,
+          20.733333333333334,
+          23.533333333333335,
+          27.2,
+          30.0,
+          33.4,
+          34.2,
+          35.2,
+          38.2,
+          41.066341145833334,
+          45.066341145833334,
+          47.5330078125
+        ],
+        "visual_review_artifacts": [
+          "Visualization\\media\\english\\final_review_01_06\\scene04_part1.png",
+          "Visualization\\media\\english\\final_review_01_06\\scene04_part2.png"
+        ],
+        "visual_review_report": "reports/final_visual_review_01_06.json",
+        "visual_review_limits": "Reviewed these decoded final +10% preview frames only, aligned with real word-trigger metadata. This is not complete playback or a listening/naturalness assessment."
+      }
+    },
+    {
+      "scene": 5,
+      "title": "3.1. Nội suy dữ liệu đầu vào – Input Interpolation",
+      "narration_word_count": 125,
+      "narration_paragraph_count": 8,
+      "narration_sha256": "e779f0a832e7d6148d8c6c659d9cda49739eef12cc6605aabf36b2f4675ef24f",
+      "target_seconds": 45.0,
+      "allocated_video_seconds": 46,
+      "original_english_audio_seconds": null,
+      "original_english_audio_evidence": "not measured for current source and pronunciation identity",
+      "final_audio_seconds": 45.6,
+      "final_video_seconds": 45.999348958333336,
+      "difference_from_target_seconds": 0.9993489583333357,
+      "synchronization_status": "metadata/encoded timing passed; visual/listening review recorded separately",
+      "issues": [],
+      "audio_path": "assets\\voiceover_en\\scene05\\07b052c46e2ffd3d57298bb5a1777f7e54c0907914d27f1044c7ebe640ee1ee7\\narration.wav",
+      "words": 125,
+      "subtitle_cues": 16,
+      "last_word_end_seconds": 45.25,
+      "end_observation_seconds": 0.75,
+      "video_frames": 690,
+      "frame_count_seconds": 46.0,
+      "frame_rate": 15.0,
+      "coded_audio_end_seconds": 45.632,
+      "coded_video_end_seconds": 45.999348958333336,
+      "coded_audio_clearance_seconds": 0.3673489583333378,
+      "duration_tolerance_seconds": 0.06666766666666667,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene05_input_interpolation.mp4",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_evidence": {
+        "visual_review": "sampled_frames_reviewed",
+        "visual_review_samples": 18,
+        "visual_review_times": [
+          2.0,
+          2.933333333333333,
+          6.4,
+          7.6,
+          10.533333333333333,
+          12.533333333333333,
+          16.733333333333334,
+          20.533333333333335,
+          22.6,
+          24.533333333333335,
+          27.2,
+          30.7330078125,
+          33.5330078125,
+          35.86634114583333,
+          39.46634114583333,
+          40.066341145833334,
+          42.066341145833334,
+          45.53268229166667
+        ],
+        "visual_review_artifacts": [
+          "Visualization\\media\\english\\final_review_01_06\\scene05_part1.png",
+          "Visualization\\media\\english\\final_review_01_06\\scene05_part2.png"
+        ],
+        "visual_review_report": "reports/final_visual_review_01_06.json",
+        "visual_review_limits": "Reviewed these decoded final +10% preview frames only, aligned with real word-trigger metadata. This is not complete playback or a listening/naturalness assessment."
+      }
+    },
+    {
+      "scene": 6,
+      "title": "3.2. Nội suy nhãn – Label Interpolation",
+      "narration_word_count": 191,
+      "narration_paragraph_count": 11,
+      "narration_sha256": "daa0b7203c6dc816e02e7b30bb3fb0ca09e372fcdbb9c521c8264ea9380ef203",
+      "target_seconds": 69.0,
+      "allocated_video_seconds": 69,
+      "original_english_audio_seconds": null,
+      "original_english_audio_evidence": "not measured for current source and pronunciation identity",
+      "final_audio_seconds": 67.528,
+      "final_video_seconds": 68.99869791666667,
+      "difference_from_target_seconds": -0.0013020833333285964,
+      "synchronization_status": "metadata/encoded timing passed; visual/listening review recorded separately",
+      "issues": [],
+      "audio_path": "assets\\voiceover_en\\scene06\\ba706aab888e6e8bebea60761b22675c8f2ad79b5eb20e33c1fc65552c4b4993\\narration.wav",
+      "words": 191,
+      "subtitle_cues": 23,
+      "last_word_end_seconds": 67.194749,
+      "end_observation_seconds": 1.8052509999999984,
+      "video_frames": 1035,
+      "frame_count_seconds": 69.0,
+      "frame_rate": 15.0,
+      "coded_audio_end_seconds": 67.56266666666667,
+      "coded_video_end_seconds": 68.99869791666667,
+      "coded_audio_clearance_seconds": 1.4360312499999992,
+      "duration_tolerance_seconds": 0.06666766666666667,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene06_label_interpolation.mp4",
+      "visual_review": "pending",
+      "listening_review": "pending",
+      "visual_review_evidence": {
+        "visual_review": "pending"
+      }
+    },
+    {
+      "scene": 7,
+      "title": "5.1. Cơ chế regularization của Mixup",
+      "narration_word_count": 146,
+      "narration_paragraph_count": 9,
+      "narration_sha256": "493eff9b59c63409c378959f88948d8adb9ef71cfc23dad8d690e044648538c0",
+      "target_seconds": 60.0,
+      "allocated_video_seconds": 58,
+      "original_english_audio_seconds": null,
+      "original_english_audio_evidence": "not measured for current source and pronunciation identity",
+      "final_audio_seconds": 57.456,
+      "final_video_seconds": 57.9990234375,
+      "difference_from_target_seconds": -2.0009765625,
+      "synchronization_status": "metadata/encoded timing passed; visual/listening review recorded separately",
+      "issues": [],
+      "audio_path": "assets\\voiceover_en\\scene07\\b9ad70a28cc490714d1a89865d01989c5cb13b76a2edda74be532b66d25248c7\\narration.wav",
+      "words": 146,
+      "subtitle_cues": 19,
+      "last_word_end_seconds": 57.125,
+      "end_observation_seconds": 0.875,
+      "video_frames": 870,
+      "frame_count_seconds": 58.0,
+      "frame_rate": 15.0,
+      "coded_audio_end_seconds": 57.49333333333333,
+      "coded_video_end_seconds": 57.9990234375,
+      "coded_audio_clearance_seconds": 0.5056901041666677,
+      "duration_tolerance_seconds": 0.06666766666666667,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene07_regularization.mp4",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_evidence": {
+        "visual_review": "sampled_frames_reviewed",
+        "visual_review_samples": 12,
+        "visual_review_times": [
+          1.0,
+          7.2,
+          10.066341145833333,
+          15.066015625,
+          21.266015625,
+          27.332682291666668,
+          34.13268229166667,
+          39.866015625,
+          43.53235677083333,
+          49.332356770833336,
+          55.93235677083333,
+          57.732356770833334
+        ],
+        "visual_review_artifact": "media\\english\\review_final_07_12\\scene07.contact.png"
+      }
+    },
+    {
+      "scene": 8,
+      "title": "5.2. Ảnh hưởng của Mixup đến hành vi dự đoán",
+      "narration_word_count": 122,
+      "narration_paragraph_count": 6,
+      "narration_sha256": "b552a0a585f27c6bfa08e3c6157be164955672bdb24496a32cc266d80c82ccd4",
+      "target_seconds": 45.0,
+      "allocated_video_seconds": 45,
+      "original_english_audio_seconds": null,
+      "original_english_audio_evidence": "not measured for current source and pronunciation identity",
+      "final_audio_seconds": 44.832,
+      "final_video_seconds": 44.999674479166664,
+      "difference_from_target_seconds": -0.0003255208333357018,
+      "synchronization_status": "metadata/encoded timing passed; visual/listening review recorded separately",
+      "issues": [],
+      "audio_path": "assets\\voiceover_en\\scene08\\f120b410b307bf20f701d0d42fd2effa153323bf129c3a2127ddb9e37a03b6dd\\narration.wav",
+      "words": 122,
+      "subtitle_cues": 15,
+      "last_word_end_seconds": 44.511375,
+      "end_observation_seconds": 0.488624999999999,
+      "video_frames": 675,
+      "frame_count_seconds": 45.0,
+      "frame_rate": 15.0,
+      "coded_audio_end_seconds": 44.864,
+      "coded_video_end_seconds": 44.999674479166664,
+      "coded_audio_clearance_seconds": 0.13567447916666708,
+      "duration_tolerance_seconds": 0.06666766666666667,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene08_prediction_behavior.mp4",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_evidence": {
+        "visual_review": "sampled_frames_reviewed",
+        "visual_review_samples": 12,
+        "visual_review_times": [
+          1.0,
+          5.0,
+          10.733333333333333,
+          12.5330078125,
+          17.7330078125,
+          19.1330078125,
+          21.466341145833333,
+          27.666341145833332,
+          30.266341145833334,
+          33.666341145833336,
+          38.5330078125,
+          44.86634114583333
+        ],
+        "visual_review_artifact": "media\\english\\review_final_07_12\\scene08.contact.png"
+      }
+    },
+    {
+      "scene": 9,
+      "title": "5.3. Từ Regularization đến Generalization",
+      "narration_word_count": 92,
+      "narration_paragraph_count": 6,
+      "narration_sha256": "1d5ad7019b1acf34829c17514b226c3a3aaca748ce22bb6e36345352f05d261d",
+      "target_seconds": 35.0,
+      "allocated_video_seconds": 39,
+      "original_english_audio_seconds": null,
+      "original_english_audio_evidence": "not measured for current source and pronunciation identity",
+      "final_audio_seconds": 38.136,
+      "final_video_seconds": 38.999348958333336,
+      "difference_from_target_seconds": 3.9993489583333357,
+      "synchronization_status": "metadata/encoded timing passed; visual/listening review recorded separately",
+      "issues": [],
+      "audio_path": "assets\\voiceover_en\\scene09\\b14fe9198f3f670088ef6500498af72ccb39d7dcf58b5cebb8e9aa6f44286d7b\\narration.wav",
+      "words": 92,
+      "subtitle_cues": 14,
+      "last_word_end_seconds": 37.784082,
+      "end_observation_seconds": 1.215918000000002,
+      "video_frames": 585,
+      "frame_count_seconds": 39.0,
+      "frame_rate": 15.0,
+      "coded_audio_end_seconds": 38.165333333333336,
+      "coded_video_end_seconds": 38.999348958333336,
+      "coded_audio_clearance_seconds": 0.8340156249999993,
+      "duration_tolerance_seconds": 0.06666766666666667,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene09_generalization.mp4",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_evidence": {
+        "visual_review": "sampled_frames_reviewed",
+        "visual_review_samples": 12,
+        "visual_review_times": [
+          1.0,
+          5.0,
+          10.8,
+          14.2,
+          15.533333333333333,
+          21.333333333333332,
+          24.0,
+          26.932682291666666,
+          29.732682291666666,
+          33.53268229166667,
+          36.53268229166667,
+          38.866015625
+        ],
+        "visual_review_artifact": "media\\english\\review_final_07_12\\scene09.contact.png"
+      }
+    },
+    {
+      "scene": 10,
+      "title": "6.1. Thực nghiệm trên CIFAR-10 và CIFAR-100",
+      "narration_word_count": 92,
+      "narration_paragraph_count": 8,
+      "narration_sha256": "6db41be1020a6ca495080e1e6eb4e2debbc3d2bff0c8972f502e53aa1866c994",
+      "target_seconds": 40.0,
+      "allocated_video_seconds": 45,
+      "original_english_audio_seconds": 48.792,
+      "original_english_audio_evidence": "validated +0% audio cache",
+      "final_audio_seconds": 44.736,
+      "final_video_seconds": 44.999348958333336,
+      "difference_from_target_seconds": 4.999348958333336,
+      "synchronization_status": "metadata/encoded timing passed; visual/listening review recorded separately",
+      "issues": [],
+      "audio_path": "assets\\voiceover_en\\scene10\\c786aa1be590f06abfc77a9b9fde391d1922d7d95ca3e70121820bdba876ce65\\narration.wav",
+      "words": 92,
+      "subtitle_cues": 14,
+      "last_word_end_seconds": 44.397708,
+      "end_observation_seconds": 0.6022919999999985,
+      "video_frames": 675,
+      "frame_count_seconds": 45.0,
+      "frame_rate": 15.0,
+      "coded_audio_end_seconds": 44.757333333333335,
+      "coded_video_end_seconds": 44.999348958333336,
+      "coded_audio_clearance_seconds": 0.2420156250000005,
+      "duration_tolerance_seconds": 0.06666766666666667,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene10_experiments.mp4",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_evidence": {
+        "visual_review": "sampled_frames_reviewed",
+        "visual_review_samples": 14,
+        "visual_review_times": [
+          1.0,
+          7.6,
+          13.8,
+          15.8,
+          16.8,
+          18.3330078125,
+          23.3330078125,
+          28.666341145833332,
+          30.1330078125,
+          33.46634114583333,
+          34.86634114583333,
+          36.86634114583333,
+          40.066341145833334,
+          44.73268229166667
+        ],
+        "visual_review_artifact": "media\\english\\review_final_07_12\\scene10.contact.png"
+      }
+    },
+    {
+      "scene": 11,
+      "title": "6.2. Liên hệ với tác dụng Regularization",
+      "narration_word_count": 61,
+      "narration_paragraph_count": 4,
+      "narration_sha256": "1c82e3ffee28fdf278609f1032e9b45deca652df70b05d17eadeb50a1e607d52",
+      "target_seconds": 25.0,
+      "allocated_video_seconds": 21,
+      "original_english_audio_seconds": null,
+      "original_english_audio_evidence": "not measured for current source and pronunciation identity",
+      "final_audio_seconds": 20.904,
+      "final_video_seconds": 21.0,
+      "difference_from_target_seconds": -4.0,
+      "synchronization_status": "metadata/encoded timing passed; visual/listening review recorded separately",
+      "issues": [],
+      "audio_path": "assets\\voiceover_en\\scene11\\bbf0ff88d070de32b93e5e40efca7bbabe497d43097a46daaf46a384a3823473\\narration.wav",
+      "words": 61,
+      "subtitle_cues": 8,
+      "last_word_end_seconds": 20.568207,
+      "end_observation_seconds": 0.431792999999999,
+      "video_frames": 315,
+      "frame_count_seconds": 21.0,
+      "frame_rate": 15.0,
+      "coded_audio_end_seconds": 20.928,
+      "coded_video_end_seconds": 21.0,
+      "coded_audio_clearance_seconds": 0.07199999999999918,
+      "duration_tolerance_seconds": 0.06666766666666667,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene11_evidence.mp4",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_evidence": {
+        "visual_review": "sampled_frames_reviewed",
+        "visual_review_samples": 12,
+        "visual_review_times": [
+          1.0,
+          3.0,
+          4.933333333333334,
+          7.0,
+          10.8,
+          12.333333333333334,
+          14.2,
+          15.6,
+          17.533333333333335,
+          19.8,
+          20.533333333333335,
+          20.933333333333334
+        ],
+        "visual_review_artifact": "media\\english\\review_final_07_12\\scene11.contact.png"
+      }
+    },
+    {
+      "scene": 12,
+      "title": "6.3. Kết luận",
+      "narration_word_count": 88,
+      "narration_paragraph_count": 5,
+      "narration_sha256": "c0376a28feb6d512c1c66ac3e5545f163610396d73bc95c04aca66359f506523",
+      "target_seconds": 30.0,
+      "allocated_video_seconds": 32,
+      "original_english_audio_seconds": null,
+      "original_english_audio_evidence": "not measured for current source and pronunciation identity",
+      "final_audio_seconds": 31.128,
+      "final_video_seconds": 32.0,
+      "difference_from_target_seconds": 2.0,
+      "synchronization_status": "metadata/encoded timing passed; visual/listening review recorded separately",
+      "issues": [],
+      "audio_path": "assets\\voiceover_en\\scene12\\b5d291ca019d399826d84b25107bbe422f123f7e9aaaadce4be04816c1e8de6c\\narration.wav",
+      "words": 88,
+      "subtitle_cues": 11,
+      "last_word_end_seconds": 30.806833,
+      "end_observation_seconds": 1.193166999999999,
+      "video_frames": 480,
+      "frame_count_seconds": 32.0,
+      "frame_rate": 15.0,
+      "coded_audio_end_seconds": 31.168,
+      "coded_video_end_seconds": 32.0,
+      "coded_audio_clearance_seconds": 0.8320000000000007,
+      "duration_tolerance_seconds": 0.06666766666666667,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene12_conclusion.mp4",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_evidence": {
+        "visual_review": "sampled_frames_reviewed",
+        "visual_review_samples": 12,
+        "visual_review_times": [
+          1.0,
+          3.7333333333333334,
+          7.733333333333333,
+          9.8,
+          12.333333333333334,
+          15.0,
+          19.8,
+          22.0,
+          24.733333333333334,
+          27.0,
+          30.133333333333333,
+          31.8
+        ],
+        "visual_review_artifact": "media\\english\\review_final_07_12\\scene12.contact.png"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "scene": 1,
+      "effect": "Reveal unseen Cat/Dog inputs and model predictions",
+      "english": "unseen data",
+      "occurrence": 1,
+      "english_phrase": "unseen data",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 4.272708,
+      "phrase_end_seconds": 5.102291,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 1,
+      "effect": "Reveal population and Expected Risk formula",
+      "english": "Ideally",
+      "occurrence": 1,
+      "english_phrase": "Ideally",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 8.102291,
+      "phrase_end_seconds": 8.681832,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 1,
+      "effect": "Pulse complete Expected Risk formula",
+      "english": "expected loss",
+      "occurrence": 1,
+      "english_phrase": "expected loss",
+      "source_occurrences": 2,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 10.636375,
+      "phrase_end_seconds": 11.647708,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 1,
+      "effect": "Pulse complete Expected Risk formula again",
+      "english": "true data distribution",
+      "occurrence": 1,
+      "english_phrase": "true data distribution",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 11.875,
+      "phrase_end_seconds": 13.102291,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 1,
+      "effect": "Emphasize unknown distribution",
+      "english": "But this distribution",
+      "occurrence": 1,
+      "english_phrase": "But this distribution",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 13.465916,
+      "phrase_end_seconds": 14.397749,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 1,
+      "effect": "Sample population into finite Training Set",
+      "english": "All we have",
+      "occurrence": 1,
+      "english_phrase": "All we have",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 16.147708,
+      "phrase_end_seconds": 16.738666,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 1,
+      "effect": "Recall Expected Risk objective",
+      "english": "instead of minimizing",
+      "occurrence": 1,
+      "english_phrase": "instead of minimizing",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 19.704541,
+      "phrase_end_seconds": 20.727291,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 1,
+      "effect": "Replace Expected Risk by complete Empirical Risk formula",
+      "english": "we minimize the average loss",
+      "occurrence": 1,
+      "english_phrase": "we minimize the average loss",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 23.579541,
+      "phrase_end_seconds": 25.25,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 1,
+      "effect": "Simultaneously pulse Training Set and Empirical Risk",
+      "english": "on the training set",
+      "occurrence": 1,
+      "english_phrase": "on the training set",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 25.25,
+      "phrase_end_seconds": 26.125,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 1,
+      "effect": "Reveal final ERM title",
+      "english": "Empirical Risk Minimization",
+      "occurrence": 1,
+      "english_phrase": "Empirical Risk Minimization",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 27.636375,
+      "phrase_end_seconds": 29.329541,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 1,
+      "effect": "Color ERM acronym",
+      "english": "ERM",
+      "occurrence": 1,
+      "english_phrase": "ERM",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 30.022708,
+      "phrase_end_seconds": 30.534083,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 2,
+      "effect": "Open two model panels and decision fields",
+      "english": "A high-capacity neural network",
+      "occurrence": 1,
+      "english_phrase": "A high-capacity neural network",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 6.738625,
+      "phrase_end_seconds": 8.147708,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 2,
+      "effect": "Verify both models at identical training points",
+      "english": "Both make correct predictions",
+      "occurrence": 1,
+      "english_phrase": "Both make correct predictions",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 17.090916,
+      "phrase_end_seconds": 18.477249,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 2,
+      "effect": "Reveal unobserved region, probe path and probability readouts",
+      "english": "But between those points",
+      "occurrence": 1,
+      "english_phrase": "But between those points",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 19.954541,
+      "phrase_end_seconds": 21.056791,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 2,
+      "effect": "Move both probes through smooth and oscillating predictions",
+      "english": "One changes its predictions smoothly",
+      "occurrence": 1,
+      "english_phrase": "One changes its predictions smoothly",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 23.147708,
+      "phrase_end_seconds": 25.102291,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 2,
+      "effect": "Emphasize unconstrained region and generalization limitation",
+      "english": "That's because ERM",
+      "occurrence": 1,
+      "english_phrase": "That's because ERM",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 27.670458,
+      "phrase_end_seconds": 28.761332,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 2,
+      "effect": "Merge panels into question handoff",
+      "english": "Low training error",
+      "occurrence": 2,
+      "english_phrase": "Low training error",
+      "source_occurrences": 2,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 32.818166,
+      "phrase_end_seconds": 33.659082,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 3,
+      "effect": "Pulse Data Augmentation heading",
+      "english": "data augmentation",
+      "occurrence": 1,
+      "english_phrase": "data augmentation",
+      "source_occurrences": 2,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 2.545458,
+      "phrase_end_seconds": 3.534082,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 3,
+      "effect": "Flip Cat image",
+      "english": "flipping",
+      "occurrence": 1,
+      "english_phrase": "flipping",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 4.875,
+      "phrase_end_seconds": 5.465916,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 3,
+      "effect": "Rotate Cat variant",
+      "english": "slightly rotating",
+      "occurrence": 1,
+      "english_phrase": "slightly rotating",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 5.784083,
+      "phrase_end_seconds": 6.965874,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 3,
+      "effect": "Resize Cat variant",
+      "english": "resizing",
+      "occurrence": 1,
+      "english_phrase": "resizing",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 7.340916,
+      "phrase_end_seconds": 7.909082,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 3,
+      "effect": "Reveal unchanged Cat label",
+      "english": "keep the same label",
+      "occurrence": 1,
+      "english_phrase": "keep the same label",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 10.102291,
+      "phrase_end_seconds": 11.159083,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 3,
+      "effect": "Compare Cat classification and X-ray orientation task",
+      "english": "But not every transformation",
+      "occurrence": 1,
+      "english_phrase": "But not every transformation",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 11.522708,
+      "phrase_end_seconds": 12.954541,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 3,
+      "effect": "Rotate example images by 180 degrees",
+      "english": "Rotating a cat image",
+      "occurrence": 1,
+      "english_phrase": "Rotating a cat image",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 15.193166,
+      "phrase_end_seconds": 16.204541,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 3,
+      "effect": "Reveal accepted Cat outcome",
+      "english": "preserve its label",
+      "occurrence": 1,
+      "english_phrase": "preserve its label",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 18.045458,
+      "phrase_end_seconds": 18.943166,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 3,
+      "effect": "Reveal X-ray warning without changing finding label",
+      "english": "inappropriate for an X-ray image",
+      "occurrence": 1,
+      "english_phrase": "inappropriate for an X-ray image",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 21.113625,
+      "phrase_end_seconds": 22.772749,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 3,
+      "effect": "Reveal Dataset-dependent principle",
+      "english": "dataset-dependent",
+      "occurrence": 1,
+      "english_phrase": "dataset-dependent",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 25.75,
+      "phrase_end_seconds": 26.613625,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 3,
+      "effect": "Reveal expert icon and transform choices",
+      "english": "requires domain expertise",
+      "occurrence": 1,
+      "english_phrase": "requires domain expertise",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 26.886375,
+      "phrase_end_seconds": 28.909083,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 3,
+      "effect": "Emphasize same-class labels",
+      "english": "individual samples",
+      "occurrence": 1,
+      "english_phrase": "individual samples",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 31.852291,
+      "phrase_end_seconds": 33.02275,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 3,
+      "effect": "Introduce Dog and combination question",
+      "english": "combine two samples directly",
+      "occurrence": 1,
+      "english_phrase": "combine two samples directly",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 41.056833,
+      "phrase_end_seconds": 42.863624,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 4,
+      "effect": "Pulse Mixup heading",
+      "english": "called Mixup",
+      "occurrence": 1,
+      "english_phrase": "called Mixup",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 7.647708,
+      "phrase_end_seconds": 8.374999,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 4,
+      "effect": "Reveal blended input",
+      "english": "creates new training examples",
+      "occurrence": 1,
+      "english_phrase": "creates new training examples",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 11.704541,
+      "phrase_end_seconds": 13.488666,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 4,
+      "effect": "Pulse complete Cat card opacity while blend changes",
+      "english": "a cat image",
+      "occurrence": 1,
+      "english_phrase": "a cat image",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 18.920458,
+      "phrase_end_seconds": 19.47725,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 4,
+      "effect": "Pulse complete Dog card opacity while blend changes",
+      "english": "a dog image",
+      "occurrence": 1,
+      "english_phrase": "a dog image",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 19.590916,
+      "phrase_end_seconds": 20.193166,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 4,
+      "effect": "Reveal label arrows, soft-label bar and Mix inputs + labels",
+      "english": "their corresponding labels",
+      "occurrence": 1,
+      "english_phrase": "their corresponding labels",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 26.693166,
+      "phrase_end_seconds": 27.954541,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 4,
+      "effect": "Reveal image modality",
+      "english": "images",
+      "occurrence": 1,
+      "english_phrase": "images",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 33.102291,
+      "phrase_end_seconds": 33.602291,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 4,
+      "effect": "Reveal audio modality",
+      "english": "audio",
+      "occurrence": 1,
+      "english_phrase": "audio",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 33.954541,
+      "phrase_end_seconds": 34.465916,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 4,
+      "effect": "Reveal tabular modality",
+      "english": "tabular data",
+      "occurrence": 1,
+      "english_phrase": "tabular data",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 34.795458,
+      "phrase_end_seconds": 35.556791,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 4,
+      "effect": "Transform and pulse Data-agnostic keyword",
+      "english": "data-agnostic",
+      "occurrence": 1,
+      "english_phrase": "data-agnostic",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 37.772708,
+      "phrase_end_seconds": 38.613624,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 4,
+      "effect": "Restore diagram and vary interpolation weights",
+      "english": "The model learns",
+      "occurrence": 1,
+      "english_phrase": "The model learns",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 38.988625,
+      "phrase_end_seconds": 39.806791,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 4,
+      "effect": "Restore canonical Scene04 to Scene05 image layout",
+      "english": "So how exactly",
+      "occurrence": 1,
+      "english_phrase": "So how exactly",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 44.522708,
+      "phrase_end_seconds": 45.386374,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Pulse Cat input card",
+      "english": "a cat image",
+      "occurrence": 1,
+      "english_phrase": "a cat image",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 1.795458,
+      "phrase_end_seconds": 2.397708,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Pulse Dog input card",
+      "english": "a dog image",
+      "occurrence": 1,
+      "english_phrase": "a dog image",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 2.590916,
+      "phrase_end_seconds": 3.181833,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Write Cat variable x_i",
+      "english": "x sub i",
+      "occurrence": 1,
+      "english_phrase": "x sub i",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 6.022708,
+      "phrase_end_seconds": 6.693208,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Write Dog variable x_j",
+      "english": "x sub j",
+      "occurrence": 1,
+      "english_phrase": "x sub j",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 7.204541,
+      "phrase_end_seconds": 7.977291,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Reveal interpolated input after source arrows",
+      "english": "we'll blend them",
+      "occurrence": 1,
+      "english_phrase": "we'll blend them",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 12.022708,
+      "phrase_end_seconds": 12.897708,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Write lambda coefficient and its bounds",
+      "english": "called lambda",
+      "occurrence": 1,
+      "english_phrase": "called lambda",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 16.204541,
+      "phrase_end_seconds": 17.011333,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Write lambda x_i formula term",
+      "english": "first image by lambda",
+      "occurrence": 1,
+      "english_phrase": "first image by lambda",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 19.977291,
+      "phrase_end_seconds": 21.420458,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Write (1-lambda)x_j formula term",
+      "english": "the second by one minus lambda",
+      "occurrence": 1,
+      "english_phrase": "the second by one minus lambda",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 21.727291,
+      "phrase_end_seconds": 23.511332,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Write addition symbol",
+      "english": "then add the results",
+      "occurrence": 1,
+      "english_phrase": "then add the results",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 23.954541,
+      "phrase_end_seconds": 24.977291,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Set lambda, coefficients and image blend to 0.7",
+      "english": "0.7",
+      "occurrence": 1,
+      "english_phrase": "0.7",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 26.704541,
+      "phrase_end_seconds": 27.7613749,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Reveal Cat contribution and pulse 0.7x_i",
+      "english": "70 percent",
+      "occurrence": 1,
+      "english_phrase": "70 percent",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 30.318166,
+      "phrase_end_seconds": 31.0227079,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Reveal Dog contribution and pulse 0.3x_j",
+      "english": "30 percent",
+      "occurrence": 1,
+      "english_phrase": "30 percent",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 33.159083,
+      "phrase_end_seconds": 33.943166,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Reveal pixel markers and channel calculations",
+      "english": "We apply this calculation",
+      "occurrence": 1,
+      "english_phrase": "We apply this calculation",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 34.965916,
+      "phrase_end_seconds": 36.22725,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Pulse RGB channel rows and reveal result",
+      "english": "RGB color channel",
+      "occurrence": 1,
+      "english_phrase": "RGB color channel",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 38.875,
+      "phrase_end_seconds": 40.329582,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 5,
+      "effect": "Restore full images and scan mixed pixels for Scene06 handoff",
+      "english": "The result",
+      "occurrence": 1,
+      "english_phrase": "The result",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 40.704541,
+      "phrase_end_seconds": 41.14775,
+      "status": "matched final English word alignment; visual timing review separate"
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 1.4,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "new image",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 1.181833,
+      "phrase_end_seconds": 1.818207
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 3,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "Labeling it as a cat",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 2.170458,
+      "phrase_end_seconds": 3.227291
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 4.2,
+      "effect": "Dog contribution highlight / loss of Cat contribution during candidate rejection",
+      "english_phrase": "information from the dog image",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 4.022708,
+      "phrase_end_seconds": 5.499999
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 6,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "Labeling it as a dog",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 5.863625,
+      "phrase_end_seconds": 6.704541
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 6.8,
+      "effect": "Dog contribution highlight / loss of Cat contribution during candidate rejection",
+      "english_phrase": "fail to reflect",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 7.215916,
+      "phrase_end_seconds": 8.431833
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 8,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "So Mixup combines",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 10.102291,
+      "phrase_end_seconds": 11.147708
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 15,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "Since CIFAR-10",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 14.011375,
+      "phrase_end_seconds": 15.079541
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 15.4,
+      "effect": "Ten-class label-vector structure",
+      "english_phrase": "our label vector has ten elements",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 16.704541,
+      "phrase_end_seconds": 18.375
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 16,
+      "effect": "Numeric lambda/one-minus-lambda formula appears at the actual first lambda=0.7 explanation",
+      "english_phrase": "With lambda set to 0.7",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 18.738625,
+      "phrase_end_seconds": 20.6704579
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 16.8,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "0.7 to the cat class",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 22.090916,
+      "phrase_end_seconds": 23.761374
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 18,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "0.3 to the dog class",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 24.136375,
+      "phrase_end_seconds": 25.875
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 23,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "Instead of asking",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 28.795458,
+      "phrase_end_seconds": 29.522708
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 30,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "The key",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 34.340916,
+      "phrase_end_seconds": 34.659083
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 32.5,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "inputs and labels",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 2,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 35.022708,
+      "phrase_end_seconds": 35.965916
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 35.8,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "mixed using",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 36.227291,
+      "phrase_end_seconds": 36.943166
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 37.7,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "exactly the same lambda",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 36.943166,
+      "phrase_end_seconds": 38.488624
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 40,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "We then train",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 38.840916,
+      "phrase_end_seconds": 39.386374
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 43.52,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "The network architecture",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 44.0,
+      "phrase_end_seconds": 45.113624
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 47,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "But why choose",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 49.295458,
+      "phrase_end_seconds": 49.897708
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 48.5,
+      "effect": "label/image/soft-target lambda and training beat",
+      "english_phrase": "Does Mixup always",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 51.25,
+      "phrase_end_seconds": 52.363624
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 50,
+      "effect": "Preserve original final frame at 55s; fade yellow Why lambda question, replace label interpolation formula with Beta and show Random Sampling",
+      "english_phrase": "In practice, lambda is not fixed",
+      "occurrence": 1,
+      "timestamp_source": "preserved original video boundary",
+      "status": "matched final English word alignment; visual timing review separate",
+      "actual_seconds": 55.0,
+      "narration_onset_seconds": 55.090916,
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 55.090916,
+      "phrase_end_seconds": 57.613624
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 52,
+      "effect": "Sample ten Beta(1,1) lambda values with seed 11; slider value, marker and Mixup pixels share the tracker",
+      "english_phrase": "randomly sampled",
+      "occurrence": 1,
+      "timestamp_source": "appended English word_timing.json",
+      "status": "matched final English word alignment; visual timing review separate",
+      "actual_seconds": 59.034083,
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 59.034083,
+      "phrase_end_seconds": 60.068166
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 56,
+      "effect": "Highlight alpha, show Controlling Mixup Strength and alpha=0.2, clear previous sample dots; draw ten seeded samples with fading history",
+      "english_phrase": "By adjusting the hyperparameter alpha",
+      "occurrence": 1,
+      "timestamp_source": "appended English word_timing.json",
+      "status": "matched final English word alignment; visual timing review separate",
+      "actual_seconds": 61.762916,
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 61.762916,
+      "phrase_end_seconds": 63.524249
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 58,
+      "effect": "Switch alpha to 8 on the same slider, clear alpha=0.2 dots, draw ten seeded samples and update Mixup pixels",
+      "english_phrase": "we can control",
+      "occurrence": 1,
+      "timestamp_source": "appended English word_timing.json",
+      "status": "matched final English word alignment; visual timing review separate",
+      "actual_seconds": 63.899291,
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 63.899291,
+      "phrase_end_seconds": 64.558374
+    },
+    {
+      "scene": 6,
+      "storyboard_seconds": 63,
+      "effect": "At the measured audio end, fade sampling content and morph the two original images into A/Cat and B/Dog through shared regularization_handoff, no intermediate data points",
+      "english_phrase": "between data samples",
+      "occurrence": 1,
+      "timestamp_source": "full composite PCM duration, after narration",
+      "status": "matched final English word alignment; visual timing review separate",
+      "actual_seconds": 67.528,
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 66.081083,
+      "phrase_end_seconds": 67.194749
+    },
+    {
+      "scene": 7,
+      "storyboard_seconds": 5,
+      "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+      "english_phrase": "Suppose we have",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 6.5,
+      "phrase_end_seconds": 7.113624
+    },
+    {
+      "scene": 7,
+      "storyboard_seconds": 7,
+      "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+      "english_phrase": "With ERM",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 9.227291,
+      "phrase_end_seconds": 10.090916
+    },
+    {
+      "scene": 7,
+      "storyboard_seconds": 9,
+      "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+      "english_phrase": "Many different prediction functions",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 13.852291,
+      "phrase_end_seconds": 15.136374
+    },
+    {
+      "scene": 7,
+      "storyboard_seconds": 20,
+      "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+      "english_phrase": "Mixup addresses this problem",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 20.25,
+      "phrase_end_seconds": 21.806832
+    },
+    {
+      "scene": 7,
+      "storyboard_seconds": 26,
+      "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+      "english_phrase": "Now, the model",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 26.465916,
+      "phrase_end_seconds": 27.579541
+    },
+    {
+      "scene": 7,
+      "storyboard_seconds": 31,
+      "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+      "english_phrase": "Prediction functions that fluctuate",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 33.045458,
+      "phrase_end_seconds": 34.522707
+    },
+    {
+      "scene": 7,
+      "storyboard_seconds": 41,
+      "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+      "english_phrase": "By minimizing this loss",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 38.715916,
+      "phrase_end_seconds": 40.068166
+    },
+    {
+      "scene": 7,
+      "storyboard_seconds": 49,
+      "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+      "english_phrase": "This indirectly controls",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 48.204541,
+      "phrase_end_seconds": 49.613624
+    },
+    {
+      "scene": 7,
+      "storyboard_seconds": 55,
+      "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+      "english_phrase": "And that's how",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 54.181833,
+      "phrase_end_seconds": 54.613624
+    },
+    {
+      "scene": 7,
+      "storyboard_seconds": 57,
+      "effect": "ERM curves, intermediate targets, CE loss and regularization beat",
+      "english_phrase": "form of regularization",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 55.761375,
+      "phrase_end_seconds": 57.125
+    },
+    {
+      "scene": 8,
+      "storyboard_seconds": 4,
+      "effect": "paired probability charts, interpolation and stability beat",
+      "english_phrase": "Consider two neural networks",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 3.840916,
+      "phrase_end_seconds": 5.249999
+    },
+    {
+      "scene": 8,
+      "storyboard_seconds": 9,
+      "effect": "paired probability charts, interpolation and stability beat",
+      "english_phrase": "As we move",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 10.215916,
+      "phrase_end_seconds": 10.715916
+    },
+    {
+      "scene": 8,
+      "storyboard_seconds": 12.2,
+      "effect": "paired probability charts, interpolation and stability beat",
+      "english_phrase": "to one in class B",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 11.863625,
+      "phrase_end_seconds": 12.852291
+    },
+    {
+      "scene": 8,
+      "storyboard_seconds": 17.8,
+      "effect": "paired probability charts, interpolation and stability beat",
+      "english_phrase": "even predicting a class",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 16.954541,
+      "phrase_end_seconds": 18.056791
+    },
+    {
+      "scene": 8,
+      "storyboard_seconds": 22,
+      "effect": "paired probability charts, interpolation and stability beat",
+      "english_phrase": "In contrast",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 20.25,
+      "phrase_end_seconds": 21.159083
+    },
+    {
+      "scene": 8,
+      "storyboard_seconds": 29.2,
+      "effect": "paired probability charts, interpolation and stability beat",
+      "english_phrase": "more smoothly",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 26.931833,
+      "phrase_end_seconds": 27.795457
+    },
+    {
+      "scene": 8,
+      "storyboard_seconds": 32,
+      "effect": "paired probability charts, interpolation and stability beat",
+      "english_phrase": "As a result",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 29.295458,
+      "phrase_end_seconds": 29.852249
+    },
+    {
+      "scene": 8,
+      "storyboard_seconds": 39,
+      "effect": "paired probability charts, interpolation and stability beat",
+      "english_phrase": "In other words",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 36.931833,
+      "phrase_end_seconds": 37.579541
+    },
+    {
+      "scene": 8,
+      "storyboard_seconds": 44,
+      "effect": "paired probability charts, interpolation and stability beat",
+      "english_phrase": "more consistently",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 43.556833,
+      "phrase_end_seconds": 44.511375
+    },
+    {
+      "scene": 9,
+      "storyboard_seconds": 6,
+      "effect": "generalization, objectives, underfitting and evidence beat",
+      "english_phrase": "By encouraging simpler",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 3.954541,
+      "phrase_end_seconds": 5.181791
+    },
+    {
+      "scene": 9,
+      "storyboard_seconds": 10.5,
+      "effect": "generalization, objectives, underfitting and evidence beat",
+      "english_phrase": "limit overfitting",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 10.204541,
+      "phrase_end_seconds": 11.090916
+    },
+    {
+      "scene": 9,
+      "storyboard_seconds": 13,
+      "effect": "generalization, objectives, underfitting and evidence beat",
+      "english_phrase": "Unlike L1 or L2",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 13.238625,
+      "phrase_end_seconds": 15.534083
+    },
+    {
+      "scene": 9,
+      "storyboard_seconds": 18,
+      "effect": "generalization, objectives, underfitting and evidence beat",
+      "english_phrase": "Instead, it regularizes",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 20.340916,
+      "phrase_end_seconds": 22.079541
+    },
+    {
+      "scene": 9,
+      "storyboard_seconds": 23,
+      "effect": "generalization, objectives, underfitting and evidence beat",
+      "english_phrase": "However, if the mixing",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 25.931833,
+      "phrase_end_seconds": 27.363624
+    },
+    {
+      "scene": 9,
+      "storyboard_seconds": 30,
+      "effect": "generalization, objectives, underfitting and evidence beat",
+      "english_phrase": "This gives us an intuition",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 32.613625,
+      "phrase_end_seconds": 33.670457
+    },
+    {
+      "scene": 9,
+      "storyboard_seconds": 32,
+      "effect": "generalization, objectives, underfitting and evidence beat",
+      "english_phrase": "But do these benefits",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 35.477291,
+      "phrase_end_seconds": 36.443166
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 7,
+      "effect": "benchmark architectures, numeric pairs and dataset switch",
+      "english_phrase": "On CIFAR-10 and CIFAR-100",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 6.568166,
+      "phrase_end_seconds": 8.727249
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 8,
+      "effect": "Architecture name highlight on first spoken list occurrence",
+      "english_phrase": "PreAct ResNet-18",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 2,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 12.931833,
+      "phrase_end_seconds": 14.977291
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 9,
+      "effect": "Architecture name highlight on first spoken list occurrence",
+      "english_phrase": "WideResNet",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 2,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 15.397708,
+      "phrase_end_seconds": 16.102249
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 10,
+      "effect": "Architecture name highlight on first spoken list occurrence",
+      "english_phrase": "DenseNet",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 16.420458,
+      "phrase_end_seconds": 17.045458
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 11,
+      "effect": "benchmark architectures, numeric pairs and dataset switch",
+      "english_phrase": "The models were trained",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 17.420458,
+      "phrase_end_seconds": 18.352291
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 15,
+      "effect": "benchmark architectures, numeric pairs and dataset switch",
+      "english_phrase": "Let's look at the CIFAR-10 results",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 21.931833,
+      "phrase_end_seconds": 24.022708
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 18,
+      "effect": "benchmark architectures, numeric pairs and dataset switch",
+      "english_phrase": "With PreAct ResNet-18",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 24.397708,
+      "phrase_end_seconds": 26.397749
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 20,
+      "effect": "benchmark architectures, numeric pairs and dataset switch",
+      "english_phrase": "5.6",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 28.215916,
+      "phrase_end_seconds": 29.2727079
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 22,
+      "effect": "benchmark architectures, numeric pairs and dataset switch",
+      "english_phrase": "4.2 percent",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 29.568166,
+      "phrase_end_seconds": 30.6136659
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 25,
+      "effect": "benchmark architectures, numeric pairs and dataset switch",
+      "english_phrase": "With WideResNet",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 30.988625,
+      "phrase_end_seconds": 31.909083
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 27,
+      "effect": "benchmark architectures, numeric pairs and dataset switch",
+      "english_phrase": "3.8",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 32.795458,
+      "phrase_end_seconds": 33.636375
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 29,
+      "effect": "benchmark architectures, numeric pairs and dataset switch",
+      "english_phrase": "2.7 percent",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 33.954541,
+      "phrase_end_seconds": 35.125
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 32,
+      "effect": "benchmark architectures, numeric pairs and dataset switch",
+      "english_phrase": "Similar improvements",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 35.5,
+      "phrase_end_seconds": 36.420458
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 36,
+      "effect": "benchmark architectures, numeric pairs and dataset switch",
+      "english_phrase": "These results show",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 38.772708,
+      "phrase_end_seconds": 40.011374
+    },
+    {
+      "scene": 10,
+      "storyboard_seconds": 39,
+      "effect": "benchmark architectures, numeric pairs and dataset switch",
+      "english_phrase": "experimental settings studied",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 43.045458,
+      "phrase_end_seconds": 44.397708
+    },
+    {
+      "scene": 11,
+      "storyboard_seconds": 6,
+      "effect": "prediction miss / input gradient qualitative curves",
+      "english_phrase": "The Mixup model",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 4.431833,
+      "phrase_end_seconds": 5.147707
+    },
+    {
+      "scene": 11,
+      "storyboard_seconds": 13,
+      "effect": "prediction miss / input gradient qualitative curves",
+      "english_phrase": "It also had smaller loss gradient norms",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 9.806833,
+      "phrase_end_seconds": 11.920416
+    },
+    {
+      "scene": 11,
+      "storyboard_seconds": 20,
+      "effect": "prediction miss / input gradient qualitative curves",
+      "english_phrase": "These findings support",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 14.977291,
+      "phrase_end_seconds": 15.931833
+    },
+    {
+      "scene": 11,
+      "storyboard_seconds": 24,
+      "effect": "prediction miss / input gradient qualitative curves",
+      "english_phrase": "between training samples",
+      "occurrence": 2,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 2,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 19.329541,
+      "phrase_end_seconds": 20.568207
+    },
+    {
+      "scene": 12,
+      "storyboard_seconds": 3,
+      "effect": "image combinations, input/label formulas and end card",
+      "english_phrase": "Instead of learning",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 3.113625,
+      "phrase_end_seconds": 3.943207
+    },
+    {
+      "scene": 12,
+      "storyboard_seconds": 7,
+      "effect": "image combinations, input/label formulas and end card",
+      "english_phrase": "combinations of them",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 7.193166,
+      "phrase_end_seconds": 8.113624
+    },
+    {
+      "scene": 12,
+      "storyboard_seconds": 13,
+      "effect": "image combinations, input/label formulas and end card",
+      "english_phrase": "By interpolating both inputs and labels",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 9.102291,
+      "phrase_end_seconds": 11.784083
+    },
+    {
+      "scene": 12,
+      "storyboard_seconds": 17,
+      "effect": "image combinations, input/label formulas and end card",
+      "english_phrase": "It can act as an effective regularizer",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 18.840916,
+      "phrase_end_seconds": 21.170457
+    },
+    {
+      "scene": 12,
+      "storyboard_seconds": 20,
+      "effect": "image combinations, input/label formulas and end card",
+      "english_phrase": "And sometimes",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 24.0,
+      "phrase_end_seconds": 24.909083
+    },
+    {
+      "scene": 12,
+      "storyboard_seconds": 26,
+      "effect": "image combinations, input/label formulas and end card",
+      "english_phrase": "but the way it sees the data",
+      "occurrence": 1,
+      "timestamp_source": "final English word_timing.json; resolved during preview",
+      "status": "matched final English word alignment; visual timing review separate",
+      "source_occurrences": 1,
+      "source_phrase_valid": true,
+      "timestamp_seconds": 29.431833,
+      "phrase_end_seconds": 30.806833
+    }
+  ],
+  "errors": [
+    "Combined preview does not satisfy the active scene sequence and timeline budget",
+    "Combined subtitles do not reproduce the active official narrations in order"
+  ],
+  "review_limits": [
+    "Metadata validation does not establish natural prosody or pronunciation.",
+    "Visual review is limited to the frames explicitly recorded; complete playback/listening remains separate.",
+    "Offline ASR checks of names and numbers are diagnostic and do not replace listening."
+  ],
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

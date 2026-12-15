@@ -1,0 +1,143 @@
+{
+  "kind": "silent animation preflight; never an English audio preview",
+  "scenes": [
+    {
+      "scene": 6,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene06_label_interpolation.mp4",
+      "target_seconds": 50.0,
+      "allocated_video_seconds": 50.0,
+      "render_completed": true,
+      "width": 854,
+      "height": 480,
+      "frame_rate": 15.000097656885787,
+      "frames": 750,
+      "video_seconds": 49.999674479166664,
+      "has_audio_stream": false,
+      "sampled_frames_reviewed": [
+        3.3,
+        4.7,
+        15.15,
+        15.55,
+        16.6,
+        19.2,
+        21.5,
+        34,
+        43
+      ],
+      "review_limits": "Sampled frames from full silent motion preview reviewed; no full playback, audio, subtitle or English synchronization validation."
+    },
+    {
+      "scene": 7,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene07_regularization.mp4",
+      "target_seconds": 60.0,
+      "allocated_video_seconds": 60.0,
+      "render_completed": true,
+      "width": 854,
+      "height": 480,
+      "frame_rate": 15.00065106992491,
+      "frames": 900,
+      "video_seconds": 59.997395833333336,
+      "has_audio_stream": false,
+      "sampled_frames_reviewed": [
+        33,
+        43,
+        51
+      ],
+      "review_limits": "Sampled frames from full silent motion preview reviewed; no full playback, audio, subtitle or English synchronization validation."
+    },
+    {
+      "scene": 8,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene08_prediction_behavior.mp4",
+      "target_seconds": 45.0,
+      "allocated_video_seconds": 45.0,
+      "render_completed": true,
+      "width": 854,
+      "height": 480,
+      "frame_rate": 15.000108507729367,
+      "frames": 675,
+      "video_seconds": 44.999674479166664,
+      "has_audio_stream": false,
+      "sampled_frames_reviewed": [
+        19,
+        35
+      ],
+      "review_limits": "Sampled frames from full silent motion preview reviewed; no full playback, audio, subtitle or English synchronization validation."
+    },
+    {
+      "scene": 9,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene09_generalization.mp4",
+      "target_seconds": 35.0,
+      "allocated_video_seconds": 35.0,
+      "render_completed": true,
+      "width": 854,
+      "height": 480,
+      "frame_rate": 15.0,
+      "frames": 525,
+      "video_seconds": 35.0,
+      "has_audio_stream": false,
+      "sampled_frames_reviewed": [
+        20,
+        26
+      ],
+      "review_limits": "Sampled frames from full silent motion preview reviewed; no full playback, audio, subtitle or English synchronization validation."
+    },
+    {
+      "scene": 10,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene10_experiments.mp4",
+      "target_seconds": 40.0,
+      "allocated_video_seconds": 40.0,
+      "render_completed": true,
+      "width": 854,
+      "height": 480,
+      "frame_rate": 15.00048829714509,
+      "frames": 600,
+      "video_seconds": 39.998697916666664,
+      "has_audio_stream": false,
+      "sampled_frames_reviewed": [
+        9.2,
+        21,
+        34
+      ],
+      "review_limits": "Sampled frames from full silent motion preview reviewed; no full playback, audio, subtitle or English synchronization validation."
+    },
+    {
+      "scene": 11,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene11_evidence.mp4",
+      "target_seconds": 25.0,
+      "allocated_video_seconds": 25.0,
+      "render_completed": true,
+      "width": 854,
+      "height": 480,
+      "frame_rate": 15.000195315043165,
+      "frames": 375,
+      "video_seconds": 24.999674479166668,
+      "has_audio_stream": false,
+      "sampled_frames_reviewed": [
+        22
+      ],
+      "review_limits": "Sampled frames from full silent motion preview reviewed; no full playback, audio, subtitle or English synchronization validation."
+    },
+    {
+      "scene": 12,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\scene12_conclusion.mp4",
+      "target_seconds": 30.0,
+      "allocated_video_seconds": 30.0,
+      "render_completed": true,
+      "width": 854,
+      "height": 480,
+      "frame_rate": 15.00016276218275,
+      "frames": 450,
+      "video_seconds": 29.999674479166668,
+      "has_audio_stream": false,
+      "sampled_frames_reviewed": [
+        18,
+        28
+      ],
+      "review_limits": "Sampled frames from full silent motion preview reviewed; no full playback, audio, subtitle or English synchronization validation."
+    }
+  ],
+  "video_total_seconds": 329.9944661458333,
+  "frames_total": 4950,
+  "conclusion": "All eight scenes rendered complete 854x480 motion at15fps; sampled layouts/effects reviewed. English speech, pronunciation, subtitles and actual word alignment remain unverified.",
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

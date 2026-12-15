@@ -1,0 +1,1233 @@
+{
+  "review_type": "sampled final English preview frames",
+  "configuration": {
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "+10%",
+    "pitch": "+0Hz",
+    "volume": "+0%"
+  },
+  "scenes": [
+    {
+      "scene": 7,
+      "movie": "media\\english\\videos\\480p15\\scene07_regularization.mp4",
+      "movie_sha256": "44a0903b4c224866506900768a09b02bf04c20c61357fa42a32a27fbd3d849d0",
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene07\\b9ad70a28cc490714d1a89865d01989c5cb13b76a2edda74be532b66d25248c7\\narration.wav",
+      "rate": "+10%",
+      "allocation_seconds": 58.0,
+      "streams": [
+        {
+          "type": "video",
+          "codec": "h264",
+          "start_seconds": 0.0,
+          "duration_seconds": 57.9990234375,
+          "end_seconds": 57.9990234375,
+          "frames": 870
+        },
+        {
+          "type": "audio",
+          "codec": "aac",
+          "start_seconds": 0.0,
+          "duration_seconds": 57.49333333333333,
+          "end_seconds": 57.49333333333333,
+          "frames": 2695
+        }
+      ],
+      "coded_audio_ends_before_video": true,
+      "samples": [
+        {
+          "requested_seconds": 1.0,
+          "sampled_seconds": 1.0,
+          "image": "media\\english\\review_final_07_12\\scene07_00_1.000s.png",
+          "aligned_caption_phrase": "To understand why Mixup can improve generalization,",
+          "aligned_words_revealed": [
+            "To",
+            "understand",
+            "why",
+            "Mixup"
+          ]
+        },
+        {
+          "requested_seconds": 7.2,
+          "sampled_seconds": 7.2,
+          "image": "media\\english\\review_final_07_12\\scene07_01_7.200s.png",
+          "aligned_caption_phrase": "Suppose we have two data points from different classes.",
+          "aligned_words_revealed": [
+            "Suppose",
+            "we",
+            "have",
+            "two"
+          ]
+        },
+        {
+          "requested_seconds": 10.0,
+          "sampled_seconds": 10.066341145833333,
+          "image": "media\\english\\review_final_07_12\\scene07_02_10.066s.png",
+          "aligned_caption_phrase": "With ERM, the model only needs",
+          "aligned_words_revealed": [
+            "With",
+            "ERM,"
+          ]
+        },
+        {
+          "requested_seconds": 15.0,
+          "sampled_seconds": 15.066015625,
+          "image": "media\\english\\review_final_07_12\\scene07_03_15.066s.png",
+          "aligned_caption_phrase": "Many different prediction functions can fit both training points",
+          "aligned_words_revealed": [
+            "Many",
+            "different",
+            "prediction",
+            "functions"
+          ]
+        },
+        {
+          "requested_seconds": 21.2,
+          "sampled_seconds": 21.266015625,
+          "image": "media\\english\\review_final_07_12\\scene07_04_21.266s.png",
+          "aligned_caption_phrase": "Mixup addresses this problem by creating intermediate samples",
+          "aligned_words_revealed": [
+            "Mixup",
+            "addresses",
+            "this"
+          ]
+        },
+        {
+          "requested_seconds": 27.3,
+          "sampled_seconds": 27.332682291666668,
+          "image": "media\\english\\review_final_07_12\\scene07_05_27.333s.png",
+          "aligned_caption_phrase": "Now, the model needs to make predictions that match not only",
+          "aligned_words_revealed": [
+            "Now,",
+            "the",
+            "model"
+          ]
+        },
+        {
+          "requested_seconds": 34.1,
+          "sampled_seconds": 34.13268229166667,
+          "image": "media\\english\\review_final_07_12\\scene07_06_34.133s.png",
+          "aligned_caption_phrase": "Prediction functions that fluctuate sharply",
+          "aligned_words_revealed": [
+            "Prediction",
+            "functions",
+            "that",
+            "fluctuate"
+          ]
+        },
+        {
+          "requested_seconds": 39.8,
+          "sampled_seconds": 39.866015625,
+          "image": "media\\english\\review_final_07_12\\scene07_07_39.866s.png",
+          "aligned_caption_phrase": "By minimizing this loss, Mixup encourages the model",
+          "aligned_words_revealed": [
+            "By",
+            "minimizing",
+            "this",
+            "loss,"
+          ]
+        },
+        {
+          "requested_seconds": 43.5,
+          "sampled_seconds": 43.53235677083333,
+          "image": "media\\english\\review_final_07_12\\scene07_08_43.532s.png",
+          "aligned_caption_phrase": "to learn nearly linear transitions between training samples,",
+          "aligned_words_revealed": [
+            "to",
+            "learn",
+            "nearly",
+            "linear",
+            "transitions"
+          ]
+        },
+        {
+          "requested_seconds": 49.3,
+          "sampled_seconds": 49.332356770833336,
+          "image": "media\\english\\review_final_07_12\\scene07_09_49.332s.png",
+          "aligned_caption_phrase": "This indirectly controls the complexity of the learned function",
+          "aligned_words_revealed": [
+            "This",
+            "indirectly",
+            "controls"
+          ]
+        },
+        {
+          "requested_seconds": 55.9,
+          "sampled_seconds": 55.93235677083333,
+          "image": "media\\english\\review_final_07_12\\scene07_10_55.932s.png",
+          "aligned_caption_phrase": "And that's how Mixup acts as a form of regularization.",
+          "aligned_words_revealed": [
+            "And",
+            "that's",
+            "how",
+            "Mixup",
+            "acts",
+            "as",
+            "a",
+            "form"
+          ]
+        },
+        {
+          "requested_seconds": 57.7,
+          "sampled_seconds": 57.732356770833334,
+          "image": "media\\english\\review_final_07_12\\scene07_11_57.732s.png",
+          "aligned_caption_phrase": null,
+          "aligned_words_revealed": []
+        }
+      ],
+      "contact_sheet": "media\\english\\review_final_07_12\\scene07.contact.png",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_seconds": [
+        1.0,
+        7.2,
+        10.066341145833333,
+        15.066015625,
+        21.266015625,
+        27.332682291666668,
+        34.13268229166667,
+        39.866015625,
+        43.53235677083333,
+        49.332356770833336,
+        55.93235677083333,
+        57.732356770833334
+      ],
+      "sampled_frames_reviewed": 12,
+      "observations": [
+        "Inspected endpoint-only supervision, three prediction curves, soft-label targets, CE comparison and selection of near-linear behavior.",
+        "Risk/loss formulas, source lines, network icon and Cat/Dog handoff remain clear; captions use the English script."
+      ],
+      "issues_found_in_sampled_frames": []
+    },
+    {
+      "scene": 8,
+      "movie": "media\\english\\videos\\480p15\\scene08_prediction_behavior.mp4",
+      "movie_sha256": "16a923421de01616aa08d121d366a21ae86488547a7834635113f1f33130cb5a",
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene08\\f120b410b307bf20f701d0d42fd2effa153323bf129c3a2127ddb9e37a03b6dd\\narration.wav",
+      "rate": "+10%",
+      "allocation_seconds": 45.0,
+      "streams": [
+        {
+          "type": "video",
+          "codec": "h264",
+          "start_seconds": 0.0,
+          "duration_seconds": 44.999674479166664,
+          "end_seconds": 44.999674479166664,
+          "frames": 675
+        },
+        {
+          "type": "audio",
+          "codec": "aac",
+          "start_seconds": 0.0,
+          "duration_seconds": 44.864,
+          "end_seconds": 44.864,
+          "frames": 2103
+        }
+      ],
+      "coded_audio_ends_before_video": true,
+      "samples": [
+        {
+          "requested_seconds": 1.0,
+          "sampled_seconds": 1.0,
+          "image": "media\\english\\review_final_07_12\\scene08_00_1.000s.png",
+          "aligned_caption_phrase": "So how does this regularization affect the model's predictions?",
+          "aligned_words_revealed": [
+            "So",
+            "how",
+            "does",
+            "this",
+            "regularization"
+          ]
+        },
+        {
+          "requested_seconds": 5.0,
+          "sampled_seconds": 5.0,
+          "image": "media\\english\\review_final_07_12\\scene08_01_5.000s.png",
+          "aligned_caption_phrase": "Consider two neural networks with identical architectures:",
+          "aligned_words_revealed": [
+            "Consider",
+            "two",
+            "neural",
+            "networks"
+          ]
+        },
+        {
+          "requested_seconds": 10.7,
+          "sampled_seconds": 10.733333333333333,
+          "image": "media\\english\\review_final_07_12\\scene08_02_10.733s.png",
+          "aligned_caption_phrase": "As we move from a sample in class A to one in class B,",
+          "aligned_words_revealed": [
+            "As",
+            "we",
+            "move",
+            "from"
+          ]
+        },
+        {
+          "requested_seconds": 12.5,
+          "sampled_seconds": 12.5330078125,
+          "image": "media\\english\\review_final_07_12\\scene08_03_12.533s.png",
+          "aligned_caption_phrase": "As we move from a sample in class A to one in class B,",
+          "aligned_words_revealed": [
+            "As",
+            "we",
+            "move",
+            "from",
+            "a",
+            "sample",
+            "in",
+            "class",
+            "A",
+            "to",
+            "one",
+            "in",
+            "class"
+          ]
+        },
+        {
+          "requested_seconds": 17.7,
+          "sampled_seconds": 17.7330078125,
+          "image": "media\\english\\review_final_07_12\\scene08_04_17.733s.png",
+          "aligned_caption_phrase": "even predicting a class unrelated to either original sample.",
+          "aligned_words_revealed": [
+            "even",
+            "predicting",
+            "a",
+            "class"
+          ]
+        },
+        {
+          "requested_seconds": 19.1,
+          "sampled_seconds": 19.1330078125,
+          "image": "media\\english\\review_final_07_12\\scene08_05_19.133s.png",
+          "aligned_caption_phrase": "even predicting a class unrelated to either original sample.",
+          "aligned_words_revealed": [
+            "even",
+            "predicting",
+            "a",
+            "class",
+            "unrelated",
+            "to",
+            "either",
+            "original"
+          ]
+        },
+        {
+          "requested_seconds": 21.4,
+          "sampled_seconds": 21.466341145833333,
+          "image": "media\\english\\review_final_07_12\\scene08_06_21.466s.png",
+          "aligned_caption_phrase": "In contrast, training on intermediate samples",
+          "aligned_words_revealed": [
+            "In",
+            "contrast,",
+            "training"
+          ]
+        },
+        {
+          "requested_seconds": 27.6,
+          "sampled_seconds": 27.666341145833332,
+          "image": "media\\english\\review_final_07_12\\scene08_07_27.666s.png",
+          "aligned_caption_phrase": "to transition more smoothly between the two classes.",
+          "aligned_words_revealed": [
+            "to",
+            "transition",
+            "more",
+            "smoothly"
+          ]
+        },
+        {
+          "requested_seconds": 30.2,
+          "sampled_seconds": 30.266341145833334,
+          "image": "media\\english\\review_final_07_12\\scene08_08_30.266s.png",
+          "aligned_caption_phrase": "As a result, small input changes along",
+          "aligned_words_revealed": [
+            "As",
+            "a",
+            "result,",
+            "small"
+          ]
+        },
+        {
+          "requested_seconds": 33.6,
+          "sampled_seconds": 33.666341145833336,
+          "image": "media\\english\\review_final_07_12\\scene08_09_33.666s.png",
+          "aligned_caption_phrase": "the interpolation path are less likely to cause large,",
+          "aligned_words_revealed": [
+            "the",
+            "interpolation",
+            "path",
+            "are",
+            "less",
+            "likely",
+            "to",
+            "cause"
+          ]
+        },
+        {
+          "requested_seconds": 38.5,
+          "sampled_seconds": 38.5330078125,
+          "image": "media\\english\\review_final_07_12\\scene08_10_38.533s.png",
+          "aligned_caption_phrase": "In other words, Mixup helps the model learn",
+          "aligned_words_revealed": [
+            "In",
+            "other",
+            "words,",
+            "Mixup",
+            "helps",
+            "the",
+            "model"
+          ]
+        },
+        {
+          "requested_seconds": 44.8,
+          "sampled_seconds": 44.86634114583333,
+          "image": "media\\english\\review_final_07_12\\scene08_11_44.866s.png",
+          "aligned_caption_phrase": null,
+          "aligned_words_revealed": []
+        }
+      ],
+      "contact_sheet": "media\\english\\review_final_07_12\\scene08.contact.png",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_seconds": [
+        1.0,
+        5.0,
+        10.733333333333333,
+        12.5330078125,
+        17.7330078125,
+        19.1330078125,
+        21.466341145833333,
+        27.666341145833332,
+        30.266341145833334,
+        33.666341145833336,
+        38.5330078125,
+        44.86634114583333
+      ],
+      "sampled_frames_reviewed": 12,
+      "observations": [
+        "Inspected identical input images on both methods, probability bars, Frog argmax and near-midpoint small-input-change comparison.",
+        "English captions, method labels, chart class labels and source footer remain separated in sampled frames."
+      ],
+      "issues_found_in_sampled_frames": []
+    },
+    {
+      "scene": 9,
+      "movie": "media\\english\\videos\\480p15\\scene09_generalization.mp4",
+      "movie_sha256": "bc3c0d092f3fd78c2efa596c5ccfe5676bab65d109c42284ec27f4c5c8d7806e",
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene09\\b14fe9198f3f670088ef6500498af72ccb39d7dcf58b5cebb8e9aa6f44286d7b\\narration.wav",
+      "rate": "+10%",
+      "allocation_seconds": 39.0,
+      "streams": [
+        {
+          "type": "video",
+          "codec": "h264",
+          "start_seconds": 0.0,
+          "duration_seconds": 38.999348958333336,
+          "end_seconds": 38.999348958333336,
+          "frames": 585
+        },
+        {
+          "type": "audio",
+          "codec": "aac",
+          "start_seconds": 0.0,
+          "duration_seconds": 38.165333333333336,
+          "end_seconds": 38.165333333333336,
+          "frames": 1789
+        }
+      ],
+      "coded_audio_ends_before_video": true,
+      "samples": [
+        {
+          "requested_seconds": 1.0,
+          "sampled_seconds": 1.0,
+          "image": "media\\english\\review_final_07_12\\scene09_00_1.000s.png",
+          "aligned_caption_phrase": "What does this more stable prediction",
+          "aligned_words_revealed": [
+            "What",
+            "does",
+            "this",
+            "more",
+            "stable"
+          ]
+        },
+        {
+          "requested_seconds": 5.0,
+          "sampled_seconds": 5.0,
+          "image": "media\\english\\review_final_07_12\\scene09_01_5.000s.png",
+          "aligned_caption_phrase": "By encouraging simpler, more stable relationships between samples,",
+          "aligned_words_revealed": [
+            "By",
+            "encouraging",
+            "simpler,"
+          ]
+        },
+        {
+          "requested_seconds": 10.8,
+          "sampled_seconds": 10.8,
+          "image": "media\\english\\review_final_07_12\\scene09_02_10.800s.png",
+          "aligned_caption_phrase": "limit overfitting, and improve generalization.",
+          "aligned_words_revealed": [
+            "limit",
+            "overfitting,"
+          ]
+        },
+        {
+          "requested_seconds": 14.2,
+          "sampled_seconds": 14.2,
+          "image": "media\\english\\review_final_07_12\\scene09_03_14.200s.png",
+          "aligned_caption_phrase": "Unlike L1 or L2 regularization,",
+          "aligned_words_revealed": [
+            "Unlike",
+            "L1"
+          ]
+        },
+        {
+          "requested_seconds": 15.5,
+          "sampled_seconds": 15.533333333333333,
+          "image": "media\\english\\review_final_07_12\\scene09_04_15.533s.png",
+          "aligned_caption_phrase": "Unlike L1 or L2 regularization,",
+          "aligned_words_revealed": [
+            "Unlike",
+            "L1",
+            "or",
+            "L2"
+          ]
+        },
+        {
+          "requested_seconds": 21.3,
+          "sampled_seconds": 21.333333333333332,
+          "image": "media\\english\\review_final_07_12\\scene09_05_21.333s.png",
+          "aligned_caption_phrase": "Instead, it regularizes the model",
+          "aligned_words_revealed": [
+            "Instead,",
+            "it"
+          ]
+        },
+        {
+          "requested_seconds": 24.0,
+          "sampled_seconds": 24.0,
+          "image": "media\\english\\review_final_07_12\\scene09_06_24.000s.png",
+          "aligned_caption_phrase": "by changing the data and labels used during training.",
+          "aligned_words_revealed": [
+            "by",
+            "changing",
+            "the",
+            "data",
+            "and"
+          ]
+        },
+        {
+          "requested_seconds": 26.9,
+          "sampled_seconds": 26.932682291666666,
+          "image": "media\\english\\review_final_07_12\\scene09_07_26.933s.png",
+          "aligned_caption_phrase": "However, if the mixing is too strong,",
+          "aligned_words_revealed": [
+            "However,",
+            "if",
+            "the"
+          ]
+        },
+        {
+          "requested_seconds": 29.7,
+          "sampled_seconds": 29.732682291666666,
+          "image": "media\\english\\review_final_07_12\\scene09_08_29.733s.png",
+          "aligned_caption_phrase": "the model may struggle to learn important features,",
+          "aligned_words_revealed": [
+            "the",
+            "model",
+            "may",
+            "struggle",
+            "to"
+          ]
+        },
+        {
+          "requested_seconds": 33.5,
+          "sampled_seconds": 33.53268229166667,
+          "image": "media\\english\\review_final_07_12\\scene09_09_33.533s.png",
+          "aligned_caption_phrase": "This gives us an intuition for why Mixup works.",
+          "aligned_words_revealed": [
+            "This",
+            "gives",
+            "us",
+            "an",
+            "intuition"
+          ]
+        },
+        {
+          "requested_seconds": 36.5,
+          "sampled_seconds": 36.53268229166667,
+          "image": "media\\english\\review_final_07_12\\scene09_10_36.533s.png",
+          "aligned_caption_phrase": "But do these benefits show up in experiments?",
+          "aligned_words_revealed": [
+            "But",
+            "do",
+            "these",
+            "benefits"
+          ]
+        },
+        {
+          "requested_seconds": 38.8,
+          "sampled_seconds": 38.866015625,
+          "image": "media\\english\\review_final_07_12\\scene09_11_38.866s.png",
+          "aligned_caption_phrase": null,
+          "aligned_words_revealed": []
+        }
+      ],
+      "contact_sheet": "media\\english\\review_final_07_12\\scene09.contact.png",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_seconds": [
+        1.0,
+        5.0,
+        10.8,
+        14.2,
+        15.533333333333333,
+        21.333333333333332,
+        24.0,
+        26.932682291666666,
+        29.732682291666666,
+        33.53268229166667,
+        36.53268229166667,
+        38.866015625
+      ],
+      "sampled_frames_reviewed": 12,
+      "observations": [
+        "Inspected train/test error example, gap bars, L1/L2 formula penalty emphasis, Mixup objective and underfitting example.",
+        "Final legend/question transition remains clear; English captions do not cover formulas or footers."
+      ],
+      "issues_found_in_sampled_frames": []
+    },
+    {
+      "scene": 10,
+      "movie": "media\\english\\videos\\480p15\\scene10_experiments.mp4",
+      "movie_sha256": "dc57b76d38c08c8ae1aee56a2df5ce0f92a57c5aeb26d03f73ca492c61b91c4d",
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene10\\c786aa1be590f06abfc77a9b9fde391d1922d7d95ca3e70121820bdba876ce65\\narration.wav",
+      "rate": "+10%",
+      "allocation_seconds": 45.0,
+      "streams": [
+        {
+          "type": "video",
+          "codec": "h264",
+          "start_seconds": 0.0,
+          "duration_seconds": 44.999348958333336,
+          "end_seconds": 44.999348958333336,
+          "frames": 675
+        },
+        {
+          "type": "audio",
+          "codec": "aac",
+          "start_seconds": 0.0,
+          "duration_seconds": 44.757333333333335,
+          "end_seconds": 44.757333333333335,
+          "frames": 2098
+        }
+      ],
+      "coded_audio_ends_before_video": true,
+      "samples": [
+        {
+          "requested_seconds": 1.0,
+          "sampled_seconds": 1.0,
+          "image": "media\\english\\review_final_07_12\\scene10_00_1.000s.png",
+          "aligned_caption_phrase": "To evaluate Mixup, the authors ran experiments across",
+          "aligned_words_revealed": [
+            "To",
+            "evaluate",
+            "Mixup,"
+          ]
+        },
+        {
+          "requested_seconds": 7.6,
+          "sampled_seconds": 7.6,
+          "image": "media\\english\\review_final_07_12\\scene10_01_7.600s.png",
+          "aligned_caption_phrase": "On CIFAR-10 and CIFAR-100,",
+          "aligned_words_revealed": [
+            "On",
+            "CIFAR-10",
+            "and"
+          ]
+        },
+        {
+          "requested_seconds": 13.8,
+          "sampled_seconds": 13.8,
+          "image": "media\\english\\review_final_07_12\\scene10_02_13.800s.png",
+          "aligned_caption_phrase": "PreAct ResNet-18, WideResNet, and DenseNet.",
+          "aligned_words_revealed": [
+            "PreAct"
+          ]
+        },
+        {
+          "requested_seconds": 15.8,
+          "sampled_seconds": 15.8,
+          "image": "media\\english\\review_final_07_12\\scene10_03_15.800s.png",
+          "aligned_caption_phrase": "PreAct ResNet-18, WideResNet, and DenseNet.",
+          "aligned_words_revealed": [
+            "PreAct",
+            "ResNet-18,",
+            "WideResNet,"
+          ]
+        },
+        {
+          "requested_seconds": 16.8,
+          "sampled_seconds": 16.8,
+          "image": "media\\english\\review_final_07_12\\scene10_04_16.800s.png",
+          "aligned_caption_phrase": "PreAct ResNet-18, WideResNet, and DenseNet.",
+          "aligned_words_revealed": [
+            "PreAct",
+            "ResNet-18,",
+            "WideResNet,",
+            "and",
+            "DenseNet."
+          ]
+        },
+        {
+          "requested_seconds": 18.3,
+          "sampled_seconds": 18.3330078125,
+          "image": "media\\english\\review_final_07_12\\scene10_05_18.333s.png",
+          "aligned_caption_phrase": "The models were trained for 200 epochs,",
+          "aligned_words_revealed": [
+            "The",
+            "models",
+            "were",
+            "trained"
+          ]
+        },
+        {
+          "requested_seconds": 23.3,
+          "sampled_seconds": 23.3330078125,
+          "image": "media\\english\\review_final_07_12\\scene10_06_23.333s.png",
+          "aligned_caption_phrase": "Let's look at the CIFAR-10 results.",
+          "aligned_words_revealed": [
+            "Let's",
+            "look",
+            "at",
+            "the",
+            "CIFAR-10"
+          ]
+        },
+        {
+          "requested_seconds": 28.6,
+          "sampled_seconds": 28.666341145833332,
+          "image": "media\\english\\review_final_07_12\\scene10_07_28.666s.png",
+          "aligned_caption_phrase": "Mixup reduced the test error from 5.6 to 4.2 percent.",
+          "aligned_words_revealed": [
+            "Mixup",
+            "reduced",
+            "the",
+            "test",
+            "error",
+            "from",
+            "5.6"
+          ]
+        },
+        {
+          "requested_seconds": 30.1,
+          "sampled_seconds": 30.1330078125,
+          "image": "media\\english\\review_final_07_12\\scene10_08_30.133s.png",
+          "aligned_caption_phrase": "Mixup reduced the test error from 5.6 to 4.2 percent.",
+          "aligned_words_revealed": [
+            "Mixup",
+            "reduced",
+            "the",
+            "test",
+            "error",
+            "from",
+            "5.6",
+            "to",
+            "4.2",
+            "percent."
+          ]
+        },
+        {
+          "requested_seconds": 33.4,
+          "sampled_seconds": 33.46634114583333,
+          "image": "media\\english\\review_final_07_12\\scene10_09_33.466s.png",
+          "aligned_caption_phrase": "With WideResNet, it dropped from 3.8 to 2.7 percent.",
+          "aligned_words_revealed": [
+            "With",
+            "WideResNet,",
+            "it",
+            "dropped",
+            "from",
+            "3.8"
+          ]
+        },
+        {
+          "requested_seconds": 34.8,
+          "sampled_seconds": 34.86634114583333,
+          "image": "media\\english\\review_final_07_12\\scene10_10_34.866s.png",
+          "aligned_caption_phrase": "With WideResNet, it dropped from 3.8 to 2.7 percent.",
+          "aligned_words_revealed": [
+            "With",
+            "WideResNet,",
+            "it",
+            "dropped",
+            "from",
+            "3.8",
+            "to",
+            "2.7",
+            "percent."
+          ]
+        },
+        {
+          "requested_seconds": 36.8,
+          "sampled_seconds": 36.86634114583333,
+          "image": "media\\english\\review_final_07_12\\scene10_11_36.866s.png",
+          "aligned_caption_phrase": "Similar improvements were observed on CIFAR-100.",
+          "aligned_words_revealed": [
+            "Similar",
+            "improvements",
+            "were",
+            "observed"
+          ]
+        },
+        {
+          "requested_seconds": 40.0,
+          "sampled_seconds": 40.066341145833334,
+          "image": "media\\english\\review_final_07_12\\scene10_12_40.066s.png",
+          "aligned_caption_phrase": "These results show that Mixup can benefit different",
+          "aligned_words_revealed": [
+            "These",
+            "results",
+            "show"
+          ]
+        },
+        {
+          "requested_seconds": 44.7,
+          "sampled_seconds": 44.73268229166667,
+          "image": "media\\english\\review_final_07_12\\scene10_13_44.733s.png",
+          "aligned_caption_phrase": null,
+          "aligned_words_revealed": []
+        }
+      ],
+      "contact_sheet": "media\\english\\review_final_07_12\\scene10.contact.png",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_seconds": [
+        1.0,
+        7.6,
+        13.8,
+        15.8,
+        16.8,
+        18.3330078125,
+        23.3330078125,
+        28.666341145833332,
+        30.1330078125,
+        33.46634114583333,
+        34.86634114583333,
+        36.86634114583333,
+        40.066341145833334,
+        44.73268229166667
+      ],
+      "sampled_frames_reviewed": 14,
+      "observations": [
+        "Inspected named architectures, training settings, CIFAR10 values5.6/4.2,3.8/2.7 and3.7/2.7 plus reduction arrows.",
+        "Inspected CIFAR100 rescaled chart25.6/21.1,19.4/17.5 and19.0/16.8, citation and final legend handoff.",
+        "English number captions correspond to chart data at sampled phrase times; no clipped caption or visible Markdown emphasis markers."
+      ],
+      "issues_found_in_sampled_frames": []
+    },
+    {
+      "scene": 11,
+      "movie": "media\\english\\videos\\480p15\\scene11_evidence.mp4",
+      "movie_sha256": "d326e675404b178e42b94451e75e693bebced7753d03c1fbeaa5b8fc562e863b",
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene11\\bbf0ff88d070de32b93e5e40efca7bbabe497d43097a46daaf46a384a3823473\\narration.wav",
+      "rate": "+10%",
+      "allocation_seconds": 21.0,
+      "streams": [
+        {
+          "type": "video",
+          "codec": "h264",
+          "start_seconds": 0.0,
+          "duration_seconds": 21.0,
+          "end_seconds": 21.0,
+          "frames": 315
+        },
+        {
+          "type": "audio",
+          "codec": "aac",
+          "start_seconds": 0.0,
+          "duration_seconds": 20.928,
+          "end_seconds": 20.928,
+          "frames": 981
+        }
+      ],
+      "coded_audio_ends_before_video": true,
+      "samples": [
+        {
+          "requested_seconds": 1.0,
+          "sampled_seconds": 1.0,
+          "image": "media\\english\\review_final_07_12\\scene11_00_1.000s.png",
+          "aligned_caption_phrase": "The authors also examined how the two",
+          "aligned_words_revealed": [
+            "The",
+            "authors",
+            "also",
+            "examined"
+          ]
+        },
+        {
+          "requested_seconds": 3.0,
+          "sampled_seconds": 3.0,
+          "image": "media\\english\\review_final_07_12\\scene11_01_3.000s.png",
+          "aligned_caption_phrase": "models behave between training samples.",
+          "aligned_words_revealed": [
+            "models",
+            "behave",
+            "between"
+          ]
+        },
+        {
+          "requested_seconds": 4.9,
+          "sampled_seconds": 4.933333333333334,
+          "image": "media\\english\\review_final_07_12\\scene11_02_4.933s.png",
+          "aligned_caption_phrase": "The Mixup model was less likely to predict a class",
+          "aligned_words_revealed": [
+            "The",
+            "Mixup",
+            "model"
+          ]
+        },
+        {
+          "requested_seconds": 7.0,
+          "sampled_seconds": 7.0,
+          "image": "media\\english\\review_final_07_12\\scene11_03_7.000s.png",
+          "aligned_caption_phrase": "The Mixup model was less likely to predict a class",
+          "aligned_words_revealed": [
+            "The",
+            "Mixup",
+            "model",
+            "was",
+            "less",
+            "likely",
+            "to",
+            "predict",
+            "a",
+            "class"
+          ]
+        },
+        {
+          "requested_seconds": 10.8,
+          "sampled_seconds": 10.8,
+          "image": "media\\english\\review_final_07_12\\scene11_04_10.800s.png",
+          "aligned_caption_phrase": "It also had smaller loss gradient norms",
+          "aligned_words_revealed": [
+            "It",
+            "also",
+            "had",
+            "smaller"
+          ]
+        },
+        {
+          "requested_seconds": 12.3,
+          "sampled_seconds": 12.333333333333334,
+          "image": "media\\english\\review_final_07_12\\scene11_05_12.333s.png",
+          "aligned_caption_phrase": "with respect to the input at the intermediate points studied.",
+          "aligned_words_revealed": [
+            "with",
+            "respect"
+          ]
+        },
+        {
+          "requested_seconds": 14.2,
+          "sampled_seconds": 14.2,
+          "image": "media\\english\\review_final_07_12\\scene11_06_14.200s.png",
+          "aligned_caption_phrase": "with respect to the input at the intermediate points studied.",
+          "aligned_words_revealed": [
+            "with",
+            "respect",
+            "to",
+            "the",
+            "input",
+            "at",
+            "the",
+            "intermediate",
+            "points"
+          ]
+        },
+        {
+          "requested_seconds": 15.6,
+          "sampled_seconds": 15.6,
+          "image": "media\\english\\review_final_07_12\\scene11_07_15.600s.png",
+          "aligned_caption_phrase": "These findings support the idea that Mixup encourages",
+          "aligned_words_revealed": [
+            "These",
+            "findings",
+            "support"
+          ]
+        },
+        {
+          "requested_seconds": 17.5,
+          "sampled_seconds": 17.533333333333335,
+          "image": "media\\english\\review_final_07_12\\scene11_08_17.533s.png",
+          "aligned_caption_phrase": "These findings support the idea that Mixup encourages",
+          "aligned_words_revealed": [
+            "These",
+            "findings",
+            "support",
+            "the",
+            "idea",
+            "that",
+            "Mixup"
+          ]
+        },
+        {
+          "requested_seconds": 19.8,
+          "sampled_seconds": 19.8,
+          "image": "media\\english\\review_final_07_12\\scene11_09_19.800s.png",
+          "aligned_caption_phrase": "more stable behavior between training samples.",
+          "aligned_words_revealed": [
+            "more",
+            "stable",
+            "behavior",
+            "between",
+            "training"
+          ]
+        },
+        {
+          "requested_seconds": 20.5,
+          "sampled_seconds": 20.533333333333335,
+          "image": "media\\english\\review_final_07_12\\scene11_10_20.533s.png",
+          "aligned_caption_phrase": "more stable behavior between training samples.",
+          "aligned_words_revealed": [
+            "more",
+            "stable",
+            "behavior",
+            "between",
+            "training",
+            "samples."
+          ]
+        },
+        {
+          "requested_seconds": 20.9,
+          "sampled_seconds": 20.933333333333334,
+          "image": "media\\english\\review_final_07_12\\scene11_11_20.933s.png",
+          "aligned_caption_phrase": null,
+          "aligned_words_revealed": []
+        }
+      ],
+      "contact_sheet": "media\\english\\review_final_07_12\\scene11.contact.png",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_seconds": [
+        1.0,
+        3.0,
+        4.933333333333334,
+        7.0,
+        10.8,
+        12.333333333333334,
+        14.2,
+        15.6,
+        17.533333333333335,
+        19.8,
+        20.533333333333335,
+        20.933333333333334
+      ],
+      "sampled_frames_reviewed": 12,
+      "observations": [
+        "Inspected both qualitative Figure2 redraws, method legend, input-gradient notation and qualitative-source attribution.",
+        "No numerical y-axis measurements are invented; source/caption rows remain distinct. Final Cat/Dog handoff is present."
+      ],
+      "issues_found_in_sampled_frames": []
+    },
+    {
+      "scene": 12,
+      "movie": "media\\english\\videos\\480p15\\scene12_conclusion.mp4",
+      "movie_sha256": "d1d66b119cb4ceaa64cf8a1fc03122b556d6703de3e4416ac6ad3d6d2d8032dd",
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene12\\b5d291ca019d399826d84b25107bbe422f123f7e9aaaadce4be04816c1e8de6c\\narration.wav",
+      "rate": "+10%",
+      "allocation_seconds": 32.0,
+      "streams": [
+        {
+          "type": "video",
+          "codec": "h264",
+          "start_seconds": 0.0,
+          "duration_seconds": 32.0,
+          "end_seconds": 32.0,
+          "frames": 480
+        },
+        {
+          "type": "audio",
+          "codec": "aac",
+          "start_seconds": 0.0,
+          "duration_seconds": 31.168,
+          "end_seconds": 31.168,
+          "frames": 1461
+        }
+      ],
+      "coded_audio_ends_before_video": true,
+      "samples": [
+        {
+          "requested_seconds": 1.0,
+          "sampled_seconds": 1.0,
+          "image": "media\\english\\review_final_07_12\\scene12_00_1.000s.png",
+          "aligned_caption_phrase": "Mixup, then, is built on a very simple idea.",
+          "aligned_words_revealed": [
+            "Mixup,",
+            "then,"
+          ]
+        },
+        {
+          "requested_seconds": 3.7,
+          "sampled_seconds": 3.7333333333333334,
+          "image": "media\\english\\review_final_07_12\\scene12_01_3.733s.png",
+          "aligned_caption_phrase": "Instead of learning only from existing samples,",
+          "aligned_words_revealed": [
+            "Instead",
+            "of",
+            "learning"
+          ]
+        },
+        {
+          "requested_seconds": 7.7,
+          "sampled_seconds": 7.733333333333333,
+          "image": "media\\english\\review_final_07_12\\scene12_02_7.733s.png",
+          "aligned_caption_phrase": "let the model learn from combinations of them as well.",
+          "aligned_words_revealed": [
+            "let",
+            "the",
+            "model",
+            "learn",
+            "from",
+            "combinations"
+          ]
+        },
+        {
+          "requested_seconds": 9.8,
+          "sampled_seconds": 9.8,
+          "image": "media\\english\\review_final_07_12\\scene12_03_9.800s.png",
+          "aligned_caption_phrase": "By interpolating both inputs and labels,",
+          "aligned_words_revealed": [
+            "By",
+            "interpolating"
+          ]
+        },
+        {
+          "requested_seconds": 12.3,
+          "sampled_seconds": 12.333333333333334,
+          "image": "media\\english\\review_final_07_12\\scene12_04_12.333s.png",
+          "aligned_caption_phrase": "Mixup exposes the model to a wider range of training examples",
+          "aligned_words_revealed": [
+            "Mixup"
+          ]
+        },
+        {
+          "requested_seconds": 15.0,
+          "sampled_seconds": 15.0,
+          "image": "media\\english\\review_final_07_12\\scene12_05_15.000s.png",
+          "aligned_caption_phrase": "Mixup exposes the model to a wider range of training examples",
+          "aligned_words_revealed": [
+            "Mixup",
+            "exposes",
+            "the",
+            "model",
+            "to",
+            "a",
+            "wider",
+            "range",
+            "of",
+            "training"
+          ]
+        },
+        {
+          "requested_seconds": 19.8,
+          "sampled_seconds": 19.8,
+          "image": "media\\english\\review_final_07_12\\scene12_06_19.800s.png",
+          "aligned_caption_phrase": "It can act as an effective regularizer",
+          "aligned_words_revealed": [
+            "It",
+            "can",
+            "act",
+            "as",
+            "an",
+            "effective"
+          ]
+        },
+        {
+          "requested_seconds": 22.0,
+          "sampled_seconds": 22.0,
+          "image": "media\\english\\review_final_07_12\\scene12_07_22.000s.png",
+          "aligned_caption_phrase": "without changing the neural network architecture.",
+          "aligned_words_revealed": [
+            "without",
+            "changing"
+          ]
+        },
+        {
+          "requested_seconds": 24.7,
+          "sampled_seconds": 24.733333333333334,
+          "image": "media\\english\\review_final_07_12\\scene12_08_24.733s.png",
+          "aligned_caption_phrase": "And sometimes, to help a model learn better,",
+          "aligned_words_revealed": [
+            "And",
+            "sometimes,"
+          ]
+        },
+        {
+          "requested_seconds": 27.0,
+          "sampled_seconds": 27.0,
+          "image": "media\\english\\review_final_07_12\\scene12_09_27.000s.png",
+          "aligned_caption_phrase": "what we need to change is not the model itself,",
+          "aligned_words_revealed": [
+            "what",
+            "we"
+          ]
+        },
+        {
+          "requested_seconds": 30.1,
+          "sampled_seconds": 30.133333333333333,
+          "image": "media\\english\\review_final_07_12\\scene12_10_30.133s.png",
+          "aligned_caption_phrase": "but the way it sees the data.",
+          "aligned_words_revealed": [
+            "but",
+            "the",
+            "way",
+            "it",
+            "sees"
+          ]
+        },
+        {
+          "requested_seconds": 31.8,
+          "sampled_seconds": 31.8,
+          "image": "media\\english\\review_final_07_12\\scene12_11_31.800s.png",
+          "aligned_caption_phrase": null,
+          "aligned_words_revealed": []
+        }
+      ],
+      "contact_sheet": "media\\english\\review_final_07_12\\scene12.contact.png",
+      "visual_review": "sampled_frames_reviewed",
+      "listening_review": "not performed",
+      "visual_review_seconds": [
+        1.0,
+        3.7333333333333334,
+        7.733333333333333,
+        9.8,
+        12.333333333333334,
+        15.0,
+        19.8,
+        22.0,
+        24.733333333333334,
+        27.0,
+        30.133333333333333,
+        31.8
+      ],
+      "sampled_frames_reviewed": 12,
+      "observations": [
+        "Inspected three mixed images, feature-point conversion, complete input/label interpolation formulas, same-architecture icon and final MIXUP card.",
+        "Endcard subtitle/paper credit is unobscured; English narration captions remain below the main content and disappear after final speech."
+      ],
+      "issues_found_in_sampled_frames": []
+    }
+  ],
+  "sampled_frames_reviewed": 86,
+  "technical_checks": [
+    "All reviewed streams are H264 video plus AAC audio.",
+    "All coded AAC stream ends precede their scene video ends.",
+    "Scene11 coded AAC ends20.928s before21.000s video."
+  ],
+  "limits": [
+    "Only the explicitly listed sampled frames were visually inspected.",
+    "No continuous audiovisual playback was performed.",
+    "No listening/naturalness/pronunciation approval is claimed."
+  ],
+  "source_or_audio_changes": false,
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

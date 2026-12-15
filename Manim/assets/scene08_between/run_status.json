@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "finished_utc": "2026-12-09T15:25:28.570339+00:00",
+  "unique_pairs_surveyed": 1000,
+  "fine_pairs": 171,
+  "candidates_exported": 12,
+  "all_export_contract_checks_passed": true
+}

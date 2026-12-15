@@ -1,0 +1,450 @@
+{
+  "scene": 10,
+  "source_path": "Source/results/exp 3.2/3.2/comparison.csv",
+  "source_sha256": "0e00a306447647e5dce609988a5fbe1c22c4ca01eb82659bb7a8083ed55a4d80",
+  "source_type": "Provided group reproduction summary CSV; no training or additional experiment was run.",
+  "loaded_columns": [
+    "dataset",
+    "model",
+    "method",
+    "mean_err",
+    "sample_std_err",
+    "count",
+    "seeds",
+    "settings",
+    "alpha",
+    "metric"
+  ],
+  "visual_data_policy": "All bars, numerical labels, whiskers and summary pairs use group reproduction mean_err and sample_std_err only. Paper comparison columns are excluded from the visual records.",
+  "metric": "Mean best test error across three runs, percent",
+  "error_bars": "Plus or minus one sample standard deviation of best test error across seeds 0, 1, 2; not confidence intervals.",
+  "display_precision": "Two decimal places; bar heights and SD endpoints use unrounded values.",
+  "axis_ranges": {
+    "CIFAR-10": [
+      0,
+      7
+    ],
+    "CIFAR-100": [
+      0,
+      30
+    ]
+  },
+  "prompt_comparison": "All provided means and sample SDs match this CSV at the precision supplied in the task.",
+  "records": [
+    {
+      "dataset": "CIFAR-10",
+      "model": "PreAct ResNet-18",
+      "method": "erm",
+      "mean_err": 5.343333333333334,
+      "sample_std_err": 0.14153915830375102,
+      "count": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "alpha": 0.0,
+      "metric": "best_err",
+      "settings": {
+        "amp": false,
+        "batch_size": 128,
+        "deterministic": false,
+        "epochs": 200,
+        "gamma": 0.1,
+        "input_noise": 0.0,
+        "label_mode": "mix",
+        "latent_module": null,
+        "limit_batches": 0,
+        "lr": 0.1,
+        "milestones": [
+          100,
+          150
+        ],
+        "mix_warmup": 0,
+        "momentum": 0.9,
+        "no_augment": false,
+        "official_lr_offset": false,
+        "pairing": "random",
+        "per_sample_lambda": false,
+        "smoothing": 0.0,
+        "wd": 0.0001
+      }
+    },
+    {
+      "dataset": "CIFAR-10",
+      "model": "PreAct ResNet-18",
+      "method": "mixup",
+      "mean_err": 4.246666666666665,
+      "sample_std_err": 0.18502252115170414,
+      "count": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "alpha": 1.0,
+      "metric": "best_err",
+      "settings": {
+        "amp": false,
+        "batch_size": 128,
+        "deterministic": false,
+        "epochs": 200,
+        "gamma": 0.1,
+        "input_noise": 0.0,
+        "label_mode": "mix",
+        "latent_module": null,
+        "limit_batches": 0,
+        "lr": 0.1,
+        "milestones": [
+          100,
+          150
+        ],
+        "mix_warmup": 0,
+        "momentum": 0.9,
+        "no_augment": false,
+        "official_lr_offset": false,
+        "pairing": "random",
+        "per_sample_lambda": false,
+        "smoothing": 0.0,
+        "wd": 0.0001
+      }
+    },
+    {
+      "dataset": "CIFAR-10",
+      "model": "WideResNet-28-10",
+      "method": "erm",
+      "mean_err": 4.640000000000003,
+      "sample_std_err": 0.13076696830621823,
+      "count": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "alpha": 0.0,
+      "metric": "best_err",
+      "settings": {
+        "amp": false,
+        "batch_size": 128,
+        "deterministic": false,
+        "epochs": 200,
+        "gamma": 0.1,
+        "input_noise": 0.0,
+        "label_mode": "mix",
+        "latent_module": null,
+        "limit_batches": 0,
+        "lr": 0.1,
+        "milestones": [
+          60,
+          120,
+          180
+        ],
+        "mix_warmup": 0,
+        "momentum": 0.9,
+        "no_augment": false,
+        "official_lr_offset": false,
+        "pairing": "random",
+        "per_sample_lambda": false,
+        "smoothing": 0.0,
+        "wd": 0.0001
+      }
+    },
+    {
+      "dataset": "CIFAR-10",
+      "model": "WideResNet-28-10",
+      "method": "mixup",
+      "mean_err": 3.3233333333333337,
+      "sample_std_err": 0.09073771725877507,
+      "count": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "alpha": 1.0,
+      "metric": "best_err",
+      "settings": {
+        "amp": false,
+        "batch_size": 128,
+        "deterministic": false,
+        "epochs": 200,
+        "gamma": 0.1,
+        "input_noise": 0.0,
+        "label_mode": "mix",
+        "latent_module": null,
+        "limit_batches": 0,
+        "lr": 0.1,
+        "milestones": [
+          60,
+          120,
+          180
+        ],
+        "mix_warmup": 0,
+        "momentum": 0.9,
+        "no_augment": false,
+        "official_lr_offset": false,
+        "pairing": "random",
+        "per_sample_lambda": false,
+        "smoothing": 0.0,
+        "wd": 0.0001
+      }
+    },
+    {
+      "dataset": "CIFAR-100",
+      "model": "PreAct ResNet-18",
+      "method": "erm",
+      "mean_err": 24.386666666666667,
+      "sample_std_err": 0.24946609656090352,
+      "count": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "alpha": 0.0,
+      "metric": "best_err",
+      "settings": {
+        "amp": false,
+        "batch_size": 128,
+        "deterministic": false,
+        "epochs": 200,
+        "gamma": 0.1,
+        "input_noise": 0.0,
+        "label_mode": "mix",
+        "latent_module": null,
+        "limit_batches": 0,
+        "lr": 0.1,
+        "milestones": [
+          100,
+          150
+        ],
+        "mix_warmup": 0,
+        "momentum": 0.9,
+        "no_augment": false,
+        "official_lr_offset": false,
+        "pairing": "random",
+        "per_sample_lambda": false,
+        "smoothing": 0.0,
+        "wd": 0.0001
+      }
+    },
+    {
+      "dataset": "CIFAR-100",
+      "model": "PreAct ResNet-18",
+      "method": "mixup",
+      "mean_err": 21.723333333333336,
+      "sample_std_err": 0.13868429375143296,
+      "count": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "alpha": 1.0,
+      "metric": "best_err",
+      "settings": {
+        "amp": false,
+        "batch_size": 128,
+        "deterministic": false,
+        "epochs": 200,
+        "gamma": 0.1,
+        "input_noise": 0.0,
+        "label_mode": "mix",
+        "latent_module": null,
+        "limit_batches": 0,
+        "lr": 0.1,
+        "milestones": [
+          100,
+          150
+        ],
+        "mix_warmup": 0,
+        "momentum": 0.9,
+        "no_augment": false,
+        "official_lr_offset": false,
+        "pairing": "random",
+        "per_sample_lambda": false,
+        "smoothing": 0.0,
+        "wd": 0.0001
+      }
+    },
+    {
+      "dataset": "CIFAR-100",
+      "model": "WideResNet-28-10",
+      "method": "erm",
+      "mean_err": 22.236666666666668,
+      "sample_std_err": 0.07094598884597295,
+      "count": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "alpha": 0.0,
+      "metric": "best_err",
+      "settings": {
+        "amp": false,
+        "batch_size": 128,
+        "deterministic": false,
+        "epochs": 200,
+        "gamma": 0.1,
+        "input_noise": 0.0,
+        "label_mode": "mix",
+        "latent_module": null,
+        "limit_batches": 0,
+        "lr": 0.1,
+        "milestones": [
+          60,
+          120,
+          180
+        ],
+        "mix_warmup": 0,
+        "momentum": 0.9,
+        "no_augment": false,
+        "official_lr_offset": false,
+        "pairing": "random",
+        "per_sample_lambda": false,
+        "smoothing": 0.0,
+        "wd": 0.0001
+      }
+    },
+    {
+      "dataset": "CIFAR-100",
+      "model": "WideResNet-28-10",
+      "method": "mixup",
+      "mean_err": 18.62,
+      "sample_std_err": 0.0435889894354058,
+      "count": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "alpha": 1.0,
+      "metric": "best_err",
+      "settings": {
+        "amp": false,
+        "batch_size": 128,
+        "deterministic": false,
+        "epochs": 200,
+        "gamma": 0.1,
+        "input_noise": 0.0,
+        "label_mode": "mix",
+        "latent_module": null,
+        "limit_batches": 0,
+        "lr": 0.1,
+        "milestones": [
+          60,
+          120,
+          180
+        ],
+        "mix_warmup": 0,
+        "momentum": 0.9,
+        "no_augment": false,
+        "official_lr_offset": false,
+        "pairing": "random",
+        "per_sample_lambda": false,
+        "smoothing": 0.0,
+        "wd": 0.0001
+      }
+    }
+  ],
+  "intro_images": [
+    {
+      "file": "Visualization/assets/cifar10/train_cat_0.png",
+      "dataset": "CIFAR-10",
+      "class": "cat",
+      "split": "train",
+      "training_index": 21739,
+      "batch": "data_batch_3",
+      "rgb_shape": [
+        32,
+        32,
+        3
+      ],
+      "file_sha256": "2040e79ccda1d36988a3a7bb93c1c6bf25f7421d3536acf8e216d0b91cda538c",
+      "pixel_sha256": "57e57cca7b142955d4c13894184b833c662f949611a473080fdcb4bf805f4386",
+      "manifest": "Visualization/assets/cifar10/manifest.json",
+      "manifest_sha256": "e71a00f640a06d9fd9f804b4ba73f742c01824c07afd80494085434575753950",
+      "manifest_pixel_checksum_verified": true,
+      "manifest_file_checksum_verified": true,
+      "source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "citation": "Alex Krizhevsky, Learning Multiple Layers of Features from Tiny Images, 2009.",
+      "original_export": "scene08_predictions/images/cat.png",
+      "identity_verification": "Shared video pair matches the selected Scene 08 candidate's original RGB and artifact hashes; index uses the complete CIFAR-10 training split.",
+      "batch_index": 1739
+    },
+    {
+      "file": "Visualization/assets/cifar10/train_dog_0.png",
+      "dataset": "CIFAR-10",
+      "class": "dog",
+      "split": "train",
+      "training_index": 28144,
+      "batch": "data_batch_3",
+      "rgb_shape": [
+        32,
+        32,
+        3
+      ],
+      "file_sha256": "21ea152585f1419183995799bee2e070e8d1180898f1096ef3a6bfd14bed10f1",
+      "pixel_sha256": "1ebec95d50f9d76d86743c872f165f9f40d3fef689464493fc7e88cac967063c",
+      "manifest": "Visualization/assets/cifar10/manifest.json",
+      "manifest_sha256": "e71a00f640a06d9fd9f804b4ba73f742c01824c07afd80494085434575753950",
+      "manifest_pixel_checksum_verified": true,
+      "manifest_file_checksum_verified": true,
+      "source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "citation": "Alex Krizhevsky, Learning Multiple Layers of Features from Tiny Images, 2009.",
+      "original_export": "scene08_predictions/images/dog.png",
+      "identity_verification": "Shared video pair matches the selected Scene 08 candidate's original RGB and artifact hashes; index uses the complete CIFAR-10 training split.",
+      "batch_index": 8144
+    },
+    {
+      "file": "Visualization/assets/cifar100/train_orange_27735.png",
+      "dataset": "CIFAR-100",
+      "class": "orange",
+      "split": "train",
+      "training_index": 27735,
+      "batch": null,
+      "rgb_shape": [
+        32,
+        32,
+        3
+      ],
+      "file_sha256": "35adf1b63f67cfc86ff0ed30f2ebcd496aaf5b9e2e5c16fb5d7087c79dfe1cb4",
+      "pixel_sha256": "3cdbdc0108a47994c8143a3a2376c1839b126c5b98cbde1548a9c8ed41663b99",
+      "manifest": "Visualization/assets/cifar100/manifest.json",
+      "manifest_sha256": "f271d1396713ec5c4ec4c867364f891e0ec101adeb4ef1d846a48d0d1cceadc3",
+      "manifest_pixel_checksum_verified": true,
+      "manifest_file_checksum_verified": true,
+      "source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "citation": "Alex Krizhevsky, Learning Multiple Layers of Features from Tiny Images, 2009.",
+      "original_export": "pair01/x_i.png",
+      "identity_verification": "Training indices/classes come from the supplied candidates.json and matching pairXX/info.json. Original dataset was not independently downloaded or re-indexed; use existing exports as requested."
+    },
+    {
+      "file": "Visualization/assets/cifar100/train_spider_7758.png",
+      "dataset": "CIFAR-100",
+      "class": "spider",
+      "split": "train",
+      "training_index": 7758,
+      "batch": null,
+      "rgb_shape": [
+        32,
+        32,
+        3
+      ],
+      "file_sha256": "47526df9715865e8ea0cbe7eed10c6ea85b61cc1c0a0b626e52b7079ec34a789",
+      "pixel_sha256": "e95ebe1f7b61fbcdf2a359c9cd395dad51f2d4ef66ece936d86672a6f073255e",
+      "manifest": "Visualization/assets/cifar100/manifest.json",
+      "manifest_sha256": "f271d1396713ec5c4ec4c867364f891e0ec101adeb4ef1d846a48d0d1cceadc3",
+      "manifest_pixel_checksum_verified": true,
+      "manifest_file_checksum_verified": true,
+      "source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "citation": "Alex Krizhevsky, Learning Multiple Layers of Features from Tiny Images, 2009.",
+      "original_export": "pair01/x_j.png",
+      "identity_verification": "Training indices/classes come from the supplied candidates.json and matching pairXX/info.json. Original dataset was not independently downloaded or re-indexed; use existing exports as requested."
+    }
+  ],
+  "image_verification": "Existing manifests and local PNG RGB pixel checksums verified. Image identity/provenance inherits the existing exports; no full dataset re-download or independent re-indexing was performed.",
+  "rendered_or_previewed": false,
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

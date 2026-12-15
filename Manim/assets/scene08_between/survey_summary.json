@@ -1,0 +1,175 @@
+{
+  "dataset": "cifar10",
+  "split": "train",
+  "seed": 42,
+  "unique_pairs_surveyed": 1000,
+  "eligible_cartesian_population": 24965006,
+  "endpoint_pool": {
+    "evaluated_cat_dog_images": 10000,
+    "joint_correct_cat_count": 4999,
+    "joint_correct_dog_count": 4994,
+    "correct_count_by_model": {
+      "erm": 10000,
+      "mixup": 9993
+    },
+    "sampling_population": "Cartesian product of jointly correct training Cats and Dogs",
+    "excluded_images": "Endpoint errors are counted here; their pairs are not sampled, as in intro_between"
+  },
+  "rates_unit": "fraction in [0,1]; multiply by 100 for percent; 0.05 gap = 5 percentage points",
+  "mandatory_criteria": {
+    "all_four_endpoint_predictions_correct": true,
+    "erm_interior_unrelated_argmax_count_minimum": 1,
+    "erm_prediction_miss_rate_strictly_greater_than_mixup": true,
+    "final_validation_lambda_count": 101
+  },
+  "ranking_policy": {
+    "type": "lexicographic descending; no soft preference is a rejection rule",
+    "priority_order": [
+      "preferred illustration: >=5 ERM miss points, >=0.05 PMR gap, >=5 consecutive ERM miss points",
+      "larger ERM-minus-Mixup PMR gap",
+      "longer continuous ERM unrelated-argmax lambda span (any unrelated classes)",
+      "Mixup zero miss",
+      "higher ERM confidence while unrelated argmax",
+      "ERM miss nearer lambda=0.5",
+      "larger ERM-minus-Mixup maximum local variation gap",
+      "larger ERM-minus-Mixup local variation gap on the ERM peak interval",
+      "larger ERM-minus-Mixup total variation gap",
+      "lower Mixup Cat/Dog monotonicity violation",
+      "smaller Cat then Dog training indices (deterministic tie break)"
+    ],
+    "visual_recognizability": "human review in contact sheet; no automatic claim"
+  },
+  "coarse_all_sampled_pairs": {
+    "population": "all sampled pairs conditional on jointly correct Cat/Dog endpoints",
+    "pair_count": 1000,
+    "grid_points": 21,
+    "erm": {
+      "prediction_miss_rate": {
+        "mean": 0.027666666666666666,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.47619047619047616
+      },
+      "interior_prediction_miss_rate": {
+        "mean": 0.03057894736842105,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.5263157894736842
+      },
+      "prediction_total_variation_l1": {
+        "mean": 2.4254617846438595,
+        "median": 2.005531235464802,
+        "min": 1.9642085932994486,
+        "max": 6.735402760602766
+      },
+      "maximum_local_variation_l1": {
+        "mean": 1.4601877074153289,
+        "median": 1.4600637220828006,
+        "min": 0.48238015526756595,
+        "max": 1.9981787415280094
+      },
+      "pairs_with_interior_unrelated_argmax": 171
+    },
+    "mixup": {
+      "prediction_miss_rate": {
+        "mean": 0.008904761904761903,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.47619047619047616
+      },
+      "interior_prediction_miss_rate": {
+        "mean": 0.009842105263157895,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.5263157894736842
+      },
+      "prediction_total_variation_l1": {
+        "mean": 2.201928751092605,
+        "median": 2.0811369305301923,
+        "min": 1.5555848772637546,
+        "max": 4.936852079699747
+      },
+      "maximum_local_variation_l1": {
+        "mean": 0.8505624154304477,
+        "median": 0.8400171719877108,
+        "min": 0.20159681100631133,
+        "max": 1.693466225231532
+      },
+      "pairs_with_interior_unrelated_argmax": 56
+    },
+    "pairs_erm_miss_rate_greater_than_mixup": 154
+  },
+  "fine_selected_subset": {
+    "population": "selectively refined subset, NOT representative of all sampled pairs",
+    "pair_count": 171,
+    "grid_points": 101,
+    "erm": {
+      "prediction_miss_rate": {
+        "mean": 0.1667535174570089,
+        "median": 0.1485148514851485,
+        "min": 0.009900990099009901,
+        "max": 0.5148514851485149
+      },
+      "interior_prediction_miss_rate": {
+        "mean": 0.17012227538543329,
+        "median": 0.15151515151515152,
+        "min": 0.010101010101010102,
+        "max": 0.5252525252525253
+      },
+      "prediction_total_variation_l1": {
+        "mean": 4.126691635200878,
+        "median": 4.005990608956136,
+        "min": 2.863308104791634,
+        "max": 6.782402643902565
+      },
+      "maximum_local_variation_l1": {
+        "mean": 0.5076017820242299,
+        "median": 0.5022495740120121,
+        "min": 0.19923173142043993,
+        "max": 1.2066958767776406
+      },
+      "pairs_with_interior_unrelated_argmax": 171
+    },
+    "mixup": {
+      "prediction_miss_rate": {
+        "mean": 0.03809854669677494,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.48514851485148514
+      },
+      "interior_prediction_miss_rate": {
+        "mean": 0.038868214306810804,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.494949494949495
+      },
+      "prediction_total_variation_l1": {
+        "mean": 2.6133369977241916,
+        "median": 2.3712377306073904,
+        "min": 1.9188733217306435,
+        "max": 4.972736934898421
+      },
+      "maximum_local_variation_l1": {
+        "mean": 0.21953812680607243,
+        "median": 0.21110912272706628,
+        "min": 0.08243910176679492,
+        "max": 0.4768815631978214
+      },
+      "pairs_with_interior_unrelated_argmax": 41
+    },
+    "pairs_erm_miss_rate_greater_than_mixup": 156
+  },
+  "refinement": {
+    "all_coarse_erm_miss_pairs": 171,
+    "extra_top_n_requested": 100,
+    "actual_fine_pairs": 171,
+    "unrefined_pairs": 829,
+    "limitation": "21-point screening can miss narrow excursions; unrefined pairs have unknown 101-point status"
+  },
+  "fine_qualifying_pairs": 156,
+  "candidates_exported": 12,
+  "status": "candidates_found",
+  "next_steps": "Review images/curves manually; selection is illustrative, not a dataset-wide claim.",
+  "claims_limit": "This is a deliberately selected training Cat-Dog illustration; it does not establish that Mixup always outperforms ERM.",
+  "current_video_assets_changed": false
+}

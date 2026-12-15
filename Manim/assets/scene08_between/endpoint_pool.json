@@ -1,0 +1,11 @@
+{
+  "evaluated_cat_dog_images": 10000,
+  "joint_correct_cat_count": 4999,
+  "joint_correct_dog_count": 4994,
+  "correct_count_by_model": {
+    "erm": 10000,
+    "mixup": 9993
+  },
+  "sampling_population": "Cartesian product of jointly correct training Cats and Dogs",
+  "excluded_images": "Endpoint errors are counted here; their pairs are not sampled, as in intro_between"
+}

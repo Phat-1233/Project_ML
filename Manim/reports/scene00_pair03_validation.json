@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "previous_pair": 11,
+  "replacement_pair": {
+    "pair": 3,
+    "left": {
+      "training_index": 22868,
+      "predicted_class": "Butterfly",
+      "confidence": 1.0,
+      "confidence_text": "≈100%",
+      "file": "train_butterfly_22868.png"
+    },
+    "middle": {
+      "training_index": null,
+      "predicted_class": "Squirrel",
+      "confidence": 1.0,
+      "confidence_text": "≈100%",
+      "file": "pair03_midpoint.png"
+    },
+    "right": {
+      "training_index": 7627,
+      "predicted_class": "Mushroom",
+      "confidence": 0.9999,
+      "confidence_text": "99.99%",
+      "file": "train_mushroom_7627.png"
+    }
+  },
+  "position": "upper right",
+  "active_pair_order": [
+    1,
+    8,
+    3,
+    7
+  ],
+  "modified_files": [
+    "README.md",
+    "mixup_visuals/introduction_data.py",
+    "reports/scene00_transition_validation.json",
+    "scripts/Mixup_Scene_Specification_EN.md",
+    "tests/test_introduction.py",
+    "tools/check_scene00_transition.py",
+    "assets/cifar100/manifest.json"
+  ],
+  "other_three_pairs_preserved": true,
+  "all_previous_image_assets_preserved": true,
+  "audio_narration_alignment_subtitles_timeline_animation_source_and_other_scenes_unchanged": true,
+  "syntax_check": "passed",
+  "tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "19",
+    "time": "34.604",
+    "timestamp": "2026-12-08T02:05:39.582523+07:00",
+    "hostname": "LAPTOP-G1LHL4UO"
+  },
+  "render_performed": false,
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

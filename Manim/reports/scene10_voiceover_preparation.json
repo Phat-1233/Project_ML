@@ -1,0 +1,279 @@
+{
+  "status": "measured_audio_prepared_pending_user_render_and_listening_review",
+  "cache_key": "e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3",
+  "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene10\\e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3\\narration.wav",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "language": "en-US",
+  "rate": "+10%",
+  "pitch": "+0Hz",
+  "volume": "+0%",
+  "audio_duration_seconds": 47.328,
+  "scene_duration_seconds": 49,
+  "video_total_seconds": 549,
+  "audio_sha256": "018fe2c9ea1a08bb8df1d0662b3dc64adcbf0aadf86fd74ea18cff9971be90be",
+  "unrelated_scene_files_checked": 311,
+  "unrelated_scene_files_changed": [],
+  "attempt_history": [
+    "sandbox request failed ClientConnectorError: speech.platform.bing.com:443 [Access is denied]",
+    "first escalated approval request aborted without execution result or session ID",
+    "root reran approved prepare_voiceover.py --scene 10; pipeline completed after normal bounded retry",
+    "approved root execution encountered temporary speech service failure; normal pipeline bounded retry succeeded"
+  ],
+  "anchors": [
+    {
+      "scene": 10,
+      "beat_id": 1,
+      "effect": "Scene10 BEATS[0]",
+      "english_phrase": "we reproduced",
+      "occurrence": 1,
+      "actual_seconds": 3.477291,
+      "phrase_end_seconds": 4.136333,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 2,
+      "effect": "Scene10 BEATS[1]",
+      "english_phrase": "CIFAR-10",
+      "occurrence": 1,
+      "actual_seconds": 4.977291,
+      "phrase_end_seconds": 5.840916,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 3,
+      "effect": "Scene10 BEATS[2]",
+      "english_phrase": "CIFAR-100",
+      "occurrence": 1,
+      "actual_seconds": 6.181833,
+      "phrase_end_seconds": 7.624999,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 4,
+      "effect": "Scene10 BEATS[3]",
+      "english_phrase": "PreAct ResNet-18",
+      "occurrence": 1,
+      "actual_seconds": 9.795458,
+      "phrase_end_seconds": 11.545458,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 5,
+      "effect": "Scene10 BEATS[4]",
+      "english_phrase": "WideResNet",
+      "occurrence": 1,
+      "actual_seconds": 11.852291,
+      "phrase_end_seconds": 12.659124,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 6,
+      "effect": "Scene10 BEATS[5]",
+      "english_phrase": "two hundred epochs",
+      "occurrence": 1,
+      "actual_seconds": 14.295458,
+      "phrase_end_seconds": 15.227291,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 7,
+      "effect": "Scene10 BEATS[6]",
+      "english_phrase": "three runs",
+      "occurrence": 1,
+      "actual_seconds": 17.602291,
+      "phrase_end_seconds": 18.443166,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 8,
+      "effect": "Scene10 BEATS[7]",
+      "english_phrase": "On CIFAR-10",
+      "occurrence": 2,
+      "actual_seconds": 18.818166,
+      "phrase_end_seconds": 19.727291,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 9,
+      "effect": "Scene10 BEATS[8]",
+      "english_phrase": "5.34",
+      "occurrence": 1,
+      "actual_seconds": 22.340916,
+      "phrase_end_seconds": 23.5454579,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 10,
+      "effect": "Scene10 BEATS[9]",
+      "english_phrase": "4.25",
+      "occurrence": 1,
+      "actual_seconds": 23.840916,
+      "phrase_end_seconds": 25.113666,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 11,
+      "effect": "Scene10 BEATS[10]",
+      "english_phrase": "and from 4.64",
+      "occurrence": 1,
+      "actual_seconds": 27.090916,
+      "phrase_end_seconds": 28.261374,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 12,
+      "effect": "Scene10 BEATS[11]",
+      "english_phrase": "4.64",
+      "occurrence": 1,
+      "actual_seconds": 27.306833,
+      "phrase_end_seconds": 28.261374,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 13,
+      "effect": "Scene10 BEATS[12]",
+      "english_phrase": "3.32",
+      "occurrence": 1,
+      "actual_seconds": 28.511375,
+      "phrase_end_seconds": 29.795457,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 14,
+      "effect": "Scene10 BEATS[13]",
+      "english_phrase": "with WideResNet",
+      "occurrence": 1,
+      "actual_seconds": 29.886375,
+      "phrase_end_seconds": 30.795458,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 15,
+      "effect": "Scene10 BEATS[14]",
+      "english_phrase": "We observed similar improvements",
+      "occurrence": 1,
+      "actual_seconds": 31.159083,
+      "phrase_end_seconds": 32.749999,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 16,
+      "effect": "Scene10 BEATS[15]",
+      "english_phrase": "Across all four experimental settings",
+      "occurrence": 1,
+      "actual_seconds": 34.454541,
+      "phrase_end_seconds": 36.238625,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 17,
+      "effect": "Scene10 BEATS[16]",
+      "english_phrase": "Mixup consistently",
+      "occurrence": 1,
+      "actual_seconds": 36.579541,
+      "phrase_end_seconds": 37.613624,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 18,
+      "effect": "Scene10 BEATS[17]",
+      "english_phrase": "lower test error",
+      "occurrence": 1,
+      "actual_seconds": 38.204541,
+      "phrase_end_seconds": 39.306833,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 19,
+      "effect": "Scene10 BEATS[18]",
+      "english_phrase": "Although the exact numbers differ",
+      "occurrence": 1,
+      "actual_seconds": 40.602291,
+      "phrase_end_seconds": 42.238666,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 20,
+      "effect": "Scene10 BEATS[19]",
+      "english_phrase": "same overall trend",
+      "occurrence": 1,
+      "actual_seconds": 44.102291,
+      "phrase_end_seconds": 45.636374,
+      "timestamp_source": "final English edge-tts WordBoundary; checksum-bound word_timing.json + WAV checksum",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    },
+    {
+      "scene": 10,
+      "beat_id": 21,
+      "effect": "Fade summary and reproduction source; retain method legend; change header to match Scene11",
+      "actual_seconds": 47.328,
+      "timestamp_source": "final PCM WAV sample count",
+      "status": "measured audio metadata verified; no render, preview or listening review"
+    }
+  ],
+  "reading_intervals_before_frame_quantization": {
+    "cifar10_chart_start": 18.818166,
+    "cifar10_full_bars_and_labels": 20.068166,
+    "cifar100_transition_start": 31.159083,
+    "cifar100_values_visible": 32.559083,
+    "cifar100_highlight_finished": 32.959083,
+    "summary_transition_start": 36.579541,
+    "cifar100_full_values_reading_seconds": 4.020457999999998,
+    "summary_cards_visible": 37.079541,
+    "summary_message_visible": 38.654541,
+    "summary_cards_reading_seconds": 10.248459000000004,
+    "handoff_start": 47.328,
+    "handoff_end": 47.878,
+    "final_hold_seconds": 1.121999999999997
+  },
+  "renders_or_previews_run": false,
+  "audio_playback_reviewed": false,
+  "pipeline_attempt_errors": [
+    {
+      "scene": 10,
+      "attempt": 1,
+      "retrying": true,
+      "error": "ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md"
+    }
+  ],
+  "global_report_refreshed_offline": true,
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

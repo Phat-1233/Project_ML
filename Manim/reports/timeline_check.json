@@ -1,0 +1,1389 @@
+[
+  {
+    "scene": 6,
+    "status": "schedule passed",
+    "error": null,
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "+0%",
+    "audio_seconds": 59.856,
+    "target_seconds": 50.0,
+    "allocated_video_seconds": 50.0,
+    "provisional_video_seconds": 60.456,
+    "extra_allocation_required_seconds": 10.456000000000003,
+    "elapsed_seconds": 60.46666656666666,
+    "video_seconds": 60.456,
+    "provisional_budget": true,
+    "schedule_error": null,
+    "last_word_end_seconds": 59.4875,
+    "last_motion_end_seconds": 57.133333223333324,
+    "static_after_audio_seconds": 0.6000000000000014,
+    "holds_longer_than_four_seconds": [
+      {
+        "nominal_boundary": 15.8,
+        "speech_boundary": 24.6125,
+        "start": 18.79999995,
+        "end": 24.599999959999998,
+        "wait_seconds": 5.800000009999998
+      },
+      {
+        "nominal_boundary": 47,
+        "speech_boundary": 54.525,
+        "start": 49.33333322333333,
+        "end": 54.53333323333332,
+        "wait_seconds": 5.200000009999997
+      }
+    ],
+    "holds": [
+      {
+        "nominal_boundary": 1.4,
+        "speech_boundary": 1.2125,
+        "start": 0.5999999899999999,
+        "end": 1.2,
+        "wait_seconds": 0.60000001
+      },
+      {
+        "nominal_boundary": 3,
+        "speech_boundary": 2.2875,
+        "start": 1.5333333233333333,
+        "end": 2.2666666666666666,
+        "wait_seconds": 0.7333333433333333
+      },
+      {
+        "nominal_boundary": 4.2,
+        "speech_boundary": 4.3,
+        "start": 2.8666666566666663,
+        "end": 4.266666666666666,
+        "wait_seconds": 1.4000000099999994
+      },
+      {
+        "nominal_boundary": 6,
+        "speech_boundary": 6.2875,
+        "start": 5.333333313333333,
+        "end": 6.266666656666667,
+        "wait_seconds": 0.9333333433333335
+      },
+      {
+        "nominal_boundary": 6.8,
+        "speech_boundary": 7.8875,
+        "start": 6.666666646666667,
+        "end": 7.866666656666667,
+        "wait_seconds": 1.2000000100000001
+      },
+      {
+        "nominal_boundary": 8,
+        "speech_boundary": 11.125,
+        "start": 8.79999997,
+        "end": 11.133333313333333,
+        "wait_seconds": 2.333333343333333
+      },
+      {
+        "nominal_boundary": 15,
+        "speech_boundary": 15.5125,
+        "start": 13.666666616666665,
+        "end": 15.533333293333332,
+        "wait_seconds": 1.8666666766666662
+      },
+      {
+        "nominal_boundary": 15.4,
+        "speech_boundary": 18.55,
+        "start": 15.799999949999998,
+        "end": 18.53333329333333,
+        "wait_seconds": 2.7333333433333333
+      },
+      {
+        "nominal_boundary": 15.8,
+        "speech_boundary": 24.6125,
+        "start": 18.79999995,
+        "end": 24.599999959999998,
+        "wait_seconds": 5.800000009999998
+      },
+      {
+        "nominal_boundary": 18.0,
+        "speech_boundary": 26.8625,
+        "start": 25.733333273333333,
+        "end": 26.866666616666667,
+        "wait_seconds": 1.1333333433333337
+      },
+      {
+        "nominal_boundary": 23,
+        "speech_boundary": 31.9,
+        "start": 29.19999992,
+        "end": 31.866666596666665,
+        "wait_seconds": 2.666666676666665
+      },
+      {
+        "nominal_boundary": 30,
+        "speech_boundary": 38.225,
+        "start": 34.666666576666664,
+        "end": 38.199999919999996,
+        "wait_seconds": 3.5333333433333323
+      },
+      {
+        "nominal_boundary": 32.5,
+        "speech_boundary": 39.0625,
+        "start": 38.86666656666666,
+        "end": 39.066666576666655,
+        "wait_seconds": 0.20000000999999656
+      },
+      {
+        "nominal_boundary": 35.8,
+        "speech_boundary": 40.3,
+        "start": 40.066666566666655,
+        "end": 40.26666657666665,
+        "wait_seconds": 0.20000000999999656
+      },
+      {
+        "nominal_boundary": 37.7,
+        "speech_boundary": 41.1,
+        "start": 40.73333323333332,
+        "end": 41.066666576666655,
+        "wait_seconds": 0.33333334333333653
+      },
+      {
+        "nominal_boundary": 40,
+        "speech_boundary": 43.125,
+        "start": 41.93333323333332,
+        "end": 43.13333324333332,
+        "wait_seconds": 1.2000000099999966
+      },
+      {
+        "nominal_boundary": 43.52,
+        "speech_boundary": 48.525,
+        "start": 45.93333322333332,
+        "end": 48.53333323333332,
+        "wait_seconds": 2.6000000100000022
+      },
+      {
+        "nominal_boundary": 47,
+        "speech_boundary": 54.525,
+        "start": 49.33333322333333,
+        "end": 54.53333323333332,
+        "wait_seconds": 5.200000009999997
+      },
+      {
+        "nominal_boundary": 48.5,
+        "speech_boundary": 56.825,
+        "start": 55.19999988999999,
+        "end": 56.79999989999999,
+        "wait_seconds": 1.6000000100000022
+      },
+      {
+        "nominal_boundary": 50,
+        "speech_boundary": 60.456,
+        "start": 57.133333223333324,
+        "end": 60.46666656666666,
+        "wait_seconds": 3.3333333433333365
+      }
+    ],
+    "events": [
+      {
+        "start": 0.0,
+        "end": 0.5999999899999999,
+        "kind": "animation",
+        "animations": [
+          "FadeOut",
+          "FadeIn",
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 0.5999999899999999,
+        "end": 1.2,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 1.2,
+        "end": 1.5333333233333333,
+        "kind": "animation",
+        "animations": [
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 1.5333333233333333,
+        "end": 2.2666666666666666,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 2.2666666666666666,
+        "end": 2.8666666566666663,
+        "kind": "animation",
+        "animations": [
+          "Indicate"
+        ]
+      },
+      {
+        "start": 2.8666666566666663,
+        "end": 4.266666666666666,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 4.266666666666666,
+        "end": 4.933333323333333,
+        "kind": "animation",
+        "animations": [
+          "Indicate",
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 4.933333323333333,
+        "end": 5.333333313333333,
+        "kind": "animation",
+        "animations": [
+          "_AnimationBuilder"
+        ]
+      },
+      {
+        "start": 5.333333313333333,
+        "end": 6.266666656666667,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 6.266666656666667,
+        "end": 6.666666646666667,
+        "kind": "animation",
+        "animations": [
+          "Indicate"
+        ]
+      },
+      {
+        "start": 6.666666646666667,
+        "end": 7.866666656666667,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 7.866666656666667,
+        "end": 8.533333313333333,
+        "kind": "animation",
+        "animations": [
+          "Transform",
+          "Indicate"
+        ]
+      },
+      {
+        "start": 8.533333313333333,
+        "end": 8.79999997,
+        "kind": "animation",
+        "animations": [
+          "_AnimationBuilder"
+        ]
+      },
+      {
+        "start": 8.79999997,
+        "end": 11.133333313333333,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 11.133333313333333,
+        "end": 12.133333303333332,
+        "kind": "animation",
+        "animations": [
+          "FadeOut",
+          "FadeOut",
+          "FadeOut",
+          "FadeOut",
+          "Transform",
+          "_AnimationBuilder",
+          "_AnimationBuilder",
+          "_AnimationBuilder",
+          "Transform",
+          "_AnimationBuilder"
+        ]
+      },
+      {
+        "start": 12.133333303333332,
+        "end": 12.933333293333332,
+        "kind": "animation",
+        "animations": [
+          "FadeIn",
+          "FadeIn",
+          "Write"
+        ]
+      },
+      {
+        "start": 12.933333293333332,
+        "end": 13.666666616666665,
+        "kind": "animation",
+        "animations": [
+          "Write"
+        ]
+      },
+      {
+        "start": 13.666666616666665,
+        "end": 15.533333293333332,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 15.533333293333332,
+        "end": 15.799999949999998,
+        "kind": "animation",
+        "animations": [
+          "Indicate",
+          "Indicate"
+        ]
+      },
+      {
+        "start": 15.799999949999998,
+        "end": 18.53333329333333,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 18.53333329333333,
+        "end": 18.79999995,
+        "kind": "animation",
+        "animations": [
+          "Indicate",
+          "Indicate"
+        ]
+      },
+      {
+        "start": 18.79999995,
+        "end": 24.599999959999998,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 24.599999959999998,
+        "end": 25.399999949999998,
+        "kind": "animation",
+        "animations": [
+          "Transform",
+          "Transform",
+          "Transform"
+        ]
+      },
+      {
+        "start": 25.399999949999998,
+        "end": 25.733333273333333,
+        "kind": "animation",
+        "animations": [
+          "Indicate",
+          "Indicate"
+        ]
+      },
+      {
+        "start": 25.733333273333333,
+        "end": 26.866666616666667,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 26.866666616666667,
+        "end": 27.666666606666666,
+        "kind": "animation",
+        "animations": [
+          "Transform",
+          "Transform"
+        ]
+      },
+      {
+        "start": 27.666666606666666,
+        "end": 27.99999993,
+        "kind": "animation",
+        "animations": [
+          "Indicate",
+          "Indicate"
+        ]
+      },
+      {
+        "start": 27.99999993,
+        "end": 29.19999992,
+        "kind": "animation",
+        "animations": [
+          "Create",
+          "FadeIn",
+          "FadeIn",
+          "TransformFromCopy",
+          "TransformFromCopy"
+        ]
+      },
+      {
+        "start": 29.19999992,
+        "end": 31.866666596666665,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 31.866666596666665,
+        "end": 33.93333325333333,
+        "kind": "animation",
+        "animations": [
+          "FadeOut",
+          "FadeOut",
+          "FadeOut",
+          "FadeOut",
+          "FadeOut",
+          "FadeOut",
+          "Transform",
+          "_AnimationBuilder",
+          "_AnimationBuilder",
+          "_AnimationBuilder",
+          "ReplacementTransform"
+        ]
+      },
+      {
+        "start": 33.93333325333333,
+        "end": 34.666666576666664,
+        "kind": "animation",
+        "animations": [
+          "Indicate",
+          "Indicate"
+        ]
+      },
+      {
+        "start": 34.666666576666664,
+        "end": 38.199999919999996,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 38.199999919999996,
+        "end": 38.46666657666666,
+        "kind": "animation",
+        "animations": [
+          "FadeIn",
+          "FadeIn",
+          "Transform"
+        ]
+      },
+      {
+        "start": 38.46666657666666,
+        "end": 38.86666656666666,
+        "kind": "animation",
+        "animations": [
+          "_AnimationBuilder"
+        ]
+      },
+      {
+        "start": 38.86666656666666,
+        "end": 39.066666576666655,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 39.066666576666655,
+        "end": 40.066666566666655,
+        "kind": "animation",
+        "animations": [
+          "_AnimationBuilder"
+        ]
+      },
+      {
+        "start": 40.066666566666655,
+        "end": 40.26666657666665,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 40.26666657666665,
+        "end": 40.73333323333332,
+        "kind": "animation",
+        "animations": [
+          "_AnimationBuilder"
+        ]
+      },
+      {
+        "start": 40.73333323333332,
+        "end": 41.066666576666655,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 41.066666576666655,
+        "end": 41.93333323333332,
+        "kind": "animation",
+        "animations": [
+          "_AnimationBuilder"
+        ]
+      },
+      {
+        "start": 41.93333323333332,
+        "end": 43.13333324333332,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 43.13333324333332,
+        "end": 44.73333323333332,
+        "kind": "animation",
+        "animations": [
+          "FadeOut",
+          "FadeOut",
+          "FadeOut",
+          "Transform",
+          "_AnimationBuilder",
+          "_AnimationBuilder",
+          "FadeIn",
+          "FadeIn",
+          "FadeIn",
+          "FadeIn",
+          "FadeIn",
+          "FadeIn",
+          "Create"
+        ]
+      },
+      {
+        "start": 44.73333323333332,
+        "end": 45.93333322333332,
+        "kind": "animation",
+        "animations": [
+          "Indicate",
+          "Indicate",
+          "Indicate"
+        ]
+      },
+      {
+        "start": 45.93333322333332,
+        "end": 48.53333323333332,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 48.53333323333332,
+        "end": 49.33333322333333,
+        "kind": "animation",
+        "animations": [
+          "FadeIn",
+          "Indicate"
+        ]
+      },
+      {
+        "start": 49.33333322333333,
+        "end": 54.53333323333332,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 54.53333323333332,
+        "end": 55.19999988999999,
+        "kind": "animation",
+        "animations": [
+          "FadeOut",
+          "FadeOut",
+          "FadeIn",
+          "FadeIn",
+          "_AnimationBuilder",
+          "_AnimationBuilder",
+          "_AnimationBuilder",
+          "FadeIn",
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 55.19999988999999,
+        "end": 56.79999989999999,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 56.79999989999999,
+        "end": 57.133333223333324,
+        "kind": "animation",
+        "animations": [
+          "Write"
+        ]
+      },
+      {
+        "start": 57.133333223333324,
+        "end": 60.46666656666666,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      }
+    ],
+    "sync_events": [
+      {
+        "phrase": "new image",
+        "occurrence": 1,
+        "start": 1.2125,
+        "end": 1.8875,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "Labeling it as a cat",
+        "occurrence": 1,
+        "start": 2.2875,
+        "end": 3.4125,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "information from the dog image",
+        "occurrence": 1,
+        "start": 4.3,
+        "end": 5.8875,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "Labeling it as a dog",
+        "occurrence": 1,
+        "start": 6.2875,
+        "end": 7.3125,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "fail to reflect",
+        "occurrence": 1,
+        "start": 7.8875,
+        "end": 9.0125,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "So Mixup combines",
+        "occurrence": 1,
+        "start": 11.125,
+        "end": 12.3125,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "Since CIFAR-10",
+        "occurrence": 1,
+        "start": 15.5125,
+        "end": 16.7625,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "our label vector has ten elements",
+        "occurrence": 1,
+        "start": 18.55,
+        "end": 20.4625,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "0.7 to the cat class",
+        "occurrence": 1,
+        "start": 24.6125,
+        "end": 26.475,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "0.3 to the dog class",
+        "occurrence": 1,
+        "start": 26.8625,
+        "end": 29.025,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "Instead of asking",
+        "occurrence": 1,
+        "start": 31.9,
+        "end": 32.7125,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "The key",
+        "occurrence": 1,
+        "start": 38.225,
+        "end": 38.6375,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "inputs and labels",
+        "occurrence": 1,
+        "start": 39.0625,
+        "end": 40.1,
+        "matches": 2,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "mixed using",
+        "occurrence": 1,
+        "start": 40.3,
+        "end": 41.1,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "exactly the same lambda",
+        "occurrence": 1,
+        "start": 41.1,
+        "end": 42.7375,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "We then train",
+        "occurrence": 1,
+        "start": 43.125,
+        "end": 43.7375,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "The network architecture",
+        "occurrence": 1,
+        "start": 48.525,
+        "end": 49.8125,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "But why choose",
+        "occurrence": 1,
+        "start": 54.525,
+        "end": 55.3,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "Does Mixup always",
+        "occurrence": 1,
+        "start": 56.825,
+        "end": 57.975,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      }
+    ],
+    "limits": "Schedule-only diagnostic. No audiovisual playback, pronunciation or subtitle-layout validation."
+  },
+  {
+    "scene": 10,
+    "status": "schedule passed",
+    "error": null,
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "+0%",
+    "audio_seconds": 48.792,
+    "target_seconds": 40.0,
+    "allocated_video_seconds": 40.0,
+    "provisional_video_seconds": 49.392,
+    "extra_allocation_required_seconds": 9.392000000000003,
+    "elapsed_seconds": 49.39999996999999,
+    "video_seconds": 49.392,
+    "provisional_budget": true,
+    "schedule_error": null,
+    "last_word_end_seconds": 48.4125,
+    "last_motion_end_seconds": 47.39999995999999,
+    "static_after_audio_seconds": 0.6000000000000014,
+    "holds_longer_than_four_seconds": [
+      {
+        "nominal_boundary": 7,
+        "speech_boundary": 7.1625,
+        "start": 0.6666666566666666,
+        "end": 7.133333333333333,
+        "wait_seconds": 6.466666676666666
+      },
+      {
+        "nominal_boundary": 8,
+        "speech_boundary": 13.9625,
+        "start": 7.933333323333333,
+        "end": 13.933333333333334,
+        "wait_seconds": 6.000000010000001
+      },
+      {
+        "nominal_boundary": 15,
+        "speech_boundary": 23.9125,
+        "start": 19.199999990000002,
+        "end": 23.933333333333337,
+        "wait_seconds": 4.733333343333335
+      },
+      {
+        "nominal_boundary": 20,
+        "speech_boundary": 30.8625,
+        "start": 26.866666646666673,
+        "end": 30.866666656666673,
+        "wait_seconds": 4.000000010000001
+      }
+    ],
+    "holds": [
+      {
+        "nominal_boundary": 7,
+        "speech_boundary": 7.1625,
+        "start": 0.6666666566666666,
+        "end": 7.133333333333333,
+        "wait_seconds": 6.466666676666666
+      },
+      {
+        "nominal_boundary": 8,
+        "speech_boundary": 13.9625,
+        "start": 7.933333323333333,
+        "end": 13.933333333333334,
+        "wait_seconds": 6.000000010000001
+      },
+      {
+        "nominal_boundary": 9,
+        "speech_boundary": 16.55,
+        "start": 14.466666656666668,
+        "end": 16.533333333333335,
+        "wait_seconds": 2.0666666766666673
+      },
+      {
+        "nominal_boundary": 10,
+        "speech_boundary": 17.6375,
+        "start": 17.06666665666667,
+        "end": 17.666666666666668,
+        "wait_seconds": 0.6000000099999987
+      },
+      {
+        "nominal_boundary": 11,
+        "speech_boundary": 18.7,
+        "start": 18.199999990000002,
+        "end": 18.666666666666668,
+        "wait_seconds": 0.46666667666666584
+      },
+      {
+        "nominal_boundary": 15,
+        "speech_boundary": 23.9125,
+        "start": 19.199999990000002,
+        "end": 23.933333333333337,
+        "wait_seconds": 4.733333343333335
+      },
+      {
+        "nominal_boundary": 18,
+        "speech_boundary": 26.35,
+        "start": 25.26666664666667,
+        "end": 26.33333332333334,
+        "wait_seconds": 1.0666666766666673
+      },
+      {
+        "nominal_boundary": 20,
+        "speech_boundary": 30.8625,
+        "start": 26.866666646666673,
+        "end": 30.866666656666673,
+        "wait_seconds": 4.000000010000001
+      },
+      {
+        "nominal_boundary": 22,
+        "speech_boundary": 32.4,
+        "start": 31.19999998000001,
+        "end": 32.399999990000005,
+        "wait_seconds": 1.2000000099999966
+      },
+      {
+        "nominal_boundary": 25,
+        "speech_boundary": 33.975,
+        "start": 32.66666664666667,
+        "end": 33.999999990000006,
+        "wait_seconds": 1.3333333433333365
+      },
+      {
+        "nominal_boundary": 27,
+        "speech_boundary": 35.9625,
+        "start": 34.53333331333334,
+        "end": 35.933333323333336,
+        "wait_seconds": 1.4000000099999994
+      },
+      {
+        "nominal_boundary": 29,
+        "speech_boundary": 37.1875,
+        "start": 36.19999998,
+        "end": 37.19999999,
+        "wait_seconds": 1.0000000100000008
+      },
+      {
+        "nominal_boundary": 32,
+        "speech_boundary": 38.8375,
+        "start": 37.46666664666667,
+        "end": 38.866666656666666,
+        "wait_seconds": 1.4000000099999994
+      },
+      {
+        "nominal_boundary": 36,
+        "speech_boundary": 42.525,
+        "start": 40.399999959999995,
+        "end": 42.53333330333333,
+        "wait_seconds": 2.1333333433333337
+      },
+      {
+        "nominal_boundary": 39,
+        "speech_boundary": 46.8875,
+        "start": 43.19999995999999,
+        "end": 46.86666663666666,
+        "wait_seconds": 3.666666676666665
+      },
+      {
+        "nominal_boundary": 40,
+        "speech_boundary": 49.392,
+        "start": 47.39999995999999,
+        "end": 49.39999996999999,
+        "wait_seconds": 2.000000010000001
+      }
+    ],
+    "events": [
+      {
+        "start": 0.0,
+        "end": 0.6666666566666666,
+        "kind": "animation",
+        "animations": [
+          "FadeIn",
+          "FadeIn",
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 0.6666666566666666,
+        "end": 7.133333333333333,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 7.133333333333333,
+        "end": 7.933333323333333,
+        "kind": "animation",
+        "animations": [
+          "Transform",
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 7.933333323333333,
+        "end": 13.933333333333334,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 13.933333333333334,
+        "end": 14.466666656666668,
+        "kind": "animation",
+        "animations": [
+          "Indicate"
+        ]
+      },
+      {
+        "start": 14.466666656666668,
+        "end": 16.533333333333335,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 16.533333333333335,
+        "end": 17.06666665666667,
+        "kind": "animation",
+        "animations": [
+          "Indicate"
+        ]
+      },
+      {
+        "start": 17.06666665666667,
+        "end": 17.666666666666668,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 17.666666666666668,
+        "end": 18.199999990000002,
+        "kind": "animation",
+        "animations": [
+          "Indicate"
+        ]
+      },
+      {
+        "start": 18.199999990000002,
+        "end": 18.666666666666668,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 18.666666666666668,
+        "end": 19.199999990000002,
+        "kind": "animation",
+        "animations": [
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 19.199999990000002,
+        "end": 23.933333333333337,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 23.933333333333337,
+        "end": 24.599999990000004,
+        "kind": "animation",
+        "animations": [
+          "GrowFromEdge",
+          "GrowFromEdge",
+          "GrowFromEdge",
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 24.599999990000004,
+        "end": 25.26666664666667,
+        "kind": "animation",
+        "animations": [
+          "GrowFromEdge",
+          "GrowFromEdge",
+          "GrowFromEdge",
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 25.26666664666667,
+        "end": 26.33333332333334,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 26.33333332333334,
+        "end": 26.866666646666673,
+        "kind": "animation",
+        "animations": [
+          "Indicate"
+        ]
+      },
+      {
+        "start": 26.866666646666673,
+        "end": 30.866666656666673,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 30.866666656666673,
+        "end": 31.19999998000001,
+        "kind": "animation",
+        "animations": [
+          "Indicate"
+        ]
+      },
+      {
+        "start": 31.19999998000001,
+        "end": 32.399999990000005,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 32.399999990000005,
+        "end": 32.66666664666667,
+        "kind": "animation",
+        "animations": [
+          "Indicate",
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 32.66666664666667,
+        "end": 33.999999990000006,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 33.999999990000006,
+        "end": 34.53333331333334,
+        "kind": "animation",
+        "animations": [
+          "Indicate"
+        ]
+      },
+      {
+        "start": 34.53333331333334,
+        "end": 35.933333323333336,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 35.933333323333336,
+        "end": 36.19999998,
+        "kind": "animation",
+        "animations": [
+          "Indicate"
+        ]
+      },
+      {
+        "start": 36.19999998,
+        "end": 37.19999999,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 37.19999999,
+        "end": 37.46666664666667,
+        "kind": "animation",
+        "animations": [
+          "Indicate",
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 37.46666664666667,
+        "end": 38.866666656666666,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 38.866666656666666,
+        "end": 39.333333313333334,
+        "kind": "animation",
+        "animations": [
+          "FadeOut",
+          "FadeOut",
+          "Transform",
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 39.333333313333334,
+        "end": 39.866666636666665,
+        "kind": "animation",
+        "animations": [
+          "GrowFromEdge",
+          "GrowFromEdge",
+          "GrowFromEdge",
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 39.866666636666665,
+        "end": 40.399999959999995,
+        "kind": "animation",
+        "animations": [
+          "GrowFromEdge",
+          "GrowFromEdge",
+          "GrowFromEdge",
+          "FadeIn"
+        ]
+      },
+      {
+        "start": 40.399999959999995,
+        "end": 42.53333330333333,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 42.53333330333333,
+        "end": 43.19999995999999,
+        "kind": "animation",
+        "animations": [
+          "Indicate"
+        ]
+      },
+      {
+        "start": 43.19999995999999,
+        "end": 46.86666663666666,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      },
+      {
+        "start": 46.86666663666666,
+        "end": 47.39999995999999,
+        "kind": "animation",
+        "animations": [
+          "FadeOut",
+          "FadeOut",
+          "FadeOut",
+          "FadeOut"
+        ]
+      },
+      {
+        "start": 47.39999995999999,
+        "end": 49.39999996999999,
+        "kind": "wait",
+        "animations": [
+          "Wait"
+        ]
+      }
+    ],
+    "sync_events": [
+      {
+        "phrase": "On CIFAR-10 and CIFAR-100",
+        "occurrence": 1,
+        "start": 7.1625,
+        "end": 9.475,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "PreAct ResNet-18",
+        "occurrence": 1,
+        "start": 13.9625,
+        "end": 16.1,
+        "matches": 2,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "WideResNet",
+        "occurrence": 1,
+        "start": 16.55,
+        "end": 17.3,
+        "matches": 2,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "DenseNet",
+        "occurrence": 1,
+        "start": 17.6375,
+        "end": 18.2875,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "The models were trained",
+        "occurrence": 1,
+        "start": 18.7,
+        "end": 19.6875,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "Let's look at the CIFAR-10 results",
+        "occurrence": 1,
+        "start": 23.9125,
+        "end": 25.9375,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "With PreAct ResNet-18",
+        "occurrence": 1,
+        "start": 26.35,
+        "end": 28.75,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "5.6",
+        "occurrence": 1,
+        "start": 30.8625,
+        "end": 32.05,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "4.2 percent",
+        "occurrence": 1,
+        "start": 32.4,
+        "end": 33.5625,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "With WideResNet",
+        "occurrence": 1,
+        "start": 33.975,
+        "end": 34.95,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "3.8",
+        "occurrence": 1,
+        "start": 35.9625,
+        "end": 36.8875,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "2.7 percent",
+        "occurrence": 1,
+        "start": 37.1875,
+        "end": 38.425,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "Similar improvements",
+        "occurrence": 1,
+        "start": 38.8375,
+        "end": 39.8625,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "These results show",
+        "occurrence": 1,
+        "start": 42.525,
+        "end": 43.85,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      },
+      {
+        "phrase": "experimental settings studied",
+        "occurrence": 1,
+        "start": 46.8875,
+        "end": 48.4125,
+        "matches": 1,
+        "source": "final_english_word_alignment"
+      }
+    ],
+    "limits": "Schedule-only diagnostic. No audiovisual playback, pronunciation or subtitle-layout validation."
+  }
+]

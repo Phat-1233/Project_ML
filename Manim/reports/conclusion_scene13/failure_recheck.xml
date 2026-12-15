@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="7" time="46.479" timestamp="2026-12-08T10:04:46.828877+07:00" hostname="LAPTOP-G1LHL4UO"><testcase classname="Visualization.tests.test_conclusion_scene13" name="test_conclusion_reuses_every_original_audio_and_subtitle_byte" time="0.270"><failure message="TypeError: string indices must be integers, not 'str'">Visualization\tests\test_conclusion_scene13.py:109: in test_conclusion_reuses_every_original_audio_and_subtitle_byte
+    assert all(anchor["scene"] in ACTIVE_SCENE_IDS for anchor in json.loads(path.read_text(encoding="utf-8")))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Visualization\tests\test_conclusion_scene13.py:109: in &lt;genexpr&gt;
+    assert all(anchor["scene"] in ACTIVE_SCENE_IDS for anchor in json.loads(path.read_text(encoding="utf-8")))
+               ^^^^^^^^^^^^^^^
+E   TypeError: string indices must be integers, not 'str'</failure></testcase><testcase classname="Visualization.tests.test_conclusion_scene13" name="test_renumbering_keeps_unrelated_sources_data_and_historical_artifacts_byte_identical" time="0.148" /><testcase classname="Visualization.tests.test_combine_preview" name="test_discovery_ignores_metadata_outside_the_active_scene_sequence" time="0.034" /><testcase classname="Visualization.tests.test_scene11_paper" name="test_dual_charts_keep_fixed_geometry_and_measured_focus_schedule[15]" time="20.542"><failure message="AssertionError: ('5.2   BEHAVIOR BETWEEN TRAINING SAMPLES', '5.2   BEHAVIOR BETWEEN TRAINING SAMPLES')&#10;assert (np.float64(4.995605450000001) &lt;= 0 or np.float64(0.1646484250000002) &lt;= 0)">Visualization\tests\test_scene11_paper.py:179: in test_dual_charts_keep_fixed_geometry_and_measured_focus_schedule
+    scene.construct()
+Visualization\scene11_evidence.py:87: in construct
+    self._handoff()
+Visualization\tests\test_scene11_paper.py:166: in check_final_layout_then_handoff
+    assert dx &lt;= 0 or dy &lt;= 0, (first.original_text, second.original_text)
+E   AssertionError: ('5.2   BEHAVIOR BETWEEN TRAINING SAMPLES', '5.2   BEHAVIOR BETWEEN TRAINING SAMPLES')
+E   assert (np.float64(4.995605450000001) &lt;= 0 or np.float64(0.1646484250000002) &lt;= 0)</failure></testcase><testcase classname="Visualization.tests.test_scene11_paper" name="test_dual_charts_keep_fixed_geometry_and_measured_focus_schedule[30]" time="7.067"><failure message="AssertionError: ('5.2   BEHAVIOR BETWEEN TRAINING SAMPLES', '5.2   BEHAVIOR BETWEEN TRAINING SAMPLES')&#10;assert (np.float64(4.995605450000001) &lt;= 0 or np.float64(0.1646484250000002) &lt;= 0)">Visualization\tests\test_scene11_paper.py:179: in test_dual_charts_keep_fixed_geometry_and_measured_focus_schedule
+    scene.construct()
+Visualization\scene11_evidence.py:87: in construct
+    self._handoff()
+Visualization\tests\test_scene11_paper.py:166: in check_final_layout_then_handoff
+    assert dx &lt;= 0 or dy &lt;= 0, (first.original_text, second.original_text)
+E   AssertionError: ('5.2   BEHAVIOR BETWEEN TRAINING SAMPLES', '5.2   BEHAVIOR BETWEEN TRAINING SAMPLES')
+E   assert (np.float64(4.995605450000001) &lt;= 0 or np.float64(0.1646484250000002) &lt;= 0)</failure></testcase><testcase classname="Visualization.tests.test_scene11_paper" name="test_silent_preflight_keeps_the_audio_sized_storyboard[15]" time="7.998"><failure message="AssertionError: assert {'5.2   BEHAV... 'Cat', 'Dog'} == {'Cat', 'Dog'}&#10;  &#10;  Extra items in the left set:&#10;  '5.2   BEHAVIOR BETWEEN TRAINING SAMPLES'&#10;  Use -v to get more diff">Visualization\tests\test_scene11_paper.py:326: in test_silent_preflight_keeps_the_audio_sized_storyboard
+    assert _visible_text(scene) == {"Cat", "Dog"}
+E   AssertionError: assert {'5.2   BEHAV... 'Cat', 'Dog'} == {'Cat', 'Dog'}
+E     
+E     Extra items in the left set:
+E     '5.2   BEHAVIOR BETWEEN TRAINING SAMPLES'
+E     Use -v to get more diff</failure></testcase><testcase classname="Visualization.tests.test_scene11_paper" name="test_silent_preflight_keeps_the_audio_sized_storyboard[30]" time="7.990"><failure message="AssertionError: assert {'5.2   BEHAV... 'Cat', 'Dog'} == {'Cat', 'Dog'}&#10;  &#10;  Extra items in the left set:&#10;  '5.2   BEHAVIOR BETWEEN TRAINING SAMPLES'&#10;  Use -v to get more diff">Visualization\tests\test_scene11_paper.py:326: in test_silent_preflight_keeps_the_audio_sized_storyboard
+    assert _visible_text(scene) == {"Cat", "Dog"}
+E   AssertionError: assert {'5.2   BEHAV... 'Cat', 'Dog'} == {'Cat', 'Dog'}
+E     
+E     Extra items in the left set:
+E     '5.2   BEHAVIOR BETWEEN TRAINING SAMPLES'
+E     Use -v to get more diff</failure></testcase></testsuite></testsuites>

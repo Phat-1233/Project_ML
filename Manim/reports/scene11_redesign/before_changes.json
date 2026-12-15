@@ -1,0 +1,484 @@
+{
+  "timeline": {
+    "target_total_seconds": 592,
+    "policy": "Implemented scenes 00-12 and 14 play in order. Scene13 Ablation remains reserved and unallocated. Preserve unrelated audio and scene durations.",
+    "scenes": {
+      "0": {
+        "target_seconds": 28,
+        "video_seconds": 28,
+        "audio_sync_status": "measured append-only transition at unchanged +10%; visual/listening review pending user render",
+        "start_seconds": 0,
+        "end_seconds": 28,
+        "leading_silence_seconds": 1,
+        "audio_seconds": 27.768,
+        "speech_seconds": 26.768,
+        "original_audio_seconds": 19.984,
+        "appended_audio_seconds": 6.768,
+        "addition_start_seconds": 21,
+        "append_gap_seconds": 1.016,
+        "final_hold_seconds": 0.232,
+        "preserved_prefix_seconds": 21
+      },
+      "1": {
+        "target_seconds": 35,
+        "video_seconds": 31,
+        "start_seconds": 28,
+        "end_seconds": 59
+      },
+      "2": {
+        "target_seconds": 45,
+        "video_seconds": 39,
+        "start_seconds": 59,
+        "end_seconds": 98
+      },
+      "3": {
+        "target_seconds": 45,
+        "video_seconds": 44,
+        "start_seconds": 98,
+        "end_seconds": 142
+      },
+      "4": {
+        "target_seconds": 45,
+        "video_seconds": 48,
+        "start_seconds": 142,
+        "end_seconds": 190
+      },
+      "5": {
+        "target_seconds": 45,
+        "video_seconds": 46,
+        "start_seconds": 190,
+        "end_seconds": 236
+      },
+      "6": {
+        "target_seconds": 69,
+        "video_seconds": 69,
+        "preserved_prefix_seconds": 55,
+        "audio_sync_status": "measured appended English audio; visual review pending user render",
+        "original_audio_seconds": 54.216,
+        "appended_audio_seconds": 12.528,
+        "audio_seconds": 67.528,
+        "handoff_start_seconds": 67.528,
+        "start_seconds": 236,
+        "end_seconds": 305
+      },
+      "7": {
+        "target_seconds": 60,
+        "video_seconds": 58,
+        "start_seconds": 305,
+        "end_seconds": 363
+      },
+      "8": {
+        "target_seconds": 45,
+        "video_seconds": 45,
+        "start_seconds": 363,
+        "end_seconds": 408
+      },
+      "9": {
+        "target_seconds": 35,
+        "video_seconds": 39,
+        "start_seconds": 408,
+        "end_seconds": 447
+      },
+      "10": {
+        "target_seconds": 49,
+        "video_seconds": 49,
+        "start_seconds": 447,
+        "end_seconds": 496,
+        "audio_seconds": 47.328,
+        "handoff_start_seconds": 47.328,
+        "handoff_animation_seconds": 0.55,
+        "final_hold_seconds": 1.122,
+        "audio_sync_status": "measured final English voiceover; per-phrase anchors verified; no render or listening review"
+      },
+      "11": {
+        "target_seconds": 32,
+        "video_seconds": 32,
+        "start_seconds": 496,
+        "end_seconds": 528,
+        "audio_seconds": 30.648,
+        "handoff_start_seconds": 30.648,
+        "handoff_animation_seconds": 0.6,
+        "final_hold_seconds": 0.7520000000000003,
+        "audio_sync_status": "measured final English voiceover and genuine Edge WordBoundary alignment; pending user render"
+      },
+      "12": {
+        "target_seconds": 32,
+        "video_seconds": 32,
+        "audio_seconds": 30.12,
+        "handoff_start_seconds": 30.12,
+        "handoff_animation_seconds": 0.6,
+        "final_hold_seconds": 1.279999999999999,
+        "audio_sync_status": "measured final English WAV and WordBoundary alignment; pending user render/listening",
+        "start_seconds": 528,
+        "end_seconds": 560
+      },
+      "14": {
+        "target_seconds": 30,
+        "video_seconds": 32,
+        "start_seconds": 560,
+        "end_seconds": 592
+      }
+    },
+    "common_rate": "+10%",
+    "allocation_reason": "Scene12 allocation measured from its final WAV plus 0.6s handoff and a short final hold. All prior scene durations preserved; only Conclusion's absolute offset changes.",
+    "validation": "Audio and metadata checks plus animation state/clock tests only. No scene, still frame or full video rendered.",
+    "status": "audio_timed_pending_user_render",
+    "reserved_scenes": {
+      "13": {
+        "title": "Ablation Studies",
+        "status": "not_implemented"
+      }
+    }
+  },
+  "narrations": {
+    "0": {
+      "text": "These eight images come from our training set. Our model correctly classifies all of them with nearly one hundred percent confidence.\n\nBut what happens when we blend each pair of images together?\n\nSurprisingly, the same model predicts classes that belong to neither of the original images, with almost absolute confidence.\n\nWhy does this happen?\n\nTo understand this behavior, let's first look at what we want a machine learning model to achieve, and how we train it to achieve that goal.",
+      "duration": 27.768,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene00\\2ee4955ed17dba01db8dd026b7977afa580cd27f79b41ea0c12aaf680c7478bd\\narration.wav",
+      "files": {
+        "boundaries.json": "963da2e6a2ec6700f574285c99aa8b3007b9a37d476e290581a53ea54fb18b14",
+        "cues.json": "86eba5015b0cff1576bf895fa995af2180a2d7bb32078085844098c1021ac319",
+        "manifest.json": "2f2d90901f99f795ad2025c5f68b0b56d039516817fb504294e0be5a292a7562",
+        "narration.txt": "315ca59a605a0f7c0c83db21d9de02605fb1d71fc09bcc29b24e85ac99828311",
+        "narration.wav": "3688327b67ba3412b9f01566b4c48769a2f3b12b0b3cdf3377a9d8f13405f926",
+        "subtitles.srt": "f1a431e260d57b76b2c582c8b9b09ce1d473db7e69e2291f40825333763111db",
+        "subtitles.vtt": "95fdd0fd391b2dffa6390c3061a249fcf5031d92114c5734dcc939a44607b7d6",
+        "tts_text.txt": "315ca59a605a0f7c0c83db21d9de02605fb1d71fc09bcc29b24e85ac99828311",
+        "word_timing.json": "7aee82e37ee4ecb2f79daa076fc2e9e5ae7aea06e66cbd78a8e702e93d442c71"
+      }
+    },
+    "1": {
+      "text": "In machine learning, our goal is to build models that make accurate predictions on unseen data. This ability is called generalization.\n\nIdeally, we want a model that minimizes the expected loss over the true data distribution.\n\nBut this distribution is usually unknown. All we have is a finite set of training examples.\n\nSo instead of minimizing the expected loss over the entire distribution, we minimize the average loss on the training set.\n\nThis principle is called Empirical Risk Minimization, or ERM.",
+      "duration": 30.864,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene01\\b0eb646f29d98e353bf1fc7ce399cde2cf75b1b9e29e88b9cd993dc48c055dab\\narration.wav",
+      "files": {
+        "boundaries.json": "7c2ab879060d4ce48d89980b4bc935d8bd039683bae3461e833014d4878c4ed9",
+        "cues.json": "7f7d89a35d2da3d272fff0f1511ab2f67a927242c579c5ac2860ddc0a443d37e",
+        "manifest.json": "ce980ac5429d3809442d75758a6219018a62e3cbbffddec71dddc9b1000f6144",
+        "narration.mp3": "37ef7c3fb4fae3fd3cdc52c778e97bf43fe00736b2cfa65c0a5113bf0adc825a",
+        "narration.txt": "610928e38e8fe302cd8c7860979f420ffde1e3a8237ccba30fcab127f2367e76",
+        "narration.wav": "d2b1367fec29ce9cd78d30d3d6ba8b0bcf32befeac13d3d425b47ac065cd9d67",
+        "subtitles.srt": "bda1e4d34c3447f56abdd5a1691534507d3fe02d1523961294c1e1cc8a67f4ff",
+        "subtitles.vtt": "8378db01352bf741bbda623f5be073511682564fc300b54c7b9199dc24d13b02",
+        "tts_text.txt": "1715440917468f331a2a70ecd8e115ad13b9cb725fcc3309307c3abba4a9afae",
+        "word_timing.json": "3f5d2255b5d379ddee02ed51aaa11446327d48de4f4d3ad77bc2629972f3532c"
+      }
+    },
+    "2": {
+      "text": "However, ERM only directly evaluates the model at a finite set of training examples.\n\nA high-capacity neural network can achieve very low training error simply by memorizing the data, rather than learning patterns that generalize.\n\nConsider these two models. Both make correct predictions at the training points.\n\nBut between those points, their behavior can be very different.\n\nOne changes its predictions smoothly, while the other may fluctuate sharply.\n\nThat's because ERM does not directly constrain the model where there are no training samples. Low training error, therefore, does not guarantee good generalization to unseen data.",
+      "duration": 38.136,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene02\\40f3f7af4d68893b0b703a71bc73bac45a63bc5bf967d96492116a4a0904fac4\\narration.wav",
+      "files": {
+        "boundaries.json": "4880c57040aeece66870ce059d238bd0f283b7ea1ce4810605eb1cd3d3582010",
+        "cues.json": "d87c926e425e28b2fed8563cb242bcebc58e16d456bda87368ca9b6c3c879f04",
+        "manifest.json": "ca75fcee44518cd9d4b58be5d6e813c81cdc0c9e380e0644166bbf82de4fdc2f",
+        "narration.mp3": "ea88e54d661f992d71f63a571df2914338c5e7ee2d997b18a7050c2e445dd9aa",
+        "narration.txt": "2d8579d81d9288a027065c319434149e408afc9aa6cd363a23989b9130f9fddf",
+        "narration.wav": "6e51c221a0f74e2bc9daf42c2ffa180984a293457716530ed6a95402080e035e",
+        "subtitles.srt": "61d807891407cdd19b9f2677874a3561a76d2175fce3e701a94b9a45d337901a",
+        "subtitles.vtt": "66d644137289b2f568fe5261c7a371ff88780a3fb96d7b256b0271ae82b0ba56",
+        "tts_text.txt": "8c962e9828f7e63df738f9c4ee9e7d1611f7795d04af00faa7a3bbb8c4255062",
+        "word_timing.json": "72cd5d9cd02a570530bccdec857a5a11a90c66a9dfe6d1d340cbdb4bff955a1d"
+      }
+    },
+    "3": {
+      "text": "One common way to improve generalization is data augmentation.\n\nFor example, by flipping, slightly rotating, or resizing a cat image, we can create new images that keep the same label.\n\nBut not every transformation works for every dataset. Rotating a cat image by 180 degrees may preserve its label, while the same rotation may be inappropriate for an X-ray image.\n\nTraditional data augmentation is therefore often dataset-dependent and requires domain expertise.\n\nIt also typically creates variations of individual samples, without exploring relationships between samples from different classes.\n\nSo instead of designing transformations for each type of data, why not combine two samples directly?",
+      "duration": 43.2,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene03\\7a250cf4cbdca6ab9f48ac544dda182a7d6d43129770072addb199a796454bc4\\narration.wav",
+      "files": {
+        "boundaries.json": "20b4ce4ffb376718214f8280b09555ee4d818b2a9b4f58bb9091620a4b1590c7",
+        "cues.json": "50aca1b23d08f2c31b7d168e9b7aed86fcc37827adb3df965a55786c120b5b81",
+        "manifest.json": "a3a4baf28142b31f573e40125a932e30a270cbf985242ba62519ba213d7d4d90",
+        "narration.mp3": "adbc1d4686d8d8c31455845c250453553beffb15b8439c6fb89a8ec3a530c846",
+        "narration.txt": "11a95a32e008d5b06b9cb3c2296012fb5b65953dd459ce450446123372e0b604",
+        "narration.wav": "a23f8f7754100285f392abc861a7ef1a777ab5b9ea00c99c2e8c26767901f8a3",
+        "subtitles.srt": "1263e39c5fcf914ab46335d5e77c77439370c2701353946e2d7a6ba81c6e6d6a",
+        "subtitles.vtt": "7076b5f885d5a92110f491da2e5f0240005d3e2f3b9f4eca2b35ca9fa788249b",
+        "tts_text.txt": "11a95a32e008d5b06b9cb3c2296012fb5b65953dd459ce450446123372e0b604",
+        "word_timing.json": "a29de9923a71602d2217407071597004e1588778fa5d2223dd2b5a6ee90e2786"
+      }
+    },
+    "4": {
+      "text": "In 2018, the paper *mixup: Beyond Empirical Risk Minimization* introduced a simple yet effective learning principle called Mixup.\n\nInstead of transforming individual samples, Mixup creates new training examples by combining two samples, even from different classes.\n\nFor instance, we can blend a cat image with a dog image to create an image with features of both.\n\nThe key idea is that Mixup combines not only the inputs, but also their corresponding labels.\n\nThis linear combination requires no data-specific transformations, so it can be applied to images, audio, and tabular data. In other words, Mixup is data-agnostic.\n\nThe model learns not only from the original samples, but also how to make predictions between them.\n\nSo how exactly are these new examples created?",
+      "duration": 47.04,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene04\\b445ca8cabf1a34fe922016e2826e0f39dec56b24393339d6ca12d62201d7243\\narration.wav",
+      "files": {
+        "boundaries.json": "49aab27e1189120017fd5984ba3dd35cbc530f4d3e5fd1d8dd2893d4ab46894a",
+        "cues.json": "9a3c48eb333381644d6a7fc603c6314818c13e5dfa45528d6829bf8905832500",
+        "manifest.json": "fda877eab3dfc319e6a8ab8f74ab26033f6ed6404ab5430eba85ae65fda02736",
+        "narration.mp3": "2f5ba3d539688a427c3bb697bc9eb004b77df32a0d68f8c7519643be6a22ff35",
+        "narration.txt": "af1ed208d395a139bb931b80d3a1f42aa9f50b5273c8432decdc71ccfb6053ee",
+        "narration.wav": "1280a1c1821a3279dd510d64efa6f29e5148cf375ae525bed0568099b53bbbb1",
+        "subtitles.srt": "9ea89cfed5c0c94f9c5d55eb028926c7b084531aab964eb7006d8f8ad9e9f626",
+        "subtitles.vtt": "6897381b5097c8e58a472d5591912f50bba0372ab4bd53e4374f22bcff943962",
+        "tts_text.txt": "fce6955a8f2036ea43269bb7ae5e537af6641828b419881b74b37b78150e846d",
+        "word_timing.json": "49e32229a58f8568fdbf1455c69290bf5cfd3bc58224de09a3e367f0ef7e0d05"
+      }
+    },
+    "5": {
+      "text": "To see how Mixup works, let's take a cat image and a dog image from the CIFAR-10 training set. We'll call them x sub i and x sub j, respectively.\n\nInstead of feeding them separately into the neural network, we'll blend them into a new image.\n\nMixup uses a mixing coefficient called lambda, ranging from zero to one.\n\nWe multiply the first image by lambda and the second by one minus lambda, then add the results.\n\nSuppose lambda is 0.7.\n\nThe new image is a weighted sum: 70 percent of the first image's pixel values and 30 percent of the second's.\n\nWe apply this calculation to every corresponding pixel and RGB color channel.\n\nThe result is a blended image containing information from both original samples.",
+      "duration": 45.6,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene05\\07b052c46e2ffd3d57298bb5a1777f7e54c0907914d27f1044c7ebe640ee1ee7\\narration.wav",
+      "files": {
+        "boundaries.json": "2f4f79ae1b189e516a6b02244f7e2b423563db8747a9be3e381f0a91eb525ae6",
+        "cues.json": "ca8055b97178e99f3c34990fb82e837c477ec5e61d94f13ea0ef894ca0af0c5c",
+        "manifest.json": "f3da7b5c3eadd2d3d243b845414711c5c1e362d946f9de0f7300a74d584bea7c",
+        "narration.mp3": "fe8f62548b909900b61f95478eef21964d61a053e2c1d524a2e6d299343b82cb",
+        "narration.txt": "033e786e743b08428e372c244cfa4326c532cd52b6d5f5aca6466b8736d528ed",
+        "narration.wav": "bfcf6672a96a4f6b7632896e557c9d4b6f72daf3cd61465dcc053a0c8f2def0b",
+        "subtitles.srt": "150952dd7e5786b416c22506f4949b86f948bdcc271f0cb52b3bc794f974925b",
+        "subtitles.vtt": "f771cc875081d08e1b68308ce769be3849d8bd1ef54573030a84be477ff6d446",
+        "tts_text.txt": "acaddc114fcf934a56c073c165d5ab0119d8dd94e8663b12c5b6113e0a90cbb9",
+        "word_timing.json": "63faa91d1b8e7a2e1133fec33acc7b09e47958988ef2dcfd74a69f6711d4b97d"
+      }
+    },
+    "6": {
+      "text": "But what label should we give this new image?\n\nLabeling it as a cat would ignore the information from the dog image.\n\nLabeling it as a dog would also fail to reflect how the image was created.\n\nSo Mixup combines the two original labels using the same lambda.\n\nSince CIFAR-10 has ten classes, our label vector has ten elements. With lambda set to 0.7, the new label assigns 0.7 to the cat class, 0.3 to the dog class, and zero to the remaining eight classes.\n\nInstead of asking the model to predict just one class with certainty, we give it a soft label.\n\nThe key is that the inputs and labels are mixed using exactly the same lambda.\n\nWe then train the model on the blended image and its soft label as a regular training example. The network architecture stays the same; only the training inputs and labels change.\n\nBut why choose 0.7? Does Mixup always use the same mixing ratio?\n\nIn practice, lambda is not fixed. Instead, it is randomly sampled from a Beta distribution.\n\nBy adjusting the hyperparameter alpha, we can control the strength of interpolation between data samples.",
+      "duration": 67.528,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene06\\ba706aab888e6e8bebea60761b22675c8f2ad79b5eb20e33c1fc65552c4b4993\\narration.wav",
+      "files": {
+        "boundaries.json": "c64e40358c2189455a3552ce407adbd703c238c8eb415cf31064260c0ed69bb1",
+        "cues.json": "527bb36b7d8422afceed00752c757991d66438ebb978bfc382aeb3ef2a9a3b66",
+        "manifest.json": "ac38721e0d474aac77da9774a5ec294bf57bda4cdf5f23701f777c86883cb5be",
+        "narration.txt": "8537d11585595ce010a38c38f56681e3da62988eea5baf1251efb248e6e80276",
+        "narration.wav": "0449b3fb7ec56972149ed313a477bcc6796ea289d40e9d7233a44f125c2487fe",
+        "subtitles.srt": "34aeb7d7593a79f361bac3c0fe71e2c234d5f80883b9af765ea84ac229951d90",
+        "subtitles.vtt": "6be53d6307d08fb36ee7290a7f014e70d00256e8afb0514b71770fa464d70a88",
+        "tts_text.txt": "a2157ce986adadb4b35caee12f1f47e54b1be821479c161d735a6d39e5b9de4b",
+        "word_timing.json": "4f9de13cc36cbc79dcc5affc01bac8f726c98b7853663d423e64c2d148ea354a"
+      }
+    },
+    "7": {
+      "text": "To understand why Mixup can improve generalization, let's revisit the limitation of ERM we saw earlier.\n\nSuppose we have two data points from different classes. With ERM, the model only needs to minimize its loss at these two points.\n\nMany different prediction functions can fit both training points correctly, yet behave very differently between them.\n\nMixup addresses this problem by creating intermediate samples with corresponding interpolated labels.\n\nNow, the model needs to make predictions that match not only the original labels, but also the intermediate targets.\n\nPrediction functions that fluctuate sharply or deviate from these targets incur a higher loss.\n\nBy minimizing this loss, Mixup encourages the model to learn nearly linear transitions between training samples, rather than unnecessarily complex behavior.\n\nThis indirectly controls the complexity of the learned function without changing the neural network architecture.\n\nAnd that's how Mixup acts as a form of regularization.",
+      "duration": 57.456,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene07\\b9ad70a28cc490714d1a89865d01989c5cb13b76a2edda74be532b66d25248c7\\narration.wav",
+      "files": {
+        "boundaries.json": "210a958127315da1f89e5357f99368550cbdb00243af2e9f4eb3a050d0e44fc5",
+        "cues.json": "47c9283a9570f2bb026ddd23c593a070126573f108b814fb24ae4f557c68e60c",
+        "manifest.json": "24a6c9ca5c20dbe5c0ce3d7869c0a18cf7b03dc94ffeb17bbf30434d97f5c3a5",
+        "narration.mp3": "6877a7f34f63e685654649ca2b3a0df9429afad7eed8ab3cf13d7fea1302d278",
+        "narration.txt": "42bf9ff6a608d4de8db497dd03c7950e9784aff2ae0af8ca9a7431d3bc9a340a",
+        "narration.wav": "061ab7d1fbfffd37635b3ac15496a3b954a2c321b1a6d74ae20307a3de7e1aa2",
+        "subtitles.srt": "3825ef08a6053c08a1ded8a2728265a334d8ac01748ddeff2761364b35f18a1e",
+        "subtitles.vtt": "8438d33d2118c8766c2741f6d54d0f59cb235e8b07d60190e329fbf43f9494c4",
+        "tts_text.txt": "0da2ed2cd9ebd4f6a3e99956157c4c299195de4ab2dec4ed675d445c29251213",
+        "word_timing.json": "bf140783c2d9aa70a8d5a53b736f317604fa2f090183d6f441e4cee8e42059da"
+      }
+    },
+    "8": {
+      "text": "So how does this regularization affect the model's predictions?\n\nConsider two neural networks with identical architectures: one trained with ERM and the other with Mixup.\n\nAs we move from a sample in class A to one in class B, the ERM model may change its predictions abruptly, even predicting a class unrelated to either original sample.\n\nIn contrast, training on intermediate samples and their soft labels encourages the Mixup model to transition more smoothly between the two classes.\n\nAs a result, small input changes along the interpolation path are less likely to cause large, unexpected changes in predictions.\n\nIn other words, Mixup helps the model learn not just how to classify individual samples, but also how to transition between them more consistently.",
+      "duration": 44.832,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene08\\f120b410b307bf20f701d0d42fd2effa153323bf129c3a2127ddb9e37a03b6dd\\narration.wav",
+      "files": {
+        "boundaries.json": "648c0e478301fc2e0d5913f7c912bfa00e44b80d26603337276ebd95b67d1b7e",
+        "cues.json": "5a8f701ec1c903b8cf54f4164c18cf8ac0469249e8b03acc87cfe72ae516065e",
+        "manifest.json": "af2de1e1002cb5f9a44868b7de9acf4c438416123d694641f7ca31a991f5c7ee",
+        "narration.mp3": "b547b446ef687e72dac50f3eb325a0ec03449790bc3c40e3bae9aec915c74c40",
+        "narration.txt": "26ebc0546601ba5bfe127b6b859b9b3e70ca0faf5183343dc0bae344b4ac44bb",
+        "narration.wav": "602ebf9a46ffd7f48a37501b8f3a2882def35a8a20f18d3a75dfe156805d8761",
+        "subtitles.srt": "5e55b4ce5146b66f0428ab4ace2985e5f8b85000f65629abbeeffc4171a10275",
+        "subtitles.vtt": "4c896b0f8d111952e5d1b9214eddd43a3866b0afd73243c33471fe0ba09f0905",
+        "tts_text.txt": "19cee11a9f6d07a90665905df7ff45c83d422d03fee2d2cb4b51bdd0b4b5b1cf",
+        "word_timing.json": "705fa6b69bad1470e04a6d762bd37e98d943c151f7a4a1a73dcc921e094c0796"
+      }
+    },
+    "9": {
+      "text": "What does this more stable prediction behavior mean for generalization?\n\nBy encouraging simpler, more stable relationships between samples, Mixup can reduce memorization, limit overfitting, and improve generalization.\n\nUnlike L1 or L2 regularization, Mixup does not directly add a penalty to the model's weights.\n\nInstead, it regularizes the model by changing the data and labels used during training.\n\nHowever, if the mixing is too strong, the model may struggle to learn important features, leading to underfitting.\n\nThis gives us an intuition for why Mixup works. But do these benefits show up in experiments?",
+      "duration": 38.136,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene09\\b14fe9198f3f670088ef6500498af72ccb39d7dcf58b5cebb8e9aa6f44286d7b\\narration.wav",
+      "files": {
+        "boundaries.json": "0d5b53ffd01370bf574b088b1d7384cbfe13d433e00cd1f3c58a905c0fd50006",
+        "cues.json": "899bb1227c0ebe13073f46c3ad1fdfa811fadc0e5731abe308dd07fe1987b67e",
+        "manifest.json": "2fd6b1a9f6bdf9ea5bb90e088f8147445f17fc11c46010de3afaeb12f9714658",
+        "narration.mp3": "18d914fe1e3173910db45a159a0641dd31a9a8150f05c6bdd1bbf5544f7e796d",
+        "narration.txt": "1d1755c2b1a208a282723430e067777f699fa5a840d817b282b2c7a5df9f7dc1",
+        "narration.wav": "3452b7764ef949e222e5f99c7daa9a67b9f17af6b20d665895378429f4ca1073",
+        "subtitles.srt": "2447ca58f790a60337ad830c36f1d6690dbfd64733434c71e57cfa82e701e1bd",
+        "subtitles.vtt": "dfb8cc9d5a5a8c90c54ac51230575f46d3cae1cd2851f5f7bf2721649c5242fc",
+        "tts_text.txt": "c02d29fb55aab0b7e3b995f20a2df6346e730f008a8b9f948d697f60f0ebcea8",
+        "word_timing.json": "c930325b2dfee945f242009501b40b99a983479461d61c76b6605b4dcfeaa7fd"
+      }
+    },
+    "10": {
+      "text": "To see whether Mixup improves generalization in practice, we reproduced the experiments on CIFAR-10 and CIFAR-100 using two neural network architectures: PreAct ResNet-18 and WideResNet.\n\nEach model was trained for two hundred epochs, and we averaged the best test errors across three runs.\n\nOn CIFAR-10, Mixup reduced the average best test error from 5.34 to 4.25 percent with PreAct ResNet-18, and from 4.64 to 3.32 percent with WideResNet.\n\nWe observed similar improvements on CIFAR-100.\n\nAcross all four experimental settings, Mixup consistently achieved a lower test error than ERM.\n\nAlthough the exact numbers differ, our experiments reproduce the same overall trend reported in the original paper.",
+      "duration": 47.328,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene10\\e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3\\narration.wav",
+      "files": {
+        "boundaries.json": "cce9f892d60f073e5e4ae0ca9dbd9eca67f0c89f0c54a00a93ac26503c11f309",
+        "cues.json": "264d81134fec3dd71bf2ceb87f5ba6c4e6d6666290b8d09c8186b11438e1efcc",
+        "manifest.json": "292fb217c455e257da67fad5c7b49cbd91e822d6d775fac226d409518bc0535f",
+        "narration.mp3": "dd6a292ee1edcd6d702477130c16f5a112b6cec51920f40d2605e9bec0bdd88d",
+        "narration.txt": "7dcd4a9b251af0cc4ad9d38a7cdfff20add70702ddeb7634d85019cefd8ef4fa",
+        "narration.wav": "018fe2c9ea1a08bb8df1d0662b3dc64adcbf0aadf86fd74ea18cff9971be90be",
+        "subtitles.srt": "e2a453c53a3d8f29d93410960b48d6965a2b8d8b97dea1f5cbb5bf592db67c72",
+        "subtitles.vtt": "07384a0c6e4779c12fdf3f691a3b87a547325601d5a28e21b2426a0f0020a0f9",
+        "tts_text.txt": "24a2f7c5a757de0ce7bc95dd2dc98e23019cc87b247fb8926108d7cc3b3d2198",
+        "word_timing.json": "7d2e70339a865c316b226c8fd835bf8cb8219e64648de214e87bc9a698978b4c"
+      }
+    },
+    "11": {
+      "text": "To better understand why Mixup improves generalization, let's look at another experiment from the original paper.\n\nThe authors examined how ERM and Mixup behave between randomly selected training samples.\n\nA prediction counts as a miss if it belongs to neither of the two original classes.\n\nThe Mixup model produced fewer such misses and generally exhibited smaller loss gradient norms with respect to the input.\n\nThese findings support the idea that Mixup encourages more stable behavior between training samples.",
+      "duration": 30.648,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene11\\3183d77a7a9a8a8d04c6755013dc27071910e86afe8c1eb7567775a81804fbc2\\narration.wav",
+      "files": {
+        "boundaries.json": "eb097ec5ede456bff9bd22ef586c7f2b5a2a47ee4e8343858b1fe0efa6f3ba66",
+        "cues.json": "92fd27b424dcbf7ff49b531078db31875bc9e43095ea0ff667f5f8e929a3fb65",
+        "manifest.json": "5fed3b941aa641738b69c4ea47ba32033c8f0e2d5dcaf416ae3c8e643218d92c",
+        "narration.mp3": "bf32665fe9b21f161c41d318270f1550b87a62646cc03818dc5664fb88681f92",
+        "narration.txt": "cc1924809470d427dd9f17c63aafbc0059f062009aedb44fd216c7b588b10193",
+        "narration.wav": "816863e648468d3d497d598ae2351b9d2f9784d92c132f606363c66093fbecb4",
+        "subtitles.srt": "2984be2973be04a37dea3d812d71e42774cba335cc18f11965abb8e3d0cbae1d",
+        "subtitles.vtt": "8eb0126bdadd0fde2d430bc28cd78d75bef64e92b2ed7ec8ecd1e62e88a916d0",
+        "tts_text.txt": "821efcad7652bf6c01fde608f5d026ce4c71c0407205f6ffa0b2d39eb8a4c16a",
+        "word_timing.json": "e0512ca7a9abec7bc0f1c95e26456628a861fd71a0ee83224b0bbaae7320c15f"
+      }
+    },
+    "12": {
+      "text": "What happens when the training labels themselves are wrong?\n\nIn our experiment, we deliberately corrupted eighty percent of the training labels.\n\nERM achieved a training error of only 1.04 percent on these incorrect labels, yet its final test error reached 73.71 percent.\n\nMixup resisted memorizing these incorrect labels, reducing the final test error to 30.51 percent.\n\nMemorizing training labels is not the same as learning patterns that generalize.",
+      "duration": 30.12,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene12\\3a7371c43452678a06125702590dec9604670f957b837b26a7b6e025fa4883af\\narration.wav",
+      "files": {
+        "boundaries.json": "a88d86e0c864ae4977544c867abaf961e4cc52769ba22125378c5b5e532710ea",
+        "cues.json": "500222f1d602fcf0fec4066e51bbfde426c3dcead6194a8c34ad5922acbe4049",
+        "manifest.json": "6eea2385d2a686bb10abad072ce0be772b6575238b4e82a51374780253d5d4a9",
+        "narration.mp3": "6ce90dc22c151609fd8ea33c73af34574498dd45ea4bce206220d0856fb65599",
+        "narration.txt": "6db8c7a557c019413f60418495d291d9bd1d351859468535df050941016f095e",
+        "narration.wav": "12ffbd9a09de70c79962713441c0e86ba582eeda4b923840d2f84369aae94859",
+        "subtitles.srt": "7bc261f47d174b58c4dc277ad56b25dd4380c56caa9b6ef6dd4286044dabf5d3",
+        "subtitles.vtt": "7e37bddd41646b87ab3cec887113d20752d22c56d65f4911590b0dace048e259",
+        "tts_text.txt": "439e196302a0e7db58691df59d62b7a8085b6862c44730c965853a0e70f73f88",
+        "word_timing.json": "69c76f79ca5d2a417e9159474eddf59ecee881f032726b3e50046f41ff6f7949"
+      }
+    },
+    "14": {
+      "text": "Mixup, then, is built on a very simple idea.\n\nInstead of learning only from existing samples, let the model learn from combinations of them as well.\n\nBy interpolating both inputs and labels, Mixup exposes the model to a wider range of training examples and encourages more stable predictions between them.\n\nIt can act as an effective regularizer without changing the neural network architecture.\n\nAnd sometimes, to help a model learn better, what we need to change is not the model itself, but the way it sees the data.",
+      "duration": 31.128,
+      "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene14\\b5d291ca019d399826d84b25107bbe422f123f7e9aaaadce4be04816c1e8de6c\\narration.wav",
+      "files": {
+        "boundaries.json": "68baa88cef68043aa64cae244bbe8b2af3e571345524c9708e9ec30d5629b0fe",
+        "cues.json": "4df0d4b31a8e4fa41ad52ed6ced63f42a94efdd2d2c2d683266e66d931519465",
+        "manifest.json": "d88eee7784096b86558240211f2390d35e3cf2c5992957a73909e51486f2d722",
+        "narration.mp3": "c8b2df1b32da6d9389fc3268cae71a6ee46d5d15e280c5b96f51aae48d8d824b",
+        "narration.txt": "141dde0895e02800bcba1fcde37391ff51c80e4d5b5d52bbb0c682a6d461eb52",
+        "narration.wav": "5796feb114689da46cf07e099da774f70a50e372b532c7c6b57f865d60dcace6",
+        "subtitles.srt": "7b33a2b2a57c261a9e1cbf0c600e25f6b0fbb70010d4b26ec25d45e06348a0eb",
+        "subtitles.vtt": "ad4bfda1fafd14818c9576420db1d0fc3adbddd881f4b7517609c3c8535a6404",
+        "tts_text.txt": "141dde0895e02800bcba1fcde37391ff51c80e4d5b5d52bbb0c682a6d461eb52",
+        "word_timing.json": "ec952c86496e7538024cde3e3c1bdbbe0dff922ab6cc5ef6428ad627ad791b9a"
+      }
+    }
+  },
+  "files": {
+    "Visualization/README.md": "a1446519c82afb49ebb923646b7b8b93a15213b896890dbfe712248006b0310f",
+    "Visualization/render.py": "30f1d4ba66d1ae8f5dd544f5bb9c6ba93661da8124b3341a5475ef1d90b05e7d",
+    "Visualization/requirements-alignment.txt": "547cb9219e9daa6afde52e1311c711d8714fb7868c75ff238e74406ca9d57435",
+    "Visualization/requirements.txt": "aa21afdd254de752cd595997e59ab3193ea93f0a715e8ad675355c4863035f0f",
+    "Visualization/scene00_introduction.py": "ac1c0851f6e067910ac5de00881b47f05eb0e22eb7148f79acd9eccf97345503",
+    "Visualization/scene01_erm.py": "b4e1389a3269535164e1312052e6e05c550bdd4a4be513892c5e8610b9bdc66b",
+    "Visualization/scene02_erm_limits.py": "c39d652df44b2732b56623d8cf40683179fb3b0166a2181609058cd8107d53d6",
+    "Visualization/scene03_augmentation.py": "4723809f281240c45fc62c1f60cc2cc836edb8146da418dc63cde9e38e10dd18",
+    "Visualization/scene04_mixup_intro.py": "5ba59b605b879907b62b4a296f7423d8ad19ccf04dd5e1e09acaeb8e42aa9251",
+    "Visualization/scene05_input_interpolation.py": "423f87b6480b65598c0a67b52e49d5aab161988999c3183ba9cdf67b3067a338",
+    "Visualization/scene06_label_interpolation.py": "ef42a3e6eb89f148558a981fc433073746bfade5c30a74ba7e284d7bd37d6169",
+    "Visualization/scene07_regularization.py": "bd03995617ee7f12bd747658318a93f20afc11d1f7c0c860af51cd2495c44a0d",
+    "Visualization/scene08_prediction_behavior.py": "c75a02544ac420beeed3b3d7364fb0b1fb7a6f1f2d8b6b978e475d2818858700",
+    "Visualization/scene09_generalization.py": "c9818c320c99de40eff3295920b829ccb3ecfbbafcebc996771d1cb9ff8a1cc1",
+    "Visualization/scene10_experiments.py": "cbcdc232d65bd3f9bbbe2c8f5c94f063b78672b59af263d1dbb97f4a6f724027",
+    "Visualization/scene11_evidence.py": "6da1d535320a3a90f1fe85b1588b0ac54ef53235d68941fb320990ff6e250c99",
+    "Visualization/scene12_memorization.py": "333b737faa99fea515424d33a6d3b5fa44287ef1f404671c75b14afc9e6a545d",
+    "Visualization/scene14_conclusion.py": "f2ed45102979ca33b3f5ea89798bf18ef23a50472ca69057b054103e61a10df8",
+    "Visualization/voiceover.json": "cde8c8f7c16122dfebd065ffc7b3bc4ff7f305311626a18bf85bcc96995e7118",
+    "Visualization/mixup_visuals/augmentation_visuals.py": "0cf864a6f75e232adcb6c19e7e2f967bdcc75f54682e17d7750ac2d077c9254e",
+    "Visualization/mixup_visuals/captions.py": "2a1fffca664b9bd4413fd50e53601036ad5d749c2570efcd02014016f9409f3b",
+    "Visualization/mixup_visuals/components.py": "91e683864ca5b6268d738cece6834b9e30e44a58f1e0b320921843a107d0b9c6",
+    "Visualization/mixup_visuals/corrupted_labels.py": "74dbb02cac02dfc9c113b0aa4436c9d9c05ba5cdd4a8401fae077678b3d4ec85",
+    "Visualization/mixup_visuals/decision_plot.py": "cc05fc06ed4d5aa03a33047b74476a75faa937ccc5a1dd77b841318d1323683a",
+    "Visualization/mixup_visuals/english_sync.py": "c7fcf6f02016c64bc9b6fc7767da8ad32ff899664df5ad8eac47f3b2448b3c88",
+    "Visualization/mixup_visuals/erm_models.py": "9372a45e6221b3311b20805c7239ce9308b12a45b5186e8befea6537d4ff6874",
+    "Visualization/mixup_visuals/evidence_visuals.py": "4207289135660ea381976d791c17605659ed58dded5042801142204b3a87e0a4",
+    "Visualization/mixup_visuals/experiment_results.py": "50e05c3fd0afe321adab374fbe8c497f0c4d8df8ff777d10a58767526d865bd5",
+    "Visualization/mixup_visuals/figure2_paper.py": "0c28efe8232998df9c174f0bf73ff7c01b40e12791a5d54f0fb567a18bee4e53",
+    "Visualization/mixup_visuals/generalization_models.py": "b7b3b760c33a0cc52509eaddf9871d7452ca31167bf684ce5bbe78c1fa79e2b4",
+    "Visualization/mixup_visuals/generalization_visuals.py": "9e8a79335a12e9dc7b352a82a740ce4c8b305281ef1d36badb17d68ac182add7",
+    "Visualization/mixup_visuals/input_interpolation.py": "394f93cc52053d20b4bcb21b425b802bea0cd28736c108d3f1e45ba1c980623b",
+    "Visualization/mixup_visuals/interpolation.py": "681ac1701bf55bda3cd86e9cceb7795578728697a6d8d9df8f3d6724c786433b",
+    "Visualization/mixup_visuals/introduction_data.py": "e0038e4a70a04c10c9b3ad2b3c28fc0e80164820b55578b1842b395bfb914330",
+    "Visualization/mixup_visuals/introduction_visuals.py": "10e4e6bb69bc5856e68d8bb00380a2e79386e6875d7cdeb71a5f921ffc8be4e6",
+    "Visualization/mixup_visuals/label_interpolation.py": "2909e950f9df24860f08731c059030af4019f4da833b914ccee2cd7ba9e61f62",
+    "Visualization/mixup_visuals/mixup_intro.py": "55aa058c2c9bd93a834ed784af8c81dd19724f084e937bc784b7f8923adadc4f",
+    "Visualization/mixup_visuals/narrated_scene.py": "775236cfb3cc42d35e1be8a4192504b8405563b9e951419fd113f3029ff13eb5",
+    "Visualization/mixup_visuals/narration.py": "861fd991f9d3b62af403de34823a8a2cc5277cc42585319e0bfefb62870813ee",
+    "Visualization/mixup_visuals/prediction_behavior.py": "8d3e3a97c98f3c38105d0140141b7f5d6260059cf0494582ee6527b83915068d",
+    "Visualization/mixup_visuals/regularization.py": "dc3d4f498fe7f52e7c03dc86b158085c411d37b5293f5104e3856401533f1575",
+    "Visualization/mixup_visuals/theme.py": "2de2b47a7ec796485226e8de64be43cd21bc40d3cdde032594332a1a7ef02b13",
+    "Visualization/mixup_visuals/video_timeline.py": "187081e51e9fb7dfeecef122cbae059740b02a12b0e85c842d51a592fe7af5c8",
+    "Visualization/mixup_visuals/voiceover.py": "1ee22bd74e3bcbd3d6e0831c8aa56dac2270769581c12a813c743a2aec9417bb",
+    "Visualization/mixup_visuals/voiceover_append.py": "a8755a9dfe8b38f3f56bc4ecb595a725bc7ab813214c753d091fec55181f133d",
+    "Visualization/mixup_visuals/word_alignment.py": "ebacf176df8cfbe11ded3f41a104b3bd18ce5fe5c0e5fbad830bc0d466a12e12",
+    "Visualization/mixup_visuals/__init__.py": "0f20558f0cf23dccf87ea93c6252b775b8c0519c54069333194eb8cc96261b5d",
+    "Visualization/scripts/english_sync_00.json": "47eca1bc047ae4989d9e2b42af85d31eacaebab138496d2356cc25bf2f8391a3",
+    "Visualization/scripts/english_sync_01_05.json": "e05dace24bdea5270ac135758a6e6121a8279f673ee646d2ea4fcbe6c8b9d205",
+    "Visualization/scripts/english_sync_06_12.json": "80df0111bfc893cf2bb1649966eadd01cc8aebe3bd4f9ccbf8a26cae7b1f4929",
+    "Visualization/scripts/english_sync_11.json": "07bf82819e80884a4279e11a730bcabcfd0166baffb4e023c93311f33f2bf744",
+    "Visualization/scripts/english_sync_12.json": "830743568c50b5fac5c94c7c264cd10a0ee5375526dce53178cb4def53d48742",
+    "Visualization/scripts/english_timeline.json": "09f1310f772d82ecf7b51a17b8ae833a9ad3b43e876057aedc93cff1ee4d1cd1",
+    "Visualization/scripts/Mixup_Scene_Specification_EN.md": "81ecea9de42c3b84c6ca4e22312ef9519b23d9b764ec39153ac806deaec58c28",
+    "Visualization/tests/english_scene_fixture.py": "71eb07771d5a4eaa96fa7ba7164ea8fa211acbd4c054bb00aea181f1e29d2210",
+    "Visualization/tests/test_augmentation.py": "bcfbc687e0f93254d73a9b6a2bc86e0110a8a383a37b5e1fd540a3efd938c708",
+    "Visualization/tests/test_caption_rendering.py": "9a3ee8debe975d5ac2dd9e5d9b552b0b57718c206b143ce20c1db8eff01f9214",
+    "Visualization/tests/test_combine_preview.py": "a5b2c0f4128531864c18372dc8b89cd6bb82fbbb0e8aa6cf3b1fbc273c41b737",
+    "Visualization/tests/test_english_scenes_06_12.py": "4e408b24808c6a0345c99ea2aaaaf4513b2d52b8568e3370ee4fd5c25bdd406c",
+    "Visualization/tests/test_english_sync.py": "7df76a30a22f8cbe5040a7b1ba0b5781f6d311be7bdb91e353daa575d76b57d7",
+    "Visualization/tests/test_english_voiceover.py": "59691c5fb1080e1d48d779672b82cc04200e9d7b0f31c50b267c54968cb97874",
+    "Visualization/tests/test_erm_limits.py": "e23a1f416938a3b1f0b4ca19d2e7d40f7430d7aba2de95de9adbf22976e7d34a",
+    "Visualization/tests/test_generalization.py": "e0636a7a55f464f0d3bebfe30ddf5a810a6ed2d7c73c3c804ae4ba670d2dc8bf",
+    "Visualization/tests/test_input_interpolation.py": "fa0eb8c9065a94269ac8d67a5e7bfbcd92ed5f231cb9bb178fd5ce8f72772afd",
+    "Visualization/tests/test_input_pixels.py": "f78bf456a2860feb755f5e5988ba6454905e0cd41865398a3692ac4d99a1c265",
+    "Visualization/tests/test_introduction.py": "fc90d9f30efc456db7bdfe8d8cfb2e22e9fa9bd67541b13c07144e41cce2ffad",
+    "Visualization/tests/test_label_interpolation.py": "8c5af80020a490dc744f0765bd55448e1e009d92d59840fea7b1213330abef4f",
+    "Visualization/tests/test_mixup_intro.py": "4db2499a97f65ac2939c014c4c9e89a04f3512ef01a832f397e0186c79119018",
+    "Visualization/tests/test_narrated_scene.py": "4a427ae60b40c24c2a803284a3a266e4b404a48316ec3550085be1e674f77065",
+    "Visualization/tests/test_narration.py": "209f254388d064cbb992dff22dbd5aa53c0b00257eea4bd571e298a4419b1c49",
+    "Visualization/tests/test_prediction_behavior.py": "47156b8a5a9ed171380e5ecf4ec2f79b3e583a74853a72d4ddf687c32b244762",
+    "Visualization/tests/test_progressive_captions.py": "f165d78c6b438a92643434ca7196b99bbe6b258c0d8c723a070582e156443cc4",
+    "Visualization/tests/test_rate_survey.py": "c4bf1fcb4931e094bdcf75d44fcdf1bf4e87ea6eb21d7f291f6a71ae928715b8",
+    "Visualization/tests/test_regularization.py": "bacb7fb56326b023c9e8110dc24d56295e3d4fc9b385ee58b2f883d11b08e4a7",
+    "Visualization/tests/test_scene04_timing.py": "9ba702c9496844bc00846d43fa3e4d26b3d1408b6091272b80654aec281ebc02",
+    "Visualization/tests/test_scene05_timing.py": "a3846745e433d1c5e33efb265ee71773d37f67c576bf7b53972ddb7d2556fe41",
+    "Visualization/tests/test_scene06_extension.py": "6683758b73845d1173bd8387529816e4a1100724a8b3e20486e8ff459c863f68",
+    "Visualization/tests/test_scene10_results.py": "e4d272fdd000973f7709c35eace541de9f3cf77f06cb953a3f56329f22cb87c6",
+    "Visualization/tests/test_scene10_timing.py": "f321cfd2a25ed730005a087e3a6938f2f11c423dd28e5b7553cd4365d87b7c36",
+    "Visualization/tests/test_scene11_paper.py": "f36bdaf5a18c281db8d4aeff496800c9952a8fb648cab0bde7addd72c14f313f",
+    "Visualization/tests/test_scene12_memorization.py": "6159b3d1ae6d3b9f68b91a387c5e89e7426383a5d1261dec0d4db81778794800",
+    "Visualization/tests/test_silent_render.py": "48c166c4968db332a63591624f74516fe8d05d6d250ab271f1d696a6dfc3d074",
+    "Visualization/tests/test_video_timeline.py": "0f6c3ddfffafe6c698511dba6e114cc8cbffaefa7b73055bcc217eaf3e74db8f",
+    "Visualization/tests/test_voiceover.py": "a14ad789c4da34c13293365086f54773b9df4205f3248ca64fc59cf2d2ba250b",
+    "Visualization/tests/test_voiceover_append.py": "7da9912acaeff9b9e756b7a3fa8e684ab6d9aba7393098768c796d3224bbda13",
+    "Visualization/tests/test_voiceover_lead_in.py": "6c1e8aff04e9221c69e4281053c1f7695f64741864ee2d4d49f45169e99971f7",
+    "Visualization/tools/append_voiceover.py": "88078e3b1ed85e06a33cdec220284c975da072c7bba3f31579396e056c57e29f",
+    "Visualization/tools/check_english.py": "cc96c230182c8945dd9458a8a528500f7e3f4f6c91aec1f3763324f28d52c9b7",
+    "Visualization/tools/check_english_timeline.py": "855eb6965869d144cd7d3ccdb633ab9292864df14dd7a3409a0299590edccc3d",
+    "Visualization/tools/check_introduction.py": "9c15bdd82ad33514e8d50be763ab3c8c63670c1bf0fd67deeb8571a82e3b8db3",
+    "Visualization/tools/check_scene00_transition.py": "f75f2b587c9f2a2be67c968c93538425eed8ed08d02e0566044df278f3b964d3",
+    "Visualization/tools/combine_preview.py": "5e8260c94f2e497a1d4355e53050817de9293622c4b1c3be105a614850f1e96e",
+    "Visualization/tools/diagnose_english_tts.py": "4dcfe7849d6eefeaaf03e08e8875f0d0045ba470f04569b1cbd4dbbfb5445236",
+    "Visualization/tools/extract_figure2.py": "cc0811bf66563fb4f6a6027a8d6be586d66b61a47759609c855e6bbee05dfd3e",
+    "Visualization/tools/prepare_captions.py": "3aaf989f409f80e06121031575befc0bb0ac173e7e5ea1642218308f3ae64dca",
+    "Visualization/tools/prepare_cifar_assets.py": "3c5d5a0adc7bb0a4e2cfa634277d7a5f91066a85ce89c95454315b08a56a2aa0",
+    "Visualization/tools/prepare_intro_assets.py": "fe336076cafd7accb759e6a44c13fb0855f1b451e19d5a77f73dde91ff208cf7",
+    "Visualization/tools/prepare_scene12.py": "40654d47748cecd086d7e56d1c4762b21cec1230051f908412c8049e2b55d59f",
+    "Visualization/tools/prepare_voiceover.py": "662bd2b85bc00b937e66bedf2a44f0d04ae2fc731c40bcc3655dc4a5d307c591",
+    "Visualization/tools/review_english_audio.py": "3b5b5a86cbe8995748fa7aa00813783f1661f74f037da229e15656ee47a9a3d6",
+    "Visualization/tools/survey_english_rates.py": "ad3e4936fe77b3af91b09e941a7e83090401dfbf665d4a7e47f4411bc362a570",
+    "Visualization/assets/cifar10/manifest.json": "6195b09dd08870b525f7ed09675610e5fedf985510e0d1c810791ab10e45d2d6",
+    "Visualization/assets/cifar100/manifest.0275ef746b1f.json": "0275ef746b1f44b3bc9f3266b56e2b4a2b54f112ab218cda8c2fa392a41e5107",
+    "Visualization/assets/cifar100/manifest.bf1f105d65eb.json": "bf1f105d65eb0bccd1ed45aa94b0e0e61331fd9f7c96e24248e3b89624e7ec3a",
+    "Visualization/assets/cifar100/manifest.json": "f271d1396713ec5c4ec4c867364f891e0ec101adeb4ef1d846a48d0d1cceadc3",
+    "Visualization/assets/results/scene10_comparison.csv": "0e00a306447647e5dce609988a5fbe1c22c4ca01eb82659bb7a8083ed55a4d80",
+    "Visualization/assets/xray/BBox_List_2017.csv": "0bbfea9d4c4e9771481b3023b1bc9f0df9dea924453b12986beb29b0c4d0c95b",
+    "Visualization/assets/xray/manifest.00000017_001.json": "f9a3879e931ebc612c64627b86f0e975d461eccf8148605252173a0b0c3f7c7d",
+    "Visualization/assets/xray/manifest.json": "cda71dbcae64e38d0e977b4cba36a7a28c387d059c2a7c17fe5cc3434756ea29",
+    "Visualization/assets/results/figure2_paper/figure2_curves.csv": "3ce5d55cc8619446cb93379736702f79ad11a84cc6a0c88dc1479096bf44fb3e",
+    "Visualization/assets/results/figure2_paper/metadata.json": "3c09d9aaed390e56057b185564a5ab90af06842356586f55054b7d07611b8cc7"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "status": "scene_removal_and_renumbering_verified",
+  "active_scene_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "active_scene_count": 13,
+  "specification_parts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "target_total_seconds": 549,
+  "existing_narrations_preserved": 13,
+  "existing_audio_files_preserved_by_sha256": 73,
+  "all_existing_scene_allocations_and_absolute_offsets_preserved": true,
+  "offline_voiceover_valid_scenes": 13,
+  "speech_synthesized": false,
+  "production_video_rendered": false,
+  "full_suite_before_final_expectation_updates": {
+    "passed": 288,
+    "failed": 5,
+    "note": "Three historical preservation expectations were subsequently updated and passed in the follow-up run; two tests still require the missing candidates.json source."
+  },
+  "final_changed_expectation_tests": {
+    "passed": 24,
+    "failed": 0,
+    "report": "scene_renumbering_followup_tests.xml"
+  },
+  "remaining_test_failures": {
+    "count": 2,
+    "cause": "Missing Source/results/visualization_element/candidates.json",
+    "tests": [
+      "test_selected_erm_predictions_match_team_evidence_and_requested_order",
+      "test_prepared_manifest_paths_pixels_and_evidence_are_valid"
+    ]
+  },
+  "narration_sha256": {
+    "0": "59f23816f8851e8c6d7ad91d4d6c126282dc77ea8b1bdf532eeb1ed8fc61c9be",
+    "1": "0c0137e116b513f3d3663a93932979111d00479069fb981185cdc9bd5ab2429d",
+    "2": "1dec94f3cf22faf82ecb2a19b75c175976c629d55d72ca1f2b3a049f289f9771",
+    "3": "efc93f08c51c003a59c64f03e55bccfa6888dc8c2eb447c29bda898b500bc720",
+    "4": "c356cce1d467225e412703dd7a1a9a6a4d366cda5693bb0e016e21f9e6772446",
+    "5": "e779f0a832e7d6148d8c6c659d9cda49739eef12cc6605aabf36b2f4675ef24f",
+    "6": "daa0b7203c6dc816e02e7b30bb3fb0ca09e372fcdbb9c521c8264ea9380ef203",
+    "7": "493eff9b59c63409c378959f88948d8adb9ef71cfc23dad8d690e044648538c0",
+    "8": "b552a0a585f27c6bfa08e3c6157be164955672bdb24496a32cc266d80c82ccd4",
+    "9": "1d5ad7019b1acf34829c17514b226c3a3aaca748ce22bb6e36345352f05d261d",
+    "10": "2a57d618db0bf24ddce829570851af76cf22b763672989bfe92fc3b690aa554e",
+    "11": "1c82e3ffee28fdf278609f1032e9b45deca652df70b05d17eadeb50a1e607d52",
+    "12": "c0376a28feb6d512c1c66ac3e5545f163610396d73bc95c04aca66359f506523"
+  }
+}

@@ -1,0 +1,209 @@
+<div id="scene11-dual-chart-storyboard">
+  <style>
+    #scene11-dual-chart-storyboard { color: var(--foreground); display: grid; gap: calc(var(--font-size-base) * 1); }
+    #scene11-dual-chart-storyboard .s11-heading { display: grid; gap: calc(var(--font-size-base) * .25); padding-right: 90px; }
+    #scene11-dual-chart-storyboard .s11-legend { display: flex; flex-wrap: wrap; gap: calc(var(--font-size-base) * 1.2); align-items: center; }
+    #scene11-dual-chart-storyboard .s11-key { display: inline-flex; align-items: center; gap: calc(var(--font-size-base) * .5); }
+    #scene11-dual-chart-storyboard .s11-swatch { width: 26px; height: 3px; background: var(--viz-series-1); }
+    #scene11-dual-chart-storyboard .s11-swatch.mixup { background: var(--viz-series-2); }
+    #scene11-dual-chart-storyboard .s11-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--font-size-base) * 1.5); }
+    #scene11-dual-chart-storyboard .s11-panel { min-width: 0; display: grid; align-content: start; gap: calc(var(--font-size-base) * .5); }
+    #scene11-dual-chart-storyboard .s11-panel.is-dim .curve { opacity: .55; }
+    #scene11-dual-chart-storyboard strong { font-weight: 500; }
+    #scene11-dual-chart-storyboard .s11-chart { width: 100%; height: 240px; overflow: visible; }
+    #scene11-dual-chart-storyboard .s11-chart text { fill: var(--foreground); font: inherit; }
+    #scene11-dual-chart-storyboard .s11-chart .tick { fill: var(--muted-foreground); }
+    #scene11-dual-chart-storyboard .s11-chart .grid { stroke: var(--border); stroke-width: 1; }
+    #scene11-dual-chart-storyboard .s11-chart .axis { stroke: var(--muted-foreground); stroke-width: 1; }
+    #scene11-dual-chart-storyboard .s11-chart .erm { stroke: var(--viz-series-1); }
+    #scene11-dual-chart-storyboard .s11-chart .mixup { stroke: var(--viz-series-2); }
+    #scene11-dual-chart-storyboard .s11-chart .curve { stroke-width: 2.5; stroke-linejoin: round; fill: none; transition: opacity 250ms ease; }
+    #scene11-dual-chart-storyboard .s11-chart .guide { stroke: var(--muted-foreground); stroke-width: 1; stroke-dasharray: 4 4; }
+    #scene11-dual-chart-storyboard .s11-chart .leader { stroke: var(--muted-foreground); stroke-width: 1; fill: none; }
+    #scene11-dual-chart-storyboard .s11-chart .marker { stroke-width: 2; fill: var(--background); }
+    #scene11-dual-chart-storyboard .s11-chart .s11-comparison { visibility: hidden; }
+    #scene11-dual-chart-storyboard .s11-chart.has-comparison .s11-comparison { visibility: visible; }
+    #scene11-dual-chart-storyboard .s11-result { min-height: calc(var(--font-size-base) * 2); visibility: hidden; }
+    #scene11-dual-chart-storyboard .s11-result.is-shown { visibility: visible; }
+    #scene11-dual-chart-storyboard .s11-takeaway { min-height: calc(var(--font-size-base) * 1.5); visibility: hidden; text-align: center; }
+    #scene11-dual-chart-storyboard .s11-takeaway.is-shown { visibility: visible; }
+    #scene11-dual-chart-storyboard .s11-source { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(var(--font-size-base) * .5); }
+    @media (max-width: 620px) {
+      #scene11-dual-chart-storyboard .s11-panels { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #scene11-dual-chart-storyboard .s11-chart .curve { transition: none; }
+    }
+  </style>
+  <div class="s11-heading">
+    <h3>Behavior between training samples</h3>
+    <div class="text-small text-muted">CIFAR-10 · Đề xuất Scene 11 · 21 giây</div>
+  </div>
+  <div class="viz-controls" role="group" aria-label="Bốn nhịp của Scene 11">
+    <button type="button" class="btn" data-phase="0" aria-pressed="true">0–4s · Giới thiệu</button>
+    <button type="button" class="btn" data-phase="1" aria-pressed="false">4–10s · Miss rate</button>
+    <button type="button" class="btn" data-phase="2" aria-pressed="false">10–16s · Gradient</button>
+    <button type="button" class="btn" data-phase="3" aria-pressed="false">16–21s · Kết luận</button>
+  </div>
+  <div class="s11-legend text-small" aria-label="Phương pháp">
+    <span class="s11-key"><span class="s11-swatch" aria-hidden="true"></span>ERM</span>
+    <span class="s11-key"><span class="s11-swatch mixup" aria-hidden="true"></span>Mixup</span>
+  </div>
+  <div class="s11-panels">
+    <section class="s11-panel" data-panel="miss">
+      <div>
+        <h3>Prediction miss rate</h3>
+        <div class="text-small text-muted">Miss = prediction outside the two source classes</div>
+      </div>
+      <svg class="s11-chart text-small" data-chart="miss" role="img" aria-label="Miss rate theo lambda: tại 0,5, ERM khoảng 16,5 phần trăm, Mixup khoảng 6 phần trăm."></svg>
+      <div class="s11-result tabular-nums" data-result="miss">
+        <strong data-reduction="miss"></strong>
+        <div class="text-small text-muted">Relative reduction · At λ = 0.50</div>
+      </div>
+    </section>
+    <section class="s11-panel" data-panel="gradient">
+      <div>
+        <h3>Loss gradient norm</h3>
+        <div class="text-small text-muted">Sensitivity of loss to input changes · ∇ₓℓ</div>
+      </div>
+      <svg class="s11-chart text-small" data-chart="gradient" role="img" aria-label="Input loss gradient norm theo lambda: tại 0,5, ERM khoảng 0,177, Mixup khoảng 0,038."></svg>
+      <div class="s11-result tabular-nums" data-result="gradient">
+        <strong data-reduction="gradient"></strong>
+        <div class="text-small text-muted">Relative reduction · At λ = 0.50</div>
+      </div>
+    </section>
+  </div>
+  <div class="s11-takeaway" data-takeaway>More stable behavior between training samples</div>
+  <div class="s11-source text-small text-muted">
+    <span>Zhang et al., ICLR 2018, Fig. 2</span>
+    <span>Approx. digitized from Fig. 2 · Bố cục đề xuất</span>
+  </div>
+  <div class="text-small text-muted" data-phase-detail aria-live="polite">Hai đồ thị cùng xuất hiện; giữ cố định vị trí và thang đo.</div>
+  <script type="application/json" data-evidence-curves>{"miss_rate_pct_erm":[[5.622388266068867e-08,1.2679917310405102],[0.04999994939851704,1.19600100953231],[0.0999999831328422,1.6019940508883082],[0.15000001686716735,2.237997349088147],[0.2000000506014925,3.5499933255002105],[0.2499999437761269,5.581994891852801],[0.3000001180701428,8.273993384412663],[0.3500000112447772,11.257997969692909],[0.40000004497910235,14.221993108738161],[0.4500000787134275,15.78999981711651],[0.4999999718880619,16.515996435944515],[0.5500001461820776,15.631999956752594],[0.600000039356712,13.85799629450959],[0.6500002136507279,11.309998919937826],[0.7000001068253623,8.111999504790433],[0.7499999999999967,5.581994891852801],[0.8000001742940126,3.453999138498702],[0.850000067468647,2.2119968739656883],[0.9000002417626629,1.5719995565075493],[0.9500001349372973,1.307990948538773],[1.0000000281119317,1.2659947214113458]],"miss_rate_pct_mixup":[[5.622388266068867e-08,0.7099996956939236],[0.04999994939851704,0.729999304443055],[0.0999999831328422,0.9239945255610706],[0.15000001686716735,1.225995503913083],[0.2000000506014925,1.8239965942437948],[0.2499999437761269,2.6759917319399307],[0.3000001180701428,3.6639999491075343],[0.3500000112447772,4.57199989379275],[0.40000004497910235,5.295999502991592],[0.4500000787134275,5.941997686823058],[0.4999999718880619,6.039998720939579],[0.5500001461820776,5.8779950038314865],[0.600000039356712,5.555994416730343],[0.6500002136507279,4.4999993347987015],[0.7000001068253623,3.6359926268700633],[0.7499999999999967,2.6339955048125034],[0.8000001742940126,1.859991954997895],[0.850000067468647,1.242001093403914],[0.9000002417626629,0.8979940504386121],[0.9500001349372973,0.753992932450501],[1.0000000281119317,0.6739944974539611]],"grad_norm_erm":[[5.7296988931199166e-08,0.0038561060147908055],[0.04999997135153267,0.008135983970305016],[0.0999998854060764,0.015992368591462247],[0.150000085945468,0.027267863509234935],[0.20000000000001172,0.04303817766608553],[0.24999991405455502,0.0652606401759599],[0.30000011459394704,0.09119184235195332],[0.35000002864849034,0.12164122259121801],[0.3999999427030341,0.14934428682211198],[0.45000014324242565,0.16951257633747963],[0.5000000572969694,0.1767529095652135],[0.5499999713515131,0.16872389020044765],[0.5999998854060564,0.14819800014474793],[0.6500000859454484,0.12108833025033439],[0.6999999999999922,0.09095203845723099],[0.749999914054535,0.06516078872146847],[0.7999998281090788,0.04341512693203686],[0.8500000286484708,0.026984249287592244],[0.8999999427030145,0.01594113958218002],[0.9499998567575583,0.008325862137781526],[1.0000000572969494,0.003944729193275043]],"grad_norm_mixup":[[5.7296988931199166e-08,0.011550983915882052],[0.04999997135153267,0.009555959875341191],[0.0999998854060764,0.011836302429418799],[0.150000085945468,0.016203801038773724],[0.20000000000001172,0.020371596739146014],[0.24999991405455502,0.024848571039569833],[0.30000011459394704,0.028797114600411344],[0.35000002864849034,0.03273733720671168],[0.3999999427030341,0.03604787408443744],[0.45000014324242565,0.03802505318632421],[0.5000000572969694,0.03828671211827461],[0.5499999713515131,0.03806685846395763],[0.5999998854060564,0.036029126873604156],[0.6500000859454484,0.03290034771374284],[0.6999999999999922,0.028975764491880884],[0.749999914054535,0.025027220931039373],[0.7999998281090788,0.02045941789791561],[0.8500000286484708,0.01597171658380625],[0.8999999427030145,0.011824272133696967],[0.9499998567575583,0.009496109154125021],[1.0000000572969494,0.011586272783332907]]}</script>
+  <script>
+    (() => {
+      const root = document.getElementById('scene11-dual-chart-storyboard');
+      const curves = JSON.parse(root.querySelector('[data-evidence-curves]').textContent);
+      const buttons = Array.from(root.querySelectorAll('[data-phase]'));
+      const namespace = 'http://www.w3.org/2000/svg';
+      const svgNode = (name, attributes, content) => {
+        const node = document.createElementNS(namespace, name);
+        Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
+        if (content !== undefined) node.textContent = content;
+        return node;
+      };
+      const atMidpoint = points => {
+        for (let i = 1; i < points.length; i += 1) {
+          if (points[i][0] >= .5) {
+            const [x0, y0] = points[i - 1];
+            const [x1, y1] = points[i];
+            return y0 + (y1 - y0) * (.5 - x0) / (x1 - x0);
+          }
+        }
+        throw new Error('Missing midpoint segment');
+      };
+      const metrics = {
+        miss: { prefix: 'miss_rate_pct', max: 50, unit: '(%)', decimals: 1, suffix: '%', result: 'lower miss rate' },
+        gradient: { prefix: 'grad_norm', max: .5, unit: '‖∇ₓℓ‖', decimals: 3, suffix: '', result: 'lower gradient norm' }
+      };
+      Object.entries(metrics).forEach(([key, metric]) => {
+        const erm = atMidpoint(curves[metric.prefix + '_erm']);
+        const mixup = atMidpoint(curves[metric.prefix + '_mixup']);
+        root.querySelector('[data-reduction="' + key + '"]').textContent =
+          '≈ ' + Math.round(100 * (erm - mixup) / erm) + '% ' + metric.result;
+      });
+      const drawChart = (key, metric) => {
+        const svg = root.querySelector('[data-chart="' + key + '"]');
+        const width = Math.max(260, svg.clientWidth || 440);
+        const height = 240;
+        const left = 38, right = width - 12, top = 25, bottom = 198;
+        const sx = value => left + value * (right - left);
+        const sy = value => bottom - value / metric.max * (bottom - top);
+        const node = (name, attrs, content) => svgNode(name, attrs, content);
+        svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+        svg.replaceChildren();
+        const title = node('title', {}, key === 'miss' ? 'Prediction miss rate (%)' : 'Input loss gradient norm');
+        svg.append(title);
+        for (let i = 0; i <= 5; i += 1) {
+          const value = metric.max * i / 5;
+          const y = sy(value);
+          if (i > 0) svg.append(node('line', { x1: left, x2: right, y1: y, y2: y, class: 'grid' }));
+          svg.append(node('text', { x: left - 7, y: y + 4, 'text-anchor': 'end', class: 'tick' },
+            key === 'miss' ? String(value) : value.toFixed(1)));
+        }
+        svg.append(node('line', { x1: left, x2: left, y1: top, y2: bottom, class: 'axis' }));
+        svg.append(node('line', { x1: left, x2: right, y1: bottom, y2: bottom, class: 'axis' }));
+        const ticks = width < 330 ? [0, .5, 1] : [0, .25, .5, .75, 1];
+        ticks.forEach(value => svg.append(node('text', { x: sx(value), y: bottom + 18, 'text-anchor': 'middle', class: 'tick' }, String(value))));
+        svg.append(node('text', { x: (left + right) / 2, y: height - 3, 'text-anchor': 'middle' }, 'λ'));
+        svg.append(node('text', { x: left, y: 13 }, metric.unit));
+        ['erm', 'mixup'].forEach(method => {
+          const points = curves[metric.prefix + '_' + method];
+          svg.append(node('polyline', {
+            points: points.map(([x, y]) => sx(x) + ',' + sy(y)).join(' '),
+            class: 'curve ' + method, fill: 'none',
+            'stroke-dasharray': method === 'mixup' ? '7 3' : 'none'
+          }));
+        });
+        const comparison = node('g', { class: 's11-comparison' });
+        comparison.append(node('line', { x1: sx(.5), x2: sx(.5), y1: top, y2: bottom, class: 'guide' }));
+        comparison.append(node('text', { x: right - 2, y: 13, 'text-anchor': 'end' }, 'λ = 0.50'));
+        ['erm', 'mixup'].forEach((method, i) => {
+          const value = atMidpoint(curves[metric.prefix + '_' + method]);
+          const px = sx(.5), py = sy(value);
+          const labelY = top + 37 + i * 21;
+          const labelX = right - 2;
+          comparison.append(node('line', { x1: px + 5, y1: py, x2: labelX - 70, y2: labelY + 5, class: 'leader' }));
+          comparison.append(node('circle', { cx: px, cy: py, r: 4.5, class: 'marker ' + method }));
+          comparison.append(node('text', { x: labelX, y: labelY, 'text-anchor': 'end' },
+            (method === 'erm' ? 'ERM' : 'Mixup') + ' ≈ ' + value.toFixed(metric.decimals) + metric.suffix));
+        });
+        svg.append(comparison);
+      };
+      const phaseDetails = [
+        'Hai đồ thị cùng xuất hiện; giữ cố định vị trí và thang đo.',
+        'Highlight trực tiếp λ = 0.50; hiện hai giá trị rồi mức giảm. Đường cong bên phải còn 55% độ đậm.',
+        'Chuyển trọng tâm trong 0,3 giây; giữ kết quả bên trái và highlight cùng λ ở bên phải.',
+        'Khôi phục cả hai đồ thị. Giữ kết luận đến hết lời đọc; 20,4–21s nối sang Scene 12.'
+      ];
+      let phase = 0;
+      const applyPhase = next => {
+        phase = next;
+        buttons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.phase) === phase)));
+        root.querySelector('[data-panel="miss"]').classList.toggle('is-dim', phase === 2);
+        root.querySelector('[data-panel="gradient"]').classList.toggle('is-dim', phase === 1);
+        root.querySelector('[data-chart="miss"]').classList.toggle('has-comparison', phase >= 1);
+        root.querySelector('[data-chart="gradient"]').classList.toggle('has-comparison', phase >= 2);
+        root.querySelector('[data-result="miss"]').classList.toggle('is-shown', phase >= 1);
+        root.querySelector('[data-result="gradient"]').classList.toggle('is-shown', phase >= 2);
+        root.querySelector('[data-takeaway]').classList.toggle('is-shown', phase === 3);
+        root.querySelector('[data-phase-detail]').textContent = phaseDetails[phase];
+      };
+      const restore = saved => {
+        const value = saved && saved.privateContent && saved.privateContent.scene11Phase;
+        applyPhase(Number.isInteger(value) && value >= 0 && value <= 3 ? value : 0);
+      };
+      buttons.forEach(button => button.addEventListener('click', () => {
+        applyPhase(Number(button.dataset.phase));
+        if (window.openai && window.openai.setWidgetState) {
+          window.openai.setWidgetState({
+            modelContent: { scene: 11, phase, durationSeconds: 21 },
+            privateContent: { scene11Phase: phase }
+          }).catch(() => {});
+        }
+      }));
+      restore(window.openai && window.openai.widgetState);
+      window.addEventListener('openai:set_globals', event => {
+        if (event.detail && event.detail.globals && Object.prototype.hasOwnProperty.call(event.detail.globals, 'widgetState')) {
+          restore(event.detail.globals.widgetState);
+        }
+      });
+      const redraw = () => Object.entries(metrics).forEach(([key, metric]) => drawChart(key, metric));
+      redraw();
+      if (typeof ResizeObserver !== 'undefined') {
+        const resizeObserver = new ResizeObserver(redraw);
+        root.querySelectorAll('.s11-chart').forEach(chart => resizeObserver.observe(chart));
+      }
+    })();
+  </script>
+</div>

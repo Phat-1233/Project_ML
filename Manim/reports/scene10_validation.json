@@ -1,0 +1,96 @@
+{
+  "scene": 10,
+  "status": "implemented_and_measured_schedule_validated_pending_user_audiovisual_review",
+  "modified_or_created_files": [
+    "Visualization/scene10_experiments.py",
+    "Visualization/mixup_visuals/experiment_results.py",
+    "Visualization/scripts/Mixup_Scene_Specification_EN.md",
+    "Visualization/scripts/english_timeline.json",
+    "Visualization/scripts/english_sync_06_12.json",
+    "Visualization/README.md",
+    "Visualization/tests/test_scene10_results.py",
+    "Visualization/tests/test_scene10_timing.py",
+    "Visualization/tests/test_english_scenes_06_12.py",
+    "Visualization/assets/voiceover_en/timing_report.json",
+    "Visualization/reports/scene10_data_provenance.json",
+    "Visualization/reports/scene10_voiceover_preparation.json",
+    "Visualization/reports/scene10_voiceover_preservation_baseline.json",
+    "Visualization/reports/scene10_tests.xml",
+    "Visualization/reports/scene10_validation.json",
+    "Visualization/assets/voiceover_en/scene10/e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3/boundaries.json",
+    "Visualization/assets/voiceover_en/scene10/e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3/cues.json",
+    "Visualization/assets/voiceover_en/scene10/e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3/manifest.json",
+    "Visualization/assets/voiceover_en/scene10/e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3/narration.mp3",
+    "Visualization/assets/voiceover_en/scene10/e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3/narration.txt",
+    "Visualization/assets/voiceover_en/scene10/e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3/narration.wav",
+    "Visualization/assets/voiceover_en/scene10/e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3/subtitles.srt",
+    "Visualization/assets/voiceover_en/scene10/e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3/subtitles.vtt",
+    "Visualization/assets/voiceover_en/scene10/e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3/tts_text.txt",
+    "Visualization/assets/voiceover_en/scene10/e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3/word_timing.json"
+  ],
+  "data_source": "Source/results/exp 3.2/3.2/comparison.csv",
+  "data_sha256": "0e00a306447647e5dce609988a5fbe1c22c4ca01eb82659bb7a8083ed55a4d80",
+  "data_matches_requested_precision": true,
+  "paper_numeric_results_displayed": false,
+  "voiceover": {
+    "cache_key": "e771614fcf7fd53b74d3a8c62de072838b08774de4955d25785bceec9f25d4c3",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "language": "en-US",
+    "rate": "+10%",
+    "pitch": "+0Hz",
+    "volume": "+0%",
+    "audio_duration_seconds": 47.328,
+    "audio_sha256": "018fe2c9ea1a08bb8df1d0662b3dc64adcbf0aadf86fd74ea18cff9971be90be"
+  },
+  "scene_schedule_seconds": 49,
+  "timeline_total_seconds": 549,
+  "timeline_total": "09:09",
+  "scene10_absolute_interval": "07:27-08:16",
+  "other_scene_duration_changes": {},
+  "downstream_absolute_offset_change_seconds": 4,
+  "unrelated_voiceover_files_checked": 311,
+  "unrelated_voiceover_files_changed": [],
+  "tests": {
+    "passed": 89,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 31.503,
+    "construct_clock_fps": [
+      15,
+      30
+    ],
+    "render_called": false,
+    "numeric_highlights": "Four CIFAR-10 labels checked against individual final word onsets",
+    "checks": [
+      "full precision CSV/protocol and image provenance",
+      "exact zero-based bar and SD geometry",
+      "source and subtitle-safe geometry",
+      "full construct animation lifecycle against measured cache",
+      "exact narration/subtitle token preservation and timing bounds",
+      "handoff header and legend geometry",
+      "all active voiceover caches valid; unrelated 311 files byte-identical"
+    ]
+  },
+  "reading_time_before_frame_quantization": {
+    "cifar100_complete_values_seconds": 4.020458,
+    "summary_cards_seconds": 10.248459
+  },
+  "implementation_decisions": [
+    "Actual CSV is nested one directory deeper than the task base directory: exp 3.2/3.2/comparison.csv.",
+    "Reuse current code palette: ERM #A0A0AB, Mixup #36C7F4; older prose palette was stale.",
+    "Clear all marks before displaying the new CIFAR-100 zero-based scale and then grow new bars.",
+    "Keep CIFAR-100 visible into the summary sentence and reveal summary at Mixup consistently for reading time.",
+    "Reconstruct Scene09 final method cards on entry; preserve exact Scene11 opening header and legend on exit.",
+    "Only Scene10 audio was synthesized; same shared speech settings, no audio time stretch."
+  ],
+  "rendered": false,
+  "previewed": false,
+  "audio_listened": false,
+  "exported_video_duration_verified": false,
+  "remaining_manual_review": [
+    "Listen to pronunciation and narration continuity.",
+    "Render/preview Scene10 separately when requested to inspect readability, subtitles and neighboring cuts.",
+    "Existing rendered scene/combined videos remain from an earlier code/timeline state."
+  ],
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

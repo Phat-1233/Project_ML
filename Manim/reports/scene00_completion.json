@@ -1,0 +1,184 @@
+{
+  "status": "implemented_and_validated_pending_user_render",
+  "changed_files": [
+    "README.md",
+    "render.py",
+    "mixup_visuals/video_timeline.py",
+    "scripts/english_timeline.json",
+    "scripts/Mixup_Scene_Specification_EN.md",
+    "tests/test_combine_preview.py",
+    "tests/test_english_voiceover.py",
+    "tests/test_narration.py",
+    "tests/test_video_timeline.py",
+    "assets/voiceover_en/timing_report.json"
+  ],
+  "created_files": [
+    "assets/cifar100/manifest.json",
+    "assets/cifar100/pair01_midpoint.npy",
+    "assets/cifar100/pair01_midpoint.png",
+    "assets/cifar100/pair08_midpoint.npy",
+    "assets/cifar100/pair08_midpoint.png",
+    "assets/cifar100/pair11_midpoint.npy",
+    "assets/cifar100/pair11_midpoint.png",
+    "assets/cifar100/train_chimpanzee_28909.png",
+    "assets/cifar100/train_hamster_16209.png",
+    "assets/cifar100/train_orange_27735.png",
+    "assets/cifar100/train_pickup_truck_38718.png",
+    "assets/cifar100/train_rose_9059.png",
+    "assets/cifar100/train_spider_7758.png",
+    "assets/voiceover_en/scene00/58f7b92846db9894a75462d5e87a5d46ae77c5711ef2fdba130b2496109eb373/boundaries.json",
+    "assets/voiceover_en/scene00/58f7b92846db9894a75462d5e87a5d46ae77c5711ef2fdba130b2496109eb373/cues.json",
+    "assets/voiceover_en/scene00/58f7b92846db9894a75462d5e87a5d46ae77c5711ef2fdba130b2496109eb373/manifest.json",
+    "assets/voiceover_en/scene00/58f7b92846db9894a75462d5e87a5d46ae77c5711ef2fdba130b2496109eb373/narration.mp3",
+    "assets/voiceover_en/scene00/58f7b92846db9894a75462d5e87a5d46ae77c5711ef2fdba130b2496109eb373/narration.txt",
+    "assets/voiceover_en/scene00/58f7b92846db9894a75462d5e87a5d46ae77c5711ef2fdba130b2496109eb373/narration.wav",
+    "assets/voiceover_en/scene00/58f7b92846db9894a75462d5e87a5d46ae77c5711ef2fdba130b2496109eb373/subtitles.srt",
+    "assets/voiceover_en/scene00/58f7b92846db9894a75462d5e87a5d46ae77c5711ef2fdba130b2496109eb373/subtitles.vtt",
+    "assets/voiceover_en/scene00/58f7b92846db9894a75462d5e87a5d46ae77c5711ef2fdba130b2496109eb373/tts_text.txt",
+    "assets/voiceover_en/scene00/58f7b92846db9894a75462d5e87a5d46ae77c5711ef2fdba130b2496109eb373/word_timing.json",
+    "mixup_visuals/introduction_data.py",
+    "mixup_visuals/introduction_visuals.py",
+    "reports/scene00_completion.json",
+    "reports/scene00_preservation_baseline.json",
+    "reports/scene00_validation.json",
+    "scene00_introduction.py",
+    "scripts/english_sync_00.json",
+    "tests/test_introduction.py",
+    "tools/check_introduction.py",
+    "tools/prepare_intro_assets.py"
+  ],
+  "source_directory": "D:/Project_ML/Source/results/intro_between",
+  "data_method": "Reuse exact provided x_j (left) and x_i (right) pixels. Recover 32×32 RGB losslessly from exact nearest-neighbor 256×256 repeats. Cast to float32 before averaging each pixel/channel. Save exact .npy and np.rint-quantized PNG. Each supplied midpoint differs by at most 0.5 RGB levels from the computed exact average.",
+  "pairs": [
+    {
+      "pair": 1,
+      "left": {
+        "training_index": 7758,
+        "predicted_class": "Spider",
+        "confidence": 0.9994,
+        "confidence_text": "99.94%",
+        "file": "train_spider_7758.png"
+      },
+      "middle": {
+        "training_index": null,
+        "predicted_class": "Bowl",
+        "confidence": 1.0,
+        "confidence_text": "≈100%",
+        "file": "pair01_midpoint.png"
+      },
+      "right": {
+        "training_index": 27735,
+        "predicted_class": "Orange",
+        "confidence": 0.9992,
+        "confidence_text": "99.92%",
+        "file": "train_orange_27735.png"
+      }
+    },
+    {
+      "pair": 8,
+      "left": {
+        "training_index": 28909,
+        "predicted_class": "Chimpanzee",
+        "confidence": 0.9999,
+        "confidence_text": "99.99%",
+        "file": "train_chimpanzee_28909.png"
+      },
+      "middle": {
+        "training_index": null,
+        "predicted_class": "Aquarium fish",
+        "confidence": 0.9999,
+        "confidence_text": "99.99%",
+        "file": "pair08_midpoint.png"
+      },
+      "right": {
+        "training_index": 9059,
+        "predicted_class": "Rose",
+        "confidence": 0.9941,
+        "confidence_text": "99.41%",
+        "file": "train_rose_9059.png"
+      }
+    },
+    {
+      "pair": 11,
+      "left": {
+        "training_index": 16209,
+        "predicted_class": "Hamster",
+        "confidence": 0.9983,
+        "confidence_text": "99.83%",
+        "file": "train_hamster_16209.png"
+      },
+      "middle": {
+        "training_index": null,
+        "predicted_class": "Crocodile",
+        "confidence": 0.9998,
+        "confidence_text": "99.98%",
+        "file": "pair11_midpoint.png"
+      },
+      "right": {
+        "training_index": 38718,
+        "predicted_class": "Pickup truck",
+        "confidence": 1.0,
+        "confidence_text": "≈100%",
+        "file": "train_pickup_truck_38718.png"
+      }
+    }
+  ],
+  "verification_limits": [
+    "Training identities rely on the supplied experiment metadata, as requested; full dataset not downloaded.",
+    "Supplied reference sheet is candidates.png; candidates.webp was not supplied.",
+    "Visual preview and audio listening are pending the user's render."
+  ],
+  "audio_seconds": 18.888,
+  "scene00_video_seconds": 20,
+  "video_total_seconds": 537,
+  "video_total_clock": "08:57",
+  "common_tts": {
+    "engine": "edge-tts 7.4.2",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "language": "en-US",
+    "rate": "+10%",
+    "pitch": "+0Hz",
+    "volume": "+0%"
+  },
+  "preservation": {
+    "existing_files_unchanged": 4673,
+    "scene_local_durations_unchanged": true,
+    "existing_rendered_videos_unchanged": true,
+    "old_scene_voiceover_alignment_subtitles_unchanged": true
+  },
+  "tests": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest Visualization/tests -q -p no:cacheprovider --ignore=Visualization/tests/test_caption_rendering.py --ignore=Visualization/tests/test_introduction.py --ignore=Visualization/tests/test_combine_preview.py -k \"not test_sample_images_remain_visible_after_highlighting_their_frames\"",
+      "passed": 262,
+      "deselected": 1
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest Visualization/tests/test_introduction.py -q -p no:cacheprovider",
+      "passed": 19
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest Visualization/tests/test_combine_preview.py -q -p no:cacheprovider -k \"not test_join_preserves_h264_packets_and_places_audio_and_subtitles_on_video_clock\"",
+      "passed": 3,
+      "deselected": 2
+    }
+  ],
+  "syntax_check": "compileall passed for new/updated implementation modules and Scene00 tests",
+  "other_checks": [
+    "check_introduction.py passed",
+    "prepare_intro_assets.py idempotent rerun passed",
+    "render.py --help passed; no rendering invoked",
+    "All nine required phrase occurrences resolved from the final Scene00 audio",
+    "Source attribution, question, subtitles and all card labels have separate geometry bands"
+  ],
+  "warnings": [
+    "Pre-existing pydub warning about unavailable ffmpeg CLI; tests pass and repository audio decoding uses PyAV."
+  ],
+  "render_performed": false,
+  "frame_still_or_preview_created": false,
+  "audio_listened": false,
+  "unresolved_implementation_blockers": [],
+  "pending": "User visual/audio review by rendering Scene00. Dataset identities follow supplied team metadata; no independent full dataset verification is claimed.",
+  "preview_powershell": "& \"D:\\Project_ML\\.venv\\Scripts\\python.exe\" \"D:\\Project_ML\\Visualization\\render.py\" --scene 0 --quality preview --voiceover --subtitles",
+  "partial_dataset_download": "Stopped; incomplete file created by this task was removed; no dataset download is required.",
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

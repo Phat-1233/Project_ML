@@ -1,0 +1,133 @@
+{
+  "source_pdf_sha256": "33158772c078e59973658bb3a5a0de7a72c1564df9e77d0c0f6ca178e0bbf4ce",
+  "source_csv_sha256": "3ce5d55cc8619446cb93379736702f79ad11a84cc6a0c88dc1479096bf44fb3e",
+  "source_type": "approximate_digitization_of_published_pdf_vector_graphics",
+  "lambda": 0.5,
+  "metrics": {
+    "miss_rate_pct": {
+      "erm": 16.515995938929162,
+      "mixup": 6.039998629855127,
+      "absolute_reduction": 10.475997309074035,
+      "relative_reduction_pct": 63.429401095827956
+    },
+    "grad_norm": {
+      "erm": 0.17675290126821622,
+      "mixup": 0.03828671181842882,
+      "absolute_reduction": 0.1384661894497874,
+      "relative_reduction_pct": 78.33884957829909
+    }
+  },
+  "narration": "On CIFAR-10, these experiments compare ERM and Mixup between training samples.\n\nAt lambda equals 0.5, predictions outside the two source classes are approximately 63 percent less frequent.\n\nThe loss gradient norm also decreases by approximately 78 percent.\n\nTogether, these results support more stable behavior between training samples.",
+  "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene11\\ca3159524aed1f8bfb2c333f877d81904aecb895fd5ae4f669b92216486b1250\\narration.wav",
+  "audio_seconds": 23.472,
+  "video_seconds": 24.2,
+  "handoff_start_seconds": 23.6,
+  "handoff_seconds": 0.6,
+  "pre_handoff_hold_seconds": 0.128,
+  "simultaneous_curve_start_seconds": 0.079541,
+  "simultaneous_curve_fade_seconds": 0.6,
+  "curve_observation_seconds": 23.520459000000002,
+  "fully_visible_curve_seconds": 22.920459,
+  "curve_observation_fraction": 0.9719197933884299,
+  "fully_visible_curve_fraction": 0.9471264049586777,
+  "sync": [
+    {
+      "scene": 11,
+      "beat": 1,
+      "effect": "Reveal both fixed side-by-side Figure 2 charts, CIFAR-10, legend and source together",
+      "english_phrase": "On CIFAR-10",
+      "occurrence": 1,
+      "timestamp_seconds": 0.079541,
+      "phrase_end_seconds": 1.090916,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 2,
+      "effect": "Focus miss rate, dim only the right curves and reveal the fixed lambda 0.50 probe",
+      "english_phrase": "At lambda equals 0.5",
+      "occurrence": 1,
+      "timestamp_seconds": 6.022708,
+      "phrase_end_seconds": 8.409082,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 3,
+      "effect": "Reveal both data-derived miss-rate values and their midpoint difference arrow",
+      "english_phrase": "predictions outside the two source classes",
+      "occurrence": 1,
+      "timestamp_seconds": 8.659083,
+      "phrase_end_seconds": 10.761375,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 4,
+      "effect": "Reveal the relative miss-rate reduction and emphasize its Mixup marker",
+      "english_phrase": "approximately 63 percent",
+      "occurrence": 1,
+      "timestamp_seconds": 10.943166,
+      "phrase_end_seconds": 13.045457,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 5,
+      "effect": "Focus gradient norm, retain left results and reveal its same-lambda comparison",
+      "english_phrase": "The loss gradient norm",
+      "occurrence": 1,
+      "timestamp_seconds": 14.284083,
+      "phrase_end_seconds": 15.545457,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 6,
+      "effect": "Reveal the relative gradient-norm reduction and emphasize its Mixup marker",
+      "english_phrase": "approximately 78 percent",
+      "occurrence": 1,
+      "timestamp_seconds": 16.795458,
+      "phrase_end_seconds": 18.4999999,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 7,
+      "effect": "Restore both curves while keeping both quantitative comparisons visible",
+      "english_phrase": "Together, these results support",
+      "occurrence": 1,
+      "timestamp_seconds": 18.852291,
+      "phrase_end_seconds": 20.647749,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 8,
+      "effect": "Show the stability takeaway and retain both graphs until the handoff",
+      "english_phrase": "more stable behavior",
+      "occurrence": 1,
+      "timestamp_seconds": 20.738625,
+      "phrase_end_seconds": 21.897707,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+      "status": "measured; no render or listening review"
+    }
+  ],
+  "visual_review": "not performed",
+  "listening_review": "not performed"
+}

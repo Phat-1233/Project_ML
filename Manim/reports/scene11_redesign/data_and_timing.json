@@ -1,0 +1,201 @@
+{
+  "source_pdf_sha256": "33158772c078e59973658bb3a5a0de7a72c1564df9e77d0c0f6ca178e0bbf4ce",
+  "source_csv_sha256": "3ce5d55cc8619446cb93379736702f79ad11a84cc6a0c88dc1479096bf44fb3e",
+  "source_type": "approximate_digitization_of_published_pdf_vector_graphics",
+  "lambda": 0.5,
+  "metrics": {
+    "miss_rate_pct": {
+      "erm": 16.515995938929162,
+      "mixup": 6.039998629855127,
+      "absolute_reduction": 10.475997309074035,
+      "relative_reduction_pct": 63.429401095827956
+    },
+    "grad_norm": {
+      "erm": 0.17675290126821622,
+      "mixup": 0.03828671181842882,
+      "absolute_reduction": 0.1384661894497874,
+      "relative_reduction_pct": 78.33884957829909
+    }
+  },
+  "narration": "On CIFAR-10, the authors compared ERM and Mixup between training samples.\n\nA miss means predicting neither source class.\n\nThe curves separate toward the midpoint.\n\nAt lambda equals 0.5, the miss rate falls from approximately 16.5 percent to 6.0 percent.\n\nThe loss gradient norm measures sensitivity to input changes. It falls from approximately 0.177 to 0.038.\n\nTogether, these results support more stable behavior between training samples.",
+  "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene11\\b23011898f9231bd689c8fa5316bb92c6128ecd7c3a8454d866bbc6f9dbdb0cd\\narration.wav",
+  "audio_seconds": 31.632,
+  "video_seconds": 33,
+  "handoff_seconds": 0.6,
+  "first_curve_start_seconds": 3.772708,
+  "curve_observation_seconds": 27.859292,
+  "curve_observation_fraction": 0.8442209696969697,
+  "fully_drawn_curve_observation_fraction": 0.8199785454545454,
+  "sync": [
+    {
+      "scene": 11,
+      "beat": 1,
+      "effect": "Introduce controlled CIFAR-10 comparison and full-width miss-rate axes",
+      "english_phrase": "On CIFAR-10",
+      "occurrence": 1,
+      "timestamp_seconds": 0.079541,
+      "phrase_end_seconds": 1.068166,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 2,
+      "effect": "Draw the two original miss-rate paths with their source",
+      "english_phrase": "between training samples",
+      "occurrence": 1,
+      "timestamp_seconds": 3.772708,
+      "phrase_end_seconds": 5.022749,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 3,
+      "effect": "Define a miss while keeping the chart visible",
+      "english_phrase": "A miss means predicting neither source class",
+      "occurrence": 1,
+      "timestamp_seconds": 5.375,
+      "phrase_end_seconds": 7.590916,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 4,
+      "effect": "Sweep a shared lambda probe from zero to one",
+      "english_phrase": "The curves separate toward the midpoint",
+      "occurrence": 1,
+      "timestamp_seconds": 7.977291,
+      "phrase_end_seconds": 9.693166,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 5,
+      "effect": "Return both markers to lambda 0.50",
+      "english_phrase": "At lambda equals 0.5",
+      "occurrence": 1,
+      "timestamp_seconds": 10.056833,
+      "phrase_end_seconds": 12.454582,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 6,
+      "effect": "Reveal the two data-derived midpoint values and difference arrow",
+      "english_phrase": "the miss rate falls",
+      "occurrence": 1,
+      "timestamp_seconds": 12.818166,
+      "phrase_end_seconds": 13.659082,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 7,
+      "effect": "Highlight the spoken ERM miss rate",
+      "english_phrase": "16.5 percent",
+      "occurrence": 1,
+      "timestamp_seconds": 14.375,
+      "phrase_end_seconds": 15.9204569,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 8,
+      "effect": "Highlight the spoken Mixup miss rate and show its relative reduction",
+      "english_phrase": "6.0 percent",
+      "occurrence": 1,
+      "timestamp_seconds": 16.170458,
+      "phrase_end_seconds": 16.8977489,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 9,
+      "effect": "Reflow the miss-rate chart left and draw the input-gradient chart right",
+      "english_phrase": "The loss gradient norm",
+      "occurrence": 1,
+      "timestamp_seconds": 17.261375,
+      "phrase_end_seconds": 18.556832,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 10,
+      "effect": "Explore the central gradient region and settle at lambda 0.50",
+      "english_phrase": "It falls from approximately",
+      "occurrence": 1,
+      "timestamp_seconds": 21.329541,
+      "phrase_end_seconds": 22.340916,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 11,
+      "effect": "Highlight the spoken ERM input-gradient norm",
+      "english_phrase": "0.177",
+      "occurrence": 1,
+      "timestamp_seconds": 22.340916,
+      "phrase_end_seconds": 24.3181659,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 12,
+      "effect": "Highlight the spoken Mixup input-gradient norm and relative reduction",
+      "english_phrase": "0.038",
+      "occurrence": 1,
+      "timestamp_seconds": 24.579541,
+      "phrase_end_seconds": 26.5227499,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 13,
+      "effect": "Connect both measured comparisons to the evidence summary",
+      "english_phrase": "Together, these results support",
+      "occurrence": 1,
+      "timestamp_seconds": 26.897708,
+      "phrase_end_seconds": 28.784083,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    },
+    {
+      "scene": 11,
+      "beat": 14,
+      "effect": "Keep both charts and both midpoint reductions through the end of speech",
+      "english_phrase": "more stable behavior",
+      "occurrence": 1,
+      "timestamp_seconds": 28.931833,
+      "phrase_end_seconds": 30.079541,
+      "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+      "audio_sha256": "2642f66cc6801cf476bac92f43a4fe92e5cfc3563220f902faaa4ca37e739a12",
+      "status": "measured; no render or listening review"
+    }
+  ],
+  "visual_review": "not performed",
+  "listening_review": "not performed"
+}

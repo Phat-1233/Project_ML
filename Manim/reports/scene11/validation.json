@@ -1,0 +1,45 @@
+{
+  "evaluation_stopped": true,
+  "cancellation_status_file": "Source/results/figure2/STATUS.json",
+  "vector_points": 84,
+  "polyline_segments_per_curve": 20,
+  "curves": 4,
+  "max_axis_tick_residual_pdf_points": 9.155274540262326e-06,
+  "mixup_lower_than_erm_points_out_of_21": {
+    "miss_rate_pct": 21,
+    "grad_norm": 17
+  },
+  "audio_seconds": 30.648,
+  "scene_seconds": 32,
+  "total_implemented_video_seconds": 560,
+  "reserved_unimplemented_scenes": [
+    12,
+    13
+  ],
+  "conclusion_scene": 14,
+  "shared_voice_settings_unchanged": true,
+  "scene10_code_unchanged": true,
+  "theme_unchanged": true,
+  "render_performed": false,
+  "listening_review_performed": false,
+  "narration": "To better understand why Mixup improves generalization, let's look at another experiment from the original paper.\n\nThe authors examined how ERM and Mixup behave between randomly selected training samples.\n\nA prediction counts as a miss if it belongs to neither of the two original classes.\n\nThe Mixup model produced fewer such misses and generally exhibited smaller loss gradient norms with respect to the input.\n\nThese findings support the idea that Mixup encourages more stable behavior between training samples.",
+  "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene11\\3183d77a7a9a8a8d04c6755013dc27071910e86afe8c1eb7567775a81804fbc2\\narration.wav",
+  "audio_sha256": "816863e648468d3d497d598ae2351b9d2f9784d92c132f606363c66093fbecb4",
+  "csv_sha256": "3ce5d55cc8619446cb93379736702f79ad11a84cc6a0c88dc1479096bf44fb3e",
+  "broad_checks": {
+    "passed": 97,
+    "failed": 2,
+    "failure_scope": "Pre-existing Scene00 tests reference missing Source/results/visualization_element/candidates.json; actual legacy data is under intro_element. Not changed as part of Scene11."
+  },
+  "silent_scene11_checks": {
+    "passed": 2,
+    "frame_rates": [
+      15,
+      30
+    ],
+    "audio_cache_required": false,
+    "checkpoint_results_required": false,
+    "render_called": false
+  },
+  "compile_and_diff_whitespace_checks": "passed"
+}

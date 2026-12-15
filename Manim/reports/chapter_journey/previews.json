@@ -1,0 +1,37 @@
+[
+  {
+    "chapter": 1,
+    "before_scene": 0,
+    "seconds": 3.6,
+    "preview": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter01_transition.mp4",
+    "frame": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter01.png"
+  },
+  {
+    "chapter": 2,
+    "before_scene": 3,
+    "seconds": 3.6,
+    "preview": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter02_transition.mp4",
+    "frame": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter02.png"
+  },
+  {
+    "chapter": 3,
+    "before_scene": 5,
+    "seconds": 3.6,
+    "preview": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter03_transition.mp4",
+    "frame": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter03.png"
+  },
+  {
+    "chapter": 4,
+    "before_scene": 7,
+    "seconds": 3.6,
+    "preview": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter04_transition.mp4",
+    "frame": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter04.png"
+  },
+  {
+    "chapter": 5,
+    "before_scene": 10,
+    "seconds": 3.6,
+    "preview": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter05_transition.mp4",
+    "frame": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter05.png"
+  }
+]

@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "render_performed": false,
+  "listening_review": "pending user review",
+  "original_pcm_preserved": true,
+  "appended_pcm_preserved": true,
+  "existing_word_alignment_and_subtitles_preserved": true,
+  "scene00_prior_animations_and_two_layouts_preserved": true,
+  "approved_pair_replacement": {
+    "previous": 11,
+    "current": 3,
+    "position": "upper right"
+  },
+  "original_audio_seconds": 19.984,
+  "appended_audio_seconds": 6.768,
+  "addition_start_seconds": 21.0,
+  "join_silence_seconds": 1.016,
+  "question_to_addition_word_gap_seconds": 1.454540999999999,
+  "audio_seconds": 27.768,
+  "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene00\\2ee4955ed17dba01db8dd026b7977afa580cd27f79b41ea0c12aaf680c7478bd\\narration.wav",
+  "scene00_before_seconds": 21,
+  "scene00_after_seconds": 28,
+  "timeline_shift_seconds": 7,
+  "video_total_seconds": 545,
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+10%",
+  "unchanged_existing_files": 6780,
+  "changed_existing_files": [],
+  "other_scene_specifications_preserved": 13,
+  "other_active_audio_caches_validated": 12,
+  "triggers": [
+    {
+      "scene": 0,
+      "english": "These eight images",
+      "occurrence": 1,
+      "start": 1.090916,
+      "end": 1.874999,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "correctly classifies",
+      "occurrence": 1,
+      "start": 4.090916,
+      "end": 5.409082,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "nearly one hundred percent confidence",
+      "occurrence": 1,
+      "start": 6.306833,
+      "end": 8.25,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "But what happens",
+      "occurrence": 1,
+      "start": 8.625,
+      "end": 9.170458,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "blend each pair of images together",
+      "occurrence": 1,
+      "start": 9.386375,
+      "end": 11.306791,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "Surprisingly",
+      "occurrence": 1,
+      "start": 11.681833,
+      "end": 12.443208,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "neither of the original images",
+      "occurrence": 1,
+      "start": 14.897708,
+      "end": 16.534083,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "almost absolute confidence",
+      "occurrence": 1,
+      "start": 16.943166,
+      "end": 18.602291,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "Why does this happen",
+      "occurrence": 1,
+      "start": 18.965916,
+      "end": 19.636375,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "To understand this behavior",
+      "occurrence": 1,
+      "start": 21.090916,
+      "end": 22.261375,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "let's first look at what we want a machine learning model to achieve",
+      "occurrence": 1,
+      "start": 22.511375,
+      "end": 25.272749,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "and how we train it to achieve that goal",
+      "occurrence": 1,
+      "start": 25.681833,
+      "end": 27.431791,
+      "source": "final_english_word_alignment"
+    }
+  ],
+  "modified_files": [
+    "README.md",
+    "assets/cifar100/manifest.json",
+    "assets/voiceover_en/timing_report.json",
+    "media/english/videos/480p15/partial_movie_files/Scene00Introduction/partial_movie_file_list.txt",
+    "media/english/videos/480p15/partial_movie_files/Scene00Introduction/uncached_00018.mp4",
+    "media/english/videos/480p15/scene00_introduction.mp4",
+    "media/english/videos/480p15/scene00_introduction.render.json",
+    "media/english/videos/480p15/scene00_introduction.srt",
+    "media/english/videos/480p15/scene00_introduction.vtt",
+    "media/english/videos/480p15/scene00_introduction.wav",
+    "mixup_visuals/introduction_data.py",
+    "mixup_visuals/introduction_visuals.py",
+    "mixup_visuals/voiceover_append.py",
+    "scene00_introduction.py",
+    "scripts/Mixup_Scene_Specification_EN.md",
+    "scripts/english_sync_00.json",
+    "scripts/english_timeline.json",
+    "tests/test_introduction.py",
+    "tests/test_voiceover_append.py"
+  ],
+  "limitations": [
+    "No audio playback or visual render; subjective join and visual review remain for the user."
+  ],
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

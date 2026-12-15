@@ -1,0 +1,88 @@
+{
+  "status": "resolved_with_user_approved_sentence_change",
+  "cause": "Pause is present in synthesized WAV; 2s lead-in precedes all speech.",
+  "attempts": [
+    {
+      "cache_key": "820a255bc2d7624a96cea307c14e17e3d0553c92d5928854af41269a0951ba5b",
+      "tts_text": "Here are eight images from our training set. Our model correctly classifies all of them with nearly one hundred percent confidence.\n\nBut what happens when we blend each pair of images together?\n\nSurprisingly, the same model predicts classes that belong to neither of the original images, with almost absolute confidence.\n\nWhy does this happen?",
+      "duration_seconds": 21.128,
+      "first_words": [
+        {
+          "text": "Here",
+          "start": 2.102291,
+          "end": 2.227291
+        },
+        {
+          "text": "are",
+          "start": 2.511375,
+          "end": 2.613666
+        },
+        {
+          "text": "eight",
+          "start": 2.784083,
+          "end": 2.965916
+        }
+      ],
+      "gap_here_are_seconds": 0.284084,
+      "selected": true
+    },
+    {
+      "cache_key": "6b844df8c5998cf49425e2187b1bcfe369e88d18661573d7f510081005845dcb",
+      "tts_text": "Here are eight images from our training set; our model correctly classifies all of them with nearly one hundred percent confidence.\n\nBut what happens when we blend each pair of images together?\n\nSurprisingly, the same model predicts classes that belong to neither of the original images, with almost absolute confidence.\n\nWhy does this happen?",
+      "duration_seconds": 21.296,
+      "first_words": [
+        {
+          "text": "Here",
+          "start": 2.102291,
+          "end": 2.295457
+        },
+        {
+          "text": "are",
+          "start": 2.625,
+          "end": 2.772708
+        },
+        {
+          "text": "eight",
+          "start": 2.931833,
+          "end": 3.124999
+        }
+      ],
+      "gap_here_are_seconds": 0.329543,
+      "selected": false
+    },
+    {
+      "cache_key": "b5c90af94b2b3dad5c44a91984ad47032babae89ed21d61b974d1af03e5abb8c",
+      "tts_text": "here are eight images from our training set. Our model correctly classifies all of them with nearly one hundred percent confidence.\n\nBut what happens when we blend each pair of images together?\n\nSurprisingly, the same model predicts classes that belong to neither of the original images, with almost absolute confidence.\n\nWhy does this happen?",
+      "duration_seconds": 21.176,
+      "first_words": [
+        {
+          "text": "Here",
+          "start": 2.102291,
+          "end": 2.238666
+        },
+        {
+          "text": "are",
+          "start": 2.579541,
+          "end": 2.681832
+        },
+        {
+          "text": "eight",
+          "start": 2.852291,
+          "end": 3.022749
+        }
+      ],
+      "gap_here_are_seconds": 0.340875,
+      "selected": false
+    }
+  ],
+  "conclusion": "Punctuation and typography variants did not shorten the pause; original take remains active. No word/silence trimming or narration rewrite applied.",
+  "render_performed": false,
+  "listening_review": false,
+  "resolution": {
+    "first_sentence": "These eight images come from our training set.",
+    "leading_silence_seconds": 1,
+    "active_audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene00\\7ad39d38c36f63543687fbabbf1a154d7586935ec8bc8f58ad7c87244a591e57\\narration.wav",
+    "validation_report": "reports/scene00_opening_validation.json"
+  },
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

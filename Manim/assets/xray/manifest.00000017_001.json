@@ -1,0 +1,39 @@
+{
+  "display_credit": "X-ray: NIH ChestX-ray14 · 00000017_001.png · Wang et al., CVPR 2017",
+  "asset_file": "chest_xray.png",
+  "original_filename": "00000017_001.png",
+  "dataset": "NIH ChestX-ray14 (ChestX-ray8 release expanded to fourteen labels)",
+  "institution": "NIH Clinical Center, National Institutes of Health, Bethesda, Maryland, USA",
+  "official_dataset_url": "https://nihcc.app.box.com/v/ChestXray-NIHCC",
+  "download_url": "https://media.githubusercontent.com/media/gprojectum/amostra-nih-chestxray14/main/images/00000017_001.png",
+  "mirror_repository_url": "https://github.com/gprojectum/amostra-nih-chestxray14",
+  "download_source": "Third-party mirror of the NIH dataset; the file was not downloaded directly from NIH.",
+  "retrieved_date": "2026-12-06",
+  "terms": {
+    "primary_terms_url": "https://docs.cloud.google.com/healthcare-api/docs/resources/public-datasets/nih-chest",
+    "summary": "The NIH dataset documentation states that there are no restrictions on image use and requires acknowledging the NIH Clinical Center, linking to the official NIH dataset, and citing Wang et al. (CVPR 2017).",
+    "license_identifier": null,
+    "license_note": "Reuse terms are recorded from the dataset host documentation; no additional SPDX or Creative Commons license is asserted."
+  },
+  "attribution": "Chest X-ray provided by the NIH Clinical Center, National Institutes of Health, Bethesda, Maryland, USA. NIH ChestX-ray14 sample 00000017_001.png. https://nihcc.app.box.com/v/ChestXray-NIHCC",
+  "citation": {
+    "authors": "Xiaosong Wang, Yifan Peng, Le Lu, Zhiyong Lu, Mohammadhadi Bagheri, Ronald M. Summers",
+    "title": "ChestX-Ray8: Hospital-Scale Chest X-Ray Database and Benchmarks on Weakly-Supervised Classification and Localization of Common Thorax Diseases",
+    "venue": "2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "pages": "3462–3471",
+    "year": 2017,
+    "doi": "10.1109/CVPR.2017.369",
+    "publication_url": "https://openaccess.thecvf.com/content_cvpr_2017/html/Wang_ChestX-ray8_Hospital-Scale_Chest_CVPR_2017_paper.html"
+  },
+  "image": {
+    "format": "PNG",
+    "width": 1024,
+    "height": 1024,
+    "mode": "L",
+    "size_bytes": 319979,
+    "sha256": "b4f8698d6549939151639d253b0eb2603bb838ca61e910242d5e22589e927b39",
+    "downloaded_source_sha256": "b4f8698d6549939151639d253b0eb2603bb838ca61e910242d5e22589e927b39",
+    "pixel_changes": "None. Saved the downloaded PNG without cropping, resizing, recoloring, or re-encoding."
+  },
+  "usage": "Educational illustration of image augmentation. The dataset is de-identified; no patient identity or diagnostic conclusion is asserted by this asset metadata."
+}

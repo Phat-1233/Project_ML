@@ -1,0 +1,27 @@
+{
+  "changed_existing_files": [
+    "Visualization/README.md",
+    "Visualization/scene11_evidence.py",
+    "Visualization/mixup_visuals/figure2_paper.py",
+    "Visualization/scripts/english_sync_11.json",
+    "Visualization/scripts/english_timeline.json",
+    "Visualization/scripts/Mixup_Scene_Specification_EN.md",
+    "Visualization/tests/test_english_scenes_06_12.py",
+    "Visualization/tests/test_scene11_paper.py",
+    "Visualization/tools/prepare_scene11.py",
+    "Visualization/assets/voiceover_en/timing_report.json"
+  ],
+  "other_scene_narrations_and_audio_preserved": 13,
+  "active_audio_seconds": 23.472,
+  "active_audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+  "scene_seconds": 24.2,
+  "total_video_seconds": 584.2,
+  "final_tests": {
+    "passed": 59,
+    "failures": 0,
+    "errors": 0,
+    "junit": "final_tests.xml"
+  },
+  "rendered": false,
+  "listening_review": false
+}

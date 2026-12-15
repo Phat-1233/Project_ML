@@ -1,0 +1,181 @@
+{
+  "pair_id": 139,
+  "rank": 12,
+  "cat_index": 42071,
+  "dog_index": 37685,
+  "metrics": {
+    "erm": {
+      "endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.9999998807907104,
+          "true_class_probability": 0.9999998807907104,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.9999958276748657,
+          "true_class_probability": 0.9999958276748657,
+          "correct": true
+        }
+      },
+      "prediction_miss_count": 33,
+      "prediction_miss_rate": 0.32673267326732675,
+      "interior_prediction_miss_count": 33,
+      "interior_prediction_miss_rate": 0.3333333333333333,
+      "unrelated_argmax_intervals": [
+        {
+          "start_index": 29,
+          "end_index": 60,
+          "lambda_start": 0.29,
+          "lambda_end": 0.6,
+          "class_id": 6,
+          "class_name": "frog",
+          "point_count": 32,
+          "lambda_span": 0.31
+        },
+        {
+          "start_index": 61,
+          "end_index": 61,
+          "lambda_start": 0.61,
+          "lambda_end": 0.61,
+          "class_id": 4,
+          "class_name": "deer",
+          "point_count": 1,
+          "lambda_span": 0.0
+        }
+      ],
+      "unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 29,
+          "end_index": 61,
+          "lambda_start": 0.29,
+          "lambda_end": 0.61,
+          "point_count": 33,
+          "lambda_span": 0.32
+        }
+      ],
+      "longest_unrelated_argmax_span": 0.32,
+      "longest_unrelated_argmax_point_count": 33,
+      "peak_unrelated_class_probability": 0.9998250603675842,
+      "peak_unrelated_class_lambda": 0.39,
+      "peak_unrelated_class_id": 6,
+      "peak_unrelated_class_name": "frog",
+      "peak_confidence_during_unrelated_argmax": 0.9998250603675842,
+      "nearest_unrelated_argmax_to_midpoint": 0.0,
+      "argmax_change_count": 3,
+      "prediction_total_variation_l1": 4.829873449947219,
+      "maximum_local_variation_l1": 0.582106333702459,
+      "maximum_local_variation_lambda_interval": [
+        0.28,
+        0.29
+      ],
+      "maximum_local_variation_step_index": 28,
+      "cat_dog_monotonicity_violation_l1": 9.321033735432138e-05
+    },
+    "mixup": {
+      "endpoints": {
+        "dog": {
+          "lambda": 0.0,
+          "predicted_class_id": 5,
+          "predicted_class_name": "dog",
+          "confidence": 0.8768711686134338,
+          "true_class_probability": 0.8768711686134338,
+          "correct": true
+        },
+        "cat": {
+          "lambda": 1.0,
+          "predicted_class_id": 3,
+          "predicted_class_name": "cat",
+          "confidence": 0.8863205909729004,
+          "true_class_probability": 0.8863205909729004,
+          "correct": true
+        }
+      },
+      "prediction_miss_count": 4,
+      "prediction_miss_rate": 0.039603960396039604,
+      "interior_prediction_miss_count": 4,
+      "interior_prediction_miss_rate": 0.04040404040404041,
+      "unrelated_argmax_intervals": [
+        {
+          "start_index": 45,
+          "end_index": 48,
+          "lambda_start": 0.45,
+          "lambda_end": 0.48,
+          "class_id": 6,
+          "class_name": "frog",
+          "point_count": 4,
+          "lambda_span": 0.02999999999999997
+        }
+      ],
+      "unrelated_argmax_runs_any_class": [
+        {
+          "start_index": 45,
+          "end_index": 48,
+          "lambda_start": 0.45,
+          "lambda_end": 0.48,
+          "point_count": 4,
+          "lambda_span": 0.02999999999999997
+        }
+      ],
+      "longest_unrelated_argmax_span": 0.02999999999999997,
+      "longest_unrelated_argmax_point_count": 4,
+      "peak_unrelated_class_probability": 0.3969736099243164,
+      "peak_unrelated_class_lambda": 0.45,
+      "peak_unrelated_class_id": 6,
+      "peak_unrelated_class_name": "frog",
+      "peak_confidence_during_unrelated_argmax": 0.3969736099243164,
+      "nearest_unrelated_argmax_to_midpoint": 0.020000000000000018,
+      "argmax_change_count": 2,
+      "prediction_total_variation_l1": 2.688692068797536,
+      "maximum_local_variation_l1": 0.19191056140698493,
+      "maximum_local_variation_lambda_interval": [
+        0.42,
+        0.43
+      ],
+      "maximum_local_variation_step_index": 42,
+      "cat_dog_monotonicity_violation_l1": 0.029923117719590664
+    },
+    "cross_model": {
+      "erm_max_local_variation_lambda_interval": [
+        0.28,
+        0.29
+      ],
+      "erm_local_variation_at_erm_max": 0.582106333702459,
+      "mixup_local_variation_at_erm_max": 0.0022220093524083495,
+      "miss_rate_gap": 0.28712871287128716,
+      "total_variation_gap_l1": 2.141181381149683,
+      "maximum_local_variation_gap_l1": 0.3901957722954741,
+      "same_erm_interval_variation_gap_l1": 0.5798843243500507
+    }
+  },
+  "mandatory_checks": {
+    "all_four_endpoint_predictions_correct": true,
+    "erm_interior_unrelated_argmax": true,
+    "erm_miss_rate_greater_than_mixup": true,
+    "validated_on_101_lambdas": true
+  },
+  "ranking_key": [
+    true,
+    0.28712871287128716,
+    0.32,
+    false,
+    0.9998250603675842,
+    -0.0,
+    0.3901957722954741,
+    0.5798843243500507,
+    2.141181381149683,
+    -0.029923117719590664,
+    -42071,
+    -37685
+  ],
+  "preferred_illustration": true,
+  "rates_unit": "fraction; 0.05 = 5 percentage points",
+  "interval_semantics": "observed grid runs, span=end-start, singleton span=0; not a continuous boundary estimate",
+  "human_visual_review_required": true,
+  "claims_limit": "This is a deliberately selected training Cat-Dog illustration; it does not establish that Mixup always outperforms ERM."
+}

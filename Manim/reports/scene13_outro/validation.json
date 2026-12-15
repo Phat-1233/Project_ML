@@ -1,0 +1,72 @@
+{
+  "status": "complete",
+  "reference": {
+    "path": "C:/Users/malgn/Downloads/mixup_outro.png",
+    "sha256": "0b1d7f17cac53b6e5cb3832c4c150bb35f70d37e122a93c82f241c2201ce5aeb"
+  },
+  "artifacts": {
+    "outro_final.png": {
+      "path": "D:\\Project_ML\\Visualization\\reports\\scene13_outro\\outro_final.png",
+      "sha256": "6b2d8e76c1419c3737fcf6c15ae3d83cb3a5774e4c40038b27a2576a7484c8e4"
+    },
+    "outro_preview.mp4": {
+      "path": "D:\\Project_ML\\Visualization\\reports\\scene13_outro\\outro_preview.mp4",
+      "sha256": "278badccd2b78079082036a3a9bc384ef1d0dedd2522e9818e1d6c094e1d7dfc"
+    }
+  },
+  "preview_probe": {
+    "video_codec": "h264",
+    "width": 854,
+    "height": 480,
+    "fps": "15/1",
+    "frames": 180,
+    "duration": 12.0,
+    "audio_codec": "aac",
+    "audio_start": 0.0,
+    "audio_duration": 7.168
+  },
+  "timing": {
+    "start": 24.0,
+    "curves": 26.875,
+    "data": 29.431833,
+    "speech_end": 30.806833,
+    "audio_end": 31.128,
+    "complete": 33.5,
+    "end": 36.0
+  },
+  "full_scene_duration_before": 32,
+  "full_scene_duration_after": 36,
+  "video_total_seconds": 592.2,
+  "prefix_before_24_seconds_preserved": true,
+  "other_scenes_and_global_theme_preserved": true,
+  "narration_audio_alignment_subtitle_source_bytes_preserved": true,
+  "preview_pcm_matches_original_tail_from_24_seconds": true,
+  "targeted_tests_passed": 11,
+  "reference_comparison": {
+    "whole_excluding_progress": {
+      "mean_absolute_rgb_error_0_255": 0.43504412628305333,
+      "pixels_with_all_channels_within_8": 0.9910642415820947
+    },
+    "title": {
+      "mean_absolute_rgb_error_0_255": 0.692144018583043,
+      "pixels_with_all_channels_within_8": 0.9848919860627178
+    },
+    "subtitle": {
+      "mean_absolute_rgb_error_0_255": 1.7496103395061728,
+      "pixels_with_all_channels_within_8": 0.9483912037037037
+    },
+    "kicker": {
+      "mean_absolute_rgb_error_0_255": 0.957051597051597,
+      "pixels_with_all_channels_within_8": 0.9476003276003276
+    },
+    "footer": {
+      "mean_absolute_rgb_error_0_255": 0.8012770236299648,
+      "pixels_with_all_channels_within_8": 0.9718552036199095
+    }
+  },
+  "comparison_exclusions": "Transparent rounded corners and the progress bar, which is intentionally completed to 100% as requested.",
+  "native_geometry": true,
+  "reference_raster_loaded_at_runtime": false,
+  "final_fade_to_black": false,
+  "visual_review": "Reference and final 1080p PNG compared; decoded preview frames inspected at the transition, curve drawing and title reveal."
+}

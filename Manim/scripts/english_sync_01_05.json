@@ -1,0 +1,347 @@
+{
+  "description": "English effect inventory. Timestamps resolve from the final English audio; nominal hints apply only to explicitly silent layout previews.",
+  "triggers": [
+    {
+      "scene": 1,
+      "effect": "Reveal unseen Cat/Dog inputs and model predictions",
+      "english": "unseen data",
+      "occurrence": 1
+    },
+    {
+      "scene": 1,
+      "effect": "Reveal population and Expected Risk formula",
+      "english": "Ideally",
+      "occurrence": 1
+    },
+    {
+      "scene": 1,
+      "effect": "Pulse complete Expected Risk formula",
+      "english": "expected loss",
+      "occurrence": 1
+    },
+    {
+      "scene": 1,
+      "effect": "Pulse complete Expected Risk formula again",
+      "english": "true data distribution",
+      "occurrence": 1
+    },
+    {
+      "scene": 1,
+      "effect": "Emphasize unknown distribution",
+      "english": "But this distribution",
+      "occurrence": 1
+    },
+    {
+      "scene": 1,
+      "effect": "Sample population into finite Training Set",
+      "english": "All we have",
+      "occurrence": 1
+    },
+    {
+      "scene": 1,
+      "effect": "Recall Expected Risk objective",
+      "english": "instead of minimizing",
+      "occurrence": 1
+    },
+    {
+      "scene": 1,
+      "effect": "Replace Expected Risk by complete Empirical Risk formula",
+      "english": "we minimize the average loss",
+      "occurrence": 1
+    },
+    {
+      "scene": 1,
+      "effect": "Simultaneously pulse Training Set and Empirical Risk",
+      "english": "on the training set",
+      "occurrence": 1
+    },
+    {
+      "scene": 1,
+      "effect": "Reveal final ERM title",
+      "english": "Empirical Risk Minimization",
+      "occurrence": 1
+    },
+    {
+      "scene": 1,
+      "effect": "Color ERM acronym",
+      "english": "ERM",
+      "occurrence": 1
+    },
+    {
+      "scene": 2,
+      "effect": "Open two model panels and decision fields",
+      "english": "A high-capacity neural network",
+      "occurrence": 1
+    },
+    {
+      "scene": 2,
+      "effect": "Verify both models at identical training points",
+      "english": "Both make correct predictions",
+      "occurrence": 1
+    },
+    {
+      "scene": 2,
+      "effect": "Reveal unobserved region, probe path and probability readouts",
+      "english": "But between those points",
+      "occurrence": 1
+    },
+    {
+      "scene": 2,
+      "effect": "Move both probes through smooth and oscillating predictions",
+      "english": "One changes its predictions smoothly",
+      "occurrence": 1
+    },
+    {
+      "scene": 2,
+      "effect": "Emphasize unconstrained region and generalization limitation",
+      "english": "That's because ERM",
+      "occurrence": 1
+    },
+    {
+      "scene": 2,
+      "effect": "Reveal generalization takeaway at the final low-training-error sentence",
+      "english": "Low training error, therefore",
+      "occurrence": 1
+    },
+    {
+      "scene": 2,
+      "effect": "Merge panels into question handoff",
+      "english": "So how can we help",
+      "occurrence": 1
+    },
+    {
+      "scene": 3,
+      "effect": "Pulse Data Augmentation heading",
+      "english": "data augmentation",
+      "occurrence": 1
+    },
+    {
+      "scene": 3,
+      "effect": "Flip Cat image",
+      "english": "flipping",
+      "occurrence": 1
+    },
+    {
+      "scene": 3,
+      "effect": "Rotate Cat variant",
+      "english": "slightly rotating",
+      "occurrence": 1
+    },
+    {
+      "scene": 3,
+      "effect": "Resize Cat variant",
+      "english": "resizing",
+      "occurrence": 1
+    },
+    {
+      "scene": 3,
+      "effect": "Reveal unchanged Cat label",
+      "english": "keep the same label",
+      "occurrence": 1
+    },
+    {
+      "scene": 3,
+      "effect": "Compare Cat classification and X-ray orientation task",
+      "english": "But not every transformation",
+      "occurrence": 1
+    },
+    {
+      "scene": 3,
+      "effect": "Rotate example images by 180 degrees",
+      "english": "Rotating a cat image",
+      "occurrence": 1
+    },
+    {
+      "scene": 3,
+      "effect": "Reveal accepted Cat outcome",
+      "english": "preserve its label",
+      "occurrence": 1
+    },
+    {
+      "scene": 3,
+      "effect": "Reveal X-ray warning without changing finding label",
+      "english": "inappropriate for an X-ray image",
+      "occurrence": 1
+    },
+    {
+      "scene": 3,
+      "effect": "Reveal Dataset-dependent principle",
+      "english": "dataset-dependent",
+      "occurrence": 1
+    },
+    {
+      "scene": 3,
+      "effect": "Reveal expert icon and transform choices",
+      "english": "requires domain expertise",
+      "occurrence": 1
+    },
+    {
+      "scene": 3,
+      "effect": "Emphasize same-class labels",
+      "english": "individual samples",
+      "occurrence": 1
+    },
+    {
+      "scene": 3,
+      "effect": "Introduce Dog and combination question",
+      "english": "combine two samples directly",
+      "occurrence": 1
+    },
+    {
+      "scene": 4,
+      "effect": "Pulse Mixup heading",
+      "english": "called Mixup",
+      "occurrence": 1
+    },
+    {
+      "scene": 4,
+      "effect": "Reveal blended input",
+      "english": "creates new training examples",
+      "occurrence": 1
+    },
+    {
+      "scene": 4,
+      "effect": "Pulse complete Cat card opacity while blend changes",
+      "english": "a cat image",
+      "occurrence": 1
+    },
+    {
+      "scene": 4,
+      "effect": "Pulse complete Dog card opacity while blend changes",
+      "english": "a dog image",
+      "occurrence": 1
+    },
+    {
+      "scene": 4,
+      "effect": "Reveal label arrows, soft-label bar and Mix inputs + labels",
+      "english": "their corresponding labels",
+      "occurrence": 1
+    },
+    {
+      "scene": 4,
+      "effect": "Reveal image modality",
+      "english": "images",
+      "occurrence": 1
+    },
+    {
+      "scene": 4,
+      "effect": "Reveal audio modality",
+      "english": "audio",
+      "occurrence": 1
+    },
+    {
+      "scene": 4,
+      "effect": "Reveal tabular modality",
+      "english": "tabular data",
+      "occurrence": 1
+    },
+    {
+      "scene": 4,
+      "effect": "Transform and pulse Data-agnostic keyword",
+      "english": "data-agnostic",
+      "occurrence": 1
+    },
+    {
+      "scene": 4,
+      "effect": "Restore diagram and vary interpolation weights",
+      "english": "The model learns",
+      "occurrence": 1
+    },
+    {
+      "scene": 4,
+      "effect": "Restore canonical Scene04 to Scene05 image layout",
+      "english": "So how exactly",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Pulse Cat input card",
+      "english": "a cat image",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Pulse Dog input card",
+      "english": "a dog image",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Write Cat variable x_i",
+      "english": "x sub i",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Write Dog variable x_j",
+      "english": "x sub j",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Reveal interpolated input after source arrows",
+      "english": "we'll blend them",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Write lambda coefficient and its bounds",
+      "english": "called lambda",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Write lambda x_i formula term",
+      "english": "first image by lambda",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Write (1-lambda)x_j formula term",
+      "english": "the second by one minus lambda",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Write addition symbol",
+      "english": "then add the results",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Set lambda, coefficients and image blend to 0.7",
+      "english": "0.7",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Reveal Cat contribution and pulse 0.7x_i",
+      "english": "70 percent",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Reveal Dog contribution and pulse 0.3x_j",
+      "english": "30 percent",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Reveal pixel markers and channel calculations",
+      "english": "We apply this calculation",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Pulse RGB channel rows and reveal result",
+      "english": "RGB color channel",
+      "occurrence": 1
+    },
+    {
+      "scene": 5,
+      "effect": "Restore full images and scan mixed pixels for Scene06 handoff",
+      "english": "The result",
+      "occurrence": 1
+    }
+  ]
+}

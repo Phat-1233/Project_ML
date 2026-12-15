@@ -1,0 +1,68 @@
+{
+  "source_files": {
+    "Source/results/exp 3.4/3.4/exp34_report.csv": "1476753f440897c994a931f2f779a88197ace730353052ddeffe07b19cc75e23",
+    "Source/results/exp 3.4/3.4/exp34_report.xlsx": "ced753113b7469689a3de45d8267973bf4ec536907d9509ba8b23cf3eb8cd711",
+    "Source/results/exp 3.4/3.4/exp34_curves.png": "831cacd683831acc3362fb69a83d9548116e50a254151463f6b4a2e858099b05",
+    "Source/cifar/data.py": "65ba1a465d12bb66052cbbea91e332855ca62be662648bd8c33f3a0f151d0cf9",
+    "Source/core/data_utils.py": "f3542a18f6e874f48dfc303c1c8540f0758660b10f7da68ec171c09828840e96",
+    "Source/README.md": "af9c14268190d8c33a5ad35ad568b721b586923b9d885538bea826d13c463edf"
+  },
+  "selection": {
+    "noise": "80%",
+    "methods": [
+      "ERM",
+      "mixup (α=32)"
+    ],
+    "columns": [
+      "Train corrupted",
+      "Test last"
+    ],
+    "n_seeds": 3
+  },
+  "results": {
+    "ERM": {
+      "method": "ERM",
+      "seeds": 3,
+      "alpha": null,
+      "training": {
+        "mean": 1.04,
+        "reported_dispersion": 0.87
+      },
+      "test": {
+        "mean": 73.71,
+        "reported_dispersion": 1.13
+      }
+    },
+    "Mixup": {
+      "method": "Mixup",
+      "seeds": 3,
+      "alpha": 32,
+      "training": {
+        "mean": 88.12,
+        "reported_dispersion": 0.9
+      },
+      "test": {
+        "mean": 30.51,
+        "reported_dispersion": 1.34
+      }
+    }
+  },
+  "reference_values": "Parenthesized paper values discarded before parsing; never plotted",
+  "dispersion": "Reported ± statistic undefined; no SD label or error bars displayed",
+  "protocol": {
+    "dataset": "CIFAR-10 (task and shared implementation)",
+    "architecture": "README recommends PreAct ResNet-18; run-specific config absent, unverified",
+    "epochs": "Provided curves PNG spans 200 epochs; numeric logs and run config absent",
+    "seed_ids_and_aggregation": "CSV n_seeds=3; seed IDs, per-run values and aggregation code absent",
+    "train_corrupted": "Shared loader uses selected relabeling-mask subset and assigned noisy targets, not original targets or full training set",
+    "test": "Shared loader leaves the official test labels unchanged",
+    "random_relabeling": "Bernoulli selection at nominal rate 0.8; replacement uniform over all 10 classes, including original; expected changed-label fraction 0.72",
+    "run_verification": "No exp34 logs, configs, masks or notebook supplied; shared-code semantics cannot prove exact exported-run protocol"
+  },
+  "illustration": "Ten training cards reuse six existing Cat/Dog assets; exactly eight wrong labels are schematic only, not measured identities or exact changed-label rate",
+  "curves": "Inspected supplied PNG only; no epoch data digitized, fabricated, or inserted into video",
+  "workbook_sheets": [
+    "exp34_report"
+  ],
+  "workbook_metadata": "No docProps/core.xml supplied"
+}

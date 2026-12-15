@@ -1,0 +1,126 @@
+{
+  "status": "implemented; five isolated previews rendered and reviewed; full video not rendered",
+  "previews": [
+    {
+      "chapter": 1,
+      "before_scene": 0,
+      "seconds": 3.6,
+      "frames": 54,
+      "preview": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter01_transition.mp4",
+      "png": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter01.png",
+      "sha256": "d3adb9506889f9116516487f23fe17032b14a43aa082338d8c3085e04d95155a"
+    },
+    {
+      "chapter": 2,
+      "before_scene": 3,
+      "seconds": 3.6,
+      "frames": 54,
+      "preview": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter02_transition.mp4",
+      "png": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter02.png",
+      "sha256": "f742e6a0d86a56dda876afa25935cef9920496ee09854e4857ac37239430a450"
+    },
+    {
+      "chapter": 3,
+      "before_scene": 5,
+      "seconds": 3.6,
+      "frames": 54,
+      "preview": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter03_transition.mp4",
+      "png": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter03.png",
+      "sha256": "c8c475cc0136a9ab912673425f5c7a4c0af1f358b412651be498d618401061ef"
+    },
+    {
+      "chapter": 4,
+      "before_scene": 7,
+      "seconds": 3.6,
+      "frames": 54,
+      "preview": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter04_transition.mp4",
+      "png": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter04.png",
+      "sha256": "9a14e04911056fb32e85cd4f56de175fadda269ac99d3642f8b175d22c06fa65"
+    },
+    {
+      "chapter": 5,
+      "before_scene": 10,
+      "seconds": 3.6,
+      "frames": 54,
+      "preview": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter05_transition.mp4",
+      "png": "D:\\Project_ML\\Visualization\\reports\\chapter_journey\\chapter05.png",
+      "sha256": "dd2e85aade4350b9eaefcd09a68429420591b992d76308f9fb98b68b2ff6764a"
+    }
+  ],
+  "original_scene_code_unchanged": true,
+  "outro_unchanged": true,
+  "scene12_card_unchanged": true,
+  "all_original_narration_and_cache_files_unchanged": true,
+  "preserved_voiceover_files": 439,
+  "all_14_narration_caches_validate": true,
+  "original_scene_local_durations_preserved": true,
+  "added_seconds": 18,
+  "total_seconds": 612.2,
+  "scene00_scene01_remain_adjacent": true,
+  "segment_order": [
+    "chapter01",
+    0,
+    1,
+    2,
+    "chapter02",
+    3,
+    4,
+    "chapter03",
+    5,
+    6,
+    "chapter04",
+    7,
+    8,
+    9,
+    "chapter05",
+    10,
+    11,
+    12,
+    13
+  ],
+  "existing_files_changed_since_baseline": [
+    "Visualization/mixup_visuals/video_timeline.py",
+    "Visualization/render.py",
+    "Visualization/tools/combine_preview.py",
+    "Visualization/tools/combine_video.py",
+    "Visualization/scripts/english_timeline.json",
+    "Visualization/scripts/Mixup_Scene_Specification_EN.md",
+    "Visualization/README.md",
+    "Visualization/tools/check_english.py",
+    "Visualization/tests/test_scene13_outro.py"
+  ],
+  "new_files": [
+    "Visualization/mixup_visuals/chapters.py",
+    "Visualization/mixup_visuals/chapter_journey.py",
+    "Visualization/chapter_transitions.py",
+    "Visualization/tools/preview_chapters.py",
+    "Visualization/tests/test_chapter_journey.py"
+  ],
+  "validation": {
+    "chapter_timeline_audio_caption_tests_passed": 81,
+    "scene12_scene13_regression_tests_passed": 23,
+    "known_historical_snapshot_and_old_render_tests_excluded": 2,
+    "completed_path_and_robot_sampled_at_61_positions_per_leg": true,
+    "frame_rates_tested": [
+      15,
+      30
+    ],
+    "silent_complete_19_clip_mux_fixture_passed": true,
+    "chapter_silence_and_following_narration_subtitle_offset_mux_fixture_passed": true,
+    "all_actual_previews_have_identical_h264_parameters": true,
+    "total_unique_relevant_tests_passed": 104,
+    "latest_full_19_clip_silent_mux_fixture_result": "passed after complete discovery, H264 stream copy, frame-count/duration and timestamp validation"
+  },
+  "limitations": [
+    "The attachment contains text only; no image mockup was available for direct comparison.",
+    "Only chapter previews were rendered; the full original video and subjective audio playback were not rerendered/reviewed."
+  ],
+  "integration_commands": {
+    "chapter_previews": ".\\.venv\\Scripts\\python.exe Visualization\\tools\\preview_chapters.py --quality preview",
+    "one_chapter": ".\\.venv\\Scripts\\python.exe Visualization\\render.py --chapter 3 --quality preview",
+    "full_narrated_render": ".\\.venv\\Scripts\\python.exe Visualization\\render.py --all --quality production --voiceover --subtitles",
+    "full_narrated_combine": ".\\.venv\\Scripts\\python.exe Visualization\\tools\\combine_preview.py --quality production",
+    "full_silent_render": ".\\.venv\\Scripts\\python.exe Visualization\\render.py --all --quality production --no-voiceover --no-subtitles",
+    "full_silent_combine": ".\\.venv\\Scripts\\python.exe Visualization\\tools\\combine_video.py --quality production"
+  }
+}

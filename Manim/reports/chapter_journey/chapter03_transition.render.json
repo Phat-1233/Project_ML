@@ -1,0 +1,18 @@
+{
+  "kind": "chapter",
+  "scene": "chapter03",
+  "chapter": 3,
+  "before_scene": 5,
+  "quality": "preview",
+  "allocated_video_seconds": 3.6,
+  "video_seconds": 3.6,
+  "video_frames": 54,
+  "frame_rate": 15,
+  "movie_path": "D:\\Project_ML\\Visualization\\media\\english_preflight\\videos\\480p15\\chapter03_transition.mp4",
+  "voiceover_enabled": false,
+  "subtitles_enabled": false,
+  "audio_path": null,
+  "audio_seconds": null,
+  "subtitle_cues": 0,
+  "silent_preflight": true
+}

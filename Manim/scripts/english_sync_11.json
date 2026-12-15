@@ -1,0 +1,98 @@
+[
+  {
+    "scene": 11,
+    "beat": 1,
+    "effect": "Reveal both fixed side-by-side Figure 2 charts, CIFAR-10, legend and source together",
+    "english_phrase": "On CIFAR-10",
+    "occurrence": 1,
+    "timestamp_seconds": 0.079541,
+    "phrase_end_seconds": 1.090916,
+    "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+    "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+    "status": "measured; no render or listening review"
+  },
+  {
+    "scene": 11,
+    "beat": 2,
+    "effect": "Focus miss rate, dim only the right curves and reveal the fixed lambda 0.50 probe",
+    "english_phrase": "At lambda equals 0.5",
+    "occurrence": 1,
+    "timestamp_seconds": 6.022708,
+    "phrase_end_seconds": 8.409082,
+    "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+    "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+    "status": "measured; no render or listening review"
+  },
+  {
+    "scene": 11,
+    "beat": 3,
+    "effect": "Reveal both data-derived miss-rate values and their midpoint difference arrow",
+    "english_phrase": "predictions outside the two source classes",
+    "occurrence": 1,
+    "timestamp_seconds": 8.659083,
+    "phrase_end_seconds": 10.761375,
+    "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+    "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+    "status": "measured; no render or listening review"
+  },
+  {
+    "scene": 11,
+    "beat": 4,
+    "effect": "Reveal the relative miss-rate reduction and emphasize its Mixup marker",
+    "english_phrase": "approximately 63 percent",
+    "occurrence": 1,
+    "timestamp_seconds": 10.943166,
+    "phrase_end_seconds": 13.045457,
+    "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+    "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+    "status": "measured; no render or listening review"
+  },
+  {
+    "scene": 11,
+    "beat": 5,
+    "effect": "Focus gradient norm, retain left results and reveal its same-lambda comparison",
+    "english_phrase": "The loss gradient norm",
+    "occurrence": 1,
+    "timestamp_seconds": 14.284083,
+    "phrase_end_seconds": 15.545457,
+    "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+    "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+    "status": "measured; no render or listening review"
+  },
+  {
+    "scene": 11,
+    "beat": 6,
+    "effect": "Reveal the relative gradient-norm reduction and emphasize its Mixup marker",
+    "english_phrase": "approximately 78 percent",
+    "occurrence": 1,
+    "timestamp_seconds": 16.795458,
+    "phrase_end_seconds": 18.4999999,
+    "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+    "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+    "status": "measured; no render or listening review"
+  },
+  {
+    "scene": 11,
+    "beat": 7,
+    "effect": "Restore both curves while keeping both quantitative comparisons visible",
+    "english_phrase": "Together, these results support",
+    "occurrence": 1,
+    "timestamp_seconds": 18.852291,
+    "phrase_end_seconds": 20.647749,
+    "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+    "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+    "status": "measured; no render or listening review"
+  },
+  {
+    "scene": 11,
+    "beat": 8,
+    "effect": "Show the stability takeaway and retain both graphs through the final hold",
+    "english_phrase": "more stable behavior",
+    "occurrence": 1,
+    "timestamp_seconds": 20.738625,
+    "phrase_end_seconds": 21.897707,
+    "timestamp_source": "final Edge TTS WordBoundary events; signed word_timing.json",
+    "audio_sha256": "58a0de382b699a47245c914e6de9cbd47ed8d3c263857dacf93d428df4f0d812",
+    "status": "measured; no render or listening review"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "status": "complete_pending_user_render",
+  "approved_first_sentence": "These eight images come from our training set.",
+  "leading_silence_seconds": 1,
+  "audio_seconds": 19.984,
+  "speech_seconds": 18.984,
+  "video_seconds": 21,
+  "video_total_seconds": 538,
+  "video_total_clock": "08:58",
+  "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene00\\7ad39d38c36f63543687fbabbf1a154d7586935ec8bc8f58ad7c87244a591e57\\narration.wav",
+  "first_word_start_seconds": 1.090916,
+  "changed_files": [
+    "README.md",
+    "scene00_introduction.py",
+    "scripts/english_sync_00.json",
+    "scripts/english_timeline.json",
+    "scripts/Mixup_Scene_Specification_EN.md",
+    "tests/test_introduction.py",
+    "tests/test_voiceover_lead_in.py",
+    "tools/check_introduction.py",
+    "assets/voiceover_en/timing_report.json"
+  ],
+  "preserved_existing_files": 6360,
+  "existing_scenes_preserved": true,
+  "tests_passed": 51,
+  "syntax_check": "passed",
+  "render_performed": false,
+  "audio_listened": false,
+  "blockers": [],
+  "preview_powershell": "& \"D:\\Project_ML\\.venv\\Scripts\\python.exe\" \"D:\\Project_ML\\Visualization\\render.py\" --scene 0 --quality preview --voiceover --subtitles",
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

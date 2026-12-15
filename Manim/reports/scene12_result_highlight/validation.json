@@ -1,0 +1,65 @@
+{
+  "scene": 12,
+  "rendered": false,
+  "visual_and_listening_review": "Not performed; no scene, preview, PNG or complete video rendered.",
+  "data": {
+    "source": "Source/results/exp 3.4/3.4/exp34_report.csv",
+    "erm_final_test_error_percent": 73.71,
+    "mixup_final_test_error_percent": 30.51,
+    "relative_test_error_reduction_percent": 58.6080586080586,
+    "track_width_each": 4.4,
+    "erm_fill_width": 3.24324,
+    "mixup_fill_width": 1.34244
+  },
+  "preservation": {
+    "unchanged_cached_files": 439,
+    "other_scene_sources_unchanged": true,
+    "all_14_narrations_validate_against_original_audio_caches": true,
+    "unrelated_scene_durations_preserved": true,
+    "original_scene12_audio_sha256": "12ffbd9a09de70c79962713441c0e86ba582eeda4b923840d2f84369aae94859"
+  },
+  "timing": {
+    "audio_seconds": 30.12,
+    "phrases": [
+      {
+        "phrase": "Memorizing training labels",
+        "start_seconds": 25.068166,
+        "phrase_end_seconds": 26.488624
+      },
+      {
+        "phrase": "is not the same as",
+        "start_seconds": 26.670458,
+        "phrase_end_seconds": 27.999999
+      },
+      {
+        "phrase": "learning patterns that generalize",
+        "start_seconds": 28.0,
+        "phrase_end_seconds": 29.784083
+      }
+    ],
+    "result_hold_after_audio_seconds": 2.5,
+    "handoff_start_seconds": 32.62,
+    "handoff_seconds": 0.6,
+    "scene_seconds": 34,
+    "scene13_absolute_offset_shift_seconds": 2,
+    "video_total_seconds": 594.2
+  },
+  "nonrendering_tests": {
+    "scene_data_geometry_lifecycle_timeline": {
+      "passed": 68,
+      "known_preexisting_failure_excluded": 1,
+      "excluded_test": "test_unrelated_scene_sources_and_all_cached_bytes_are_preserved",
+      "reason": "Already fails before this edit: historical baseline predates the Scene02 appended narration."
+    },
+    "clock_fps": [
+      15,
+      30
+    ],
+    "countup_checks": "Zero width at zero, fixed decimal/percent and digit positions, stable Cairo glyph family, exact final bar widths",
+    "layout_checks": "Text bounds, pairwise text overlap, subtitle safe area and outgoing Cat/Dog handoff geometry",
+    "narration_captions_and_english_sync": {
+      "passed": 48
+    },
+    "total_passed": 116
+  }
+}

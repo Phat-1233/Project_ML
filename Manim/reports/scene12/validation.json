@@ -1,0 +1,104 @@
+{
+  "scene": 12,
+  "modified_existing_files": [
+    "README.md",
+    "render.py",
+    "mixup_visuals/video_timeline.py",
+    "scripts/english_timeline.json",
+    "scripts/Mixup_Scene_Specification_EN.md",
+    "tests/test_combine_preview.py",
+    "tests/test_english_scenes_06_12.py",
+    "tests/test_english_voiceover.py",
+    "tests/test_introduction.py",
+    "tests/test_narration.py",
+    "tests/test_scene11_paper.py",
+    "tests/test_video_timeline.py",
+    "tests/test_voiceover_lead_in.py",
+    "tools/check_english.py",
+    "assets/voiceover_en/timing_report.json"
+  ],
+  "new_implementation_files": [
+    "scene12_memorization.py",
+    "mixup_visuals/corrupted_labels.py",
+    "tools/prepare_scene12.py",
+    "tests/test_scene12_memorization.py",
+    "scripts/english_sync_12.json",
+    "reports/scene12/"
+  ],
+  "preservation": {
+    "other_scene_code_unchanged": true,
+    "all_preexisting_voiceover_files_unchanged": true,
+    "preexisting_voiceover_files_checked": 379,
+    "other_narrations_unchanged": true,
+    "other_scene_durations_unchanged": true
+  },
+  "results": {
+    "ERM": {
+      "training_corrupted_percent": 1.04,
+      "final_test_percent": 73.71
+    },
+    "Mixup": {
+      "training_corrupted_percent": 88.12,
+      "final_test_percent": 30.51
+    }
+  },
+  "voiceover": {
+    "path": "assets\\voiceover_en\\scene12\\3a7371c43452678a06125702590dec9604670f957b837b26a7b6e025fa4883af\\narration.wav",
+    "sha256": "12ffbd9a09de70c79962713441c0e86ba582eeda4b923840d2f84369aae94859",
+    "seconds": 30.12,
+    "voice": "en-US-AndrewMultilingualNeural",
+    "language": "en-US",
+    "rate": "+10%",
+    "pitch": "+0Hz",
+    "volume": "+0%"
+  },
+  "scene_allocated_seconds": 32,
+  "handoff_seconds": 0.6,
+  "final_hold_seconds": 1.279999999999999,
+  "video_total_allocated_seconds": 592,
+  "rendered_container_seconds": null,
+  "tests": {
+    "tests.xml": {
+      "tests": 342,
+      "failures": 7,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        "test_silent_storyboard_end_follows_reallocated_video_duration[12]",
+        "test_selected_erm_predictions_match_team_evidence_and_requested_order",
+        "test_prepared_manifest_paths_pixels_and_evidence_are_valid",
+        "test_timeline_shifts_only_absolute_offsets_and_keeps_existing_allocations",
+        "test_specification_parts_and_subsections_follow_the_scene_order",
+        "test_full_schedule_label_only_changes_and_reveal_order[False-30]",
+        "test_silence_is_part_of_identity_but_other_scene_keys_remain_exactly_unchanged"
+      ]
+    },
+    "rechecked_tests.xml": {
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    }
+  },
+  "final_test_summary": {
+    "unique_cases": 344,
+    "passed": 342,
+    "remaining_failures": [
+      "Visualization.tests.test_introduction::test_selected_erm_predictions_match_team_evidence_and_requested_order",
+      "Visualization.tests.test_introduction::test_prepared_manifest_paths_pixels_and_evidence_are_valid"
+    ]
+  },
+  "unavailable_external_fixtures": [
+    "Source/results/visualization_element/candidates.json"
+  ],
+  "no_scene_frame_or_video_rendered": true,
+  "visual_and_listening_review": "pending user's separately requested render/preview",
+  "limitations": [
+    "80% is nominal random relabeling, which can retain a class; the eight wrong schematic labels are illustrative",
+    "No run-specific architecture/config, epoch logs, seed IDs, noise masks or aggregation code supplied",
+    "Reported dispersion type unverified; omitted from the video",
+    "Scene11 is current Figure2 evidence; Scene13 remains reserved, so handoff targets active Scene14",
+    "Timing tests measure the animation clock; no encoded video duration or subjective audiovisual review claimed"
+  ]
+}

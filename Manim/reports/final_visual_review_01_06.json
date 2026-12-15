@@ -1,0 +1,290 @@
+{
+  "scope": "Final Andrew+10% English previews01-06,480p15",
+  "review_kind": "sampled decoded frames and read-only media/content probes",
+  "sampled_frames_reviewed": 97,
+  "complete_playback_review": false,
+  "listening_review": "not performed",
+  "source_content_probe": "Exact English source-word coverage81/95/103/121/125/161; final cache identity and copiedSRT/VTT match; all cues/words inside final audio.",
+  "scenes": [
+    {
+      "scene": 1,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene01_erm.mp4",
+      "metadata_path": "Visualization\\media\\english\\videos\\480p15\\scene01_erm.render.json",
+      "sampled_seconds": [
+        3.0,
+        4.7330078125,
+        6.5330078125,
+        9.9330078125,
+        10.866341145833333,
+        11.266341145833334,
+        12.066341145833333,
+        12.5330078125,
+        16.5330078125,
+        19.999674479166668,
+        20.3330078125,
+        24.266341145833334,
+        24.466341145833333,
+        25.5330078125,
+        25.7330078125,
+        29.5330078125,
+        30.666015625
+      ],
+      "artifacts": [
+        "Visualization\\media\\english\\final_review_01_06\\scene01_part1.png",
+        "Visualization\\media\\english\\final_review_01_06\\scene01_part2.png",
+        "Visualization\\media\\english\\final_review_01_06\\scene01_formula_pulses.png"
+      ],
+      "media_probe": {
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "video_frames": 465,
+        "video_end_seconds": 30.999348958333332,
+        "aac_end_seconds": 30.890666666666668,
+        "audio_finishes_before_video": true,
+        "coded_audio_margin_seconds": 0.1086822916666641
+      },
+      "status": "sampled_frames_reviewed",
+      "sample_count": 17,
+      "movie_sha256": "9a090cc3892e9aa923265f1ee1ed67a4f91a7f09b46bb81e7a11b3c52ca92c39",
+      "observations": [
+        "Whole Expected Risk flashes sampled at10.8663/12.0663/19.9997s; whole Empirical Risk at24.2663s; Training Set plus risk at25.5330s.",
+        "Observed finite-sample rings, one-equation replacement, final yellow ERM acronym, progressive English captions and separate image source."
+      ],
+      "sampled_visual_issues": [],
+      "listening_review": "not performed",
+      "limits": "Reviewed these decoded final +10% preview frames only, aligned with real word-trigger metadata. This is not complete playback or a listening/naturalness assessment."
+    },
+    {
+      "scene": 2,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene02_erm_limits.mp4",
+      "metadata_path": "Visualization\\media\\english\\videos\\480p15\\scene02_erm_limits.render.json",
+      "sampled_seconds": [
+        3.533333333333333,
+        8.0,
+        14.5330078125,
+        17.866341145833335,
+        20.666341145833332,
+        24.466341145833333,
+        27.9330078125,
+        30.066015625,
+        34.466015625,
+        36.53268229166667,
+        38.53268229166667
+      ],
+      "artifacts": [
+        "Visualization\\media\\english\\final_review_01_06\\scene02_part1.png",
+        "Visualization\\media\\english\\final_review_01_06\\scene02_part2.png"
+      ],
+      "media_probe": {
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "video_frames": 585,
+        "video_end_seconds": 38.999348958333336,
+        "aac_end_seconds": 38.165333333333336,
+        "audio_finishes_before_video": true,
+        "coded_audio_margin_seconds": 0.8340156249999993
+      },
+      "status": "sampled_frames_reviewed",
+      "sample_count": 11,
+      "movie_sha256": "e115ebeba215c1ca5d2617ad48c4634f61aa0012e1b4034c2d5711a81b72079a",
+      "observations": [
+        "Observed training-point checks, unobserved-region probes and smooth-versus-oscillating fields.",
+        "Final low-training-error explanation uses second occurrence; question handoff and English captions remain in separate regions."
+      ],
+      "sampled_visual_issues": [],
+      "listening_review": "not performed",
+      "limits": "Reviewed these decoded final +10% preview frames only, aligned with real word-trigger metadata. This is not complete playback or a listening/naturalness assessment."
+    },
+    {
+      "scene": 3,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene03_augmentation.mp4",
+      "metadata_path": "Visualization\\media\\english\\videos\\480p15\\scene03_augmentation.render.json",
+      "sampled_seconds": [
+        3.0,
+        5.133333333333334,
+        6.333333333333333,
+        7.733333333333333,
+        10.7330078125,
+        14.066015625,
+        17.132682291666665,
+        18.532356770833335,
+        21.932356770833334,
+        26.265690104166666,
+        28.065690104166666,
+        32.53235677083333,
+        39.0650390625,
+        42.53170572916667,
+        43.6650390625
+      ],
+      "artifacts": [
+        "Visualization\\media\\english\\final_review_01_06\\scene03_part1.png",
+        "Visualization\\media\\english\\final_review_01_06\\scene03_part2.png"
+      ],
+      "media_probe": {
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "video_frames": 660,
+        "video_end_seconds": 43.998372395833336,
+        "aac_end_seconds": 43.221333333333334,
+        "audio_finishes_before_video": true,
+        "coded_audio_margin_seconds": 0.7770390625000019
+      },
+      "status": "sampled_frames_reviewed",
+      "sample_count": 15,
+      "movie_sha256": "43a502e062a878f0c9c1c42323396704dd7c9bf68fc53ed618ac0873329abaf3",
+      "observations": [
+        "Observed flip, rotation, resize, same-class annotation and 180-degree Cat/X-ray task comparison.",
+        "X-ray annotation follows rotation; NIH/CIFAR sources remain clear of English captions. Dataset/expertise labels and Cat+Dog handoff sampled."
+      ],
+      "sampled_visual_issues": [],
+      "listening_review": "not performed",
+      "limits": "Reviewed these decoded final +10% preview frames only, aligned with real word-trigger metadata. This is not complete playback or a listening/naturalness assessment."
+    },
+    {
+      "scene": 4,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene04_mixup_intro.mp4",
+      "metadata_path": "Visualization\\media\\english\\videos\\480p15\\scene04_mixup_intro.render.json",
+      "sampled_seconds": [
+        7.933333333333334,
+        12.533333333333333,
+        16.8,
+        18.8,
+        19.2,
+        19.733333333333334,
+        20.0,
+        20.733333333333334,
+        23.533333333333335,
+        27.2,
+        30.0,
+        33.4,
+        34.2,
+        35.2,
+        38.2,
+        41.066341145833334,
+        45.066341145833334,
+        47.5330078125
+      ],
+      "artifacts": [
+        "Visualization\\media\\english\\final_review_01_06\\scene04_part1.png",
+        "Visualization\\media\\english\\final_review_01_06\\scene04_part2.png"
+      ],
+      "media_probe": {
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "video_frames": 720,
+        "video_end_seconds": 47.999674479166664,
+        "aac_end_seconds": 47.06133333333333,
+        "audio_finishes_before_video": true,
+        "coded_audio_margin_seconds": 0.9383411458333342
+      },
+      "status": "sampled_frames_reviewed",
+      "sample_count": 18,
+      "movie_sha256": "6ffd0a91ed6fd23da875b02ace1e4f4a9da80db79d394266e4c315bd0cf8cb36",
+      "observations": [
+        "Cat card darkens at19.2s and Dog card at19.733/19.9997s while blend changes; source card colors and complete card groups remain intact.",
+        "Observed label arrows, soft-label strip, Images/Audio/Tabular appearances, Data-agnostic flash, source position and final input-layout handoff."
+      ],
+      "sampled_visual_issues": [],
+      "listening_review": "not performed",
+      "limits": "Reviewed these decoded final +10% preview frames only, aligned with real word-trigger metadata. This is not complete playback or a listening/naturalness assessment."
+    },
+    {
+      "scene": 5,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene05_input_interpolation.mp4",
+      "metadata_path": "Visualization\\media\\english\\videos\\480p15\\scene05_input_interpolation.render.json",
+      "sampled_seconds": [
+        2.0,
+        2.933333333333333,
+        6.4,
+        7.6,
+        10.533333333333333,
+        12.533333333333333,
+        16.733333333333334,
+        20.533333333333335,
+        22.6,
+        24.533333333333335,
+        27.2,
+        30.7330078125,
+        33.5330078125,
+        35.86634114583333,
+        39.46634114583333,
+        40.066341145833334,
+        42.066341145833334,
+        45.53268229166667
+      ],
+      "artifacts": [
+        "Visualization\\media\\english\\final_review_01_06\\scene05_part1.png",
+        "Visualization\\media\\english\\final_review_01_06\\scene05_part2.png"
+      ],
+      "media_probe": {
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "video_frames": 690,
+        "video_end_seconds": 45.999348958333336,
+        "aac_end_seconds": 45.632,
+        "audio_finishes_before_video": true,
+        "coded_audio_margin_seconds": 0.3673489583333378
+      },
+      "status": "sampled_frames_reviewed",
+      "sample_count": 18,
+      "movie_sha256": "69705803afd22c145f58067d9f38e44e1d6871cceb085c32ea0d7c973c5daba4",
+      "observations": [
+        "Observed independent Cat/Dog pulses, x sub i/j appearance, coefficient bounds, formula term assembly, lambda0.7 and 70/30-percent labels.",
+        "Observed actual RGB pixel calculation and displayed rounded RGB(32,51,65), pixel zoom, formula layout and final handoff; captions/source separate."
+      ],
+      "sampled_visual_issues": [],
+      "listening_review": "not performed",
+      "limits": "Reviewed these decoded final +10% preview frames only, aligned with real word-trigger metadata. This is not complete playback or a listening/naturalness assessment."
+    },
+    {
+      "scene": 6,
+      "movie_path": "D:\\Project_ML\\Visualization\\media\\english\\videos\\480p15\\scene06_label_interpolation.mp4",
+      "metadata_path": "Visualization\\media\\english\\videos\\480p15\\scene06_label_interpolation.render.json",
+      "sampled_seconds": [
+        2.7330078125,
+        4.7330078125,
+        6.3330078125,
+        7.866341145833333,
+        10.666341145833334,
+        13.066015625,
+        17.466015625,
+        19.532356770833335,
+        22.932356770833334,
+        24.865690104166667,
+        28.065690104166666,
+        31.065690104166666,
+        35.53203125,
+        37.665364583333336,
+        40.065364583333334,
+        45.065364583333334,
+        50.065364583333334,
+        54.53203125
+      ],
+      "artifacts": [
+        "Visualization\\media\\english\\final_review_01_06\\scene06_part1.png",
+        "Visualization\\media\\english\\final_review_01_06\\scene06_part2.png"
+      ],
+      "media_probe": {
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "video_frames": 825,
+        "video_end_seconds": 54.998697916666664,
+        "aac_end_seconds": 54.25066666666667,
+        "audio_finishes_before_video": true,
+        "coded_audio_margin_seconds": 0.7480312499999968
+      },
+      "status": "sampled_frames_reviewed",
+      "sample_count": 18,
+      "movie_sha256": "84999e5307dbf31264b9cc0607b54f8876963e5b73dcec5ff3c87216a52e23df",
+      "observations": [
+        "Observed hard-label loss-of-contribution explanation, ten-element one-hot vectors, numeric0.7/0.3 formula/entry highlights and resulting soft-label bars.",
+        "Observed shared-lambda image/bar changes, training/loss diagram, same-architecture emphasis and final lambda question. Captions/source and formulas remain separate."
+      ],
+      "sampled_visual_issues": [],
+      "listening_review": "not performed",
+      "limits": "Reviewed these decoded final +10% preview frames only, aligned with real word-trigger metadata. This is not complete playback or a listening/naturalness assessment."
+    }
+  ],
+  "issues": [],
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

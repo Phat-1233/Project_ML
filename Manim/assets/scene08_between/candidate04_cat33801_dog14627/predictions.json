@@ -1,0 +1,4264 @@
+{
+  "schema_version": "1.0",
+  "pair_role": "survey_candidate",
+  "dataset": "cifar10",
+  "class_order": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "lambda_convention": "lambda*Cat + (1-lambda)*Dog",
+  "lambda_order": "ascending; reverse samples for Cat-to-Dog playback",
+  "probability_transform": "softmax of original float32 logits; no smoothing or calibration",
+  "samples": [
+    {
+      "lambda": 0.0,
+      "normalized_input_sha256": "1057458b7b7dd29341aa22df50cffb6ca733867c382fc6b2d6fe9eef9b413caf",
+      "erm": {
+        "probabilities": [
+          1.1920175779778219e-07,
+          9.587433851265814e-06,
+          1.6445621531246957e-09,
+          1.6735489793973102e-07,
+          2.990183020301629e-05,
+          0.9999277591705322,
+          6.50886189390576e-09,
+          3.2140553230419755e-05,
+          2.3570748908241512e-07,
+          1.789253545325664e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 3.2140553230419755e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.023476792499423027,
+          0.010745965875685215,
+          0.012478872202336788,
+          0.003108966164290905,
+          0.010983889922499657,
+          0.8898478150367737,
+          0.004658068995922804,
+          0.010717237368226051,
+          0.029337653890252113,
+          0.004644657485187054
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.029337653890252113
+      }
+    },
+    {
+      "lambda": 0.01,
+      "normalized_input_sha256": "4b5f51bf1421258c37a7a6e829fe0028c5bce7762eccb17489e74932cbbf1a8f",
+      "erm": {
+        "probabilities": [
+          1.1349253270509507e-07,
+          9.641691576689482e-06,
+          1.6509268396802668e-09,
+          1.7460578760619683e-07,
+          3.330953040858731e-05,
+          0.9999281167984009,
+          6.708539057598273e-09,
+          2.8439355446607806e-05,
+          2.388552218235418e-07,
+          1.730959553469802e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 3.330953040858731e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.022886285558342934,
+          0.010795565322041512,
+          0.012635113671422005,
+          0.0031307744793593884,
+          0.011277901940047741,
+          0.8904604911804199,
+          0.004852468613535166,
+          0.010779865086078644,
+          0.028656259179115295,
+          0.00452518742531538
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.028656259179115295
+      }
+    },
+    {
+      "lambda": 0.02,
+      "normalized_input_sha256": "41f6a6bc25456ec2f9b622ed242c7634da887bc62a146af4c1f552adb783bee4",
+      "erm": {
+        "probabilities": [
+          1.0659291405090698e-07,
+          9.606486855773255e-06,
+          1.6534564828418752e-09,
+          1.7813385966292117e-07,
+          3.6999823350925e-05,
+          0.9999275207519531,
+          6.844359745628026e-09,
+          2.5295557861682028e-05,
+          2.396431568740809e-07,
+          1.6530222524124838e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 3.6999823350925e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.02219710499048233,
+          0.010980689898133278,
+          0.01278295274823904,
+          0.0031766709871590137,
+          0.011570307426154613,
+          0.8909912705421448,
+          0.005028965882956982,
+          0.010962055996060371,
+          0.02782454527914524,
+          0.004485409706830978
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.02782454527914524
+      }
+    },
+    {
+      "lambda": 0.03,
+      "normalized_input_sha256": "430ca2f908ceaf919b795cad109be15216422ee1b65e04ca1c224a4d32fbf726",
+      "erm": {
+        "probabilities": [
+          9.850842275227478e-08,
+          9.455276085645892e-06,
+          1.6562902160899284e-09,
+          1.7834901200330933e-07,
+          4.0392958908341825e-05,
+          0.9999271631240845,
+          6.939514740622599e-09,
+          2.251333171443548e-05,
+          2.3795350045929808e-07,
+          1.564732876602193e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 4.0392958908341825e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.021354682743549347,
+          0.01130699273198843,
+          0.012946369126439095,
+          0.0032352653797715902,
+          0.01191302202641964,
+          0.8913404941558838,
+          0.005279917269945145,
+          0.011205222457647324,
+          0.026878997683525085,
+          0.004538943991065025
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.026878997683525085
+      }
+    },
+    {
+      "lambda": 0.04,
+      "normalized_input_sha256": "8392c4a6156e62cf5c957e77d5aafdd366eea95129ceceff200b15c1441665a7",
+      "erm": {
+        "probabilities": [
+          9.016210356094234e-08,
+          9.249948561773635e-06,
+          1.658456483255577e-09,
+          1.7676853758530342e-07,
+          4.4280797737883404e-05,
+          0.9999257326126099,
+          7.008500890748337e-09,
+          2.016412872762885e-05,
+          2.3677243632391765e-07,
+          1.4799547365385024e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 4.4280797737883404e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.020368017256259918,
+          0.011608116328716278,
+          0.013104643672704697,
+          0.003313282737508416,
+          0.012304616160690784,
+          0.8914510607719421,
+          0.005614980589598417,
+          0.011551722884178162,
+          0.026014521718025208,
+          0.004669012036174536
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.026014521718025208
+      }
+    },
+    {
+      "lambda": 0.05,
+      "normalized_input_sha256": "c2908b513afadae5e02506024e1b167498d27ea07cdd71c4da89ea622c9bd840",
+      "erm": {
+        "probabilities": [
+          8.251657845903537e-08,
+          9.02543069969397e-06,
+          1.669637761381182e-09,
+          1.7460281753756135e-07,
+          4.856415398535319e-05,
+          0.999923586845398,
+          7.092209042269815e-09,
+          1.8287822967977263e-05,
+          2.374122658466149e-07,
+          1.4011312998718495e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 4.856415398535319e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.01933148130774498,
+          0.01190038863569498,
+          0.013212399557232857,
+          0.0034059551544487476,
+          0.012716041877865791,
+          0.8912979960441589,
+          0.0059813582338392735,
+          0.011988390237092972,
+          0.02525170147418976,
+          0.004914273973554373
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.02525170147418976
+      }
+    },
+    {
+      "lambda": 0.06,
+      "normalized_input_sha256": "83fb7c619793db6badadd177ed14470b773670439b266732e9ad31292d5bf50d",
+      "erm": {
+        "probabilities": [
+          7.532095480655698e-08,
+          8.819703907647636e-06,
+          1.693172047012581e-09,
+          1.7245149308564578e-07,
+          5.320200580172241e-05,
+          0.9999207258224487,
+          7.233352583568831e-09,
+          1.6704614608897828e-05,
+          2.3918170199976885e-07,
+          1.3272210885872937e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 5.320200580172241e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.018346242606639862,
+          0.012299427762627602,
+          0.013174191117286682,
+          0.0034877783618867397,
+          0.01307873334735632,
+          0.8909225463867188,
+          0.006341853179037571,
+          0.012433857657015324,
+          0.024740144610404968,
+          0.0051752012223005295
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.024740144610404968
+      }
+    },
+    {
+      "lambda": 0.07,
+      "normalized_input_sha256": "2501ec76aa9d1a8f378015dc009006f8f31732b2cae4bebfd8d1b9249e4dfe54",
+      "erm": {
+        "probabilities": [
+          6.77560905160135e-08,
+          8.544336196791846e-06,
+          1.738583277344219e-09,
+          1.7103680249874742e-07,
+          5.8314202760811895e-05,
+          0.9999173879623413,
+          7.3481891682547484e-09,
+          1.5203103430394549e-05,
+          2.4026431333368237e-07,
+          1.2576457208979264e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 5.8314202760811895e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.017411159351468086,
+          0.012708626687526703,
+          0.012957150116562843,
+          0.0035438467748463154,
+          0.013262953609228134,
+          0.8907476663589478,
+          0.006617921404540539,
+          0.012821144424378872,
+          0.024473588913679123,
+          0.005455974955111742
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.024473588913679123
+      }
+    },
+    {
+      "lambda": 0.08,
+      "normalized_input_sha256": "b58a69bbc0679230dff92c8bc0fd7b00decf17456bb533016f269add9c32c51a",
+      "erm": {
+        "probabilities": [
+          6.083627113184775e-08,
+          8.281256668851711e-06,
+          1.800065985158028e-09,
+          1.7200825652707863e-07,
+          6.477881834143773e-05,
+          0.9999125003814697,
+          7.433467175133046e-09,
+          1.3906358617532533e-05,
+          2.441389028717822e-07,
+          1.2067088661638081e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 6.477881834143773e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.01663108542561531,
+          0.013131292536854744,
+          0.012697202153503895,
+          0.003619937924668193,
+          0.013410291634500027,
+          0.8903509378433228,
+          0.006889707408845425,
+          0.013164433650672436,
+          0.024261794984340668,
+          0.00584328593686223
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.024261794984340668
+      }
+    },
+    {
+      "lambda": 0.09,
+      "normalized_input_sha256": "8b35efed6acad02c6b734c1e8ad0e8b4ab68cbf393f7f087963d1c7e279d18d3",
+      "erm": {
+        "probabilities": [
+          5.422245763497813e-08,
+          8.010892997845076e-06,
+          1.8602840379244867e-09,
+          1.7368800797612494e-07,
+          7.19590752851218e-05,
+          0.9999070167541504,
+          7.481032682221667e-09,
+          1.2622342183021829e-05,
+          2.4786041308288986e-07,
+          1.1603658478520629e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 7.19590752851218e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.01589076966047287,
+          0.013473196886479855,
+          0.01246273797005415,
+          0.0037119819317013025,
+          0.013610847294330597,
+          0.8900290131568909,
+          0.007118765264749527,
+          0.01351249497383833,
+          0.02400844916701317,
+          0.006181749980896711
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.02400844916701317
+      }
+    },
+    {
+      "lambda": 0.1,
+      "normalized_input_sha256": "a6cf112d93ad7ce515b262ba665d1ca8aea320a0f892a9ba0d0350957842d58f",
+      "erm": {
+        "probabilities": [
+          4.798436492592373e-08,
+          7.6939795690123e-06,
+          1.9080774738000628e-09,
+          1.7300477850312745e-07,
+          8.012938633328304e-05,
+          0.9999004602432251,
+          7.488877962202878e-09,
+          1.1200781955267303e-05,
+          2.502816016658471e-07,
+          1.1110845576922657e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 8.012938633328304e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.015056319534778595,
+          0.013719665817916393,
+          0.012256060726940632,
+          0.003840259974822402,
+          0.013890202157199383,
+          0.889919102191925,
+          0.0073264832608401775,
+          0.014074341394007206,
+          0.02338717132806778,
+          0.006530368700623512
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.02338717132806778
+      }
+    },
+    {
+      "lambda": 0.11,
+      "normalized_input_sha256": "0b765aeb30986da0ce5f5278b72aa1732f2fa8c4e6a50687a9dfe542f9780277",
+      "erm": {
+        "probabilities": [
+          4.243172213591606e-08,
+          7.367859325313475e-06,
+          1.9410204554759503e-09,
+          1.721690239264717e-07,
+          8.994759991765022e-05,
+          0.9998921155929565,
+          7.519990852244973e-09,
+          1.002512544800993e-05,
+          2.5260621328015986e-07,
+          1.0656632021266432e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 8.994759991765022e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.014088723808526993,
+          0.013988413847982883,
+          0.011990322731435299,
+          0.003970704041421413,
+          0.014176004566252232,
+          0.8900918364524841,
+          0.0074470085091888905,
+          0.014735802076756954,
+          0.022603128105401993,
+          0.006908131763339043
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.022603128105401993
+      }
+    },
+    {
+      "lambda": 0.12,
+      "normalized_input_sha256": "7412b49e4d910eb63e613049c23f53163b7c70361f1287fe26046eb7e8be9618",
+      "erm": {
+        "probabilities": [
+          3.7097070304525914e-08,
+          6.983978437347105e-06,
+          1.9644947890640196e-09,
+          1.69140548678115e-07,
+          0.00010180092067457736,
+          0.9998818635940552,
+          7.456981698794607e-09,
+          8.797183909337036e-06,
+          2.510552974399616e-07,
+          1.0117026327804979e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.00010180092067457736
+      },
+      "mixup": {
+        "probabilities": [
+          0.013081041164696217,
+          0.014233541674911976,
+          0.011716614477336407,
+          0.004102689679712057,
+          0.014468287117779255,
+          0.8905925750732422,
+          0.007529506925493479,
+          0.015324010513722897,
+          0.021724656224250793,
+          0.007227047346532345
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.021724656224250793
+      }
+    },
+    {
+      "lambda": 0.13,
+      "normalized_input_sha256": "400357a23f6dcd6c840a1e6ec62282eccdbc192c7a402c89f31dbc65057fdcc8",
+      "erm": {
+        "probabilities": [
+          3.309064311451948e-08,
+          6.682365892629605e-06,
+          1.9808712448110555e-09,
+          1.6737465102778515e-07,
+          0.00011598133278312162,
+          0.9998693466186523,
+          7.424191483806908e-09,
+          7.6330879892339e-06,
+          2.4851951252458093e-07,
+          9.639538056660513e-09
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.00011598133278312162
+      },
+      "mixup": {
+        "probabilities": [
+          0.012083331122994423,
+          0.014489657245576382,
+          0.011499729938805103,
+          0.004293269943445921,
+          0.014849538914859295,
+          0.8910552263259888,
+          0.007639649324119091,
+          0.016076182946562767,
+          0.020429888740181923,
+          0.007583497557789087
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.020429888740181923
+      }
+    },
+    {
+      "lambda": 0.14,
+      "normalized_input_sha256": "4da7b3c12ee059b53b8e6d7a3f3dc4af895ab7d58f7d2f5035999ff8c7385d75",
+      "erm": {
+        "probabilities": [
+          3.0049630339590294e-08,
+          6.496503829112044e-06,
+          2.0100532349687228e-09,
+          1.7095338478156918e-07,
+          0.00013519458298105747,
+          0.9998511075973511,
+          7.468538676391745e-09,
+          6.678554655081825e-06,
+          2.4758668359936564e-07,
+          9.307412618397848e-09
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.00013519458298105747
+      },
+      "mixup": {
+        "probabilities": [
+          0.011174793355166912,
+          0.014384347014129162,
+          0.011283940635621548,
+          0.004505763296037912,
+          0.015165400691330433,
+          0.8917882442474365,
+          0.007700377609580755,
+          0.016993343830108643,
+          0.019167432561516762,
+          0.00783633068203926
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.019167432561516762
+      }
+    },
+    {
+      "lambda": 0.15,
+      "normalized_input_sha256": "25c0cd1d754f9ca8794d45b89760d1749c7e027ae2a8025764aa2d4ce01553bf",
+      "erm": {
+        "probabilities": [
+          2.7563560323073943e-08,
+          6.391062470356701e-06,
+          2.0767951802724838e-09,
+          1.7678443953172973e-07,
+          0.0001612759369891137,
+          0.9998258948326111,
+          7.553473402310829e-09,
+          5.9221415540378075e-06,
+          2.481177148183633e-07,
+          9.086151386838992e-09
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.0001612759369891137
+      },
+      "mixup": {
+        "probabilities": [
+          0.010451977141201496,
+          0.01403819303959608,
+          0.011064509861171246,
+          0.004760648123919964,
+          0.015341238118708134,
+          0.8923900127410889,
+          0.00773680629208684,
+          0.017873698845505714,
+          0.01829008013010025,
+          0.008052942343056202
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 8,
+        "highest_unrelated_class_name": "ship",
+        "highest_unrelated_probability": 0.01829008013010025
+      }
+    },
+    {
+      "lambda": 0.16,
+      "normalized_input_sha256": "672df5c5074ec2ae6306621de8ae83fbefe2830b440ecd9186450f9149f4338d",
+      "erm": {
+        "probabilities": [
+          2.542729049537229e-08,
+          6.370122264343081e-06,
+          2.14583173452354e-09,
+          1.8683161329136055e-07,
+          0.0001983627153094858,
+          0.9997894167900085,
+          7.738277574276253e-09,
+          5.254883035377134e-06,
+          2.5231256017832493e-07,
+          8.891325009585671e-09
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.0001983627153094858
+      },
+      "mixup": {
+        "probabilities": [
+          0.009819631464779377,
+          0.013731527142226696,
+          0.010777372866868973,
+          0.005022508557885885,
+          0.015463092364370823,
+          0.8930437564849854,
+          0.007703221403062344,
+          0.018777886405587196,
+          0.0174125824123621,
+          0.008248433470726013
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.018777886405587196
+      }
+    },
+    {
+      "lambda": 0.17,
+      "normalized_input_sha256": "b0591e335bda0b36853fa7bf09c8267d83d13a0605a7bd595d50a01911602e8e",
+      "erm": {
+        "probabilities": [
+          2.3409224780834847e-08,
+          6.4009932430053595e-06,
+          2.2137160993196403e-09,
+          2.011824449255073e-07,
+          0.00024264564854092896,
+          0.999745786190033,
+          7.997133621984176e-09,
+          4.680325218942016e-06,
+          2.588271570402867e-07,
+          8.7189215847161e-09
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.00024264564854092896
+      },
+      "mixup": {
+        "probabilities": [
+          0.009404439479112625,
+          0.01342883799225092,
+          0.010454998351633549,
+          0.0052400995045900345,
+          0.015564121305942535,
+          0.8937416076660156,
+          0.007554535288363695,
+          0.01951340027153492,
+          0.016767118126153946,
+          0.008330781944096088
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.01951340027153492
+      }
+    },
+    {
+      "lambda": 0.18,
+      "normalized_input_sha256": "c58ecd70e64c273b8b39630cb1695f0bcb2e5523286a83184d5b51f1a6caee04",
+      "erm": {
+        "probabilities": [
+          2.1598131283440125e-08,
+          6.3996999415394384e-06,
+          2.280672317667154e-09,
+          2.1944917705241096e-07,
+          0.0002973061928059906,
+          0.9996916055679321,
+          8.305043763812137e-09,
+          4.174869900452904e-06,
+          2.6325787416681123e-07,
+          8.656409811180765e-09
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.0002973061928059906
+      },
+      "mixup": {
+        "probabilities": [
+          0.009022864513099194,
+          0.013102230615913868,
+          0.01006316114217043,
+          0.005439667496830225,
+          0.015656257048249245,
+          0.8944754600524902,
+          0.0073278178460896015,
+          0.02044416032731533,
+          0.016139527782797813,
+          0.008328836411237717
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.02044416032731533
+      }
+    },
+    {
+      "lambda": 0.19,
+      "normalized_input_sha256": "1bd816c2a582baf8613c1df01e0a29343dae3c45e04eab1562ca45ad3e1b1eb4",
+      "erm": {
+        "probabilities": [
+          2.0039639281321797e-08,
+          6.384681455529062e-06,
+          2.3348893929409087e-09,
+          2.4373241558350855e-07,
+          0.0003669189754873514,
+          0.9996223449707031,
+          8.524492223216384e-09,
+          3.6806204661843367e-06,
+          2.65744404259749e-07,
+          8.708171961302469e-09
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.0003669189754873514
+      },
+      "mixup": {
+        "probabilities": [
+          0.008595477789640427,
+          0.01265696156769991,
+          0.009674894623458385,
+          0.00565495528280735,
+          0.015677418559789658,
+          0.8957638144493103,
+          0.007018339354544878,
+          0.02123342640697956,
+          0.015452676452696323,
+          0.008272062055766582
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.02123342640697956
+      }
+    },
+    {
+      "lambda": 0.2,
+      "normalized_input_sha256": "275c43d0f04e50f24213c025aeef0f6b21de115595f2e73eb8990caa6d573068",
+      "erm": {
+        "probabilities": [
+          1.8710679228206573e-08,
+          6.347114776872331e-06,
+          2.342885663253469e-09,
+          2.733148960487597e-07,
+          0.000460000621387735,
+          0.9995299577713013,
+          8.725788092078801e-09,
+          3.222284021831001e-06,
+          2.6776149297802476e-07,
+          8.886339664115894e-09
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.000460000621387735
+      },
+      "mixup": {
+        "probabilities": [
+          0.008352492935955524,
+          0.012231445871293545,
+          0.0093981409445405,
+          0.005942906718701124,
+          0.015772446990013123,
+          0.8964647650718689,
+          0.0067624677903950214,
+          0.021969715133309364,
+          0.01481167133897543,
+          0.008293995633721352
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.021969715133309364
+      }
+    },
+    {
+      "lambda": 0.21,
+      "normalized_input_sha256": "1f33dddcbd0b1ce0827e8f9d23fa88fc383a210943dd5c2e50a772966662da10",
+      "erm": {
+        "probabilities": [
+          1.7589714573773563e-08,
+          6.347524958982831e-06,
+          2.286027589448736e-09,
+          3.088137816575909e-07,
+          0.0005873413174413145,
+          0.9994029998779297,
+          8.974099685588044e-09,
+          2.784104708553059e-06,
+          2.6721809831542487e-07,
+          9.129742295499454e-09
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.0005873413174413145
+      },
+      "mixup": {
+        "probabilities": [
+          0.0082967858761549,
+          0.011827971786260605,
+          0.009161315858364105,
+          0.006208519916981459,
+          0.015914475545287132,
+          0.8967906832695007,
+          0.006490834057331085,
+          0.022677738219499588,
+          0.014282247051596642,
+          0.0083494633436203
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.022677738219499588
+      }
+    },
+    {
+      "lambda": 0.22,
+      "normalized_input_sha256": "6b867be0655e4a56a825bd5e9ef0be35ddb65859b9bebe125622635b680f8a26",
+      "erm": {
+        "probabilities": [
+          1.6628618482172897e-08,
+          6.365660283336183e-06,
+          2.1989954301915304e-09,
+          3.443961702487286e-07,
+          0.0007652766653336585,
+          0.9992252588272095,
+          9.258080524432444e-09,
+          2.4125195068336325e-06,
+          2.6499867544771405e-07,
+          9.466067929508881e-09
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.0007652766653336585
+      },
+      "mixup": {
+        "probabilities": [
+          0.008342265151441097,
+          0.011462412774562836,
+          0.008929882198572159,
+          0.006430143490433693,
+          0.016139956191182137,
+          0.896686851978302,
+          0.0062534804455935955,
+          0.023477306589484215,
+          0.013829812407493591,
+          0.008447796106338501
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.023477306589484215
+      }
+    },
+    {
+      "lambda": 0.23,
+      "normalized_input_sha256": "3c62f99f137e7e486058eca7998793884704d4cf945720ec10d66bff27262f5e",
+      "erm": {
+        "probabilities": [
+          1.61927466990619e-08,
+          6.517785095638828e-06,
+          2.1106709713336613e-09,
+          3.906544350229524e-07,
+          0.001055139466188848,
+          0.9989355206489563,
+          9.70473568173702e-09,
+          2.1348882910388056e-06,
+          2.669891898676724e-07,
+          1.0123059723810002e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.001055139466188848
+      },
+      "mixup": {
+        "probabilities": [
+          0.008296536281704903,
+          0.01117710117250681,
+          0.008641023188829422,
+          0.006593452300876379,
+          0.016289524734020233,
+          0.8967607617378235,
+          0.006022139452397823,
+          0.02415473759174347,
+          0.013411088846623898,
+          0.008653632365167141
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.02415473759174347
+      }
+    },
+    {
+      "lambda": 0.24,
+      "normalized_input_sha256": "fc1c7e0dbe170145d22b0eea43eb81502b8b76df567ea448eab7fd20b49ac4c6",
+      "erm": {
+        "probabilities": [
+          1.6724584384064656e-08,
+          7.005873158050235e-06,
+          2.0892585439469258e-09,
+          4.768475605487765e-07,
+          0.00156320387031883,
+          0.9984270334243774,
+          1.0898307145623676e-08,
+          1.9832848465739517e-06,
+          2.8146698127784475e-07,
+          1.1568043412069073e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.00156320387031883
+      },
+      "mixup": {
+        "probabilities": [
+          0.008273649029433727,
+          0.010855876840651035,
+          0.008345410227775574,
+          0.006773123983293772,
+          0.01639908365905285,
+          0.8969848155975342,
+          0.005765262525528669,
+          0.024569999426603317,
+          0.01316828466951847,
+          0.008864479139447212
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.024569999426603317
+      }
+    },
+    {
+      "lambda": 0.25,
+      "normalized_input_sha256": "dcc14c5457063751df62d7a50223767f008418839110a80e0734a634eb24cfac",
+      "erm": {
+        "probabilities": [
+          1.7656434536661436e-08,
+          7.743756214040332e-06,
+          2.1543422601411066e-09,
+          6.132920020718302e-07,
+          0.0023406532127410173,
+          0.9976487755775452,
+          1.2940213345302709e-08,
+          1.8716100385063328e-06,
+          3.0477474410872674e-07,
+          1.3626487493922923e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.0023406532127410173
+      },
+      "mixup": {
+        "probabilities": [
+          0.008237812668085098,
+          0.010441082529723644,
+          0.008060559630393982,
+          0.006977453362196684,
+          0.0165757704526186,
+          0.8973820209503174,
+          0.0055293855257332325,
+          0.024963367730379105,
+          0.012821139767765999,
+          0.009011339396238327
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.024963367730379105
+      }
+    },
+    {
+      "lambda": 0.26,
+      "normalized_input_sha256": "b14bd5f473c074e8eb1c04548e2286775cb0afd355163b2545dba2e682a8c67e",
+      "erm": {
+        "probabilities": [
+          1.81551396138957e-08,
+          8.263360541604925e-06,
+          2.1841115582788007e-09,
+          7.813604838702304e-07,
+          0.0034181554801762104,
+          0.9965707063674927,
+          1.5292124899701776e-08,
+          1.7236873190995539e-06,
+          3.2503902502867277e-07,
+          1.579784658645167e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.0034181554801762104
+      },
+      "mixup": {
+        "probabilities": [
+          0.008198188617825508,
+          0.009925855323672295,
+          0.007789237424731255,
+          0.007198049686849117,
+          0.01685381308197975,
+          0.8980092406272888,
+          0.005383309442549944,
+          0.025385593995451927,
+          0.01234350074082613,
+          0.00891317892819643
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.025385593995451927
+      }
+    },
+    {
+      "lambda": 0.27,
+      "normalized_input_sha256": "d2b06b0e3e9d4d82930ce4f0fdb30f70665921e1e8009a6c736223540eef5fb5",
+      "erm": {
+        "probabilities": [
+          1.8949629421172176e-08,
+          8.747691936150659e-06,
+          2.2383668252246025e-09,
+          9.971422514354344e-07,
+          0.005026876460760832,
+          0.9949613809585571,
+          1.843494423781067e-08,
+          1.6135359146574046e-06,
+          3.49291894963244e-07,
+          1.833815232998859e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.005026876460760832
+      },
+      "mixup": {
+        "probabilities": [
+          0.0082134660333395,
+          0.009248326532542706,
+          0.007512865588068962,
+          0.007402076851576567,
+          0.01722031831741333,
+          0.8991826772689819,
+          0.005239436402916908,
+          0.025618964806199074,
+          0.011816180311143398,
+          0.008545729331672192
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.025618964806199074
+      }
+    },
+    {
+      "lambda": 0.28,
+      "normalized_input_sha256": "6f7c2e616fa9bbe93fed72939ec550a1fcf75bacd1db47e7449d215cbe163350",
+      "erm": {
+        "probabilities": [
+          2.0150261903495448e-08,
+          9.350918844575062e-06,
+          2.340204474648999e-09,
+          1.3098615454509854e-06,
+          0.007545827887952328,
+          0.9924415349960327,
+          2.255917408433561e-08,
+          1.5485011317650788e-06,
+          3.7433687793964054e-07,
+          2.1489437784794063e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.007545827887952328
+      },
+      "mixup": {
+        "probabilities": [
+          0.00825732946395874,
+          0.008554592728614807,
+          0.007223822176456451,
+          0.007613120134919882,
+          0.017487404868006706,
+          0.9007052183151245,
+          0.0050713177770376205,
+          0.025609271600842476,
+          0.011374616995453835,
+          0.008103297092020512
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.025609271600842476
+      }
+    },
+    {
+      "lambda": 0.29,
+      "normalized_input_sha256": "844dbe795f3fa63be9766c797b9f2497077e33a0bbdb673a423dfab78b8e7f32",
+      "erm": {
+        "probabilities": [
+          2.232575369021106e-08,
+          1.0368928997195326e-05,
+          2.5094419875415497e-09,
+          1.8122170786227798e-06,
+          0.012730808928608894,
+          0.9872550964355469,
+          2.9167741999458485e-08,
+          1.5393543435493484e-06,
+          4.1931690475394134e-07,
+          2.646257257765683e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.012730808928608894
+      },
+      "mixup": {
+        "probabilities": [
+          0.008207188919186592,
+          0.007861139252781868,
+          0.006967938505113125,
+          0.007825661450624466,
+          0.017838839441537857,
+          0.9025764465332031,
+          0.004920364823192358,
+          0.02545977756381035,
+          0.010863151401281357,
+          0.0074795568361878395
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.02545977756381035
+      }
+    },
+    {
+      "lambda": 0.3,
+      "normalized_input_sha256": "6a431e04f29ce7d469fde338be57471173561ca86373493aa756351019324844",
+      "erm": {
+        "probabilities": [
+          2.53929002269615e-08,
+          1.1681135219987482e-05,
+          2.630514694956787e-09,
+          2.5292288228229154e-06,
+          0.022302348166704178,
+          0.9776812791824341,
+          3.920967728276992e-08,
+          1.5822892009964562e-06,
+          4.797817609869526e-07,
+          3.2988715759074694e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.022302348166704178
+      },
+      "mixup": {
+        "probabilities": [
+          0.008084842003881931,
+          0.007155672647058964,
+          0.006653673946857452,
+          0.00801780354231596,
+          0.018092133104801178,
+          0.9050942659378052,
+          0.0046563162468373775,
+          0.025062309578061104,
+          0.010294062085449696,
+          0.0068888673558831215
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.025062309578061104
+      }
+    },
+    {
+      "lambda": 0.31,
+      "normalized_input_sha256": "52fd42d46fc3efb6b14030ed707107f5d21f9c246594b190371cf52de376ce6a",
+      "erm": {
+        "probabilities": [
+          3.0516446258843644e-08,
+          1.337541289103683e-05,
+          2.7856688067373625e-09,
+          3.638708903963561e-06,
+          0.040135081857442856,
+          0.9598454833030701,
+          5.417406256924551e-08,
+          1.7011336694849888e-06,
+          5.597025278802903e-07,
+          4.243347717647339e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.040135081857442856
+      },
+      "mixup": {
+        "probabilities": [
+          0.007935724221169949,
+          0.006308546755462885,
+          0.006330471485853195,
+          0.00824256706982851,
+          0.018366996198892593,
+          0.9080669283866882,
+          0.004369956906884909,
+          0.024462834000587463,
+          0.009673002175986767,
+          0.006243019364774227
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.024462834000587463
+      }
+    },
+    {
+      "lambda": 0.32,
+      "normalized_input_sha256": "2895a6cfc0bd78e28a9cbec4ed0ca5c6c06d8b16efa1a66fd2561a433cdb3728",
+      "erm": {
+        "probabilities": [
+          3.698599115864454e-08,
+          1.5356843505287543e-05,
+          2.8991391509691766e-09,
+          5.127358690515393e-06,
+          0.0701528936624527,
+          0.9298239946365356,
+          7.655268063899712e-08,
+          1.841830794546695e-06,
+          6.521061095554614e-07,
+          5.321241403066779e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.0701528936624527
+      },
+      "mixup": {
+        "probabilities": [
+          0.007706459145992994,
+          0.005428861360996962,
+          0.00600089505314827,
+          0.008494014851748943,
+          0.01871153526008129,
+          0.9111744165420532,
+          0.004135167691856623,
+          0.02393927052617073,
+          0.00888008065521717,
+          0.005529343616217375
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.02393927052617073
+      }
+    },
+    {
+      "lambda": 0.33,
+      "normalized_input_sha256": "f10c0c7a6aed40044e19c3c085471b3104b81f81eebc8c2292721d3ece6908bf",
+      "erm": {
+        "probabilities": [
+          4.6193122216209304e-08,
+          1.760566192388069e-05,
+          3.0511049242676336e-09,
+          7.382154763035942e-06,
+          0.12525475025177002,
+          0.8747172951698303,
+          1.1166882529778377e-07,
+          2.004138650590903e-06,
+          7.704090307925071e-07,
+          6.681641195882548e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.12525475025177002
+      },
+      "mixup": {
+        "probabilities": [
+          0.007489079609513283,
+          0.0047838119789958,
+          0.005653196945786476,
+          0.008810148574411869,
+          0.01897301711142063,
+          0.9140732884407043,
+          0.003924878314137459,
+          0.023216085508465767,
+          0.008125029504299164,
+          0.004951391369104385
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.023216085508465767
+      }
+    },
+    {
+      "lambda": 0.34,
+      "normalized_input_sha256": "a0211ad21a6c9c98fa410175e1cb39d0be08e070c256c0842c1a4c29d7f97e4b",
+      "erm": {
+        "probabilities": [
+          5.5898031092738165e-08,
+          1.9524628442013636e-05,
+          3.1189282267973795e-09,
+          1.0221351658401545e-05,
+          0.22201767563819885,
+          0.777949333190918,
+          1.6176129236100678e-07,
+          2.081792899844004e-06,
+          8.713073498256563e-07,
+          8.01377737502662e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.22201767563819885
+      },
+      "mixup": {
+        "probabilities": [
+          0.007184028625488281,
+          0.004216284491121769,
+          0.005254148971289396,
+          0.00915191788226366,
+          0.0192440003156662,
+          0.9169618487358093,
+          0.0036721136420965195,
+          0.022489605471491814,
+          0.007376618217676878,
+          0.004449391271919012
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.022489605471491814
+      }
+    },
+    {
+      "lambda": 0.35,
+      "normalized_input_sha256": "b9503c2852e09273ab0939b2ad5bda6c343b946964de61869630aa2b364dac70",
+      "erm": {
+        "probabilities": [
+          6.340353309042257e-08,
+          2.0668847355409525e-05,
+          2.9541828983070673e-09,
+          1.3388305887929164e-05,
+          0.36662960052490234,
+          0.6333329677581787,
+          2.2379256847671058e-07,
+          2.0077930003026268e-06,
+          9.14566896881297e-07,
+          9.132781997323036e-08
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.36662960052490234
+      },
+      "mixup": {
+        "probabilities": [
+          0.006743366830050945,
+          0.003670202102512121,
+          0.004834912251681089,
+          0.00953007210046053,
+          0.019685916602611542,
+          0.9197676181793213,
+          0.0034038282465189695,
+          0.02192019484937191,
+          0.0065517001785337925,
+          0.0038921236991882324
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.02192019484937191
+      }
+    },
+    {
+      "lambda": 0.36,
+      "normalized_input_sha256": "2e17353b438b767ad83000b342cccdac325ce872064892d1fbafa103c2f89f92",
+      "erm": {
+        "probabilities": [
+          6.595348622795427e-08,
+          2.0022725948365405e-05,
+          2.493470319109292e-09,
+          1.5772624465171248e-05,
+          0.5385162830352783,
+          0.4614448547363281,
+          2.870845321467641e-07,
+          1.7337504232273204e-06,
+          8.611777388978226e-07,
+          9.509065534984984e-08
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.5385162830352783
+      },
+      "mixup": {
+        "probabilities": [
+          0.006263691000640392,
+          0.0032207744661718607,
+          0.0044226753525435925,
+          0.00990411639213562,
+          0.020197851583361626,
+          0.9224554896354675,
+          0.0031576191540807486,
+          0.021196771413087845,
+          0.005799022503197193,
+          0.0033819752279669046
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 7,
+        "highest_unrelated_class_name": "horse",
+        "highest_unrelated_probability": 0.021196771413087845
+      }
+    },
+    {
+      "lambda": 0.37,
+      "normalized_input_sha256": "19a2a67d790faeedd9784bf23f200c086376114e29fe94bbb4ff56e8f66d4f86",
+      "erm": {
+        "probabilities": [
+          6.076174230429388e-08,
+          1.6838632291182876e-05,
+          1.8782968513875176e-09,
+          1.67817033798201e-05,
+          0.7093989253044128,
+          0.29056504368782043,
+          3.343900800700794e-07,
+          1.2787530749847065e-06,
+          7.105897452674981e-07,
+          8.810933849190405e-08
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.7093989253044128
+      },
+      "mixup": {
+        "probabilities": [
+          0.005768937524408102,
+          0.0028652006294578314,
+          0.0040647899731993675,
+          0.010495861992239952,
+          0.02105223760008812,
+          0.9244712591171265,
+          0.002920527243986726,
+          0.02022523432970047,
+          0.005165374372154474,
+          0.0029704966582357883
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.02105223760008812
+      }
+    },
+    {
+      "lambda": 0.38,
+      "normalized_input_sha256": "c332a8c1d0e32c0254c36bb03b40a9dc3382cc6f265bdb61a831a4516f04542f",
+      "erm": {
+        "probabilities": [
+          5.022447879809988e-08,
+          1.2296711247472558e-05,
+          1.312747133219716e-09,
+          1.6364394468837418e-05,
+          0.8439024686813354,
+          0.15606696903705597,
+          3.517481843573478e-07,
+          8.469725116810878e-07,
+          5.342996018953272e-07,
+          7.361435905295366e-08
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.8439024686813354
+      },
+      "mixup": {
+        "probabilities": [
+          0.005324319936335087,
+          0.0025961806531995535,
+          0.003718981286510825,
+          0.011280166916549206,
+          0.021971551701426506,
+          0.9257877469062805,
+          0.0026950077153742313,
+          0.01929778978228569,
+          0.004649283364415169,
+          0.002679086523130536
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.021971551701426506
+      }
+    },
+    {
+      "lambda": 0.39,
+      "normalized_input_sha256": "b13567e5714cc57552b31453e560f393eaea3f83b8d898dbc6af5dda8c73b0c1",
+      "erm": {
+        "probabilities": [
+          3.827634387221224e-08,
+          8.210404303099494e-06,
+          8.824359021275541e-10,
+          1.4847624697722495e-05,
+          0.9234495162963867,
+          0.07652602344751358,
+          3.4575990071061824e-07,
+          5.303858756633417e-07,
+          3.7636326055690006e-07,
+          5.6854233321246284e-08
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9234495162963867
+      },
+      "mixup": {
+        "probabilities": [
+          0.004810641054064035,
+          0.0023454653564840555,
+          0.003353675128892064,
+          0.012654183432459831,
+          0.022989191114902496,
+          0.9266592860221863,
+          0.0024455080274492502,
+          0.01825621910393238,
+          0.004077271558344364,
+          0.002408533124253154
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.022989191114902496
+      }
+    },
+    {
+      "lambda": 0.4,
+      "normalized_input_sha256": "86cba68c3a134f7cc37156df74896a06f445744b4762d6a3b41611cfbcaf4fe2",
+      "erm": {
+        "probabilities": [
+          2.8346002878265608e-08,
+          5.391904778662138e-06,
+          5.906479194628389e-10,
+          1.3657290764967911e-05,
+          0.9632662534713745,
+          0.0367136113345623,
+          3.425654711008974e-07,
+          3.28879764310841e-07,
+          2.6276504172528803e-07,
+          4.3506769742407414e-08
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9632662534713745
+      },
+      "mixup": {
+        "probabilities": [
+          0.004374545533210039,
+          0.002130927052348852,
+          0.003065957920625806,
+          0.014776141382753849,
+          0.02496536448597908,
+          0.9253373742103577,
+          0.002217281609773636,
+          0.017395947128534317,
+          0.0035446861293166876,
+          0.0021917589474469423
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.02496536448597908
+      }
+    },
+    {
+      "lambda": 0.41,
+      "normalized_input_sha256": "0626ef89246a1429d09fe7c7efae622b900e59c6e4e7ac5f6fba6d2b4d232507",
+      "erm": {
+        "probabilities": [
+          2.0845147830073074e-08,
+          3.547502728906693e-06,
+          4.0597325501323667e-10,
+          1.2768507076543756e-05,
+          0.982610285282135,
+          0.01737251505255699,
+          3.446297114351182e-07,
+          2.066418858248653e-07,
+          1.867758498974581e-07,
+          3.3080617356517905e-08
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.982610285282135
+      },
+      "mixup": {
+        "probabilities": [
+          0.004025580361485481,
+          0.002024860819801688,
+          0.0028436980210244656,
+          0.01810644194483757,
+          0.028475143015384674,
+          0.9205010533332825,
+          0.0020629444625228643,
+          0.016811221837997437,
+          0.0030882477294653654,
+          0.0020607903134077787
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.028475143015384674
+      }
+    },
+    {
+      "lambda": 0.42,
+      "normalized_input_sha256": "71a29e0aed42cf4f4693eff09b45efceb1682cb7712646d2ac4bd059a040da95",
+      "erm": {
+        "probabilities": [
+          1.4562128392014984e-08,
+          2.228244511570665e-06,
+          2.6288032861643273e-10,
+          1.1723556781362277e-05,
+          0.9924792051315308,
+          0.007506250403821468,
+          3.321944745948713e-07,
+          1.2198034937682678e-07,
+          1.2826184558889508e-07,
+          2.3992090092406215e-08
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9924792051315308
+      },
+      "mixup": {
+        "probabilities": [
+          0.0037688391748815775,
+          0.001986732939258218,
+          0.002702294383198023,
+          0.023036058992147446,
+          0.03340834751725197,
+          0.9116644263267517,
+          0.0019934154115617275,
+          0.01666743867099285,
+          0.002776013221591711,
+          0.0019964310340583324
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.03340834751725197
+      }
+    },
+    {
+      "lambda": 0.43,
+      "normalized_input_sha256": "c9d7f948c8de6ef5801ca62dea70dd00f81fe94c917a44891750d7193168208d",
+      "erm": {
+        "probabilities": [
+          9.881483187257345e-09,
+          1.4097304301685654e-06,
+          1.711865510456434e-10,
+          1.1043842278013472e-05,
+          0.9967501163482666,
+          0.0032368656247854233,
+          3.186110859587643e-07,
+          7.277360936086552e-08,
+          8.934710393759815e-08,
+          1.71606160392912e-08
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9967501163482666
+      },
+      "mixup": {
+        "probabilities": [
+          0.003522509941831231,
+          0.0019527142867445946,
+          0.002642474602907896,
+          0.03030732274055481,
+          0.040953803807497025,
+          0.8971520066261292,
+          0.0019531184807419777,
+          0.017063792794942856,
+          0.00249957456253469,
+          0.0019527655094861984
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.040953803807497025
+      }
+    },
+    {
+      "lambda": 0.44,
+      "normalized_input_sha256": "dd1d249ce2bd22087a909fbff4e90e7ab70630f9da9aac6c6a5a9957e8ac314a",
+      "erm": {
+        "probabilities": [
+          6.455831869089934e-09,
+          8.493803989040316e-07,
+          1.141945288329893e-10,
+          9.602696081856266e-06,
+          0.9986754059791565,
+          0.0013137578498572111,
+          2.928423441517225e-07,
+          4.262735586735289e-08,
+          6.145754127828695e-08,
+          1.1650158171505609e-08
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9986754059791565
+      },
+      "mixup": {
+        "probabilities": [
+          0.0033639208413660526,
+          0.001962233567610383,
+          0.00268352753482759,
+          0.04047397896647453,
+          0.052198439836502075,
+          0.8752316832542419,
+          0.0019722471479326487,
+          0.017920374870300293,
+          0.002266014227643609,
+          0.001927591278217733
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.052198439836502075
+      }
+    },
+    {
+      "lambda": 0.45,
+      "normalized_input_sha256": "5f51a7c12cc34aaee36dd405188d00e39c60c531418798260804712923328f96",
+      "erm": {
+        "probabilities": [
+          4.153026811337668e-09,
+          5.042040811531479e-07,
+          7.6042422358924e-11,
+          8.358292689081281e-06,
+          0.999457061290741,
+          0.0005337983020581305,
+          2.643447203354299e-07,
+          2.494545547904181e-08,
+          4.228176564424757e-08,
+          7.92292986773191e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.999457061290741
+      },
+      "mixup": {
+        "probabilities": [
+          0.003325767582282424,
+          0.002040911465883255,
+          0.002827740041539073,
+          0.05621766671538353,
+          0.06902766227722168,
+          0.8408518433570862,
+          0.002069545676931739,
+          0.019584471359848976,
+          0.002104060025885701,
+          0.0019502011127769947
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.06902766227722168
+      }
+    },
+    {
+      "lambda": 0.46,
+      "normalized_input_sha256": "02a9d485f5bd4aba0bfa275876bd3415eb54893f41ac579a915c3de59eebf188",
+      "erm": {
+        "probabilities": [
+          2.8304982802040968e-09,
+          3.171568039306294e-07,
+          5.400037014768877e-11,
+          7.707447366556153e-06,
+          0.9997544884681702,
+          0.0002372710732743144,
+          2.4738645265642845e-07,
+          1.578297670334905e-08,
+          3.114107727242299e-08,
+          5.867776042833839e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9997544884681702
+      },
+      "mixup": {
+        "probabilities": [
+          0.0033867249730974436,
+          0.0021968218497931957,
+          0.0031462078914046288,
+          0.08423999696969986,
+          0.09563182294368744,
+          0.782636821269989,
+          0.0022712983191013336,
+          0.0224381722509861,
+          0.0020030061714351177,
+          0.0020491096656769514
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.09563182294368744
+      }
+    },
+    {
+      "lambda": 0.47,
+      "normalized_input_sha256": "1f8dbc6956d19f344086eb2b6f2d85d54e25101f9b7d51080cd81cb3badd87a7",
+      "erm": {
+        "probabilities": [
+          1.9992874022989326e-09,
+          2.0821920543312444e-07,
+          4.060448852150067e-11,
+          7.324854777834844e-06,
+          0.9998823404312134,
+          0.00010989509610226378,
+          2.341011082762634e-07,
+          1.0415667439644949e-08,
+          2.355787032115586e-08,
+          4.449679291695929e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9998823404312134
+      },
+      "mixup": {
+        "probabilities": [
+          0.0034174523316323757,
+          0.0023433794267475605,
+          0.0035499974619597197,
+          0.12534615397453308,
+          0.13177692890167236,
+          0.7014210820198059,
+          0.0025001387111842632,
+          0.025593869388103485,
+          0.0018899522256106138,
+          0.00216112844645977
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.13177692890167236
+      }
+    },
+    {
+      "lambda": 0.48,
+      "normalized_input_sha256": "4ae50846db64fe7003150fc42b4433ab394e134181fbc0c249198b8278ba7563",
+      "erm": {
+        "probabilities": [
+          1.4632299816241812e-09,
+          1.3834203116402932e-07,
+          3.41149122840001e-11,
+          6.753674824722111e-06,
+          0.9999402761459351,
+          5.254410643829033e-05,
+          2.2338207372740726e-07,
+          6.905026328496433e-09,
+          1.8030688053727317e-08,
+          3.3969826951363302e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9999402761459351
+      },
+      "mixup": {
+        "probabilities": [
+          0.003446949413046241,
+          0.002416046103462577,
+          0.004013974219560623,
+          0.1789054274559021,
+          0.17507034540176392,
+          0.6003081798553467,
+          0.002692730166018009,
+          0.02908378839492798,
+          0.0017931567272171378,
+          0.0022694002836942673
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.17507034540176392
+      }
+    },
+    {
+      "lambda": 0.49,
+      "normalized_input_sha256": "20528777255e52dbb91d1f0339fb91adb6eb0bea3c43b1efc1fc0e1be2449488",
+      "erm": {
+        "probabilities": [
+          1.1282291767500396e-09,
+          9.975360626413021e-08,
+          3.196854933551485e-11,
+          6.626916729146615e-06,
+          0.9999645948410034,
+          2.8487735107773915e-05,
+          2.2623574125191226e-07,
+          4.836636868787991e-09,
+          1.4196022135593012e-08,
+          2.745780047774815e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9999645948410034
+      },
+      "mixup": {
+        "probabilities": [
+          0.003396678017452359,
+          0.0024035226088017225,
+          0.004443060606718063,
+          0.23866473138332367,
+          0.2226448953151703,
+          0.4890873432159424,
+          0.002825717907398939,
+          0.032528944313526154,
+          0.0016811367822811007,
+          0.002323935506865382
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.2226448953151703
+      }
+    },
+    {
+      "lambda": 0.5,
+      "normalized_input_sha256": "aaa11e83d31225808e62f36d5344b2827580c4a7aaf778c1e43d605f1261c2d4",
+      "erm": {
+        "probabilities": [
+          8.613703639248627e-10,
+          7.181311190151973e-08,
+          3.251096614143023e-11,
+          6.4446512624272145e-06,
+          0.9999780654907227,
+          1.5194024854281452e-05,
+          2.253898685466993e-07,
+          3.503964451923025e-09,
+          1.1121163545624313e-08,
+          2.2623425355305926e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9999780654907227
+      },
+      "mixup": {
+        "probabilities": [
+          0.0033061138819903135,
+          0.002314954763278365,
+          0.004828448407351971,
+          0.2931652069091797,
+          0.27001944184303284,
+          0.3841477334499359,
+          0.002896874211728573,
+          0.03541843593120575,
+          0.001548863248899579,
+          0.002353915013372898
+        ],
+        "predicted_class_id": 5,
+        "predicted_class_name": "dog",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.27001944184303284
+      }
+    },
+    {
+      "lambda": 0.51,
+      "normalized_input_sha256": "362dfd451d123d26805046095fb0542948261ef725449aec1bdf040b252fcd87",
+      "erm": {
+        "probabilities": [
+          6.500773253037551e-10,
+          5.138794634262922e-08,
+          3.607143403416835e-11,
+          6.342073902487755e-06,
+          0.9999855756759644,
+          7.744532922515646e-06,
+          2.255085007618618e-07,
+          2.6384661122591524e-09,
+          8.824031283438671e-09,
+          1.914871816666164e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9999855756759644
+      },
+      "mixup": {
+        "probabilities": [
+          0.0032228440977633,
+          0.002163967816159129,
+          0.00517607294023037,
+          0.3430611193180084,
+          0.3100202679634094,
+          0.29203322529792786,
+          0.002958250232040882,
+          0.037643466144800186,
+          0.0014128413749858737,
+          0.002307886490598321
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.3100202679634094
+      }
+    },
+    {
+      "lambda": 0.52,
+      "normalized_input_sha256": "0a5491ecd3492ad4d0ce20dff7fa887beef7f6059c42c50ffc06870c0c794b42",
+      "erm": {
+        "probabilities": [
+          4.973029765764636e-10,
+          3.8202450980406866e-08,
+          4.490622804165234e-11,
+          6.9283855737012345e-06,
+          0.9999885559082031,
+          4.214812634018017e-06,
+          2.2672712418625451e-07,
+          2.0817301216169426e-09,
+          7.426535830745706e-09,
+          1.7086650982989227e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9999885559082031
+      },
+      "mixup": {
+        "probabilities": [
+          0.0030875124502927065,
+          0.001975396415218711,
+          0.005414052400738001,
+          0.38481152057647705,
+          0.34636950492858887,
+          0.2130320519208908,
+          0.002968472894281149,
+          0.03888234123587608,
+          0.0012445327593013644,
+          0.002214532345533371
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.34636950492858887
+      }
+    },
+    {
+      "lambda": 0.53,
+      "normalized_input_sha256": "5c7ad913661a2935657d9aec5479ef37510675c7f79d4232658374317ee73f14",
+      "erm": {
+        "probabilities": [
+          4.103436757052492e-10,
+          3.032100082123179e-08,
+          6.412619740769898e-11,
+          7.689764061069582e-06,
+          0.9999895095825195,
+          2.4785404093563557e-06,
+          2.495090427601099e-07,
+          1.730107723751928e-09,
+          6.698747334610289e-09,
+          1.5926373553298845e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9999895095825195
+      },
+      "mixup": {
+        "probabilities": [
+          0.00297112506814301,
+          0.0018037274712696671,
+          0.005639704875648022,
+          0.4106435179710388,
+          0.3778320848941803,
+          0.1560472846031189,
+          0.003001582808792591,
+          0.038851574063301086,
+          0.0011102431453764439,
+          0.0020991188939660788
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.3778320848941803
+      }
+    },
+    {
+      "lambda": 0.54,
+      "normalized_input_sha256": "8ca9b25d7fae0a193d9a978be8863b8d2e1ef12025c6e6584ad428000945d0b7",
+      "erm": {
+        "probabilities": [
+          3.519450841871219e-10,
+          2.5130967529207737e-08,
+          9.589379290630973e-11,
+          8.101297680696007e-06,
+          0.9999901056289673,
+          1.543543248772039e-06,
+          2.900970059727115e-07,
+          1.4912734380700954e-09,
+          6.244970762736557e-09,
+          1.492408752135077e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9999901056289673
+      },
+      "mixup": {
+        "probabilities": [
+          0.0028678886592388153,
+          0.00164723617490381,
+          0.005935558583587408,
+          0.4295046925544739,
+          0.40261468291282654,
+          0.11318180710077286,
+          0.0030154380947351456,
+          0.03825629875063896,
+          0.0010088798590004444,
+          0.0019674943760037422
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.40261468291282654
+      }
+    },
+    {
+      "lambda": 0.55,
+      "normalized_input_sha256": "18e9458ba1d6b68ba7a9c5f3fdd266d259f77e3acf1649d14573f8d374c0b809",
+      "erm": {
+        "probabilities": [
+          3.12272485647469e-10,
+          2.111053909459315e-08,
+          1.5026870026080275e-10,
+          9.116802175412886e-06,
+          0.9999895095825195,
+          9.398465863341698e-07,
+          3.4727662523437175e-07,
+          1.3102001705789235e-09,
+          5.9561937604257764e-09,
+          1.424842466235532e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9999895095825195
+      },
+      "mixup": {
+        "probabilities": [
+          0.002800678601488471,
+          0.0015142837073653936,
+          0.006243651732802391,
+          0.4435890018939972,
+          0.42107829451560974,
+          0.08153274655342102,
+          0.003035362344235182,
+          0.03744294494390488,
+          0.000939250341616571,
+          0.0018237358890473843
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.42107829451560974
+      }
+    },
+    {
+      "lambda": 0.56,
+      "normalized_input_sha256": "b32978558a96f263c025fa0ab3b28a347dfaa5383d91c78cd0fc858075cb5a4f",
+      "erm": {
+        "probabilities": [
+          2.821181899204106e-10,
+          1.757989309680852e-08,
+          2.4173366086621684e-10,
+          1.021735806716606e-05,
+          0.9999886751174927,
+          6.022072511768783e-07,
+          4.252935354998044e-07,
+          1.1803814592425965e-09,
+          5.672561975700319e-09,
+          1.366962321114329e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9999886751174927
+      },
+      "mixup": {
+        "probabilities": [
+          0.002710839034989476,
+          0.001388728036545217,
+          0.006543423049151897,
+          0.45258408784866333,
+          0.4354642629623413,
+          0.058992329984903336,
+          0.003090656828135252,
+          0.03667927533388138,
+          0.0008681300678290427,
+          0.0016782493330538273
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.4354642629623413
+      }
+    },
+    {
+      "lambda": 0.57,
+      "normalized_input_sha256": "aa252913064b17b54d8a8ce91b4e5a71e446431008faf9e5a85879c905eb8ccd",
+      "erm": {
+        "probabilities": [
+          2.7260635415693457e-10,
+          1.5500104311172436e-08,
+          3.945709314834289e-10,
+          1.1451333193690516e-05,
+          0.9999874830245972,
+          4.284638919216377e-07,
+          5.410782364378974e-07,
+          1.0718310683444088e-09,
+          5.452351015122758e-09,
+          1.3432623902076557e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9999874830245972
+      },
+      "mixup": {
+        "probabilities": [
+          0.00256681302562356,
+          0.001270084292627871,
+          0.0068792239762842655,
+          0.45936477184295654,
+          0.44334661960601807,
+          0.04498804733157158,
+          0.0031223800033330917,
+          0.036136869341135025,
+          0.0007958606583997607,
+          0.0015293308533728123
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.44334661960601807
+      }
+    },
+    {
+      "lambda": 0.58,
+      "normalized_input_sha256": "6fcd4d65283753964c7e337f11e17c70003f311aebca905f894bba86eddfa6c7",
+      "erm": {
+        "probabilities": [
+          2.83370937825822e-10,
+          1.5124866692417527e-08,
+          7.302627391680971e-10,
+          1.4154529708321206e-05,
+          0.9999847412109375,
+          3.5002605613954074e-07,
+          7.463192446266476e-07,
+          1.0626982627215398e-09,
+          5.725476093232373e-09,
+          1.4362711020510233e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9999847412109375
+      },
+      "mixup": {
+        "probabilities": [
+          0.002442688914015889,
+          0.0011980700073763728,
+          0.007113391067832708,
+          0.4689200222492218,
+          0.44453704357147217,
+          0.034410201013088226,
+          0.003179295687004924,
+          0.036062631756067276,
+          0.0007412860868498683,
+          0.0013953534653410316
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.44453704357147217
+      }
+    },
+    {
+      "lambda": 0.59,
+      "normalized_input_sha256": "d464f87e32ea91ccd87f95e4c1b09ff73ee5ef748ab7a92a76d79b86cf01e4ec",
+      "erm": {
+        "probabilities": [
+          3.1684288526179216e-10,
+          1.5706881129062822e-08,
+          1.5541775644223321e-09,
+          1.8752254618448205e-05,
+          0.9999797344207764,
+          3.0995383326626325e-07,
+          1.131323074332613e-06,
+          1.1431428026398294e-09,
+          6.5490630696274366e-09,
+          1.6798257229666547e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9999797344207764
+      },
+      "mixup": {
+        "probabilities": [
+          0.002382628619670868,
+          0.0011545761954039335,
+          0.0072300024330616,
+          0.4779510200023651,
+          0.4424018859863281,
+          0.027529489248991013,
+          0.00329915271140635,
+          0.036077238619327545,
+          0.0006952710100449622,
+          0.0012787508312612772
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.4424018859863281
+      }
+    },
+    {
+      "lambda": 0.6,
+      "normalized_input_sha256": "432a1b179f56fb5f84d60c0b1a694b4e1189418a7730cd9aca2f6ffbc8f18c38",
+      "erm": {
+        "probabilities": [
+          3.956923955161784e-10,
+          1.8029474802006007e-08,
+          3.888363409032536e-09,
+          2.9327633455977775e-05,
+          0.999968409538269,
+          3.1885249995866616e-07,
+          1.8864029698306695e-06,
+          1.3492966743910983e-09,
+          8.282251329205792e-09,
+          2.201810733737375e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.999968409538269
+      },
+      "mixup": {
+        "probabilities": [
+          0.002343866042792797,
+          0.0011214728001505136,
+          0.007242897059768438,
+          0.4899102747440338,
+          0.43533679842948914,
+          0.022746024653315544,
+          0.00349037884734571,
+          0.035989679396152496,
+          0.0006519950111396611,
+          0.001166668371297419
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.43533679842948914
+      }
+    },
+    {
+      "lambda": 0.61,
+      "normalized_input_sha256": "7b072fb2683f1818cb0026094061c0401ef9cd7a6d5d133294e34e65b25e3010",
+      "erm": {
+        "probabilities": [
+          5.37615396645208e-10,
+          2.210094507404392e-08,
+          1.0635484493093372e-08,
+          4.959639045409858e-05,
+          0.9999465942382812,
+          3.5908783502236474e-07,
+          3.4325187243666733e-06,
+          1.709062669164041e-09,
+          1.1109132280751055e-08,
+          3.0297893083286453e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9999465942382812
+      },
+      "mixup": {
+        "probabilities": [
+          0.002361755119636655,
+          0.0010942997178062797,
+          0.007283183746039867,
+          0.5017359256744385,
+          0.42752620577812195,
+          0.019222239032387733,
+          0.0036616488359868526,
+          0.03543221578001976,
+          0.0006221155636012554,
+          0.0010604062117636204
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.42752620577812195
+      }
+    },
+    {
+      "lambda": 0.62,
+      "normalized_input_sha256": "0b42f531d19704f3d887934261c8135af0e7ae91ef25871fce49397cb32889e2",
+      "erm": {
+        "probabilities": [
+          8.325860001434648e-10,
+          3.1183027715542266e-08,
+          3.3087459883063275e-08,
+          0.00010256178211420774,
+          0.9998893737792969,
+          4.774293529408169e-07,
+          7.502846074203262e-06,
+          2.5204218712104876e-09,
+          1.724295550786792e-08,
+          4.790105201379902e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9998893737792969
+      },
+      "mixup": {
+        "probabilities": [
+          0.002376918913796544,
+          0.0010667580645531416,
+          0.007313913200050592,
+          0.5100952982902527,
+          0.42270898818969727,
+          0.0160178504884243,
+          0.003785013221204281,
+          0.035071611404418945,
+          0.0005934105720371008,
+          0.0009702512761577964
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.42270898818969727
+      }
+    },
+    {
+      "lambda": 0.63,
+      "normalized_input_sha256": "2f5bf5e7c99b86c78f81ce29b356a591e4614803389775af6f1ccd2442fbd782",
+      "erm": {
+        "probabilities": [
+          1.373037017415868e-09,
+          4.6947700838018136e-08,
+          1.0070052525179563e-07,
+          0.00022981647634878755,
+          0.9997517466545105,
+          6.695334491269023e-07,
+          1.7705597201711498e-05,
+          4.0311336491072325e-09,
+          2.8799227891340706e-08,
+          8.074151125470053e-09
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9997517466545105
+      },
+      "mixup": {
+        "probabilities": [
+          0.002358672907575965,
+          0.0010480452328920364,
+          0.007536428980529308,
+          0.5155202150344849,
+          0.4197055697441101,
+          0.013787111267447472,
+          0.0038148858584463596,
+          0.034754183143377304,
+          0.0005734150763601065,
+          0.0009015404502861202
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.4197055697441101
+      }
+    },
+    {
+      "lambda": 0.64,
+      "normalized_input_sha256": "cd3ef0883b10f5c65977613e7ffbb3321af6a2aefe5b97cf3eeef384a5077550",
+      "erm": {
+        "probabilities": [
+          2.4156243672024402e-09,
+          7.661162015892842e-08,
+          3.2690880402697076e-07,
+          0.0005574444076046348,
+          0.9993962049484253,
+          1.0144044608750846e-06,
+          4.496609471971169e-05,
+          6.956577980332668e-09,
+          5.191331808873656e-08,
+          1.4674388815194561e-08
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9993962049484253
+      },
+      "mixup": {
+        "probabilities": [
+          0.0023604705929756165,
+          0.0010519031202420592,
+          0.008113054558634758,
+          0.5226445198059082,
+          0.4134623408317566,
+          0.012422476895153522,
+          0.003905181074514985,
+          0.034625280648469925,
+          0.0005678673624061048,
+          0.000846889684908092
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.4134623408317566
+      }
+    },
+    {
+      "lambda": 0.65,
+      "normalized_input_sha256": "056996b9f4e3674b01ce59f83b904398d4466b9352cbd6d1291eb8681ff184ee",
+      "erm": {
+        "probabilities": [
+          4.686689702992908e-09,
+          1.368120194911171e-07,
+          1.2703395668722806e-06,
+          0.0014892523176968098,
+          0.9983780384063721,
+          1.8376259731667233e-06,
+          0.00012924357724841684,
+          1.374431946032928e-08,
+          1.1159446700048647e-07,
+          3.0333637823787285e-08
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9983780384063721
+      },
+      "mixup": {
+        "probabilities": [
+          0.002369949361309409,
+          0.001077114138752222,
+          0.00882930401712656,
+          0.5320135354995728,
+          0.40450718998908997,
+          0.011642408557236195,
+          0.0040595741011202335,
+          0.03411167487502098,
+          0.0005783585365861654,
+          0.0008108814363367856
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.40450718998908997
+      }
+    },
+    {
+      "lambda": 0.66,
+      "normalized_input_sha256": "7792709c0fdc842c0eab7f6099144fee261444507881bfbaef1d6821d9f63178",
+      "erm": {
+        "probabilities": [
+          9.327482786147812e-09,
+          2.520928319427185e-07,
+          4.320163952797884e-06,
+          0.004065762273967266,
+          0.9955453872680664,
+          3.359283027748461e-06,
+          0.00038051308365538716,
+          2.8073049662680205e-08,
+          2.4012530275285826e-07,
+          6.307335809196957e-08
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9955453872680664
+      },
+      "mixup": {
+        "probabilities": [
+          0.002340210136026144,
+          0.001109253498725593,
+          0.009493878111243248,
+          0.5422131419181824,
+          0.3949334919452667,
+          0.01114968303591013,
+          0.004248579498380423,
+          0.0331355445086956,
+          0.0005930282059125602,
+          0.0007831328548491001
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.3949334919452667
+      }
+    },
+    {
+      "lambda": 0.67,
+      "normalized_input_sha256": "1c87174e9a8be3a3eb769d3b499395151d1fc2442f8b464949c6ca02ef79ca74",
+      "erm": {
+        "probabilities": [
+          1.903375945744301e-08,
+          4.847346986025514e-07,
+          1.418104329786729e-05,
+          0.012060055509209633,
+          0.9867902398109436,
+          6.441101049858844e-06,
+          0.001127782859839499,
+          5.869590680163128e-08,
+          5.272455041449575e-07,
+          1.3330206627415464e-07
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9867902398109436
+      },
+      "mixup": {
+        "probabilities": [
+          0.0023326079826802015,
+          0.0012003188021481037,
+          0.009899638593196869,
+          0.5557207465171814,
+          0.3809691369533539,
+          0.010766420513391495,
+          0.004521544557064772,
+          0.0331655815243721,
+          0.0006284493720158935,
+          0.0007955640903674066
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.3809691369533539
+      }
+    },
+    {
+      "lambda": 0.68,
+      "normalized_input_sha256": "349bec28f1ba375296a4319a0b514eb5a88b5889104ea83f954f240807023f06",
+      "erm": {
+        "probabilities": [
+          4.035674905367159e-08,
+          9.82150709205598e-07,
+          4.8814563342602924e-05,
+          0.04052092880010605,
+          0.9559534192085266,
+          1.3108900020597503e-05,
+          0.003461116226390004,
+          1.278295229667492e-07,
+          1.1808759836640093e-06,
+          2.928453284312127e-07
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.9559534192085266
+      },
+      "mixup": {
+        "probabilities": [
+          0.002390920650213957,
+          0.001352780731394887,
+          0.010372902266681194,
+          0.5731999278068542,
+          0.36212748289108276,
+          0.01062440313398838,
+          0.004919080995023251,
+          0.033474527299404144,
+          0.0006894393009133637,
+          0.0008485333528369665
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.36212748289108276
+      }
+    },
+    {
+      "lambda": 0.69,
+      "normalized_input_sha256": "9d98996cd5fb8ed46e916d35967c24fda747597d63f6881482f633a07f57cdde",
+      "erm": {
+        "probabilities": [
+          8.604092727182433e-08,
+          2.0566669718391495e-06,
+          0.0001728285278659314,
+          0.15163934230804443,
+          0.8376737236976624,
+          2.7722353479475714e-05,
+          0.01048060692846775,
+          2.8705017030006275e-07,
+          2.752150521700969e-06,
+          6.67487995542615e-07
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.8376737236976624
+      },
+      "mixup": {
+        "probabilities": [
+          0.002472965745255351,
+          0.0015669302083551884,
+          0.011309552937746048,
+          0.5970030426979065,
+          0.33612319827079773,
+          0.010700015351176262,
+          0.005376245826482773,
+          0.03374918922781944,
+          0.0007764882175251842,
+          0.0009223694796673954
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.33612319827079773
+      }
+    },
+    {
+      "lambda": 0.7,
+      "normalized_input_sha256": "3874db069c83b1942c7784144b7769322a20ed7e366300348b74f05369ff7472",
+      "erm": {
+        "probabilities": [
+          1.40211326993267e-07,
+          3.4101165056199534e-06,
+          0.0004511187435127795,
+          0.4428912103176117,
+          0.5316007733345032,
+          4.9094276619143784e-05,
+          0.024997606873512268,
+          4.786129466083366e-07,
+          5.000814780942164e-06,
+          1.2073637662979309e-06
+        ],
+        "predicted_class_id": 4,
+        "predicted_class_name": "deer",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.5316007733345032
+      },
+      "mixup": {
+        "probabilities": [
+          0.002567591378465295,
+          0.0018481042934581637,
+          0.012538379989564419,
+          0.6254260540008545,
+          0.3049021363258362,
+          0.010867418721318245,
+          0.00591089716181159,
+          0.034033846110105515,
+          0.0008896380313672125,
+          0.0010160261299461126
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.3049021363258362
+      }
+    },
+    {
+      "lambda": 0.71,
+      "normalized_input_sha256": "92f5e028c9eb9922365d2a3ee612757329fffb063e897fdb2b1f7f5c51a0d0d6",
+      "erm": {
+        "probabilities": [
+          1.2658504999762954e-07,
+          3.199018237864948e-06,
+          0.0006450391374528408,
+          0.7984127402305603,
+          0.167538121342659,
+          4.828225064557046e-05,
+          0.033345941454172134,
+          4.255703061062377e-07,
+          4.956626980856527e-06,
+          1.2018018651360762e-06
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.167538121342659
+      },
+      "mixup": {
+        "probabilities": [
+          0.0026896819472312927,
+          0.0021884222514927387,
+          0.013775280676782131,
+          0.6544182300567627,
+          0.2727188169956207,
+          0.011168022640049458,
+          0.006629337556660175,
+          0.034246381372213364,
+          0.001023698365315795,
+          0.0011421525850892067
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.2727188169956207
+      }
+    },
+    {
+      "lambda": 0.72,
+      "normalized_input_sha256": "956b1b51f6153a124c45dbf9f4934dfa5a6dad415b14381a8f4d1974a7731da4",
+      "erm": {
+        "probabilities": [
+          7.518627853642101e-08,
+          1.9704855276359012e-06,
+          0.0006281348178163171,
+          0.938109815120697,
+          0.03243071958422661,
+          3.246026608394459e-05,
+          0.02879256196320057,
+          2.5141403625639214e-07,
+          3.2735097192926332e-06,
+          7.768062459945213e-07
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.03243071958422661
+      },
+      "mixup": {
+        "probabilities": [
+          0.00288114370778203,
+          0.002569786040112376,
+          0.01517015416175127,
+          0.6850345730781555,
+          0.2369818389415741,
+          0.011527097783982754,
+          0.007429192308336496,
+          0.03588790446519852,
+          0.0012117724400013685,
+          0.0013065425446256995
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.2369818389415741
+      }
+    },
+    {
+      "lambda": 0.73,
+      "normalized_input_sha256": "d15363228686f14d80fc08babbfa816955fb088a81015e1950cf42556d6cd15c",
+      "erm": {
+        "probabilities": [
+          3.9678308638713133e-08,
+          1.088158796846983e-06,
+          0.0005017191870138049,
+          0.9724852442741394,
+          0.005569062661379576,
+          2.035081161011476e-05,
+          0.021420031785964966,
+          1.2491773304645903e-07,
+          1.836034243751783e-06,
+          4.365994925592531e-07
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.021420031785964966
+      },
+      "mixup": {
+        "probabilities": [
+          0.003079324262216687,
+          0.0030101845040917397,
+          0.016631942242383957,
+          0.7124114632606506,
+          0.20418407022953033,
+          0.011867682449519634,
+          0.008278691209852695,
+          0.0375390499830246,
+          0.0014678739244118333,
+          0.0015297441277652979
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.20418407022953033
+      }
+    },
+    {
+      "lambda": 0.74,
+      "normalized_input_sha256": "1491deab7d8041563e39a599d6a81f90dcecb0279fbac3c96acfd5732e1b6e57",
+      "erm": {
+        "probabilities": [
+          2.1129354266236078e-08,
+          6.105897227826063e-07,
+          0.00036229536635801196,
+          0.9823554158210754,
+          0.0009664329700171947,
+          1.3381370081333444e-05,
+          0.01630033180117607,
+          6.081242531763564e-08,
+          1.0461884585311054e-06,
+          2.4751048499638273e-07
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.01630033180117607
+      },
+      "mixup": {
+        "probabilities": [
+          0.003287744941189885,
+          0.0035215369425714016,
+          0.0180013719946146,
+          0.7374333739280701,
+          0.17403528094291687,
+          0.012305380776524544,
+          0.009102613665163517,
+          0.03874826431274414,
+          0.0017633612733334303,
+          0.001801109523512423
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.17403528094291687
+      }
+    },
+    {
+      "lambda": 0.75,
+      "normalized_input_sha256": "1eddeac4be8020bcc2d863e55764f0547ff32cf3308e087c375eba4eced48a1f",
+      "erm": {
+        "probabilities": [
+          1.117967052266522e-08,
+          3.3957928735617315e-07,
+          0.0002363571838941425,
+          0.987174928188324,
+          0.00015738102956674993,
+          8.795430403552018e-06,
+          0.01242147944867611,
+          2.8433301935137933e-08,
+          5.775821705356066e-07,
+          1.3784875818600995e-07
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.01242147944867611
+      },
+      "mixup": {
+        "probabilities": [
+          0.003509413916617632,
+          0.004064976237714291,
+          0.019221436232328415,
+          0.7585324645042419,
+          0.1481846123933792,
+          0.012924505397677422,
+          0.010058721527457237,
+          0.03933441638946533,
+          0.0020909812301397324,
+          0.002078520366922021
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.1481846123933792
+      }
+    },
+    {
+      "lambda": 0.76,
+      "normalized_input_sha256": "6383c58578d55842fe1402e74b92a6cccdc51fc3cd3728d8b769913d7acdf2be",
+      "erm": {
+        "probabilities": [
+          6.094960092184465e-09,
+          1.9197274525595276e-07,
+          0.00013753479288425297,
+          0.9908339381217957,
+          2.8475444196374156e-05,
+          5.998914275551215e-06,
+          0.00899345614016056,
+          1.3117603891998897e-08,
+          3.1123275334721257e-07,
+          7.743192043108138e-08
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.00899345614016056
+      },
+      "mixup": {
+        "probabilities": [
+          0.003708490403369069,
+          0.004747464787214994,
+          0.020749783143401146,
+          0.7742618322372437,
+          0.12735232710838318,
+          0.013735595159232616,
+          0.01100402232259512,
+          0.039618201553821564,
+          0.0024079822469502687,
+          0.0024143150076270103
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.12735232710838318
+      }
+    },
+    {
+      "lambda": 0.77,
+      "normalized_input_sha256": "31cb754f7a50fbe436972db70090d8a60528f4929e4f18884cc0bf1c5a98dd05",
+      "erm": {
+        "probabilities": [
+          3.3522227216309375e-09,
+          1.086238725633848e-07,
+          7.368166552623734e-05,
+          0.9937435984611511,
+          5.124349172547227e-06,
+          3.995984570792643e-06,
+          0.006173351313918829,
+          5.570398808885102e-09,
+          1.5898407923486957e-07,
+          4.175731760369672e-08
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.006173351313918829
+      },
+      "mixup": {
+        "probabilities": [
+          0.003963257186114788,
+          0.0055633122101426125,
+          0.022400664165616035,
+          0.7861567735671997,
+          0.10866529494524002,
+          0.014893261715769768,
+          0.01234150119125843,
+          0.04036539047956467,
+          0.0028017128352075815,
+          0.0028488188982009888
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.10866529494524002
+      }
+    },
+    {
+      "lambda": 0.78,
+      "normalized_input_sha256": "61b7ffd7cd7bef887e5d17c3f05bfd078d7c66e9f41b8993b97b8c89333a5721",
+      "erm": {
+        "probabilities": [
+          1.951629968743873e-09,
+          6.445491607109943e-08,
+          3.906990241375752e-05,
+          0.9959652423858643,
+          1.0121317473021918e-06,
+          3.0166947908583097e-06,
+          0.003991527017205954,
+          2.417961830758486e-09,
+          8.106568571975004e-08,
+          2.3542238380969138e-08
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.003991527017205954
+      },
+      "mixup": {
+        "probabilities": [
+          0.004190994426608086,
+          0.006252187304198742,
+          0.023775100708007812,
+          0.795610249042511,
+          0.09306549280881882,
+          0.016132982447743416,
+          0.01370059885084629,
+          0.0408286489546299,
+          0.0031308941543102264,
+          0.003312803339213133
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.09306549280881882
+      }
+    },
+    {
+      "lambda": 0.79,
+      "normalized_input_sha256": "329db23be306c467491ee05cac391487a036a39ac7b063b4e86b0dc2116270d4",
+      "erm": {
+        "probabilities": [
+          1.3323631087303056e-09,
+          4.50528254702931e-08,
+          2.1970769012114033e-05,
+          0.9972134232521057,
+          2.863635018002242e-07,
+          2.75976890407037e-06,
+          0.0027614396531134844,
+          1.2502839874528604e-09,
+          4.774300421672706e-08,
+          1.560873386097228e-08
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.0027614396531134844
+      },
+      "mixup": {
+        "probabilities": [
+          0.004384443163871765,
+          0.006884795613586903,
+          0.025262944400310516,
+          0.803800106048584,
+          0.0789131224155426,
+          0.01751033216714859,
+          0.014984301291406155,
+          0.04102254658937454,
+          0.003407988930121064,
+          0.0038294584956020117
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.0789131224155426
+      }
+    },
+    {
+      "lambda": 0.8,
+      "normalized_input_sha256": "9fc4a4ba4b155b6ea7bf16abf531c9248e2efaa55c8b567de16140b35c172515",
+      "erm": {
+        "probabilities": [
+          9.612524110025333e-10,
+          3.12608818830995e-08,
+          1.1354462913004681e-05,
+          0.9982399940490723,
+          8.76974084462745e-08,
+          2.634884594954201e-06,
+          0.0017458803486078978,
+          6.184261991393214e-10,
+          2.6702462463390475e-08,
+          1.0035774877792392e-08
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.0017458803486078978
+      },
+      "mixup": {
+        "probabilities": [
+          0.004535892512649298,
+          0.0074378871358931065,
+          0.026525268331170082,
+          0.8095411658287048,
+          0.06850738823413849,
+          0.018867140635848045,
+          0.01634480245411396,
+          0.0402044951915741,
+          0.003686365205794573,
+          0.004349673166871071
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.06850738823413849
+      }
+    },
+    {
+      "lambda": 0.81,
+      "normalized_input_sha256": "1bcbc778e370f3a805bc8c011741203ca0e2f47e0a519f12621a35906255aa83",
+      "erm": {
+        "probabilities": [
+          6.764386273339085e-10,
+          2.172811264244956e-08,
+          5.895767571928445e-06,
+          0.9989535808563232,
+          2.681375654844942e-08,
+          2.450683723509428e-06,
+          0.0010379626182839274,
+          2.944833543683245e-10,
+          1.4159938999114274e-08,
+          6.31823837693446e-09
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.0010379626182839274
+      },
+      "mixup": {
+        "probabilities": [
+          0.004472598899155855,
+          0.007302201818674803,
+          0.02760845236480236,
+          0.8132808208465576,
+          0.062218062579631805,
+          0.020178765058517456,
+          0.017541026696562767,
+          0.03903231397271156,
+          0.0037310579791665077,
+          0.0046347277238965034
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.062218062579631805
+      }
+    },
+    {
+      "lambda": 0.82,
+      "normalized_input_sha256": "1a821c945e83d498017fe6bc37ee052fdda734090170851a06eed7c8de42db45",
+      "erm": {
+        "probabilities": [
+          4.6286618982094296e-10,
+          1.5358047278368758e-08,
+          2.676726580830291e-06,
+          0.9994170665740967,
+          8.840419951638978e-09,
+          2.3423410766554298e-06,
+          0.000577832106500864,
+          1.3356939165820592e-10,
+          7.465581042254144e-09,
+          4.0768344256036926e-09
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.000577832106500864
+      },
+      "mixup": {
+        "probabilities": [
+          0.0043021938763558865,
+          0.00691316369920969,
+          0.02746254950761795,
+          0.8162727952003479,
+          0.058914974331855774,
+          0.02161579206585884,
+          0.018283167853951454,
+          0.03769432753324509,
+          0.0037327290046960115,
+          0.0048082927241921425
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.058914974331855774
+      }
+    },
+    {
+      "lambda": 0.83,
+      "normalized_input_sha256": "baa9ec1d5e40214c82169acb9671ea9fa08ef699828284435c697a034416b962",
+      "erm": {
+        "probabilities": [
+          3.1925576071678563e-10,
+          1.1581717807018777e-08,
+          1.1940122703890665e-06,
+          0.9996929168701172,
+          3.770863177265937e-09,
+          2.4530729660909856e-06,
+          0.00030334683833643794,
+          6.789832585063493e-11,
+          4.068970493875668e-09,
+          2.793483888652304e-09
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.00030334683833643794
+      },
+      "mixup": {
+        "probabilities": [
+          0.00404471205547452,
+          0.00627746619284153,
+          0.026804350316524506,
+          0.819675862789154,
+          0.05631956830620766,
+          0.02357298508286476,
+          0.018816731870174408,
+          0.03618170693516731,
+          0.0035376057494431734,
+          0.004768929444253445
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.05631956830620766
+      }
+    },
+    {
+      "lambda": 0.84,
+      "normalized_input_sha256": "d3c51076e56232350d4bce202bfdb41d46af69ec4ce0ea8a093113ad030348fa",
+      "erm": {
+        "probabilities": [
+          2.1918958315048087e-10,
+          8.579765342631163e-09,
+          4.929769943373685e-07,
+          0.9998388290405273,
+          1.700872775955986e-09,
+          2.4664818738528993e-06,
+          0.0001581972319399938,
+          3.6607415015987854e-11,
+          2.213520922111911e-09,
+          1.9846151388946964e-09
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.0001581972319399938
+      },
+      "mixup": {
+        "probabilities": [
+          0.003669682890176773,
+          0.0054716430604457855,
+          0.026061194017529488,
+          0.8236967921257019,
+          0.05438195541501045,
+          0.025455394759774208,
+          0.01917852833867073,
+          0.03439578413963318,
+          0.003158038482069969,
+          0.004530974198132753
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.05438195541501045
+      }
+    },
+    {
+      "lambda": 0.85,
+      "normalized_input_sha256": "ef996899517201aa2e0c154f3506910d37cb1ba9e211808377d03863175ac901",
+      "erm": {
+        "probabilities": [
+          1.4454475116831844e-10,
+          6.655329620741668e-09,
+          1.873343080660561e-07,
+          0.9999204874038696,
+          7.96050725337949e-10,
+          2.742287279033917e-06,
+          7.65660879551433e-05,
+          2.0035532261042377e-11,
+          1.2329569587521405e-09,
+          1.4752227217584846e-09
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 7.65660879551433e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.003223286708816886,
+          0.004501418676227331,
+          0.024994194507598877,
+          0.8279984593391418,
+          0.052781298756599426,
+          0.027515646070241928,
+          0.019785486161708832,
+          0.032488539814949036,
+          0.002630552975460887,
+          0.0040810564532876015
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.052781298756599426
+      }
+    },
+    {
+      "lambda": 0.86,
+      "normalized_input_sha256": "0b3eb2d2e76019fdee815da4a2bac42fd6a8bacd376b0e89d8b7494f9cfb949e",
+      "erm": {
+        "probabilities": [
+          9.67102994908764e-11,
+          5.459714902400492e-09,
+          7.68529275774199e-08,
+          0.9999600648880005,
+          4.283652876857502e-10,
+          3.044339564439724e-06,
+          3.672897946671583e-05,
+          1.1515641738790716e-11,
+          7.368400889440352e-10,
+          1.1350058670700491e-09
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 3.672897946671583e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.002786169294267893,
+          0.0035253972746431828,
+          0.02345644310116768,
+          0.8341901898384094,
+          0.050739288330078125,
+          0.029741797596216202,
+          0.020233014598488808,
+          0.029668591916561127,
+          0.002124276477843523,
+          0.003534862305969
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.050739288330078125
+      }
+    },
+    {
+      "lambda": 0.87,
+      "normalized_input_sha256": "26b8adc39bcb184397858aaf23c6990c1d4b28e033daf171120ac2b9ff1f21f2",
+      "erm": {
+        "probabilities": [
+          6.291626941656858e-11,
+          4.5461514552869176e-09,
+          3.081900956658501e-08,
+          0.9999804496765137,
+          2.5914489998335455e-10,
+          2.9318184715521056e-06,
+          1.6597357898717746e-05,
+          6.8066437902691845e-12,
+          4.3056608278746467e-10,
+          8.528062700463579e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 1.6597357898717746e-05
+      },
+      "mixup": {
+        "probabilities": [
+          0.0024375205393880606,
+          0.002787657082080841,
+          0.02220872975885868,
+          0.8413946628570557,
+          0.048091821372509,
+          0.03164731711149216,
+          0.020025024190545082,
+          0.026601912453770638,
+          0.0017152847722172737,
+          0.0030900456476956606
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.048091821372509
+      }
+    },
+    {
+      "lambda": 0.88,
+      "normalized_input_sha256": "dea11df4c32c255aba93aeacea1a4b346c1f159a17908a820067565ce5d2de78",
+      "erm": {
+        "probabilities": [
+          4.3345282224604986e-11,
+          4.0545025115079625e-09,
+          1.3727249559281063e-08,
+          0.99998939037323,
+          1.7105439287234958e-10,
+          2.8592128273885464e-06,
+          7.737844498478808e-06,
+          4.309120768541952e-12,
+          2.685074662611697e-10,
+          6.866119339754562e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 7.737844498478808e-06
+      },
+      "mixup": {
+        "probabilities": [
+          0.0021399131510406733,
+          0.0021710863802582026,
+          0.021139243617653847,
+          0.8493843078613281,
+          0.044793546199798584,
+          0.033646777272224426,
+          0.019935384392738342,
+          0.022726036608219147,
+          0.0013805089984089136,
+          0.0026831976138055325
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.044793546199798584
+      }
+    },
+    {
+      "lambda": 0.89,
+      "normalized_input_sha256": "8f52da6304a9ae5293ef4c940d8beb931824b86009806521e046fb867ad01249",
+      "erm": {
+        "probabilities": [
+          3.287073044311306e-11,
+          3.8821239556341425e-09,
+          6.9869492413943135e-09,
+          0.999993085861206,
+          1.2229181556300261e-10,
+          2.913031494244933e-06,
+          4.026779151899973e-06,
+          2.846677104109685e-12,
+          1.843565300418959e-10,
+          5.820301463010935e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 4.026779151899973e-06
+      },
+      "mixup": {
+        "probabilities": [
+          0.0018756929785013199,
+          0.0017407041741535068,
+          0.020206158980727196,
+          0.8566531538963318,
+          0.04173401743173599,
+          0.035448841750621796,
+          0.02025863341987133,
+          0.01868143118917942,
+          0.001079976325854659,
+          0.0023213771637529135
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.04173401743173599
+      }
+    },
+    {
+      "lambda": 0.9,
+      "normalized_input_sha256": "b1176305ac88da975d408753a0f3eaf20560c4092fafda1a4a481b5d218bc6b5",
+      "erm": {
+        "probabilities": [
+          2.593853430654658e-11,
+          3.78036357773226e-09,
+          3.598974007701372e-09,
+          0.9999946355819702,
+          9.476563977983687e-11,
+          3.0530543426721124e-06,
+          2.2687831915391143e-06,
+          1.9498441489879115e-12,
+          1.292203150038418e-10,
+          5.17490439388979e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 2.2687831915391143e-06
+      },
+      "mixup": {
+        "probabilities": [
+          0.0016672160709276795,
+          0.0014311026316136122,
+          0.01904967613518238,
+          0.8633971810340881,
+          0.038474224507808685,
+          0.03718416020274162,
+          0.020527586340904236,
+          0.015322012826800346,
+          0.0008655695128254592,
+          0.0020813148003071547
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.038474224507808685
+      }
+    },
+    {
+      "lambda": 0.91,
+      "normalized_input_sha256": "235ab7218e4ee79dfc28300973b1c96460098d4ab2ef0915b0d008a3adfe48b0",
+      "erm": {
+        "probabilities": [
+          2.1583531836788517e-11,
+          3.759169864281375e-09,
+          1.9863004574460774e-09,
+          0.9999953508377075,
+          7.770067922407975e-11,
+          3.3120425086963223e-06,
+          1.3389020523391082e-06,
+          1.426496507722641e-12,
+          9.343432971764543e-11,
+          4.804638353839152e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 1.3389020523391082e-06
+      },
+      "mixup": {
+        "probabilities": [
+          0.0014809101121500134,
+          0.0011674065608531237,
+          0.018051551654934883,
+          0.8690020442008972,
+          0.03546060249209404,
+          0.03900906443595886,
+          0.02074732631444931,
+          0.012522517703473568,
+          0.0006859142449684441,
+          0.0018725573318079114
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.03546060249209404
+      }
+    },
+    {
+      "lambda": 0.92,
+      "normalized_input_sha256": "7156d45780e91b36c16c0bb8e82c89d81114babfc35c1342879034d1178a1854",
+      "erm": {
+        "probabilities": [
+          1.8827255726661107e-11,
+          3.8733984908390084e-09,
+          1.1785538100994586e-09,
+          0.9999955892562866,
+          6.815818742733626e-11,
+          3.526562977640424e-06,
+          8.380035865229729e-07,
+          1.0847663912960659e-12,
+          6.932904250689376e-11,
+          4.676559139937808e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 8.380035865229729e-07
+      },
+      "mixup": {
+        "probabilities": [
+          0.001343176350928843,
+          0.0009958520531654358,
+          0.017174584791064262,
+          0.8734699487686157,
+          0.03271942958235741,
+          0.04025217890739441,
+          0.021430863067507744,
+          0.010340859182178974,
+          0.0005710467230528593,
+          0.0017020583618432283
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.03271942958235741
+      }
+    },
+    {
+      "lambda": 0.93,
+      "normalized_input_sha256": "924ce386b08f8df3420418eb4e09fe6299c23b2510c9af79a2c4a2a586a0afd0",
+      "erm": {
+        "probabilities": [
+          1.705855595668382e-11,
+          4.11084366547243e-09,
+          8.143916097047565e-10,
+          0.9999957084655762,
+          5.940839487017513e-11,
+          3.7258944303175667e-06,
+          5.495312507264316e-07,
+          8.460747835843663e-13,
+          5.3998357868456637e-11,
+          4.5722889363553065e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 5.495312507264316e-07
+      },
+      "mixup": {
+        "probabilities": [
+          0.0012239981442689896,
+          0.0008769420674070716,
+          0.016090059652924538,
+          0.8777759671211243,
+          0.029798846691846848,
+          0.04128758981823921,
+          0.02227644808590412,
+          0.008652850054204464,
+          0.0004801279283128679,
+          0.0015371934277936816
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.029798846691846848
+      }
+    },
+    {
+      "lambda": 0.94,
+      "normalized_input_sha256": "0b0e81cdb7fd6eebfcf24e95f4c4f4569c30a202079a50c14ea4bafed44184cd",
+      "erm": {
+        "probabilities": [
+          1.547235776999667e-11,
+          4.210161108630928e-09,
+          6.045930978082481e-10,
+          0.9999959468841553,
+          4.964231803405994e-11,
+          3.666934617285733e-06,
+          3.591617314668838e-07,
+          6.541328351379605e-13,
+          4.199898762102805e-11,
+          4.320560020865116e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 3.591617314668838e-07
+      },
+      "mixup": {
+        "probabilities": [
+          0.00109829509165138,
+          0.0007561524398624897,
+          0.015099702402949333,
+          0.8821962475776672,
+          0.02680709958076477,
+          0.042098164558410645,
+          0.02281288057565689,
+          0.007348129525780678,
+          0.0004074109310749918,
+          0.0013760122237727046
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.02680709958076477
+      }
+    },
+    {
+      "lambda": 0.95,
+      "normalized_input_sha256": "449b47a3125a256ec18a48c736ad5edbc1a2b534337e9e7bed54a6442df897d4",
+      "erm": {
+        "probabilities": [
+          1.4591350697146233e-11,
+          4.454294710853901e-09,
+          5.288574023154524e-10,
+          0.9999959468841553,
+          3.95365094829625e-11,
+          3.8019845760572935e-06,
+          2.591641816707124e-07,
+          5.490665430998853e-13,
+          3.499835490861081e-11,
+          4.1217007584748444e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 2.591641816707124e-07
+      },
+      "mixup": {
+        "probabilities": [
+          0.000941830629017204,
+          0.0006579334731213748,
+          0.0141195273026824,
+          0.8862446546554565,
+          0.023579800501465797,
+          0.043599966913461685,
+          0.022972535341978073,
+          0.006316757295280695,
+          0.0003303616540506482,
+          0.0012366282753646374
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 4,
+        "highest_unrelated_class_name": "deer",
+        "highest_unrelated_probability": 0.023579800501465797
+      }
+    },
+    {
+      "lambda": 0.96,
+      "normalized_input_sha256": "ae658c19ffb88352fe029dacd391848818a52b4c72d3df97d3e3ce4d945c0795",
+      "erm": {
+        "probabilities": [
+          1.417476639536952e-11,
+          4.965247324406619e-09,
+          5.12425601950639e-10,
+          0.9999954700469971,
+          3.063505005229672e-11,
+          4.304465164750582e-06,
+          1.9733599287974357e-07,
+          4.838917352749383e-13,
+          3.0787643268137543e-11,
+          3.9607608859348886e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 1.9733599287974357e-07
+      },
+      "mixup": {
+        "probabilities": [
+          0.0008028812590055168,
+          0.0005813355091959238,
+          0.013302264735102654,
+          0.8899592161178589,
+          0.020878590643405914,
+          0.044739026576280594,
+          0.022828735411167145,
+          0.005546986125409603,
+          0.0002658848534338176,
+          0.001095009851269424
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.022828735411167145
+      }
+    },
+    {
+      "lambda": 0.97,
+      "normalized_input_sha256": "67ecd562fa0616afd24164835c82fbfb86398832a800ba0974ff744a217ac276",
+      "erm": {
+        "probabilities": [
+          1.4617682064788085e-11,
+          5.80800385563407e-09,
+          5.623683740907381e-10,
+          0.9999946355819702,
+          2.615404247341413e-11,
+          5.224781489232555e-06,
+          1.679312759961249e-07,
+          4.669968838716398e-13,
+          2.979346283571438e-11,
+          3.958786354285593e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 1.679312759961249e-07
+      },
+      "mixup": {
+        "probabilities": [
+          0.0007245749584399164,
+          0.0005657511646859348,
+          0.012419931590557098,
+          0.8932135701179504,
+          0.019104203209280968,
+          0.045070189982652664,
+          0.02257155254483223,
+          0.005112342536449432,
+          0.00022922659991309047,
+          0.0009886081097647548
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.02257155254483223
+      }
+    },
+    {
+      "lambda": 0.98,
+      "normalized_input_sha256": "46e8237f02fd79c4851a1ef5fad63e067f83158ce5c363fde3172ac79271d030",
+      "erm": {
+        "probabilities": [
+          1.6587398121714614e-11,
+          7.33076799264154e-09,
+          6.91264601115904e-10,
+          0.9999927282333374,
+          2.542694180207583e-11,
+          7.1763306550565176e-06,
+          1.613512097264902e-07,
+          5.036551145760904e-13,
+          3.278756779967473e-11,
+          4.2630407537380677e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 1.613512097264902e-07
+      },
+      "mixup": {
+        "probabilities": [
+          0.0006526503711938858,
+          0.000577393511775881,
+          0.01155930757522583,
+          0.8958693742752075,
+          0.017843779176473618,
+          0.04467775300145149,
+          0.022822454571723938,
+          0.004877976141870022,
+          0.00021202808420639485,
+          0.0009072765242308378
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.022822454571723938
+      }
+    },
+    {
+      "lambda": 0.99,
+      "normalized_input_sha256": "94b573c8f3ce4c8a3ffcb4d924027cd9dc20452806622b73029fa3dbd8a7125b",
+      "erm": {
+        "probabilities": [
+          2.0309314993638417e-11,
+          9.792115562845538e-09,
+          9.663456701503037e-10,
+          0.9999887943267822,
+          2.6880796200057233e-11,
+          1.093493847292848e-05,
+          1.808861327390332e-07,
+          5.833804034467704e-13,
+          4.031508807345041e-11,
+          4.939443853935188e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 1.808861327390332e-07
+      },
+      "mixup": {
+        "probabilities": [
+          0.0005662282346747816,
+          0.0005488341557793319,
+          0.010751720517873764,
+          0.8992879390716553,
+          0.01692000776529312,
+          0.043605346232652664,
+          0.022571008652448654,
+          0.004771535750478506,
+          0.00018058517889585346,
+          0.000796906475443393
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.022571008652448654
+      }
+    },
+    {
+      "lambda": 1.0,
+      "normalized_input_sha256": "4b735b1903efc25af8683308f85efb249ff993f27df12b7462c48babfc6550bd",
+      "erm": {
+        "probabilities": [
+          2.569545617947533e-11,
+          1.3033772283677081e-08,
+          1.4231159584099373e-09,
+          0.999982476234436,
+          3.031970507993975e-11,
+          1.7294094504904933e-05,
+          2.2156174850351817e-07,
+          6.973029467206848e-13,
+          5.262007843342964e-11,
+          5.883951104124208e-10
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 2.2156174850351817e-07
+      },
+      "mixup": {
+        "probabilities": [
+          0.0005086205201223493,
+          0.0005377972265705466,
+          0.010180003941059113,
+          0.9017956852912903,
+          0.01626630499958992,
+          0.042757660150527954,
+          0.02219545654952526,
+          0.004855117294937372,
+          0.00016700441483408213,
+          0.0007363095646724105
+        ],
+        "predicted_class_id": 3,
+        "predicted_class_name": "cat",
+        "highest_unrelated_class_id": 6,
+        "highest_unrelated_class_name": "frog",
+        "highest_unrelated_probability": 0.02219545654952526
+      }
+    }
+  ]
+}

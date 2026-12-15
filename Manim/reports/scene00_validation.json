@@ -1,0 +1,204 @@
+{
+  "status": "passed",
+  "scope": "Offline data/cache/source validation only; no render or listening review.",
+  "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene00\\58f7b92846db9894a75462d5e87a5d46ae77c5711ef2fdba130b2496109eb373\\narration.wav",
+  "audio_seconds": 18.888,
+  "video_seconds": 20,
+  "video_total_seconds": 537,
+  "source_directory": "D:\\Project_ML\\Source\\results\\intro_between",
+  "pairs": [
+    {
+      "pair": 1,
+      "left": {
+        "training_index": 7758,
+        "predicted_class": "Spider",
+        "confidence": 0.9994,
+        "confidence_text": "99.94%",
+        "file": "train_spider_7758.png"
+      },
+      "middle": {
+        "training_index": null,
+        "predicted_class": "Bowl",
+        "confidence": 1.0,
+        "confidence_text": "≈100%",
+        "file": "pair01_midpoint.png"
+      },
+      "right": {
+        "training_index": 27735,
+        "predicted_class": "Orange",
+        "confidence": 0.9992,
+        "confidence_text": "99.92%",
+        "file": "train_orange_27735.png"
+      }
+    },
+    {
+      "pair": 8,
+      "left": {
+        "training_index": 28909,
+        "predicted_class": "Chimpanzee",
+        "confidence": 0.9999,
+        "confidence_text": "99.99%",
+        "file": "train_chimpanzee_28909.png"
+      },
+      "middle": {
+        "training_index": null,
+        "predicted_class": "Aquarium fish",
+        "confidence": 0.9999,
+        "confidence_text": "99.99%",
+        "file": "pair08_midpoint.png"
+      },
+      "right": {
+        "training_index": 9059,
+        "predicted_class": "Rose",
+        "confidence": 0.9941,
+        "confidence_text": "99.41%",
+        "file": "train_rose_9059.png"
+      }
+    },
+    {
+      "pair": 11,
+      "left": {
+        "training_index": 16209,
+        "predicted_class": "Hamster",
+        "confidence": 0.9983,
+        "confidence_text": "99.83%",
+        "file": "train_hamster_16209.png"
+      },
+      "middle": {
+        "training_index": null,
+        "predicted_class": "Crocodile",
+        "confidence": 0.9998,
+        "confidence_text": "99.98%",
+        "file": "pair11_midpoint.png"
+      },
+      "right": {
+        "training_index": 38718,
+        "predicted_class": "Pickup truck",
+        "confidence": 1.0,
+        "confidence_text": "≈100%",
+        "file": "train_pickup_truck_38718.png"
+      }
+    }
+  ],
+  "source_image_checks": [
+    {
+      "pair": 1,
+      "candidate_info_equal": true,
+      "midpoint_export_sha256": "6aacfdedf836fc6da022ef1587387df87ab18bf6602732a03037c1e4043c02da",
+      "midpoint_export_max_rgb_difference": 0.5,
+      "endpoint_labels_and_indices_verified_against_candidates_and_info": true,
+      "full_dataset_independently_verified": false
+    },
+    {
+      "pair": 8,
+      "candidate_info_equal": true,
+      "midpoint_export_sha256": "4f063556622fedde71417889746b43f0ddbf7c9784893c519b228fa578c1442f",
+      "midpoint_export_max_rgb_difference": 0.5,
+      "endpoint_labels_and_indices_verified_against_candidates_and_info": true,
+      "full_dataset_independently_verified": false
+    },
+    {
+      "pair": 11,
+      "candidate_info_equal": true,
+      "midpoint_export_sha256": "2dcb075632eaa246c046c7007b366c2029fa1803e786493acbbb5dd577efc0b6",
+      "midpoint_export_max_rgb_difference": 0.5,
+      "endpoint_labels_and_indices_verified_against_candidates_and_info": true,
+      "full_dataset_independently_verified": false
+    }
+  ],
+  "triggers": [
+    {
+      "scene": 0,
+      "english": "Here are six images",
+      "occurrence": 1,
+      "start": 0.090916,
+      "end": 0.920458,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "correctly classifies",
+      "occurrence": 1,
+      "start": 2.795458,
+      "end": 4.124999,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "nearly one hundred percent confidence",
+      "occurrence": 1,
+      "start": 5.011375,
+      "end": 6.840916,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "But what happens",
+      "occurrence": 1,
+      "start": 7.215916,
+      "end": 7.727291,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "blend each pair of images together",
+      "occurrence": 1,
+      "start": 7.943166,
+      "end": 9.874999,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "Surprisingly",
+      "occurrence": 1,
+      "start": 10.25,
+      "end": 11.056833,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "neither of the original images",
+      "occurrence": 1,
+      "start": 13.568166,
+      "end": 15.261375,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "almost absolute confidence",
+      "occurrence": 1,
+      "start": 15.75,
+      "end": 17.443166,
+      "source": "final_english_word_alignment"
+    },
+    {
+      "scene": 0,
+      "english": "Why does this happen",
+      "occurrence": 1,
+      "start": 17.806833,
+      "end": 18.556833,
+      "source": "final_english_word_alignment"
+    }
+  ],
+  "unchanged_existing_files": 4673,
+  "changed_existing_files": [],
+  "unchanged_existing_scene_specifications_except_absolute_times": 13,
+  "cache_metadata_sha256": {
+    "boundaries.json": "d15eea84d2b40170c22907eb8dc66ed0cf803c8f31f83a14e855da9da4253193",
+    "cues.json": "da7ce875ad2ce798fd8da45aa5f62bf7f6caa41bf27cab0e05f82a38523f5ea2",
+    "manifest.json": "ed63b1560a1522b1e1a65d1e6c22e29d45f604262341dc55e2d1d347a6a3b49c",
+    "narration.mp3": "a9f309cf4efd260cbf9f2c2370605cea219760ac493b5a75f4e15009f3e84cbc",
+    "narration.txt": "a04a5bbbb103b68ed91a0742576606fba599c2fc2cb6467b117f65f9b45360ef",
+    "narration.wav": "759eae937a6acbe43992299ee99a1c057b1f7d9f975cb5247b157ec838c2abbc",
+    "subtitles.srt": "58c29f8618644ef1d9d4075674028ec873ea6fea19d3ef3c71b396ae6978de49",
+    "subtitles.vtt": "510705280cd9a8005be96b6ff79e3bc70e75e1dba90f4f21fb03aa8f973c830b",
+    "tts_text.txt": "a04a5bbbb103b68ed91a0742576606fba599c2fc2cb6467b117f65f9b45360ef",
+    "word_timing.json": "610b37f5582818f92010508289ccecbebfd7978bfb9e77fc901f42984c3bebac"
+  },
+  "limitations": [
+    "Training identities rely on the supplied experiment metadata, as requested; full dataset not downloaded.",
+    "Supplied reference sheet is candidates.png; candidates.webp was not supplied.",
+    "Visual preview and audio listening are pending the user's render."
+  ],
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

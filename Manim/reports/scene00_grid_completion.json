@@ -1,0 +1,125 @@
+{
+  "status": "implemented_and_validated_pending_user_render",
+  "supersedes": "reports/scene00_completion.json",
+  "changed_files": [
+    "README.md",
+    "scene00_introduction.py",
+    "mixup_visuals/introduction_data.py",
+    "mixup_visuals/introduction_visuals.py",
+    "mixup_visuals/narration.py",
+    "mixup_visuals/voiceover.py",
+    "scripts/english_sync_00.json",
+    "scripts/english_timeline.json",
+    "scripts/Mixup_Scene_Specification_EN.md",
+    "tests/test_introduction.py",
+    "tools/check_introduction.py",
+    "tools/prepare_intro_assets.py",
+    "assets/cifar100/manifest.json",
+    "assets/voiceover_en/timing_report.json"
+  ],
+  "created_files": [
+    "assets/cifar100/manifest.bf1f105d65eb.json",
+    "assets/cifar100/pair07_midpoint.npy",
+    "assets/cifar100/pair07_midpoint.png",
+    "assets/cifar100/train_bicycle_8545.png",
+    "assets/cifar100/train_lion_31376.png",
+    "assets/voiceover_en/scene00/820a255bc2d7624a96cea307c14e17e3d0553c92d5928854af41269a0951ba5b/boundaries.json",
+    "assets/voiceover_en/scene00/820a255bc2d7624a96cea307c14e17e3d0553c92d5928854af41269a0951ba5b/cues.json",
+    "assets/voiceover_en/scene00/820a255bc2d7624a96cea307c14e17e3d0553c92d5928854af41269a0951ba5b/manifest.json",
+    "assets/voiceover_en/scene00/820a255bc2d7624a96cea307c14e17e3d0553c92d5928854af41269a0951ba5b/narration.mp3",
+    "assets/voiceover_en/scene00/820a255bc2d7624a96cea307c14e17e3d0553c92d5928854af41269a0951ba5b/narration.txt",
+    "assets/voiceover_en/scene00/820a255bc2d7624a96cea307c14e17e3d0553c92d5928854af41269a0951ba5b/narration.wav",
+    "assets/voiceover_en/scene00/820a255bc2d7624a96cea307c14e17e3d0553c92d5928854af41269a0951ba5b/subtitles.srt",
+    "assets/voiceover_en/scene00/820a255bc2d7624a96cea307c14e17e3d0553c92d5928854af41269a0951ba5b/subtitles.vtt",
+    "assets/voiceover_en/scene00/820a255bc2d7624a96cea307c14e17e3d0553c92d5928854af41269a0951ba5b/tts_text.txt",
+    "assets/voiceover_en/scene00/820a255bc2d7624a96cea307c14e17e3d0553c92d5928854af41269a0951ba5b/word_timing.json",
+    "reports/scene00_grid_completion.json",
+    "reports/scene00_grid_preservation_baseline.json",
+    "reports/scene00_grid_validation.json",
+    "tests/test_voiceover_lead_in.py"
+  ],
+  "layout": {
+    "columns": 2,
+    "pairs_per_column": 2,
+    "left_column_pairs": [
+      1,
+      8
+    ],
+    "right_column_pairs": [
+      11,
+      7
+    ],
+    "image_size": 1.6,
+    "label_font_size": 16,
+    "confidence_font_size": 14,
+    "correct_color": "#75D88B",
+    "intermediate_prediction_color": "#F08080",
+    "compact_card_gap": 0.5,
+    "expanded_card_gap": 0.42,
+    "row_gap": 0.6
+  },
+  "new_pair": {
+    "pair": 7,
+    "left": {
+      "training_index": 8545,
+      "predicted_class": "Bicycle",
+      "confidence": 1.0,
+      "confidence_text": "≈100%",
+      "file": "train_bicycle_8545.png"
+    },
+    "middle": {
+      "training_index": null,
+      "predicted_class": "Leopard",
+      "confidence": 0.9999,
+      "confidence_text": "99.99%",
+      "file": "pair07_midpoint.png"
+    },
+    "right": {
+      "training_index": 31376,
+      "predicted_class": "Lion",
+      "confidence": 1.0,
+      "confidence_text": "≈100%",
+      "file": "train_lion_31376.png"
+    }
+  },
+  "source_directory": "Source/results/visualization_element",
+  "audio": {
+    "final_wav_seconds": 21.128,
+    "leading_silence_seconds": 2,
+    "speech_seconds": 19.128,
+    "first_word_start_seconds": 2.102291,
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "+10%",
+    "language": "en-US",
+    "pitch": "+0Hz",
+    "volume": "+0%",
+    "narration_change": "Here are eight images replaces Here are six images; remaining narration preserved.",
+    "sample_preservation": "PCM copied after 48000 silent samples at 24kHz; raw speech sample checksum recorded and validated.",
+    "audio_path": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene00\\820a255bc2d7624a96cea307c14e17e3d0553c92d5928854af41269a0951ba5b\\narration.wav"
+  },
+  "scene00_video_seconds": 22,
+  "video_total_seconds": 539,
+  "video_total_clock": "08:59",
+  "preservation": {
+    "existing_files_unchanged": 4754,
+    "existing_scenes_local_durations_and_narration_preserved": true,
+    "other_scene_cache_keys_preserved": true,
+    "all_preexisting_audio_cache_files_preserved": true,
+    "existing_rendered_videos_preserved": true
+  },
+  "validation": {
+    "tests_passed": 290,
+    "tests_deselected": 3,
+    "render_fixture_module_ignored": "tests/test_caption_rendering.py",
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest Visualization/tests -q -p no:cacheprovider --basetemp D:/Project_ML/Visualization/media/tests_scene00_grid_full --ignore=Visualization/tests/test_caption_rendering.py -k \"not test_sample_images_remain_visible_after_highlighting_their_frames and not test_join_preserves_h264_packets_and_places_audio_and_subtitles_on_video_clock\"",
+    "syntax": "compileall passed",
+    "assets": "prepare_intro_assets.py idempotent rerun passed",
+    "audio_and_preservation": "check_introduction.py passed"
+  },
+  "render_performed": false,
+  "frame_still_or_preview_created": false,
+  "audio_listened": false,
+  "blockers": [],
+  "preview_powershell": "& \"D:\\Project_ML\\.venv\\Scripts\\python.exe\" \"D:\\Project_ML\\Visualization\\render.py\" --scene 0 --quality preview --voiceover --subtitles",
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

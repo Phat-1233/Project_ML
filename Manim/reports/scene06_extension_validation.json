@@ -1,0 +1,506 @@
+{
+  "scene": 6,
+  "audio_seconds": 67.528,
+  "original_pcm_preserved": true,
+  "original_audio_seconds": 54.216,
+  "addition_start_seconds": 55,
+  "addition_seconds": 12.528,
+  "new_audio": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene06\\ba706aab888e6e8bebea60761b22675c8f2ad79b5eb20e33c1fc65552c4b4993\\narration.wav",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+10%",
+  "subtitles_srt": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene06\\ba706aab888e6e8bebea60761b22675c8f2ad79b5eb20e33c1fc65552c4b4993\\subtitles.srt",
+  "subtitles_vtt": "D:\\Project_ML\\Visualization\\assets\\voiceover_en\\scene06\\ba706aab888e6e8bebea60761b22675c8f2ad79b5eb20e33c1fc65552c4b4993\\subtitles.vtt",
+  "checks": [
+    {
+      "fps": 15,
+      "simulated_seconds": 68.99999996999996,
+      "allocated_seconds": 69.0,
+      "last_motion_end_seconds": 68.66666662666663,
+      "anchors": {
+        "0": 0,
+        "1.4": 1.181833,
+        "3": 2.170458,
+        "4.2": 4.022708,
+        "6": 5.863625,
+        "6.8": 7.215916,
+        "8": 10.102291,
+        "15": 14.011375,
+        "15.4": 16.704541,
+        "16": 18.738625,
+        "16.8": 22.090916,
+        "18": 24.136375,
+        "23": 28.795458,
+        "30": 34.340916,
+        "32.5": 35.022708,
+        "35.8": 36.227291,
+        "37.7": 36.943166,
+        "40": 38.840916,
+        "43.52": 44.0,
+        "47": 49.295458,
+        "48.5": 51.25,
+        "50": 55.0,
+        "52": 59.034083,
+        "56": 61.762916,
+        "58": 63.899291,
+        "63": 67.528,
+        "65": 69.0
+      },
+      "sync_events": [
+        {
+          "phrase": "new image",
+          "occurrence": 1,
+          "start": 1.181833,
+          "end": 1.818207,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Labeling it as a cat",
+          "occurrence": 1,
+          "start": 2.170458,
+          "end": 3.227291,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "information from the dog image",
+          "occurrence": 1,
+          "start": 4.022708,
+          "end": 5.499999,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Labeling it as a dog",
+          "occurrence": 1,
+          "start": 5.863625,
+          "end": 6.704541,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "fail to reflect",
+          "occurrence": 1,
+          "start": 7.215916,
+          "end": 8.431833,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "So Mixup combines",
+          "occurrence": 1,
+          "start": 10.102291,
+          "end": 11.147708,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Since CIFAR-10",
+          "occurrence": 1,
+          "start": 14.011375,
+          "end": 15.079541,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "our label vector has ten elements",
+          "occurrence": 1,
+          "start": 16.704541,
+          "end": 18.375,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "With lambda set to 0.7",
+          "occurrence": 1,
+          "start": 18.738625,
+          "end": 20.6704579,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "0.7 to the cat class",
+          "occurrence": 1,
+          "start": 22.090916,
+          "end": 23.761374,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "0.3 to the dog class",
+          "occurrence": 1,
+          "start": 24.136375,
+          "end": 25.875,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Instead of asking",
+          "occurrence": 1,
+          "start": 28.795458,
+          "end": 29.522708,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "The key",
+          "occurrence": 1,
+          "start": 34.340916,
+          "end": 34.659083,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "inputs and labels",
+          "occurrence": 1,
+          "start": 35.022708,
+          "end": 35.965916,
+          "matches": 2,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "mixed using",
+          "occurrence": 1,
+          "start": 36.227291,
+          "end": 36.943166,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "exactly the same lambda",
+          "occurrence": 1,
+          "start": 36.943166,
+          "end": 38.488624,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "We then train",
+          "occurrence": 1,
+          "start": 38.840916,
+          "end": 39.386374,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "The network architecture",
+          "occurrence": 1,
+          "start": 44.0,
+          "end": 45.113624,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "But why choose",
+          "occurrence": 1,
+          "start": 49.295458,
+          "end": 49.897708,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Does Mixup always",
+          "occurrence": 1,
+          "start": 51.25,
+          "end": 52.363624,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "randomly sampled",
+          "occurrence": 1,
+          "start": 59.034083,
+          "end": 60.068166,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "By adjusting the hyperparameter alpha",
+          "occurrence": 1,
+          "start": 61.762916,
+          "end": 63.524249,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "we can control",
+          "occurrence": 1,
+          "start": 63.899291,
+          "end": 64.558374,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        }
+      ]
+    },
+    {
+      "fps": 30,
+      "simulated_seconds": 68.99999986999995,
+      "allocated_seconds": 69.0,
+      "last_motion_end_seconds": 68.66666652666662,
+      "anchors": {
+        "0": 0,
+        "1.4": 1.181833,
+        "3": 2.170458,
+        "4.2": 4.022708,
+        "6": 5.863625,
+        "6.8": 7.215916,
+        "8": 10.102291,
+        "15": 14.011375,
+        "15.4": 16.704541,
+        "16": 18.738625,
+        "16.8": 22.090916,
+        "18": 24.136375,
+        "23": 28.795458,
+        "30": 34.340916,
+        "32.5": 35.022708,
+        "35.8": 36.227291,
+        "37.7": 36.943166,
+        "40": 38.840916,
+        "43.52": 44.0,
+        "47": 49.295458,
+        "48.5": 51.25,
+        "50": 55.0,
+        "52": 59.034083,
+        "56": 61.762916,
+        "58": 63.899291,
+        "63": 67.528,
+        "65": 69.0
+      },
+      "sync_events": [
+        {
+          "phrase": "new image",
+          "occurrence": 1,
+          "start": 1.181833,
+          "end": 1.818207,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Labeling it as a cat",
+          "occurrence": 1,
+          "start": 2.170458,
+          "end": 3.227291,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "information from the dog image",
+          "occurrence": 1,
+          "start": 4.022708,
+          "end": 5.499999,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Labeling it as a dog",
+          "occurrence": 1,
+          "start": 5.863625,
+          "end": 6.704541,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "fail to reflect",
+          "occurrence": 1,
+          "start": 7.215916,
+          "end": 8.431833,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "So Mixup combines",
+          "occurrence": 1,
+          "start": 10.102291,
+          "end": 11.147708,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Since CIFAR-10",
+          "occurrence": 1,
+          "start": 14.011375,
+          "end": 15.079541,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "our label vector has ten elements",
+          "occurrence": 1,
+          "start": 16.704541,
+          "end": 18.375,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "With lambda set to 0.7",
+          "occurrence": 1,
+          "start": 18.738625,
+          "end": 20.6704579,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "0.7 to the cat class",
+          "occurrence": 1,
+          "start": 22.090916,
+          "end": 23.761374,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "0.3 to the dog class",
+          "occurrence": 1,
+          "start": 24.136375,
+          "end": 25.875,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Instead of asking",
+          "occurrence": 1,
+          "start": 28.795458,
+          "end": 29.522708,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "The key",
+          "occurrence": 1,
+          "start": 34.340916,
+          "end": 34.659083,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "inputs and labels",
+          "occurrence": 1,
+          "start": 35.022708,
+          "end": 35.965916,
+          "matches": 2,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "mixed using",
+          "occurrence": 1,
+          "start": 36.227291,
+          "end": 36.943166,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "exactly the same lambda",
+          "occurrence": 1,
+          "start": 36.943166,
+          "end": 38.488624,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "We then train",
+          "occurrence": 1,
+          "start": 38.840916,
+          "end": 39.386374,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "The network architecture",
+          "occurrence": 1,
+          "start": 44.0,
+          "end": 45.113624,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "But why choose",
+          "occurrence": 1,
+          "start": 49.295458,
+          "end": 49.897708,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "Does Mixup always",
+          "occurrence": 1,
+          "start": 51.25,
+          "end": 52.363624,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "randomly sampled",
+          "occurrence": 1,
+          "start": 59.034083,
+          "end": 60.068166,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "By adjusting the hyperparameter alpha",
+          "occurrence": 1,
+          "start": 61.762916,
+          "end": 63.524249,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        },
+        {
+          "phrase": "we can control",
+          "occurrence": 1,
+          "start": 63.899291,
+          "end": 64.558374,
+          "matches": 1,
+          "source": "final_english_word_alignment"
+        }
+      ]
+    }
+  ],
+  "rendered": false,
+  "validation": "Real animation interpolation and clock simulation only; no Scene.render call, video, still frame or audiovisual playback.",
+  "allocated_video_seconds": 69,
+  "main_video_seconds": 517,
+  "changed_files": {
+    "animation": [
+      "scene06_label_interpolation.py",
+      "scene07_regularization.py",
+      "mixup_visuals/regularization.py",
+      "mixup_visuals/narrated_scene.py"
+    ],
+    "render_pipeline": [
+      "render.py",
+      "mixup_visuals/video_timeline.py",
+      "tools/combine_preview.py",
+      "tools/check_english.py",
+      "tools/check_english_timeline.py",
+      "tools/prepare_voiceover.py",
+      "tools/prepare_captions.py",
+      "tools/survey_english_rates.py"
+    ],
+    "voiceover": [
+      "mixup_visuals/voiceover.py",
+      "mixup_visuals/voiceover_append.py",
+      "tools/append_voiceover.py"
+    ],
+    "script_and_specification": [
+      "README.md",
+      "scripts/Mixup_Scene_Specification_EN.md",
+      "scripts/english_timeline.json",
+      "scripts/english_sync_06_12.json"
+    ],
+    "tests": [
+      "tests/test_scene06_extension.py",
+      "tests/test_voiceover_append.py",
+      "tests/test_video_timeline.py",
+      "tests/test_combine_preview.py",
+      "tests/test_narrated_scene.py",
+      "tests/test_english_scenes_06_12.py",
+      "tests/test_english_voiceover.py"
+    ],
+    "generated_assets": [
+      "assets/voiceover_en/scene06_additions/",
+      "assets/voiceover_en/scene06/ba706aab888e6e8bebea60761b22675c8f2ad79b5eb20e33c1fc65552c4b4993/",
+      "assets/voiceover_en/timing_report.json",
+      "reports/scene06_extension_validation.json"
+    ]
+  },
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}

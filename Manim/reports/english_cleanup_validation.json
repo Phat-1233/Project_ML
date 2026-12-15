@@ -1,0 +1,40 @@
+{
+  "validated_at_utc": "2026-12-07T12:40:09.855161+00:00",
+  "scope": "Remove the retired Vietnamese edition and old media review/cache; keep the current English production assets.",
+  "removed_targets": 112,
+  "removed_files": 3815,
+  "removed_mebibytes": 205.57,
+  "removed_source_asset_paths": [
+    "assets/voiceover",
+    "scripts/Mixup_Scene_Specification.md",
+    "scripts/Scripts.md",
+    "scripts/scene01_captions.json",
+    "reports/vietnamese_assets_baseline.json"
+  ],
+  "retained_media_directories": [
+    "media/english",
+    "media/english_preflight"
+  ],
+  "protected_files_verified": 4616,
+  "protected_files_missing": [],
+  "protected_files_changed": [],
+  "english_narrations_unchanged": true,
+  "tests": {
+    "passed": 267,
+    "deselected": 1,
+    "ignored_files": [
+      "tests/test_caption_rendering.py"
+    ],
+    "render_fixture_tests_run": false
+  },
+  "english_audio_scenes_validated": 12,
+  "english_preview_scenes_validated": 12,
+  "english_effect_triggers_validated": 132,
+  "scenes_rendered": false,
+  "video_combined_or_reencoded": false,
+  "existing_combined_preview_issues": [
+    "Combined preview does not satisfy the active scene sequence and timeline budget",
+    "Combined subtitles do not reproduce the active official narrations in order"
+  ],
+  "scene_numbering_note": "Historical record: scene IDs and paths use the current 00–12 numbering; entries for the removed scene were deleted. Recorded checksums and test outcomes describe the original run, not a new validation."
+}
